@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/vexaloom-labs/amazon-customer-review-and-rating-summary-scraper",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
     {
       "field": "productAsin",
