@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/vexaloom-labs/tiktok-keyword-search-and-discovery-scraper",
   "source": "dataset-schema",
-  "build": "1.0.6",
+  "build": "1.0.7",
   "shown": [
     {
       "field": "postId",
