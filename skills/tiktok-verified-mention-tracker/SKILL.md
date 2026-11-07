@@ -13,6 +13,9 @@ Find TikTok posts that tag a specific creator or brand handle, with each result 
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [See which TikTok posts really tagged your client](https://www.youtube.com/shorts/06JYF6pVjgE)
+
 ## When to use
 
 Use this skill when the user wants:

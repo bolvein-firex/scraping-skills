@@ -13,6 +13,9 @@ Look up every current MLB team, search for a player by name, or pull a full seas
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [See the MLB schedule before first pitch](https://www.youtube.com/shorts/4VOTofCYCmk)
+
 ## When to use
 
 Use this skill when the user wants:

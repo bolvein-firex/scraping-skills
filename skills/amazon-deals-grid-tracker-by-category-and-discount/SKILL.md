@@ -13,6 +13,9 @@ Pull Amazon's Today's Deals grid across 23 marketplaces, with deal price, list p
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Catch Amazon deals before Monday's price check](https://www.youtube.com/shorts/rbaQJ__OtNg)
+
 ## When to use
 
 Use this skill when the user wants:

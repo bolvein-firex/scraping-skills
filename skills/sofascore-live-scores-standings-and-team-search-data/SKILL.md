@@ -13,6 +13,9 @@ Get SofaScore live scores, scheduled fixtures, league standings and team/player/
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Build a live football score sheet by matchday](https://www.youtube.com/shorts/qMmkq9VlH8k)
+
 ## When to use
 
 Use this skill when the user wants:

@@ -13,6 +13,9 @@ Search Google Flights for one-way or round-trip fares across any cabin class, th
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Compare flight fares before Monday's booking brief](https://www.youtube.com/shorts/ntNLhXTe4VE)
+
 ## When to use
 
 Use this skill when the user wants:
