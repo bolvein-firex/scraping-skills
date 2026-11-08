@@ -13,6 +13,9 @@ Get US county-level home value trends with 6- and 12-month comparisons and year-
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Stop copying county values; refresh the trend sheet](https://www.youtube.com/shorts/ZHpo1ej5zvc)
+
 ## When to use
 
 Use this skill when the user wants:

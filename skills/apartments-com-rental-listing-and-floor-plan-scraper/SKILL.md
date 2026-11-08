@@ -13,6 +13,9 @@ Search Apartments.com rentals by city, bedroom count, price, property type, pet 
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [See the rent range before the tour](https://www.youtube.com/shorts/YvLah5jotOg)
+
 ## When to use
 
 Use this skill when the user wants:
