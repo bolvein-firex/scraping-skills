@@ -13,6 +13,9 @@ Get final scores for a season across 10 major soccer, football, basketball, base
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Build the season sheet from match scores](https://www.youtube.com/shorts/-_kZpsDWfXw)
+
 ## When to use
 
 Use this skill when the user wants:

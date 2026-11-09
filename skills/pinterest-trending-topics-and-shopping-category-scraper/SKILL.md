@@ -13,6 +13,9 @@ Collect Pinterest's public featured and editorial trend topics, its shopping cat
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your Pinterest topics are already ranked](https://www.youtube.com/shorts/14Wbs-96RPg)
+
 ## When to use
 
 Use this skill when the user wants:
