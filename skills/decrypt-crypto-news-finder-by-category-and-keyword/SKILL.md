@@ -13,6 +13,9 @@ Search Decrypt's crypto, Web3, and AI news by keyword or category, or look up sp
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Turn ticker news into a market brief](https://www.youtube.com/shorts/9wMkmbVIg3U)
+
 ## When to use
 
 Use this skill when the user wants:

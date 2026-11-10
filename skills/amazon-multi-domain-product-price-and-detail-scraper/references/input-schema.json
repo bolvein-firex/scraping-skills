@@ -34,8 +34,7 @@
       "default": [],
       "prefill": [
         "B09X7MPX8L"
-      ],
-      "sectionCaption": "Inputs"
+      ]
     },
     "searchTerms": {
       "title": "Search Terms",
@@ -65,8 +64,7 @@
         "https://www.amazon.com/s?k=air+fryer&rh=p_72:1248909011"
       ],
       "default": [],
-      "prefill": [],
-      "sectionCaption": "Discovery"
+      "prefill": []
     },
     "bestsellerUrls": {
       "title": "Bestseller List URLs",
@@ -80,8 +78,7 @@
         "https://www.amazon.com/gp/bestsellers/kitchen/"
       ],
       "default": [],
-      "prefill": [],
-      "sectionCaption": "Discovery"
+      "prefill": []
     },
     "marketplace": {
       "title": "Marketplace",
@@ -153,8 +150,7 @@
         "amazon.de"
       ],
       "default": [],
-      "prefill": [],
-      "sectionCaption": "Marketplace & Locale"
+      "prefill": []
     },
     "language": {
       "title": "Language",
@@ -210,8 +206,7 @@
         "Arabic (Egypt)"
       ],
       "default": "auto",
-      "prefill": "auto",
-      "sectionCaption": "Marketplace & Locale"
+      "prefill": "auto"
     },
     "currency": {
       "title": "Display Currency",
@@ -289,8 +284,7 @@
         "Vietnamese Dong"
       ],
       "default": "auto",
-      "prefill": "auto",
-      "sectionCaption": "Marketplace & Locale"
+      "prefill": "auto"
     },
     "deliveryCountry": {
       "title": "Delivery Country",
@@ -356,8 +350,7 @@
       "editor": "textfield",
       "example": "10001",
       "default": "",
-      "prefill": "",
-      "sectionCaption": "Delivery"
+      "prefill": ""
     },
     "minPrice": {
       "title": "Minimum Price",
@@ -374,8 +367,7 @@
       "description": "Maximum price for discovery (search) results. Leave empty for no upper bound.",
       "editor": "number",
       "minimum": 0,
-      "maximum": 1000000,
-      "sectionCaption": "Discovery Filters"
+      "maximum": 1000000
     },
     "minRating": {
       "title": "Minimum Rating",
@@ -397,24 +389,21 @@
         "1 star and up"
       ],
       "default": "any",
-      "prefill": "any",
-      "sectionCaption": "Discovery Filters"
+      "prefill": "any"
     },
     "dealsOnly": {
       "title": "Deals Only",
       "type": "boolean",
       "description": "Apply Amazon's deals filter to keyword searches. Only affects discovery.",
       "default": false,
-      "prefill": false,
-      "sectionCaption": "Discovery Filters"
+      "prefill": false
     },
     "primeOnly": {
       "title": "Prime Only",
       "type": "boolean",
       "description": "Apply Amazon's Prime filter to keyword searches. Prime eligibility itself is not emitted because the page does not expose a reliable per-item signal.",
       "default": false,
-      "prefill": false,
-      "sectionCaption": "Discovery Filters"
+      "prefill": false
     },
     "condition": {
       "title": "Condition",
@@ -436,8 +425,7 @@
         "Collectible"
       ],
       "default": "any",
-      "prefill": "any",
-      "sectionCaption": "Discovery Filters"
+      "prefill": "any"
     },
     "brand": {
       "title": "Brand / Keyword Refinement",
@@ -446,8 +434,7 @@
       "editor": "textfield",
       "example": "Anker",
       "default": "",
-      "prefill": "",
-      "sectionCaption": "Discovery Filters"
+      "prefill": ""
     },
     "stock": {
       "title": "Stock",
@@ -465,8 +452,7 @@
         "Out of stock only"
       ],
       "default": "any",
-      "prefill": "any",
-      "sectionCaption": "Discovery Filters"
+      "prefill": "any"
     },
     "sortBy": {
       "title": "Sort By",
@@ -488,8 +474,7 @@
         "Newest arrivals"
       ],
       "default": "relevance",
-      "prefill": "relevance",
-      "sectionCaption": "Discovery Filters"
+      "prefill": "relevance"
     },
     "maxItems": {
       "title": "Max Discovery Items",
@@ -508,8 +493,7 @@
       "minimum": 1,
       "maximum": 20,
       "default": 3,
-      "prefill": 1,
-      "sectionCaption": "Limits"
+      "prefill": 1
     },
     "includeDetails": {
       "title": "Fetch Product Details",
@@ -524,40 +508,35 @@
       "type": "boolean",
       "description": "Keep sponsored search cards. The isSponsored flag is always preserved.",
       "default": true,
-      "prefill": true,
-      "sectionCaption": "Output"
+      "prefill": true
     },
     "includeVariants": {
       "title": "Include Variants",
       "type": "boolean",
       "description": "Include parent ASIN, child ASINs, and variant dimensions. Per-variant price and stock are not available from the product page.",
       "default": true,
-      "prefill": false,
-      "sectionCaption": "Output"
+      "prefill": false
     },
     "includeTopReviews": {
       "title": "Include Top Reviews",
       "type": "boolean",
       "description": "Include the inline top-review snippets Amazon renders publicly. Full review pagination is login-gated and is not supported.",
       "default": true,
-      "prefill": false,
-      "sectionCaption": "Output"
+      "prefill": false
     },
     "includeFailed": {
       "title": "Include Failure Rows",
       "type": "boolean",
       "description": "Emit an error row (recordType=error, reason, httpStatus) when a product or discovery input fails instead of silently dropping it.",
       "default": true,
-      "prefill": true,
-      "sectionCaption": "Output"
+      "prefill": true
     },
     "failOnEmpty": {
       "title": "Fail on Empty",
       "type": "boolean",
       "description": "Mark the run as FAILED when no product/search records are emitted.",
       "default": false,
-      "prefill": true,
-      "sectionCaption": "Output"
+      "prefill": true
     },
     "rateLimitDelay": {
       "title": "Delay Between Requests",
@@ -636,8 +615,7 @@
         "Egypt"
       ],
       "default": "AUTO",
-      "prefill": "AUTO",
-      "sectionCaption": "Proxy"
+      "prefill": "AUTO"
     }
   },
   "required": []

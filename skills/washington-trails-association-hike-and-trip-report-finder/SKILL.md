@@ -13,6 +13,9 @@ Find Washington State hikes by region or keyword with length, elevation, rating 
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Stop opening trail tabs; compare hikes in one sheet](https://www.youtube.com/shorts/0sgh1HcSZeM)
+
 ## When to use
 
 Use this skill when the user wants:
