@@ -68,6 +68,7 @@ Example (`references/example-input.json`):
   "usernames": [
     "billieeilish"
   ],
+  "mentionFilter": "all",
   "maxResultsPerProfile": 3,
   "maxItems": 50
 }

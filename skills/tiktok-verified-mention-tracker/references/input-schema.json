@@ -11,11 +11,6 @@
       "editor": "stringList",
       "prefill": [
         "billieeilish"
-      ],
-      "example": [
-        "nike",
-        "@gymshark",
-        "https://www.tiktok.com/@sephora"
       ]
     },
     "mentionFilter": {
@@ -33,7 +28,8 @@
         "Only posts with TikTok's clickable tag",
         "Every search result, labelled"
       ],
-      "default": "taggedOrCaption"
+      "default": "taggedOrCaption",
+      "prefill": "all"
     },
     "excludeOwnPosts": {
       "title": "Skip the account's own posts",
@@ -93,7 +89,8 @@
       "title": "Minimum views",
       "type": "integer",
       "description": "Skip posts with fewer views than this. Leave empty to keep posts of any size.",
-      "minimum": 0
+      "minimum": 0,
+      "maximum": 2147483647
     },
     "searchDepth": {
       "title": "Search depth",
@@ -244,7 +241,8 @@
       "title": "Max posts in total",
       "type": "integer",
       "description": "Optional limit across all accounts in this run. Leave empty for no overall limit.",
-      "minimum": 1
+      "minimum": 1,
+      "maximum": 10000
     },
     "downloadVideos": {
       "title": "Save video files",
