@@ -13,6 +13,9 @@ Search Google News by keyword with real resolved article links, headlines, sourc
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your SEO news brief, without twenty-five tab checks](https://www.youtube.com/shorts/Bjy20zqqfI0)
+
 ## When to use
 
 Use this skill when the user wants:
