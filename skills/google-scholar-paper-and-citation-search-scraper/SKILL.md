@@ -13,6 +13,9 @@ Search Google Scholar by keyword and get structured records for papers and citat
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Build a literature review from public papers](https://www.youtube.com/shorts/jtGItT4Ff78)
+
 ## When to use
 
 Use this skill when the user wants:
