@@ -13,6 +13,9 @@ Pull Steam customer reviews for any game by URL or name, with thumbs up/down ver
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Stop sorting Steam review verdicts by hand](https://www.youtube.com/shorts/SPN2mTIbS5M)
+
 ## When to use
 
 Use this skill when the user wants:
