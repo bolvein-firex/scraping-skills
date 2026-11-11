@@ -13,6 +13,9 @@ Collects active commercial real estate listings from Crexi across any US state a
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [See Crexi asking prices across your buyer comps](https://www.youtube.com/shorts/Zjhi7zCDPpU)
+
 ## When to use
 
 Use this skill when the user wants:
