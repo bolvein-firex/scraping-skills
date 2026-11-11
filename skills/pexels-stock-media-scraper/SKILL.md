@@ -45,36 +45,41 @@ All 13 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | What to fetch from Pexels. |
-| `searchQuery` | string | no |  | Keyword to search for (mode=search). Example: `nature`, `city skyline`, `coffee`. |
-| `mediaType` | string | no | photos | Which kind of media to return. For mode=search this selects between Pexels' separate photo-search and video-search pages (`all` is treated as `photos`). |
-| `orientation` | string | no | all | Filter results by image/video orientation. |
-| `minWidth` | integer | no | 0 | Only return media whose width is at least this many pixels. 0 disables the filter. |
-| `minHeight` | integer | no | 0 | Only return media whose height is at least this many pixels. 0 disables the filter. |
-| `minDuration` | integer | no | 0 | Only return videos at least this many seconds long (videos only; ignored for photos). 0 disables the filter. |
-| `maxDuration` | integer | no | 0 | Only return videos at most this many seconds long (videos only; ignored for photos). 0 disables the filter. |
-| `peopleCount` | string | no | all | Filter photo search results by how many people appear in them (mode=search, photos only). |
-| `photoIds` | array | no | [] | Pexels photo IDs or full photo page URLs (mode=byPhotoId: look up these exact photos; mode=similarPhotos: find photos visually/topically similar to each of these). |
-| `username` | string | no |  | Pexels photographer handle or profile URL (mode=byUser). Example: `alex-ivanov-773258579` or `https://www.pexels.com/@alex-ivanov-773258579/`. |
-| `collectionSlug` | string | no |  | Pexels curated collection slug or full collection URL (mode=byCollection). Example: `aquatic-aesthetic-bw7dkse` or `https://www.pexels.com/collections/aquatic-aesthetic-bw7dkse/`. |
-| `maxItems` | integer | no | 30 | Maximum number of media records to return. NOTE: Pexels' own public search pagination resets to empty results past page 20 (confirmed live: page 20 returns real results, page 21+… |
-| `proxyConfiguration` | object | no | {"useApifyProxy":false} | Optional Apify proxy. Pexels is generally reachable without a proxy; enable the free Automatic datacenter group only if you experience blocking. |
+| `mode` | string | yes | search | What to fetch from Pexels. Use Search by keyword for discovery, Look up media by ID/URL for exact assets, Photographer portfolio or Collection for a catalog, Similar media for… |
+| `searchQueries` | array | no | [] | One or more keywords for mode=search, one per line. Each query is searched separately and duplicates are removed. Example: `nature`, `city skyline`, `coffee`. |
+| `mediaType` | string | no | photos | Photos, videos, or both. `all` searches photos and videos and merges the results. Exact ID/URL lookups return the requested media type regardless of this setting. |
+| `startUrls` | array | no | [] | Pexels search, photo, video, photographer, collection, image-file, or video-file URLs for mode=byUrl. Search URLs keep their orientation, size, color, people, and page filters. |
+| `orientation` | string | no | all | Filter by media orientation. Applies to search, profile, and collection modes. |
+| `size` | string | no | all | Pexels minimum-size filter. Photos: large is 24 MP, medium is 12 MP, small is 4 MP. Videos: large is 4K, medium is Full HD, small is HD. |
+| `color` | string | no | all | Filter photos by dominant color. Use Color hex instead for an exact hex value. Photos only. |
+| `colorHex` | string | no |  | Optional hex color such as `#2563eb` or `#fff`. Overrides the Color dropdown when set. Photos only. |
+| `peopleCount` | string | no | all | Filter by how many people appear in the media. Applies to photos and videos. |
+| `peopleAge` | string | no | all | Filter by the age of people in the media. Applies to photos and videos. |
+| `locale` | string | no | en-US | Pexels locale for titles, descriptions, and search results. Search terms are used as typed. |
+| `minWidth` | integer | no | 0 | Only return media at least this wide. 0 disables the filter. Enforced on each returned record. |
+| `minHeight` | integer | no | 0 | Only return media at least this tall. 0 disables the filter. Enforced on each returned record. |
+| `minFps` | integer | no | 0 | Only return videos with at least this many frames per second (for example 60). 0 disables the filter. Photos always pass. |
+
+11 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
 ```json
 {
-  "searchQuery": "nature",
-  "photoIds": [
+  "searchQueries": [
+    "nature"
+  ],
+  "mediaIds": [
     "18872916"
   ],
   "username": "alex-ivanov-773258579",
   "collectionSlug": "aquatic-aesthetic-bw7dkse",
+  "maxItems": 25,
   "mode": "search"
 }
 ```
 
-The input passes the Actor's input schema (checked at every publish). First run: `maxItems` = 30, small enough for the 300-second sync wait; raise it once the rows look right.
+The input passes the Actor's input schema (checked at every publish). First run: `maxItems` = 25, small enough for the 300-second sync wait; raise it once the rows look right.
 
 ## Run it
 

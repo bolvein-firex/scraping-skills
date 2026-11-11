@@ -1,9 +1,12 @@
 {
-  "searchQuery": "nature",
-  "photoIds": [
+  "searchQueries": [
+    "nature"
+  ],
+  "mediaIds": [
     "18872916"
   ],
   "username": "alex-ivanov-773258579",
   "collectionSlug": "aquatic-aesthetic-bw7dkse",
+  "maxItems": 25,
   "mode": "search"
 }

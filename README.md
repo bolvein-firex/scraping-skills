@@ -9,16 +9,18 @@ Agent skills (SKILL.md) for Claude Code and other agents that pull public web da
 ```bash
 git clone https://github.com/bolvein-firex/scraping-skills
 mkdir -p ~/.claude/skills
-cp -r scraping-skills/skills/aliexpress-multi-region-search-store-and-review-scraper ~/.claude/skills/
+cp -r scraping-skills/skills/google-maps-business-lead-and-email-finder ~/.claude/skills/
 export APIFY_TOKEN=your_apify_token
 ```
 
-Start Claude Code and ask for the job in plain words, for example "AliExpress product search export". Claude matches your request to the skill's description and follows its steps. To run a skill without an agent:
+Start Claude Code and ask for the job in plain words, for example "Google Maps leads with emails". Claude matches your request to the skill's description and follows its steps. To run a skill without an agent:
 
 ```bash
-node ~/.claude/skills/aliexpress-multi-region-search-store-and-review-scraper/scripts/run.mjs            # uses references/example-input.json
-node ~/.claude/skills/aliexpress-multi-region-search-store-and-review-scraper/scripts/run.mjs input.json # or your own input file
+node ~/.claude/skills/google-maps-business-lead-and-email-finder/scripts/run.mjs            # uses references/example-input.json
+node ~/.claude/skills/google-maps-business-lead-and-email-finder/scripts/run.mjs input.json # or your own input file
 ```
+
+**What the first run costs:** the skill is free; the Actor bills your Apify account. Running the example as it ships (`max_results` = 20) costs about $0.42 on Apify's free plan ($0.40 to start a run with 4 GB of memory + $0.00099 per row), plus the run's platform usage. Each Actor's Pricing tab has its current price.
 
 ## Find a skill by job
 
