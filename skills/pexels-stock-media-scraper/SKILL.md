@@ -13,6 +13,9 @@ Scrape free stock photos and videos from Pexels. Search by keyword, browse curat
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Build the SEO image sheet without page hopping](https://www.youtube.com/shorts/8eZdJt-fTS0)
+
 ## When to use
 
 Use this skill when the user wants:
