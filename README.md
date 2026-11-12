@@ -30,7 +30,6 @@ node ~/.claude/skills/google-maps-business-lead-and-email-finder/scripts/run.mjs
 |---|---|---|
 | Apartments.com rental listing scraper | [apartments-com-rental-listing-and-floor-plan-scraper](skills/apartments-com-rental-listing-and-floor-plan-scraper/SKILL.md) | `name`, `address`, `priceMin`, `priceMax`, `priceCurrency` |
 | Crexi commercial property listings scraper | [crexi-commercial-property-listings-and-pricing-extractor](skills/crexi-commercial-property-listings-and-pricing-extractor/SKILL.md) | `name`, `transaction_type`, `property_type`, `price`, `net_operating_income` |
-| Facebook page photo gallery scraper | [facebook-page-photo-gallery-and-engagement-scraper](skills/facebook-page-photo-gallery-and-engagement-scraper/SKILL.md) | `photoUrl`, `imageUrl`, `thumbnailUrl`, `commentsCount`, `shareCount` |
 | Google Maps leads with emails | [google-maps-business-lead-and-email-finder](skills/google-maps-business-lead-and-email-finder/SKILL.md) | `name`, `googleBusinessCategories`, `phoneNumber`, `email`, `reviewScore` |
 | Google Maps search beyond 120 results | [google-maps-grid-based-market-saturation-scanner](skills/google-maps-grid-based-market-saturation-scanner/SKILL.md) | `name`, `categoryName`, `totalScore`, `reviewsCount`, `phone` |
 | GulfTalent job listings across 16 middle east markets | [gulftalent-job-listings-across-16-middle-east-markets](skills/gulftalent-job-listings-across-16-middle-east-markets/SKILL.md) | `title`, `companyName`, `salaryMin`, `salaryMax`, `salaryCurrency` |
@@ -74,6 +73,7 @@ node ~/.claude/skills/google-maps-business-lead-and-email-finder/scripts/run.mjs
 
 | Job | Skill | Returns |
 |---|---|---|
+| Coursera course scraper | [coursera-course-and-specialization-catalog-scraper](skills/coursera-course-and-specialization-catalog-scraper/SKILL.md) | `name`, `partnerName`, `difficultyLevel`, `avgRating`, `learnerCount` |
 | Fiverr gig scraper | [fiverr-gig-and-seller-sitemap-directory-scraper](skills/fiverr-gig-and-seller-sitemap-directory-scraper/SKILL.md) | `title`, `gigUrl`, `priceMin`, `priceMax`, `rating` |
 | Greenhouse ATS job board | [greenhouse-ats-job-board-lookup-by-company](skills/greenhouse-ats-job-board-lookup-by-company/SKILL.md) | `title`, `companySlug`, `companyName`, `location`, `departments` |
 | Himalayas remote job | [himalayas-remote-job-finder-with-salary-and-tech-stack](skills/himalayas-remote-job-finder-with-salary-and-tech-stack/SKILL.md) | `title`, `company`, `salaryMin`, `salaryMax`, `salaryPeriod` |
@@ -148,14 +148,14 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 6 | [Amazon Review Aggregates & Extended History Scraper](skills/amazon-review-aggregates-and-extended-history-scraper/SKILL.md) | Amazon | `productAsin`, `ratingScore`, `reviewTitle`, `reviewDescription`, `isVerified` |  |
 | 7 | [Apartments.com Rental Listing & Floor Plan Scraper](skills/apartments-com-rental-listing-and-floor-plan-scraper/SKILL.md) | Apartments.com | `name`, `address`, `priceMin`, `priceMax`, `priceCurrency` | [Watch](https://www.youtube.com/shorts/YvLah5jotOg) |
 | 8 | [Booking.com Hotel Price & Amenity Search Scraper](skills/booking-com-hotel-price-and-amenity-search-scraper/SKILL.md) | Booking.com | `name`, `price`, `pricePerNight`, `rating`, `reviewCount` | [Watch](https://www.youtube.com/shorts/jQWhZPI54SI) |
-| 9 | [Crexi Commercial Property Listings & Pricing Extractor](skills/crexi-commercial-property-listings-and-pricing-extractor/SKILL.md) | Crexi | `name`, `transaction_type`, `property_type`, `price`, `net_operating_income` | [Watch](https://www.youtube.com/shorts/Zjhi7zCDPpU) |
-| 10 | [Dailymotion Video Discovery by Topic & Channel](skills/dailymotion-video-discovery-by-topic-and-channel/SKILL.md) | Dailymotion | `title`, `ownerUsername`, `views`, `likes`, `duration` |  |
-| 11 | [Decrypt Crypto News Finder by Category & Keyword](skills/decrypt-crypto-news-finder-by-category-and-keyword/SKILL.md) | Decrypt | `title`, `authors`, `category`, `publishedAt`, `readingTimeMinutes` | [Watch](https://www.youtube.com/shorts/9wMkmbVIg3U) |
-| 12 | [DeviantArt Artwork Search, Gallery & Trending Feed](skills/deviantart-artwork-search-gallery-and-trending-feed/SKILL.md) | DeviantArt | `title`, `artistUsername`, `publishedAt`, `views`, `favourites` |  |
-| 13 | [Domain-Scoped Site Crawler for Markdown Datasets](skills/domain-scoped-site-crawler-for-markdown-datasets/SKILL.md) | Domain-Scoped | `url`, `title`, `depth`, `wordCount`, `httpStatusCode` |  |
-| 14 | [ESPN Scores, Standings, Teams & News by League](skills/espn-scores-standings-teams-and-news-by-league/SKILL.md) | ESPN | `mode`, `sport`, `league`, `homeScore`, `awayScore` |  |
-| 15 | [Facebook Marketplace Listing & Price Extractor](skills/facebook-marketplace-listing-and-price-extractor/SKILL.md) | Facebook Marketplace | `title`, `price`, `city`, `state`, `locationText` |  |
-| 16 | [Facebook Page Photo Gallery & Engagement Scraper](skills/facebook-page-photo-gallery-and-engagement-scraper/SKILL.md) | Facebook | `photoUrl`, `imageUrl`, `thumbnailUrl`, `commentsCount`, `shareCount` |  |
+| 9 | [Coursera Course & Specialization Catalog Scraper](skills/coursera-course-and-specialization-catalog-scraper/SKILL.md) | Coursera | `name`, `partnerName`, `difficultyLevel`, `avgRating`, `learnerCount` |  |
+| 10 | [Crexi Commercial Property Listings & Pricing Extractor](skills/crexi-commercial-property-listings-and-pricing-extractor/SKILL.md) | Crexi | `name`, `transaction_type`, `property_type`, `price`, `net_operating_income` | [Watch](https://www.youtube.com/shorts/Zjhi7zCDPpU) |
+| 11 | [Dailymotion Video Discovery by Topic & Channel](skills/dailymotion-video-discovery-by-topic-and-channel/SKILL.md) | Dailymotion | `title`, `ownerUsername`, `views`, `likes`, `duration` |  |
+| 12 | [Decrypt Crypto News Finder by Category & Keyword](skills/decrypt-crypto-news-finder-by-category-and-keyword/SKILL.md) | Decrypt | `title`, `authors`, `category`, `publishedAt`, `readingTimeMinutes` | [Watch](https://www.youtube.com/shorts/9wMkmbVIg3U) |
+| 13 | [DeviantArt Artwork Search, Gallery & Trending Feed](skills/deviantart-artwork-search-gallery-and-trending-feed/SKILL.md) | DeviantArt | `title`, `artistUsername`, `publishedAt`, `views`, `favourites` |  |
+| 14 | [Domain-Scoped Site Crawler for Markdown Datasets](skills/domain-scoped-site-crawler-for-markdown-datasets/SKILL.md) | Domain-Scoped | `url`, `title`, `depth`, `wordCount`, `httpStatusCode` |  |
+| 15 | [ESPN Scores, Standings, Teams & News by League](skills/espn-scores-standings-teams-and-news-by-league/SKILL.md) | ESPN | `mode`, `sport`, `league`, `homeScore`, `awayScore` |  |
+| 16 | [Facebook Marketplace Listing & Price Extractor](skills/facebook-marketplace-listing-and-price-extractor/SKILL.md) | Facebook Marketplace | `title`, `price`, `city`, `state`, `locationText` |  |
 | 17 | [Fiverr Gig & Seller Sitemap Directory Scraper](skills/fiverr-gig-and-seller-sitemap-directory-scraper/SKILL.md) | Fiverr | `title`, `gigUrl`, `priceMin`, `priceMax`, `rating` | [Watch](https://www.youtube.com/shorts/JsVKl5TOvJE) |
 | 18 | [Goodreads Book, Author & Listopia List Scraper](skills/goodreads-book-author-and-listopia-list-scraper/SKILL.md) | Goodreads | `title`, `primaryAuthor`, `averageRating`, `ratingsCount`, `publishedYear` |  |
 | 19 | [Google Flights Fare & Itinerary Filter Scraper](skills/google-flights-fare-and-itinerary-filter-scraper/SKILL.md) | Google Flights | `price`, `airline`, `departureAirport`, `departureTime`, `arrivalAirport` | [Watch](https://www.youtube.com/shorts/ntNLhXTe4VE) |
