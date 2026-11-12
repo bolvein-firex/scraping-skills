@@ -13,6 +13,9 @@ Pull posts, replies, media, reposts, keyword search, hashtag search, or a post's
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your clients' Threads posts, in one sheet](https://www.youtube.com/shorts/VrUu5YRxyMo)
+
 ## When to use
 
 Use this skill when the user wants:
