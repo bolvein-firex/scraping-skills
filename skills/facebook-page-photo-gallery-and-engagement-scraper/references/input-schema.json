@@ -1,0 +1,95 @@
+{
+  "title": "Facebook Photos Scraper Input",
+  "description": "Collect public Facebook photos from a page, profile, album, photo permalink, tagged collection, or albums list.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Facebook URLs",
+      "type": "array",
+      "description": "Facebook page, profile, photos tab, tagged tab, albums tab, album, or single-photo URL. Bare handles such as nasa are accepted too.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://www.facebook.com/humansofnewyork/photos"
+        }
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "URL of a web page",
+            "description": "Facebook page, profile, photo album, photos tab, tagged tab, or photo permalink."
+          }
+        }
+      }
+    },
+    "resultsLimit": {
+      "title": "Maximum number of photos",
+      "type": "integer",
+      "description": "Global cap across all Start URLs. The actor keeps paginating until this many photos are collected or the source runs out.",
+      "minimum": 1,
+      "prefill": 1,
+      "editor": "number",
+      "default": 100
+    },
+    "newerThan": {
+      "title": "Only photos newer than",
+      "type": "string",
+      "description": "Only include photos posted on or after this date (YYYY-MM-DD). Applied by Facebook for page and tagged tabs. For albums the actor reads each photo timestamp (even with includeDetails off) and applies the bound; rows stay grid-only.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "olderThan": {
+      "title": "Only photos older than",
+      "type": "string",
+      "description": "Only include photos posted on or before this date (YYYY-MM-DD). Applied by Facebook for page and tagged tabs. For albums the actor reads each photo timestamp (even with includeDetails off) and applies the bound; rows stay grid-only.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "photoTab": {
+      "title": "Photo tab",
+      "type": "string",
+      "description": "For page and profile URLs: photos uploaded by the page, or photos where the page is tagged by others. Ignored for album and photo URLs.",
+      "editor": "select",
+      "enum": [
+        "uploaded",
+        "tagged"
+      ],
+      "enumTitles": [
+        "Photos uploaded by the page",
+        "Photos the page is tagged in"
+      ],
+      "default": "uploaded",
+      "prefill": "uploaded"
+    },
+    "includeAlbums": {
+      "title": "Also collect albums",
+      "type": "boolean",
+      "description": "For page and profile URLs, also walk every album listed on the page's Albums tab and collect its photos. A photos_albums URL implies this automatically.",
+      "default": false,
+      "prefill": false
+    },
+    "includeDetails": {
+      "title": "Include photo details",
+      "type": "boolean",
+      "description": "Open each photo to add its caption, timestamp, reactions, comments, shares, tagged people, owner, album, and post link. Turn off for a fast grid-only export; album date bounds still read only the timestamp needed for filtering.",
+      "default": true,
+      "prefill": true
+    },
+    "storeImages": {
+      "title": "Store images permanently",
+      "type": "boolean",
+      "description": "Copy each full-size image and thumbnail to Apify storage and return non-expiring URLs. The signed Facebook originals and their expiry are kept in the record.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

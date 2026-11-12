@@ -1,0 +1,93 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/facebook-page-photo-gallery-and-engagement-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "photoId",
+      "label": "Photo ID"
+    },
+    {
+      "field": "photoUrl",
+      "label": "Photo URL"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image"
+    },
+    {
+      "field": "thumbnailUrl",
+      "label": "Thumbnail"
+    },
+    {
+      "field": "caption",
+      "label": "Caption"
+    },
+    {
+      "field": "pageName",
+      "label": "Page"
+    },
+    {
+      "field": "timestamp",
+      "label": "Posted"
+    },
+    {
+      "field": "reactionsTotal",
+      "label": "Reactions"
+    },
+    {
+      "field": "commentsCount",
+      "label": "Comments"
+    },
+    {
+      "field": "shareCount",
+      "label": "Shares"
+    }
+  ],
+  "all": [
+    "photoId",
+    "photoUrl",
+    "imageUrl",
+    "thumbnailUrl",
+    "caption",
+    "pageName",
+    "timestamp",
+    "reactionsTotal",
+    "commentsCount",
+    "shareCount",
+    "imageUrlOriginal",
+    "imageExpiresAt",
+    "imageWidth",
+    "imageHeight",
+    "thumbnailUrlOriginal",
+    "altText",
+    "ocrText",
+    "createdTime",
+    "likesCount",
+    "likeCount",
+    "loveCount",
+    "careCount",
+    "hahaCount",
+    "wowCount",
+    "sadCount",
+    "angryCount",
+    "reactionsByType",
+    "taggedPeople",
+    "authorName",
+    "authorUrl",
+    "uploaderId",
+    "uploaderName",
+    "uploaderUrl",
+    "pageId",
+    "pageUrl",
+    "pageFollowers",
+    "albumId",
+    "albumName",
+    "postId",
+    "postUrl",
+    "sourceType",
+    "detailsStatus",
+    "inputUrl",
+    "scrapedAt"
+  ]
+}
