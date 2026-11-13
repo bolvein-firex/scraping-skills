@@ -13,6 +13,9 @@ Get a YouTube channel's profile details (subscribers, description, links, verifi
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Stop checking creator tabs; use a catalog](https://www.youtube.com/shorts/xDHs0bY3IkI)
+
 ## When to use
 
 Use this skill when the user wants:

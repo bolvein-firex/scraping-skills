@@ -1,0 +1,435 @@
+{
+  "title": "Screenshot URL Input",
+  "description": "Capture complete full-page screenshots or PDFs of any list of URLs. The actor scrolls lazy content, waits for images and fonts, removes fixed headers and consent overlays, and reports blocks and truncation honestly.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs to capture",
+      "type": "array",
+      "description": "Web pages to capture. Each item can be a URL object or a plain URL string. Bare domains such as example.com are accepted and use https.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://www.apify.com/"
+        }
+      ]
+    },
+    "format": {
+      "title": "Output format",
+      "type": "string",
+      "description": "PNG is lossless, JPEG and WebP are smaller, PDF produces a printable document. WebP conversion uses Pillow after the browser capture.",
+      "editor": "select",
+      "enum": [
+        "png",
+        "jpeg",
+        "webp",
+        "pdf"
+      ],
+      "enumTitles": [
+        "PNG image",
+        "JPEG image",
+        "WebP image",
+        "PDF document"
+      ],
+      "default": "png",
+      "prefill": "png"
+    },
+    "quality": {
+      "title": "Image quality",
+      "type": "integer",
+      "description": "Quality for JPEG and WebP output (1-100). Ignored for PNG and PDF.",
+      "default": 85,
+      "prefill": 85,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "fullPage": {
+      "title": "Capture the whole page",
+      "type": "boolean",
+      "description": "Capture the full scrollable page. Turn off to capture only the visible viewport. A selector overrides this option.",
+      "default": true,
+      "prefill": true
+    },
+    "selector": {
+      "title": "Capture one element",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional CSS selector. When set, captures only that element and ignores fullPage. Example: main, #pricing, article."
+    },
+    "device": {
+      "title": "Device",
+      "type": "string",
+      "description": "Device preset. Custom uses the viewport width, height and scale factor below. Presets emulate a real mobile or desktop browser.",
+      "editor": "select",
+      "enum": [
+        "custom",
+        "desktop",
+        "desktop_hd",
+        "laptop",
+        "tablet",
+        "ipad",
+        "iphone_15",
+        "iphone_se",
+        "pixel_8",
+        "galaxy_s23"
+      ],
+      "enumTitles": [
+        "Custom viewport",
+        "Desktop 1280x1080",
+        "Desktop HD 1920x1080",
+        "Laptop 1366x768",
+        "Tablet 768x1024",
+        "iPad 1024x1366",
+        "iPhone 15",
+        "iPhone SE",
+        "Pixel 8",
+        "Galaxy S23"
+      ],
+      "default": "custom",
+      "prefill": "custom",
+      "sectionCaption": "Device & rendering",
+      "sectionDescription": "Viewport, scale, color scheme and language for the browser."
+    },
+    "viewportWidth": {
+      "title": "Viewport width",
+      "type": "integer",
+      "description": "Browser viewport width in pixels when Device is Custom.",
+      "default": 1280,
+      "prefill": 1280,
+      "minimum": 100,
+      "maximum": 3840
+    },
+    "viewportHeight": {
+      "title": "Viewport height",
+      "type": "integer",
+      "description": "Browser viewport height in pixels when Device is Custom.",
+      "default": 1080,
+      "prefill": 1080,
+      "minimum": 100,
+      "maximum": 4320
+    },
+    "deviceScaleFactor": {
+      "title": "Device scale factor",
+      "type": "integer",
+      "description": "Pixel density for Device=Custom: 1 is standard, 2 is retina, 3 is high-DPI mobile. Device presets use their own scale factor.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 3
+    },
+    "colorScheme": {
+      "title": "Color scheme",
+      "type": "string",
+      "description": "Request the site's light or dark theme through prefers-color-scheme where the site supports it.",
+      "editor": "select",
+      "enum": [
+        "no-preference",
+        "light",
+        "dark"
+      ],
+      "enumTitles": [
+        "Follow the site",
+        "Force light",
+        "Force dark"
+      ],
+      "default": "no-preference",
+      "prefill": "no-preference"
+    },
+    "locale": {
+      "title": "Browser language",
+      "type": "string",
+      "description": "Locale used for navigator.language and localized pages.",
+      "editor": "select",
+      "enum": [
+        "en-US",
+        "en-GB",
+        "de-DE",
+        "fr-FR",
+        "es-ES",
+        "it-IT",
+        "pt-BR",
+        "nl-NL",
+        "pl-PL",
+        "ru-RU",
+        "tr-TR",
+        "ar-SA",
+        "hi-IN",
+        "ja-JP",
+        "zh-CN",
+        "ko-KR"
+      ],
+      "enumTitles": [
+        "English (US)",
+        "English (UK)",
+        "German",
+        "French",
+        "Spanish",
+        "Italian",
+        "Portuguese (Brazil)",
+        "Dutch",
+        "Polish",
+        "Russian",
+        "Turkish",
+        "Arabic",
+        "Hindi",
+        "Japanese",
+        "Chinese (Simplified)",
+        "Korean"
+      ],
+      "default": "en-US",
+      "prefill": "en-US"
+    },
+    "waitUntil": {
+      "title": "Wait until",
+      "type": "string",
+      "description": "Navigation readiness. DOM content loaded is the fastest reliable default; network idle can stall on analytics-heavy sites.",
+      "editor": "select",
+      "enum": [
+        "load",
+        "domcontentloaded",
+        "networkidle",
+        "commit"
+      ],
+      "enumTitles": [
+        "Page load event",
+        "DOM content loaded (recommended)",
+        "Network idle (can stall)",
+        "Navigation committed"
+      ],
+      "default": "load",
+      "prefill": "domcontentloaded",
+      "sectionCaption": "Loading & timing",
+      "sectionDescription": "Controls for deciding when the page and its assets are ready."
+    },
+    "waitForSelector": {
+      "title": "Wait for element",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional CSS selector to wait for before capture. Useful for single-page apps. Fails the URL if the element never becomes visible."
+    },
+    "waitForImages": {
+      "title": "Wait for images",
+      "type": "boolean",
+      "description": "Wait up to 5 seconds for images to finish loading after scrolling. Incomplete images are reported in warnings.",
+      "default": true,
+      "prefill": false
+    },
+    "waitForFonts": {
+      "title": "Wait for fonts",
+      "type": "boolean",
+      "description": "Wait up to 5 seconds for web fonts to finish loading.",
+      "default": true,
+      "prefill": true
+    },
+    "delay": {
+      "title": "Extra delay after load",
+      "type": "integer",
+      "description": "Additional milliseconds to wait after navigation before scrolling or capturing.",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "scrollToBottom": {
+      "title": "Scroll to load lazy content",
+      "type": "boolean",
+      "description": "Scroll through the page in steps to trigger lazy images, infinite-scroll widgets and content-visibility sections before capture.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Scrolling & cleanup",
+      "sectionDescription": "Controls for lazy content, fixed elements and consent overlays."
+    },
+    "maxScrollSteps": {
+      "title": "Maximum scroll steps",
+      "type": "integer",
+      "description": "Stop after this many scroll steps. Prevents infinite-scroll pages from running forever. A cap hit sets truncated=true in the record.",
+      "default": 400,
+      "prefill": 400,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "scrollStepPx": {
+      "title": "Scroll step",
+      "type": "integer",
+      "description": "Pixels to scroll per step. Smaller steps trigger more IntersectionObserver content but take longer.",
+      "default": 250,
+      "prefill": 250,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "delayAfterScrolling": {
+      "title": "Delay after scrolling",
+      "type": "integer",
+      "description": "Milliseconds to wait after scrolling and before capture. Only used when scrolling is enabled.",
+      "default": 1000,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "waitUntilNetworkIdleAfterScroll": {
+      "title": "Wait for network idle after scrolling",
+      "type": "boolean",
+      "description": "After scrolling, wait until the network is idle before capture. Uses the timeout below.",
+      "default": false,
+      "prefill": false
+    },
+    "waitUntilNetworkIdleAfterScrollTimeout": {
+      "title": "Network idle timeout",
+      "type": "integer",
+      "description": "Maximum milliseconds to wait for network idle after scrolling.",
+      "default": 15000,
+      "prefill": 1000,
+      "minimum": 1000,
+      "maximum": 120000
+    },
+    "hideFixedElements": {
+      "title": "Hide fixed headers and overlays",
+      "type": "boolean",
+      "description": "Hide real fixed headers, full-screen overlays and chat widgets before capture. Sticky content blocks are left in place. Default off because resetting to the top already prevents repeated headers on most pages.",
+      "default": false,
+      "prefill": false
+    },
+    "cookieBannerAction": {
+      "title": "Consent banners",
+      "type": "string",
+      "description": "Hide common cookie and consent overlays, click Accept first, or leave them untouched.",
+      "editor": "select",
+      "enum": [
+        "hide",
+        "accept",
+        "off"
+      ],
+      "enumTitles": [
+        "Hide banners (recommended)",
+        "Click Accept",
+        "Leave banners"
+      ],
+      "default": "hide",
+      "prefill": "hide"
+    },
+    "selectorsToHide": {
+      "title": "Additional CSS selectors to hide",
+      "type": "string",
+      "editor": "textarea",
+      "description": "Comma or newline separated CSS selectors for extra elements to hide before capture. Example: .newsletter-popup, #chat-widget"
+    },
+    "pdfPageSize": {
+      "title": "PDF page size",
+      "type": "string",
+      "description": "Paper size for PDF output. Web page width preserves the previous 1280 px wide / Letter-height behavior.",
+      "editor": "select",
+      "enum": [
+        "web",
+        "a4",
+        "letter",
+        "legal",
+        "a3",
+        "a5",
+        "tabloid"
+      ],
+      "enumTitles": [
+        "Web page width (current behavior)",
+        "A4",
+        "Letter",
+        "Legal",
+        "A3",
+        "A5",
+        "Tabloid"
+      ],
+      "default": "web",
+      "prefill": "web",
+      "sectionCaption": "PDF options",
+      "sectionDescription": "Only used when Output format is PDF."
+    },
+    "pdfLandscape": {
+      "title": "Landscape PDF",
+      "type": "boolean",
+      "description": "Use landscape orientation for PDF pages.",
+      "default": false,
+      "prefill": false
+    },
+    "pdfPrintBackground": {
+      "title": "Print backgrounds",
+      "type": "boolean",
+      "description": "Include CSS backgrounds, colors and images in the PDF.",
+      "default": true,
+      "prefill": true
+    },
+    "pdfFitOnePage": {
+      "title": "Fit the whole page on one PDF page",
+      "type": "boolean",
+      "description": "Create one tall PDF page instead of paginated paper. Overrides the paper height but keeps the selected margins.",
+      "default": false,
+      "prefill": false
+    },
+    "pdfMargin": {
+      "title": "PDF margin",
+      "type": "string",
+      "description": "Page margins for PDF output.",
+      "editor": "select",
+      "enum": [
+        "none",
+        "narrow",
+        "normal",
+        "wide"
+      ],
+      "enumTitles": [
+        "None",
+        "Narrow (0.25 in)",
+        "Normal (0.5 in)",
+        "Wide (1 in)"
+      ],
+      "default": "none",
+      "prefill": "none"
+    },
+    "maxConcurrency": {
+      "title": "Concurrent URLs",
+      "type": "integer",
+      "description": "How many URLs to capture in parallel. Keep at 1 for long pages at 2048 MB; higher values need more memory.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 5,
+      "sectionCaption": "Reliability",
+      "sectionDescription": "Retries, timeouts and page-size limits."
+    },
+    "maxRetries": {
+      "title": "Retries per URL",
+      "type": "integer",
+      "description": "Retry transient navigation failures and block pages. Retries use the AUTO datacenter proxy when no user proxy is configured.",
+      "default": 1,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "navigationTimeoutSecs": {
+      "title": "Navigation timeout",
+      "type": "integer",
+      "description": "Maximum seconds to wait for navigation and selector readiness per URL.",
+      "default": 60,
+      "prefill": 60,
+      "minimum": 5,
+      "maximum": 300
+    },
+    "maxPageHeight": {
+      "title": "Maximum page height",
+      "type": "integer",
+      "description": "Clip full-page images at this CSS height. 0 means unlimited. PDFs keep their full document height and ignore this limit. Truncation is reported in the record.",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 200000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "editor": "proxy",
+      "description": "Optional proxy override. The actor starts direct and uses an Apify AUTO datacenter proxy only after a real block when this is empty. Residential is never selected automatically.",
+      "sectionCaption": "Advanced"
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

@@ -13,6 +13,9 @@ Look up Goodreads books by URL, search query, or ISBN, or pull every book by an 
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Goodreads books already fit your launch sheet](https://www.youtube.com/shorts/e5x8QW7iaI4)
+
 ## When to use
 
 Use this skill when the user wants:

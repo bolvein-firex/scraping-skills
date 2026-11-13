@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/vexaloom-labs/mlb-teams-player-search-and-season-schedule-lookup",
   "source": "dataset-schema",
-  "build": "1.0.3",
+  "build": "1.0.4",
   "shown": [
     {
       "field": "teamName",

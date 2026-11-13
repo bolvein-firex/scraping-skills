@@ -1,0 +1,8 @@
+{
+  "storeUrls": [
+    "https://www.amazon.com/stores/soundcore/page/AD6AD8C0-90C7-4C65-8000-0AC741FA2633"
+  ],
+  "crawlSubpages": false,
+  "maxPages": 3,
+  "maxProducts": 30
+}

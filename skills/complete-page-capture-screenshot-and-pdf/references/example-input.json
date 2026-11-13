@@ -1,0 +1,13 @@
+{
+  "urls": [
+    {
+      "url": "https://www.apify.com/"
+    }
+  ],
+  "waitUntil": "domcontentloaded",
+  "waitForImages": false,
+  "scrollToBottom": false,
+  "delayAfterScrolling": 0,
+  "waitUntilNetworkIdleAfterScrollTimeout": 1000,
+  "maxRetries": 0
+}

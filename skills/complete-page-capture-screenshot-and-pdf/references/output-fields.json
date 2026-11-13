@@ -1,0 +1,69 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/full-page-website-screenshot-and-pdf-capture",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "startUrl",
+      "label": "Input URL"
+    },
+    {
+      "field": "url",
+      "label": "Final URL"
+    },
+    {
+      "field": "pageTitle",
+      "label": "Page title"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "httpStatus",
+      "label": "HTTP"
+    },
+    {
+      "field": "blocked",
+      "label": "Blocked"
+    },
+    {
+      "field": "format",
+      "label": "Format"
+    },
+    {
+      "field": "imageWidth",
+      "label": "Width"
+    },
+    {
+      "field": "imageHeight",
+      "label": "Height"
+    },
+    {
+      "field": "fileSizeBytes",
+      "label": "Bytes"
+    },
+    {
+      "field": "screenshotUrl",
+      "label": "Screenshot"
+    },
+    {
+      "field": "timestamp",
+      "label": "Timestamp"
+    }
+  ],
+  "all": [
+    "startUrl",
+    "url",
+    "pageTitle",
+    "status",
+    "httpStatus",
+    "blocked",
+    "format",
+    "imageWidth",
+    "imageHeight",
+    "fileSizeBytes",
+    "screenshotUrl",
+    "timestamp"
+  ]
+}

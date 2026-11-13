@@ -13,6 +13,9 @@ Fetch full metadata for any TikTok video or photo-carousel post by URL or ID: en
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Track rival TikTok posts without the scroll](https://www.youtube.com/shorts/ec-4Qn_JBjI)
+
 ## When to use
 
 Use this skill when the user wants:

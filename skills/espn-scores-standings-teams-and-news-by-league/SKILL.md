@@ -13,6 +13,9 @@ Pull live and recent scores, league standings, team rosters, news headlines, and
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [The NBA slate, ready before tipoff](https://www.youtube.com/shorts/3l0-w6FeFis)
+
 ## When to use
 
 Use this skill when the user wants:

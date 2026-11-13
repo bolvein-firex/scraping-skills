@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/dataspryva/amazon-brand-store-page-and-merchandising-crawler",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "pageName",
+      "label": "Page Name"
+    },
+    {
+      "field": "asin",
+      "label": "Asin"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "storeUrl",
+      "label": "Store Url"
+    },
+    {
+      "field": "sectionType",
+      "label": "Section Type"
+    },
+    {
+      "field": "sectionId",
+      "label": "Section Id"
+    },
+    {
+      "field": "linkType",
+      "label": "Link Type"
+    },
+    {
+      "field": "sectionPosition",
+      "label": "Section Position"
+    }
+  ],
+  "all": [
+    "recordType",
+    "brand",
+    "pageName",
+    "asin",
+    "title",
+    "url",
+    "storeUrl",
+    "sectionType",
+    "sectionId",
+    "linkType",
+    "sectionPosition"
+  ]
+}
