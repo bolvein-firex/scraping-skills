@@ -8,7 +8,7 @@ description: "Search Google Shopping by keyword and collect product prices, disc
 Search Google Shopping by keyword and collect product prices, discounts, merchant names, ratings, and delivery info across 48 countries for price monitoring and deal tracking.
 
 - Actor: https://apify.com/vexaloom-labs/google-shopping-price-comparison-and-deal-finder (ID `vexaloom-labs~google-shopping-price-comparison-and-deal-finder`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/google-shopping-price-comparison-and-deal-finder.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-shopping-price-comparison-and-deal-finder/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

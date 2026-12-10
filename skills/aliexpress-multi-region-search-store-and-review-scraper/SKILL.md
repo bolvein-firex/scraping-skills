@@ -8,7 +8,7 @@ description: "Search AliExpress or fetch product, store, and review records by I
 Search AliExpress or fetch product, store, and review records by ID or URL across 18 regional storefronts and 42 currencies, with price, rating, and ship-from/ship-to filters.
 
 - Actor: https://apify.com/vexaloom-labs/aliexpress-multi-region-search-store-and-review (ID `vexaloom-labs~aliexpress-multi-region-search-store-and-review`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/aliexpress-multi-region-search-store-and-review-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/aliexpress-multi-region-search-store-and-review-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

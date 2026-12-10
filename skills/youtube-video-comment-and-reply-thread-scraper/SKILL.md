@@ -8,7 +8,7 @@ description: "Get a YouTube video's comments with nested replies attached, autho
 Get a YouTube video's comments with nested replies attached, author identity, like counts, and pinned/hearted/verified flags, filterable by keyword and minimum likes.
 
 - Actor: https://apify.com/nimbryxo-studio/youtube-video-comment-and-reply-thread-scraper (ID `nimbryxo-studio~youtube-video-comment-and-reply-thread-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-video-comment-and-reply-thread-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-video-comment-and-reply-thread-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

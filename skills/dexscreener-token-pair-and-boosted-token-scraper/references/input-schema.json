@@ -1,0 +1,503 @@
+{
+  "title": "DexScreener Scraper Input",
+  "description": "Search tokens and pairs, inspect every pool of a token, monitor pairs, or pull promotion feeds, narratives and paid orders from DexScreener's public API.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Each mode uses its own fields below.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byToken",
+        "byPair",
+        "discovery",
+        "metas",
+        "metaPairs",
+        "orders",
+        "byTokenAddress",
+        "byPairAddress",
+        "trending",
+        "byProfile"
+      ],
+      "enumTitles": [
+        "Search tokens and pairs",
+        "Token lookup (pools or best pair)",
+        "Pair lookup by address or URL",
+        "Promotion feeds (boosts, profiles, takeovers, ads)",
+        "Trending narratives",
+        "Pairs inside narratives",
+        "Paid orders for tokens",
+        "Token lookup (legacy)",
+        "Pair lookup (legacy)",
+        "Boosted tokens (legacy)",
+        "Token profiles (legacy)"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "queries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Token names, symbols, pair text such as SOL/USDC, token addresses, or DexScreener URLs. Multiple queries fan out. (mode=search)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "USDC"
+      ]
+    },
+    "tokenAddresses": {
+      "title": "Token addresses",
+      "type": "string",
+      "description": "One or more token contract addresses or DexScreener token URLs, separated by commas or new lines. (mode=byToken, orders)",
+      "editor": "textarea"
+    },
+    "pairAddresses": {
+      "title": "Pair addresses or URLs",
+      "type": "array",
+      "description": "Pair URLs, chain:pairAddress, or bare pair addresses. Bare addresses need a specific chain. (mode=byPair)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "chainId": {
+      "title": "Chain",
+      "type": "string",
+      "description": "Blockchain to read. Required for byToken when not 'all', for bare pair addresses, and for orders. Also filters search and promotion feeds locally.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "abstract",
+        "algorand",
+        "aptos",
+        "arbitrum",
+        "arc",
+        "avalanche",
+        "base",
+        "beam",
+        "berachain",
+        "blast",
+        "bsc",
+        "celo",
+        "conflux",
+        "cronos",
+        "ethereum",
+        "fantom",
+        "fuse",
+        "flare",
+        "flowevm",
+        "harmony",
+        "heco",
+        "hedera",
+        "hyperevm",
+        "hyperliquid",
+        "ink",
+        "injective",
+        "kava",
+        "klaytn",
+        "linea",
+        "manta",
+        "mantle",
+        "metis",
+        "monad",
+        "moonbeam",
+        "moonriver",
+        "gnosis",
+        "movement",
+        "multiversx",
+        "near",
+        "okex",
+        "optimism",
+        "cro",
+        "plasma",
+        "polygon",
+        "pulsechain",
+        "robinhood",
+        "scroll",
+        "seiv2",
+        "solana",
+        "soneium",
+        "sonic",
+        "stacks",
+        "starknet",
+        "sui",
+        "telos",
+        "ton",
+        "tron",
+        "unichain",
+        "worldchain",
+        "xrpl",
+        "zksync"
+      ],
+      "enumTitles": [
+        "All chains",
+        "Abstract",
+        "Algorand",
+        "Aptos",
+        "Arbitrum",
+        "Arc",
+        "Avalanche",
+        "Base",
+        "Beam",
+        "Berachain",
+        "Blast",
+        "BNB Smart Chain (BSC)",
+        "Celo",
+        "Conflux",
+        "Cronos",
+        "Ethereum",
+        "Fantom",
+        "Fuse",
+        "Flare",
+        "Flow EVM",
+        "Harmony",
+        "HECO",
+        "Hedera",
+        "HyperEVM",
+        "Hyperliquid",
+        "Ink",
+        "Injective",
+        "Kava",
+        "Klaytn",
+        "Linea",
+        "Manta",
+        "Mantle",
+        "Metis",
+        "Monad",
+        "Moonbeam",
+        "Moonriver",
+        "Gnosis",
+        "Movement",
+        "MultiversX",
+        "NEAR",
+        "OKEx Chain",
+        "Optimism",
+        "Crypto.com Chain",
+        "Plasma",
+        "Polygon",
+        "PulseChain",
+        "Robinhood",
+        "Scroll",
+        "Sei V2",
+        "Solana",
+        "Soneium",
+        "Sonic",
+        "Stacks",
+        "Starknet",
+        "Sui",
+        "Telos",
+        "TON",
+        "Tron",
+        "Unichain",
+        "World Chain",
+        "XRP Ledger",
+        "zkSync"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "customChainId": {
+      "title": "Custom chain id",
+      "type": "string",
+      "description": "Optional override for a chain added after this release, e.g. 'newchain'. When set it replaces Chain.",
+      "editor": "textfield"
+    },
+    "feed": {
+      "title": "Promotion feed",
+      "type": "string",
+      "description": "Which live promotion feed to read. (mode=discovery)",
+      "editor": "select",
+      "enum": [
+        "boostedTop",
+        "boostedLatest",
+        "profilesLatest",
+        "profilesUpdated",
+        "takeovers",
+        "ads"
+      ],
+      "enumTitles": [
+        "Most-boosted tokens",
+        "Newest boosts",
+        "Newest token profiles",
+        "Recently updated profiles",
+        "Community takeovers",
+        "Paid ads"
+      ],
+      "default": "boostedTop",
+      "prefill": "boostedTop"
+    },
+    "metaSlugs": {
+      "title": "Narrative slugs",
+      "type": "array",
+      "description": "Narrative slugs such as ai, dog, cat, or x402. Run mode=metas to discover live slugs. (mode=metaPairs)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allPools": {
+      "title": "All pools per token",
+      "type": "boolean",
+      "description": "When on, byToken returns every pool of each token on the chain. When off, it returns the best pair per token.",
+      "default": false,
+      "prefill": false
+    },
+    "minLiquidityUsd": {
+      "title": "Min liquidity (USD)",
+      "type": "number",
+      "description": "Skip pairs with liquidity below this USD value.",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "maxLiquidityUsd": {
+      "title": "Max liquidity (USD)",
+      "type": "number",
+      "description": "Skip pairs with liquidity above this USD value.",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "minVolume24hUsd": {
+      "title": "Min 24h volume (USD)",
+      "type": "number",
+      "description": "Skip pairs with 24-hour volume below this USD value.",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "maxVolume24hUsd": {
+      "title": "Max 24h volume (USD)",
+      "type": "number",
+      "description": "Skip pairs with 24-hour volume above this USD value.",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "minMarketCapUsd": {
+      "title": "Min market cap (USD)",
+      "type": "number",
+      "description": "Skip pairs below this market cap. Uses FDV when market cap is missing.",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "maxMarketCapUsd": {
+      "title": "Max market cap (USD)",
+      "type": "number",
+      "description": "Skip pairs above this market cap. Uses FDV when market cap is missing.",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "minFdvUsd": {
+      "title": "Min FDV (USD)",
+      "type": "number",
+      "description": "Skip pairs with a fully diluted valuation below this USD value.",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "maxFdvUsd": {
+      "title": "Max FDV (USD)",
+      "type": "number",
+      "description": "Skip pairs with a fully diluted valuation above this USD value.",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "minTxns24h": {
+      "title": "Min 24h transactions",
+      "type": "integer",
+      "description": "Skip pairs with fewer buys plus sells in the last 24 hours.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "maxTxns24h": {
+      "title": "Max 24h transactions",
+      "type": "integer",
+      "description": "Skip pairs with more buys plus sells in the last 24 hours.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "minPriceChange24h": {
+      "title": "Min 24h change (%)",
+      "type": "number",
+      "description": "Skip pairs whose 24-hour price change is below this percent. Negative values allowed.",
+      "minimum": -100,
+      "maximum": 100000
+    },
+    "maxPriceChange24h": {
+      "title": "Max 24h change (%)",
+      "type": "number",
+      "description": "Skip pairs whose 24-hour price change is above this percent. Negative values allowed.",
+      "minimum": -100,
+      "maximum": 100000
+    },
+    "minAgeHours": {
+      "title": "Min pair age (hours)",
+      "type": "number",
+      "description": "Skip pairs younger than this many hours.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "maxAgeHours": {
+      "title": "Max pair age (hours)",
+      "type": "number",
+      "description": "Skip pairs older than this many hours. Use 24 to keep pairs launched today.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "dexIds": {
+      "title": "DEX filter",
+      "type": "array",
+      "description": "Keep only these DEX protocols, e.g. uniswap, raydium, aerodrome. Empty means all.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quoteSymbols": {
+      "title": "Quote symbols",
+      "type": "array",
+      "description": "Keep only pairs quoted in these assets, e.g. USDC, SOL, WETH. Empty means all.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Sort results within each query, token, or feed. Missing values are always last.",
+      "editor": "select",
+      "enum": [
+        "none",
+        "liquidity",
+        "volume24h",
+        "volume1h",
+        "volume6h",
+        "marketCap",
+        "fdv",
+        "priceChange5m",
+        "priceChange1h",
+        "priceChange6h",
+        "priceChange24h",
+        "txns24h",
+        "buys24h",
+        "sells24h",
+        "buySellRatio24h",
+        "pairAge",
+        "boosts"
+      ],
+      "enumTitles": [
+        "Source order",
+        "Liquidity",
+        "24h volume",
+        "1h volume",
+        "6h volume",
+        "Market cap",
+        "FDV",
+        "5m price change",
+        "1h price change",
+        "6h price change",
+        "24h price change",
+        "24h transactions",
+        "24h buys",
+        "24h sells",
+        "24h buy/sell ratio",
+        "Pair age",
+        "Active boosts"
+      ],
+      "default": "none",
+      "prefill": "none"
+    },
+    "sortOrder": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Largest/oldest first or smallest/newest first. Pair age ascending means newest first.",
+      "editor": "select",
+      "enum": [
+        "desc",
+        "asc"
+      ],
+      "enumTitles": [
+        "Descending",
+        "Ascending"
+      ],
+      "default": "desc",
+      "prefill": "desc"
+    },
+    "onePairPerToken": {
+      "title": "One pair per token",
+      "type": "boolean",
+      "description": "Keep only the most liquid pair for each token.",
+      "default": false,
+      "prefill": false
+    },
+    "includeInfo": {
+      "title": "Include token info",
+      "type": "boolean",
+      "description": "Add logo, header image, website and social links when DexScreener has them.",
+      "default": true,
+      "prefill": true
+    },
+    "includeMarketData": {
+      "title": "Include market data",
+      "type": "boolean",
+      "description": "For promotion feeds, attach price, liquidity, volume, market cap and age of each token's best pair.",
+      "default": true,
+      "prefill": true
+    },
+    "expandChainSearch": {
+      "title": "Widen search by chain",
+      "type": "boolean",
+      "description": "When a chain is selected, also search quote variants and pull the token pools to get past the 30-pair search cap.",
+      "default": true,
+      "prefill": true
+    },
+    "chainSearchTokens": {
+      "title": "Tokens to widen",
+      "type": "integer",
+      "description": "How many matching tokens get their pools fetched when widening a chain search. 0 = quote variants only.",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 10,
+      "prefill": 10
+    },
+    "includeFlags": {
+      "title": "Include risk flags",
+      "type": "boolean",
+      "description": "Add heuristic flags such as low liquidity, new pair, sell pressure, or no socials.",
+      "default": true,
+      "prefill": true
+    },
+    "newPairHours": {
+      "title": "New pair threshold",
+      "type": "integer",
+      "description": "Pairs younger than this many hours get a new_pair flag.",
+      "minimum": 1,
+      "maximum": 720,
+      "default": 24,
+      "prefill": 24
+    },
+    "maxItemsPerQuery": {
+      "title": "Max per query",
+      "type": "integer",
+      "description": "Maximum records from each query, token, or feed. DexScreener caps search at 30.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 30,
+      "prefill": 30
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on records for the whole run.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

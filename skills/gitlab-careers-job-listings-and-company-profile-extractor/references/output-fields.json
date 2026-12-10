@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/dataspryva/gitlab-careers-job-listings-and-company-profile",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "workplaceType",
+      "label": "Workplace Type"
+    },
+    {
+      "field": "division",
+      "label": "Division"
+    },
+    {
+      "field": "departmentNames",
+      "label": "Department Names"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "companyName",
+    "location",
+    "workplaceType",
+    "division",
+    "departmentNames",
+    "salaryMin",
+    "salaryMax",
+    "salaryCurrency",
+    "url"
+  ]
+}

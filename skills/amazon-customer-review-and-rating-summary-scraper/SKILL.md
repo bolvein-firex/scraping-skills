@@ -8,7 +8,7 @@ description: "Get Amazon customer reviews and a product-level rating summary by 
 Get Amazon customer reviews and a product-level rating summary by product URL, keyword, or category, with star-rating and sort filters, across 23 Amazon domains.
 
 - Actor: https://apify.com/vexaloom-labs/amazon-customer-review-and-rating-summary-scraper (ID `vexaloom-labs~amazon-customer-review-and-rating-summary-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/amazon-customer-review-and-rating-summary-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-customer-review-and-rating-summary-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

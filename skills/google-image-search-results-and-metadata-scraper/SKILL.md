@@ -8,7 +8,7 @@ description: "Run a Google Images search and get back full-resolution image URLs
 Run a Google Images search and get back full-resolution image URLs with dimensions, thumbnails, source page titles, and the web page each image came from.
 
 - Actor: https://apify.com/nimbryxo-studio/google-image-search-results-and-metadata-scraper (ID `nimbryxo-studio~google-image-search-results-and-metadata-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/google-image-search-results-and-metadata-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-image-search-results-and-metadata-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -8,7 +8,7 @@ description: "Crawl a website's contact, about and team pages and collect its pu
 Crawl a website's contact, about and team pages and collect its public emails, phone numbers, and social media profile links in one normalized record per site.
 
 - Actor: https://apify.com/nimbryxo-studio/website-contact-page-email-and-phone-crawler (ID `nimbryxo-studio~website-contact-page-email-and-phone-crawler`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/website-contact-page-email-and-phone-crawler.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/website-contact-page-email-and-phone-crawler/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

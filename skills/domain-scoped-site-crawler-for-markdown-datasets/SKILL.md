@@ -8,7 +8,7 @@ description: "Crawl a website from one or more start URLs, staying on the same d
 Crawl a website from one or more start URLs, staying on the same domain, and get back clean Markdown, text, or HTML per page with title, description, and crawl depth. Built for feeding LLM, RAG, or knowledge-base pipelines.
 
 - Actor: https://apify.com/vexaloom-labs/domain-scoped-site-crawler-for-markdown-datasets (ID `vexaloom-labs~domain-scoped-site-crawler-for-markdown-datasets`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/domain-scoped-site-crawler-for-markdown-datasets.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/domain-scoped-site-crawler-for-markdown-datasets/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

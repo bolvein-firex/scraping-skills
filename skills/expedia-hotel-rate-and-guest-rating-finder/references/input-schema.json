@@ -1,0 +1,347 @@
+{
+  "title": "Expedia Hotel Rate & Guest Rating Finder Input",
+  "description": "Search Expedia hotels by destination or by hotel/search URL and return live rates, exact star class, guest ratings, review counts, address, amenities, and optional room rates with cancellation policies.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search by destination, or scrape Expedia hotel and search URLs/IDs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "urls"
+      ],
+      "enumTitles": [
+        "Search by destination",
+        "Scrape URLs or hotel IDs"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "Search"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string",
+      "description": "City, area, landmark, airport, or hotel name to search (mode=search). Examples: New York, London, Tokyo, Times Square.",
+      "editor": "textfield",
+      "prefill": "New York"
+    },
+    "destinationId": {
+      "title": "Destination ID",
+      "type": "string",
+      "description": "Optional Expedia region ID to skip destination lookup (mode=search). Use only if you already know the region ID.",
+      "editor": "textfield"
+    },
+    "startUrls": {
+      "title": "Hotel or search URLs",
+      "type": "array",
+      "description": "Expedia hotel pages, Hotel-Search links, share links, or bare hotel IDs such as h17117062 or 17117062 (mode=urls).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "checkIn": {
+      "title": "Check-in date",
+      "type": "string",
+      "description": "YYYY-MM-DD. Leave empty to use 30 days from today.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "checkOut": {
+      "title": "Check-out date",
+      "type": "string",
+      "description": "YYYY-MM-DD. Leave empty to use 2 nights after check-in.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "adults": {
+      "title": "Adults per room",
+      "type": "integer",
+      "description": "Adult guests per room (1-14).",
+      "default": 2,
+      "prefill": 2,
+      "minimum": 1,
+      "maximum": 14
+    },
+    "childrenAges": {
+      "title": "Children ages",
+      "type": "array",
+      "description": "One age (0-17) per child. Leave empty for no children.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "rooms": {
+      "title": "Rooms",
+      "type": "integer",
+      "description": "Number of rooms (1-8).",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 8
+    },
+    "maxItems": {
+      "title": "Maximum hotels",
+      "type": "integer",
+      "description": "Hard cap on hotel records (1-1000). Expedia returns up to 500 per request; larger caps use nextSubSet pagination.",
+      "default": 20,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 1000,
+      "sectionCaption": "Limits"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order of the hotel search results.",
+      "editor": "select",
+      "enum": [
+        "recommended",
+        "priceLowToHigh",
+        "priceHighToLow",
+        "distance",
+        "guestRating",
+        "starRating"
+      ],
+      "enumTitles": [
+        "Recommended",
+        "Price: low to high",
+        "Price: high to low",
+        "Distance from downtown",
+        "Guest rating",
+        "Star rating"
+      ],
+      "default": "recommended",
+      "prefill": "recommended",
+      "sectionCaption": "Filters"
+    },
+    "starRatings": {
+      "title": "Star ratings",
+      "type": "array",
+      "description": "Only these star classes (1-5). Leave empty for all stars.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "enumTitles": [
+          "1 star",
+          "2 stars",
+          "3 stars",
+          "4 stars",
+          "5 stars"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "minGuestRating": {
+      "title": "Minimum guest rating",
+      "type": "string",
+      "description": "Minimum guest review score on Expedia's 10-point scale.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "7+",
+        "8+",
+        "9+"
+      ],
+      "enumTitles": [
+        "Any rating",
+        "7+ (Good)",
+        "8+ (Very good)",
+        "9+ (Wonderful)"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "minPrice": {
+      "title": "Minimum nightly price",
+      "type": "number",
+      "description": "Minimum nightly price in USD. Hotels without a nightly price are skipped when a price limit is set.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "maxPrice": {
+      "title": "Maximum nightly price",
+      "type": "number",
+      "description": "Maximum nightly price in USD. Hotels without a nightly price are skipped when a price limit is set.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "propertyType": {
+      "title": "Property type",
+      "type": "string",
+      "description": "Restrict results to a type of place.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "hotels",
+        "vacationRentals",
+        "hotel",
+        "motel",
+        "resort",
+        "apartment",
+        "hostel",
+        "bedAndBreakfast",
+        "guesthouse",
+        "villa",
+        "vacationHome",
+        "lodge",
+        "cottage",
+        "cabin"
+      ],
+      "enumTitles": [
+        "Any type",
+        "Hotels",
+        "Vacation rentals",
+        "Hotel",
+        "Motel",
+        "Resort",
+        "Apartment or condo",
+        "Hostel",
+        "Bed & breakfast",
+        "Guesthouse",
+        "Villa",
+        "Vacation home",
+        "Lodge",
+        "Cottage",
+        "Cabin"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "amenities": {
+      "title": "Amenities",
+      "type": "array",
+      "description": "Only hotels with all selected amenities. Leave empty for no amenity filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "wifi",
+          "pool",
+          "gym",
+          "parking",
+          "breakfast",
+          "petFriendly",
+          "spa",
+          "restaurant",
+          "airConditioning",
+          "kitchen",
+          "hotTub",
+          "airportShuttle",
+          "washerDryer",
+          "balcony",
+          "evCharging"
+        ],
+        "enumTitles": [
+          "WiFi",
+          "Pool",
+          "Gym",
+          "Parking",
+          "Breakfast",
+          "Pet friendly",
+          "Spa",
+          "Restaurant",
+          "Air conditioning",
+          "Kitchen",
+          "Hot tub",
+          "Airport shuttle",
+          "Washer and dryer",
+          "Balcony",
+          "EV charging"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "freeCancellationOnly": {
+      "title": "Free cancellation only",
+      "type": "boolean",
+      "description": "Only return properties with a fully refundable rate.",
+      "default": false,
+      "prefill": false
+    },
+    "availableOnly": {
+      "title": "Available only",
+      "type": "boolean",
+      "description": "Only return properties with rooms available for the selected dates.",
+      "default": false,
+      "prefill": false
+    },
+    "propertyName": {
+      "title": "Property name",
+      "type": "string",
+      "description": "Filter by property name, for example Marriott or Hilton.",
+      "editor": "textfield"
+    },
+    "includePropertyDetails": {
+      "title": "Include property details",
+      "type": "boolean",
+      "description": "Add exact star class, address, coordinates, full amenities, policies, and gallery images. This fetches one property page per hotel (mode=search).",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Enrichment"
+    },
+    "includeRoomRates": {
+      "title": "Include room rates",
+      "type": "boolean",
+      "description": "Add room types, live nightly rates, payment policy, and cancellation policy for each hotel. This makes one extra request per hotel.",
+      "default": false,
+      "prefill": false
+    },
+    "includeReviews": {
+      "title": "Include guest reviews",
+      "type": "boolean",
+      "description": "Add recent guest reviews with reviewer name, score, date, trip type, text, and the property's response. Adds a summary request plus review-page requests per hotel.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Reviews"
+    },
+    "maxReviews": {
+      "title": "Maximum reviews per hotel",
+      "type": "integer",
+      "description": "How many guest reviews to collect for each hotel when Include guest reviews is on (1-50).",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "reviewSort": {
+      "title": "Review order",
+      "type": "string",
+      "description": "Order of guest reviews when Include guest reviews is on.",
+      "editor": "select",
+      "enum": [
+        "mostRelevant",
+        "mostRecent",
+        "highestRated",
+        "lowestRated"
+      ],
+      "enumTitles": [
+        "Most relevant",
+        "Most recent",
+        "Highest rating",
+        "Lowest rating"
+      ],
+      "default": "mostRelevant",
+      "prefill": "mostRelevant"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

@@ -8,7 +8,7 @@ description: "Get a YouTube channel's profile details (subscribers, description,
 Get a YouTube channel's profile details (subscribers, description, links, verification) together with its video, Shorts, playlist or live-stream catalog, for one channel or many at once.
 
 - Actor: https://apify.com/vexaloom-labs/youtube-channel-video-catalog-and-profile-scraper (ID `vexaloom-labs~youtube-channel-video-catalog-and-profile-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-channel-video-catalog-and-profile-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-channel-video-catalog-and-profile-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

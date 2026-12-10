@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/dataspryva/cruisemapper-sailing-search-by-destination",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "departureDate",
+      "label": "Date"
+    },
+    {
+      "field": "departureDateText",
+      "label": "Date (text)"
+    },
+    {
+      "field": "daysUntilDeparture",
+      "label": "Days away"
+    },
+    {
+      "field": "shipName",
+      "label": "Ship"
+    },
+    {
+      "field": "duration",
+      "label": "Nights"
+    },
+    {
+      "field": "routeType",
+      "label": "Route"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "priceFrom",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Cur"
+    },
+    {
+      "field": "shipUrl",
+      "label": "Ship URL"
+    }
+  ],
+  "all": [
+    "departureDate",
+    "departureDateText",
+    "daysUntilDeparture",
+    "shipName",
+    "duration",
+    "routeType",
+    "title",
+    "priceFrom",
+    "currency",
+    "shipUrl",
+    "scrapedAt"
+  ]
+}

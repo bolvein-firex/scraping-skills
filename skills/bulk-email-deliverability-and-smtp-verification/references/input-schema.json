@@ -1,0 +1,138 @@
+{
+  "title": "Email Verifier Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "emails": {
+      "title": "Email Addresses",
+      "type": "array",
+      "description": "One email address per item. You can paste a list here or use the text box below; if both are filled, the actor verifies both. Duplicates are removed case-insensitively.",
+      "editor": "stringList",
+      "prefill": [
+        "test@gmail.com"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "emailsText": {
+      "title": "Email Addresses (text)",
+      "type": "string",
+      "description": "Paste a list separated by new lines, commas, semicolons or spaces. Useful for CSV exports and email lists.",
+      "editor": "textarea"
+    },
+    "datasetId": {
+      "title": "Read emails from an existing dataset",
+      "type": "string",
+      "description": "Optional Apify dataset ID. The actor reads one email per item from datasetEmailField, verifies those addresses, and can carry the original columns into each record.",
+      "editor": "textfield"
+    },
+    "datasetEmailField": {
+      "title": "Dataset email field",
+      "type": "string",
+      "description": "Column name that holds the email address when datasetId is set.",
+      "default": "email",
+      "prefill": "email",
+      "editor": "textfield"
+    },
+    "includeSourceFields": {
+      "title": "Carry source dataset columns",
+      "type": "boolean",
+      "description": "When reading from a dataset, include the original row in sourceData so you can join the verification result back to your CRM export.",
+      "default": false,
+      "prefill": false
+    },
+    "verificationDepth": {
+      "title": "Verification Depth",
+      "type": "string",
+      "description": "Basic checks syntax, MX records and the A/AAAA fallback. Standard adds disposable, role-based, free-provider and domain-health checks. Deep adds a best-effort SMTP mailbox probe and catch-all detection.",
+      "editor": "select",
+      "default": "standard",
+      "prefill": "basic",
+      "enum": [
+        "basic",
+        "standard",
+        "deep"
+      ],
+      "enumTitles": [
+        "Basic (syntax + MX)",
+        "Standard (+ disposable, role, free provider, domain health)",
+        "Deep (+ SMTP mailbox probe and catch-all)"
+      ]
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "How many addresses are checked in parallel. Higher is faster, but mail servers may rate-limit SMTP probes.",
+      "editor": "number",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "maxEmails": {
+      "title": "Maximum Emails",
+      "type": "integer",
+      "description": "Upper bound on unique addresses to verify in one run. Anything beyond this is skipped and reported in the run summary.",
+      "editor": "number",
+      "default": 10000,
+      "prefill": 10000,
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "maxEmailsPerDomain": {
+      "title": "Maximum Emails per Domain",
+      "type": "integer",
+      "description": "Cap on addresses verified for the same domain. Extra addresses get an 'unknown' record explaining the cap instead of hammering one mail server.",
+      "editor": "number",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "smtpTimeout": {
+      "title": "SMTP Timeout (seconds)",
+      "type": "number",
+      "description": "Connect and response timeout for each SMTP probe. Use a lower value for fast scans and a higher value for slow mail servers.",
+      "editor": "number",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 60
+    },
+    "maxRetries": {
+      "title": "Max Retries",
+      "type": "integer",
+      "description": "Extra attempts for temporary DNS, connection and SMTP 4xx failures, using exponential backoff.",
+      "editor": "number",
+      "default": 2,
+      "prefill": 2,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "checkSmtp": {
+      "title": "Check SMTP Mailbox",
+      "type": "boolean",
+      "description": "Run the best-effort SMTP mailbox probe even at basic or standard depth. Deep depth already includes it.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "checkCatchAll": {
+      "title": "Detect Catch-all Domains",
+      "type": "boolean",
+      "description": "Probe a random address to detect catch-all domains. Implies SMTP probing. Deep depth already includes it.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "includeDomainHealth": {
+      "title": "Include Domain Health",
+      "type": "boolean",
+      "description": "Add SPF, DMARC policy and common DKIM selector findings for each domain at standard or deep depth.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    }
+  }
+}

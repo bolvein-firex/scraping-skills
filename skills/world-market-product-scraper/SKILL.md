@@ -8,10 +8,13 @@ description: "Get product data from Cost Plus World Market, a US home decor, fur
 Get product data from Cost Plus World Market, a US home decor, furniture, and specialty food retailer. Search by keyword or browse by department for price, brand, item number, category, images, availability, and ratings.
 
 - Actor: https://apify.com/nimbryxo-studio/world-market-product-scraper (ID `nimbryxo-studio~world-market-product-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/world-market-product-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/world-market-product-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See World Market sale prices in one sheet](https://www.youtube.com/shorts/Fkk6_86DIpM)
 
 ## When to use
 

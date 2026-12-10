@@ -8,7 +8,7 @@ description: "Look up Goodreads books by URL, search query, or ISBN, or pull eve
 Look up Goodreads books by URL, search query, or ISBN, or pull every book by an author, in a series, on a Listopia list, shelf, or genre page. Filter by rating, ratings count, publish year, language, genre, or author.
 
 - Actor: https://apify.com/dataspryva/goodreads-book-author-and-listopia-list-scraper (ID `dataspryva~goodreads-book-author-and-listopia-list-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/goodreads-book-author-and-listopia-list-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/goodreads-book-author-and-listopia-list-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

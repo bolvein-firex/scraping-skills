@@ -344,6 +344,22 @@
       "prefill": false,
       "editor": "checkbox"
     },
+    "exactCommentCount": {
+      "title": "Exact Comment Count",
+      "type": "boolean",
+      "description": "Fetch the exact comment count from YouTube's comments header. Adds one request per video; off by default, where commentCount is an approximation parsed from the display text.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "includeNextMetadata": {
+      "title": "Include Next Metadata Fallback",
+      "type": "boolean",
+      "description": "Call YouTube's next endpoint once per video to fill missing chapters, heatmap, subscriber counts, and the exact comment count. Off by default; adds one metadata request plus one comments-continuation request for the exact count.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
     "maxWhisperMinutes": {
       "title": "Max AI Length (minutes)",
       "type": "integer",
@@ -429,7 +445,7 @@
     "outputFormat": {
       "title": "Output Format",
       "type": "string",
-      "description": "How transcript data is included. 'full' = segments and full_text; 'text_only' = full_text only; 'segments_only' = segments only; 'srt' / 'vtt' = ready-to-use subtitle text derived from the segments.",
+      "description": "How transcript data is included. 'full' = segments and full_text; 'text_only' = full_text only; 'segments_only' = segments only; 'srt' / 'vtt' / 'ttml' = ready-to-use subtitle text (TTML is the XML format) derived from the segments.",
       "default": "full",
       "editor": "select",
       "enum": [
@@ -437,14 +453,16 @@
         "text_only",
         "segments_only",
         "srt",
-        "vtt"
+        "vtt",
+        "ttml"
       ],
       "enumTitles": [
         "Full (segments + text)",
         "Text Only (no segments array)",
         "Segments Only (no full_text)",
         "SRT subtitles",
-        "WebVTT subtitles"
+        "WebVTT subtitles",
+        "TTML / XML subtitles"
       ]
     }
   }

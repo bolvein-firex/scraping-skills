@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/youtube-caption-and-whisper-ai-transcript",
   "source": "dataset-schema",
-  "build": "1.0.3",
+  "build": "1.0.4",
   "shown": [
     {
       "field": "video_id",
@@ -24,6 +24,10 @@
       "label": "Transcript language"
     },
     {
+      "field": "language_matched",
+      "label": "Language matched"
+    },
+    {
       "field": "segment_count",
       "label": "Segment count"
     },
@@ -40,8 +44,40 @@
       "label": "Transcript source"
     },
     {
+      "field": "outputFormat",
+      "label": "Output Format"
+    },
+    {
       "field": "accessStatus",
       "label": "Access Status"
+    },
+    {
+      "field": "is_live_content",
+      "label": "Is live content"
+    },
+    {
+      "field": "is_upcoming",
+      "label": "Is upcoming"
+    },
+    {
+      "field": "liveStatus",
+      "label": "Live Status"
+    },
+    {
+      "field": "wasLive",
+      "label": "Was Live"
+    },
+    {
+      "field": "scheduledStartTime",
+      "label": "Scheduled Start Time"
+    },
+    {
+      "field": "commentCount",
+      "label": "Comment Count"
+    },
+    {
+      "field": "subscriberCount",
+      "label": "Subscriber Count"
     },
     {
       "field": "errorCode",
@@ -58,15 +94,26 @@
     "channel_name",
     "publishedAt",
     "transcript_language",
+    "language_matched",
     "segment_count",
     "success",
     "transcript_available",
     "transcript_source",
+    "outputFormat",
     "accessStatus",
+    "is_live_content",
+    "is_upcoming",
+    "liveStatus",
+    "wasLive",
+    "scheduledStartTime",
+    "commentCount",
+    "subscriberCount",
     "errorCode",
     "duration_seconds",
     "scrapedAt",
     "canonicalUrl",
+    "sourceUrl",
+    "recordType",
     "channel_id",
     "channelHandle",
     "full_text",
@@ -75,10 +122,13 @@
     "was_translated",
     "views",
     "published_date",
+    "commentCountText",
+    "subscriberCountText",
     "segments",
     "wordTimings",
     "srt",
     "vtt",
+    "ttml",
     "available_languages",
     "captionTracks",
     "chapters",

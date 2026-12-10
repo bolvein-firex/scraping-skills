@@ -8,7 +8,7 @@ description: "Fetch full metadata for any TikTok video or photo-carousel post by
 Fetch full metadata for any TikTok video or photo-carousel post by URL or ID: engagement stats, author snapshot, music details, hashtags, mentions, and signed media URLs.
 
 - Actor: https://apify.com/nimbryxo-studio/tiktok-post-and-slideshow-detail-scraper (ID `nimbryxo-studio~tiktok-post-and-slideshow-detail-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/tiktok-post-and-slideshow-detail-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-post-and-slideshow-detail-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

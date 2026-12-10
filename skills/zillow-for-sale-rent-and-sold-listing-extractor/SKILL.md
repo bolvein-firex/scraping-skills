@@ -8,7 +8,7 @@ description: "Search Zillow by city, state or ZIP for active, rental or recently
 Search Zillow by city, state or ZIP for active, rental or recently sold listings, with pricing, Zestimate, agent, school, tax and price history for each property.
 
 - Actor: https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor (ID `nimbryxo-studio~zillow-for-sale-rent-and-sold-listing-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/zillow-for-sale-rent-and-sold-listing-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/zillow-for-sale-rent-and-sold-listing-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

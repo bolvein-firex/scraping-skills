@@ -1,0 +1,126 @@
+{
+  "title": "Amazon Wishlist & Registry Scraper Input",
+  "description": "Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs or bare wishlist IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "listUrls": {
+      "title": "Wishlist / registry URLs",
+      "type": "array",
+      "description": "Direct, public/shareable Amazon list URLs. Accepted shapes: `/hz/wishlist/ls/<ID>`, the mobile `/gp/aw/ls?lid=<ID>`, `/gp/registry/wishlist/<ID>`, `/baby-reg/<name>/<ID>`, `/wedding/guest-view/<ID>` (or `/wedding/<name>/registry/<ID>`), and `/registries/gl/guest-view/<ID>`. This actor never searches for or enumerates lists; it only visits the exact URLs you provide.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.amazon.com/hz/wishlist/ls/2PBHI0DGWAAAF"
+      ]
+    },
+    "listIds": {
+      "title": "Wishlist IDs",
+      "type": "array",
+      "description": "Bare wishlist IDs copied from a list URL (for example `2PBHI0DGWAAAF` from `/hz/wishlist/ls/2PBHI0DGWAAAF`). Each ID is opened on the marketplace selected below. Use this instead of `listUrls` when you only have the ID.",
+      "editor": "stringList"
+    },
+    "marketplace": {
+      "title": "Marketplace for list IDs",
+      "type": "string",
+      "description": "Amazon marketplace used to build URLs from `listIds`. Ignored for `listUrls` because each URL already carries its own marketplace.",
+      "editor": "select",
+      "enum": [
+        "amazon.com",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.ca",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es",
+        "amazon.com.au",
+        "amazon.co.jp",
+        "amazon.in",
+        "amazon.com.mx",
+        "amazon.com.br",
+        "amazon.nl",
+        "amazon.se",
+        "amazon.pl",
+        "amazon.com.tr",
+        "amazon.ae",
+        "amazon.sa",
+        "amazon.sg",
+        "amazon.com.be",
+        "amazon.eg",
+        "amazon.ie",
+        "amazon.co.za"
+      ],
+      "enumTitles": [
+        "United States (amazon.com)",
+        "United Kingdom (amazon.co.uk)",
+        "Germany (amazon.de)",
+        "Canada (amazon.ca)",
+        "France (amazon.fr)",
+        "Italy (amazon.it)",
+        "Spain (amazon.es)",
+        "Australia (amazon.com.au)",
+        "Japan (amazon.co.jp)",
+        "India (amazon.in)",
+        "Mexico (amazon.com.mx)",
+        "Brazil (amazon.com.br)",
+        "Netherlands (amazon.nl)",
+        "Sweden (amazon.se)",
+        "Poland (amazon.pl)",
+        "Turkey (amazon.com.tr)",
+        "United Arab Emirates (amazon.ae)",
+        "Saudi Arabia (amazon.sa)",
+        "Singapore (amazon.sg)",
+        "Belgium (amazon.com.be)",
+        "Egypt (amazon.eg)",
+        "Ireland (amazon.ie)",
+        "South Africa (amazon.co.za)"
+      ],
+      "default": "amazon.com",
+      "prefill": "amazon.com"
+    },
+    "maxItems": {
+      "title": "Max items per list",
+      "type": "integer",
+      "description": "Hard cap on the number of list items scraped per list URL. The full list is followed through Amazon's own pagination until this cap is reached or the list ends.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 20
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Sort order for wishlist items, matching the sort control shown on the live wishlist page. Registry pages expose their own fixed sort set; unsupported values fall back to the list's default order.",
+      "editor": "select",
+      "enum": [
+        "",
+        "date-added",
+        "priority",
+        "price-asc",
+        "price-desc",
+        "custom"
+      ],
+      "enumTitles": [
+        "(list default order)",
+        "Most recently added",
+        "Priority (high to low)",
+        "Price (low to high)",
+        "Price (high to low)",
+        "Custom (owner-defined order)"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Apify proxy used to fetch list pages. Defaults to the free AUTO (datacenter) group; the actor escalates to a residential session automatically only if a block is detected.",
+      "editor": "proxy",
+      "prefill": {
+        "useApifyProxy": true
+      },
+      "default": {
+        "useApifyProxy": true
+      }
+    }
+  }
+}

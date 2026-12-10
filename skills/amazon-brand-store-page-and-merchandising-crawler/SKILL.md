@@ -8,10 +8,13 @@ description: "Crawl an Amazon Brand Store's navigation, creative modules (images
 Crawl an Amazon Brand Store's navigation, creative modules (images, video, CTAs), and every product link found on its pages. Resolves a brand's Store URL automatically from a product page or ASIN.
 
 - Actor: https://apify.com/dataspryva/amazon-brand-store-page-and-merchandising-crawler (ID `dataspryva~amazon-brand-store-page-and-merchandising-crawler`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/amazon-brand-store-page-and-merchandising-crawler.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-brand-store-page-and-merchandising-crawler/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See every SKU's place in the Brand Store](https://www.youtube.com/shorts/aWrQO_A4nck)
 
 ## When to use
 

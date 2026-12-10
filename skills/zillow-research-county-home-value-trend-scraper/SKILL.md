@@ -8,7 +8,7 @@ description: "Get US county-level home value trends with 6- and 12-month compari
 Get US county-level home value trends with 6- and 12-month comparisons and year-over-year percent change, plus a state-by-state home value comparison, from Zillow's published research files. Filter by state and county.
 
 - Actor: https://apify.com/dataspryva/zillow-research-county-home-value-trend-scraper (ID `dataspryva~zillow-research-county-home-value-trend-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/zillow-research-county-home-value-trend-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

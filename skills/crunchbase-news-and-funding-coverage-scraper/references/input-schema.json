@@ -1,0 +1,140 @@
+{
+  "title": "Crunchbase News & Funding Coverage Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose what to collect. Latest news, a keyword search, the Funding reports section, or a specific category, tag, author or article list.",
+      "editor": "select",
+      "enum": [
+        "latest",
+        "search",
+        "funding",
+        "byCategory",
+        "byTag",
+        "byAuthor",
+        "byUrls"
+      ],
+      "enumTitles": [
+        "Latest news",
+        "Keyword search",
+        "Funding coverage",
+        "By category",
+        "By tag",
+        "By author",
+        "By article URLs or IDs"
+      ],
+      "default": "latest",
+      "sectionCaption": "What to collect"
+    },
+    "search": {
+      "title": "Search keyword",
+      "type": "string",
+      "description": "Free-text keyword matched against article titles and body text. Required in Keyword search mode; optional as an extra filter in the other list modes.",
+      "editor": "textfield",
+      "sectionCaption": "Filters"
+    },
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Category slugs, names or numeric IDs, combined with OR. Examples: venture, startups, ai, ma, ipo, data (Funding reports). Friendly aliases such as artificial-intelligence and fintech are accepted.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "description": "Tag slugs, names or numeric IDs, combined with OR. Examples: unicorn, funding, seed-funding, venture-funding.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authors": {
+      "title": "Authors",
+      "type": "array",
+      "description": "Author slugs, names or numeric IDs, combined with OR. Examples: cap-joanna, Joanna Glasner.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "urls": {
+      "title": "Article URLs, IDs or slugs",
+      "type": "array",
+      "description": "Used by the By article URLs or IDs mode. Paste full news.crunchbase.com article URLs, numeric article IDs (as text) or slugs.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publishedAfter": {
+      "title": "Published after",
+      "type": "string",
+      "description": "Only articles published on or after this date. Use YYYY-MM-DD or a full ISO 8601 timestamp. Leave empty for no lower bound.",
+      "editor": "textfield"
+    },
+    "publishedBefore": {
+      "title": "Published before",
+      "type": "string",
+      "description": "Only articles published on or before this date. Use YYYY-MM-DD or a full ISO 8601 timestamp. Leave empty for no upper bound.",
+      "editor": "textfield"
+    },
+    "orderBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order of returned articles. Relevance is only available when a search keyword is set.",
+      "editor": "select",
+      "enum": [
+        "date",
+        "modified",
+        "title",
+        "relevance"
+      ],
+      "enumTitles": [
+        "Publish date",
+        "Last modified",
+        "Title",
+        "Search relevance"
+      ],
+      "default": "date"
+    },
+    "order": {
+      "title": "Order",
+      "type": "string",
+      "description": "Ascending or descending.",
+      "editor": "select",
+      "enum": [
+        "desc",
+        "asc"
+      ],
+      "enumTitles": [
+        "Newest first / Z to A",
+        "Oldest first / A to Z"
+      ],
+      "default": "desc"
+    },
+    "includeContent": {
+      "title": "Include full article text",
+      "type": "boolean",
+      "description": "Include the full article body in the content field. Turn off for a smaller, faster dataset that still includes title, excerpt, authors, taxonomy, media and funding hints.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Output"
+    },
+    "maxItems": {
+      "title": "Maximum articles",
+      "type": "integer",
+      "description": "Maximum number of articles to return. The Crunchbase News archive currently holds about 8,800 articles.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 50,
+      "prefill": 3
+    }
+  },
+  "required": []
+}

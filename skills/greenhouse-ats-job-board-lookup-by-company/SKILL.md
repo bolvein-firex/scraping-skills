@@ -8,7 +8,7 @@ description: "Pull every open role from one or more Greenhouse company boards, o
 Pull every open role from one or more Greenhouse company boards, or look up specific postings by job ID, with location, department, employment type, salary, and apply link for each.
 
 - Actor: https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company (ID `dataspryva~greenhouse-ats-job-board-lookup-by-company`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/greenhouse-ats-job-board-lookup-by-company.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

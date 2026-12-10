@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.1.2",
   "shown": [
     {
       "field": "address",

@@ -1,0 +1,7 @@
+{
+  "queries": [
+    "USDC"
+  ],
+  "maxItems": 25,
+  "mode": "search"
+}

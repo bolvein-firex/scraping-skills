@@ -8,7 +8,7 @@ description: "Search Indeed jobs across 62 countries by keyword, location, or fi
 Search Indeed jobs across 62 countries by keyword, location, or filters for job type, remote status, experience, education, and salary. Returns full descriptions, structured salaries, and each employer's ratings and salary-by-title reports.
 
 - Actor: https://apify.com/nimbryxo-studio/indeed-global-job-scraper-with-company-salary (ID `nimbryxo-studio~indeed-global-job-scraper-with-company-salary`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/indeed-global-job-scraper-with-company-salary-reports.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/indeed-global-job-scraper-with-company-salary-reports/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

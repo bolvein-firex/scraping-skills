@@ -8,7 +8,7 @@ description: "Collect startup job listings from startup.jobs by category and key
 Collect startup job listings from startup.jobs by category and keyword, with title, company, work mode, salary, job type, listing text, tags, and the listing link.
 
 - Actor: https://apify.com/vexaloom-labs/startup-jobs-category-and-keyword-job-scraper (ID `vexaloom-labs~startup-jobs-category-and-keyword-job-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/startup-jobs-category-and-keyword-job-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/startup-jobs-category-and-keyword-job-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

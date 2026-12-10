@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper",
   "source": "dataset-schema",
-  "build": "2.0.2",
+  "build": "2.0.4",
   "shown": [
     {
       "field": "name",

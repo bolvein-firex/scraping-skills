@@ -1,0 +1,90 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/any-news-site-article-extractor",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "articleUrl",
+      "label": "URL"
+    },
+    {
+      "field": "articleTitle",
+      "label": "Title"
+    },
+    {
+      "field": "articleAuthors",
+      "label": "Authors"
+    },
+    {
+      "field": "articlePublishDate",
+      "label": "Published"
+    },
+    {
+      "field": "articleModifiedDate",
+      "label": "Modified"
+    },
+    {
+      "field": "articleSection",
+      "label": "Section"
+    },
+    {
+      "field": "articleWordCount",
+      "label": "Words"
+    },
+    {
+      "field": "articleTopImage",
+      "label": "Top image"
+    },
+    {
+      "field": "articleLanguage",
+      "label": "Language"
+    },
+    {
+      "field": "articleKeywords",
+      "label": "Keywords"
+    },
+    {
+      "field": "articleSummary",
+      "label": "Summary"
+    },
+    {
+      "field": "sourceDomain",
+      "label": "Source"
+    },
+    {
+      "field": "articleCanonicalUrl",
+      "label": "Canonical URL"
+    },
+    {
+      "field": "articleDescription",
+      "label": "Description"
+    },
+    {
+      "field": "articleImages",
+      "label": "Images"
+    },
+    {
+      "field": "articleSiteName",
+      "label": "Site name"
+    }
+  ],
+  "all": [
+    "articleUrl",
+    "articleTitle",
+    "articleAuthors",
+    "articlePublishDate",
+    "articleModifiedDate",
+    "articleSection",
+    "articleWordCount",
+    "articleTopImage",
+    "articleLanguage",
+    "articleKeywords",
+    "articleSummary",
+    "sourceDomain",
+    "scrapedAt",
+    "articleCanonicalUrl",
+    "articleDescription",
+    "articleImages",
+    "articleSiteName"
+  ]
+}

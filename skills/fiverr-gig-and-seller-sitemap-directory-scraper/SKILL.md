@@ -8,7 +8,7 @@ description: "List live Fiverr gigs, seller profiles, categories, search tags an
 List live Fiverr gigs, seller profiles, categories, search tags and Logo Maker ideas straight from Fiverr's own directories, with best-effort full gig detail by URL.
 
 - Actor: https://apify.com/vexaloom-labs/fiverr-gig-and-seller-sitemap-directory-scraper (ID `vexaloom-labs~fiverr-gig-and-seller-sitemap-directory-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/fiverr-gig-and-seller-sitemap-directory-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/fiverr-gig-and-seller-sitemap-directory-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -8,10 +8,13 @@ description: "Searches Unsplash by keyword or browses a curated topic, numbered 
 Searches Unsplash by keyword or browses a curated topic, numbered collection, or photographer's portfolio, returning photo dimensions, orientation, license, and photographer credit.
 
 - Actor: https://apify.com/dataspryva/unsplash-photo-search-by-topic-collection (ID `dataspryva~unsplash-photo-search-by-topic-collection`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/unsplash-photo-search-by-topic-collection-and-creator.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/unsplash-photo-search-by-topic-collection-and-creator/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Build the photo shortlist before the client meeting](https://www.youtube.com/shorts/X227KkxNLKE)
 
 ## When to use
 

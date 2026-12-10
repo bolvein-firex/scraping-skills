@@ -8,7 +8,7 @@ description: "Pull job postings from any company's Workday careers site: title, 
 Pull job postings from any company's Workday careers site: title, location, requisition ID, posting and start dates, time type, remote status and full description. Filter by keyword, location or posting date.
 
 - Actor: https://apify.com/nimbryxo-studio/workday-careers-site-job-listings-extractor (ID `nimbryxo-studio~workday-careers-site-job-listings-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/workday-careers-site-job-listings-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/workday-careers-site-job-listings-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

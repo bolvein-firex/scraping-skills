@@ -8,10 +8,13 @@ description: "Search YouTube by keyword for videos, Shorts, channels, or playlis
 Search YouTube by keyword for videos, Shorts, channels, or playlists, with view counts, duration, and channel details, filterable by upload date, duration, sort order, and region.
 
 - Actor: https://apify.com/vexaloom-labs/youtube-search-results-and-entity-type-scraper (ID `vexaloom-labs~youtube-search-results-and-entity-type-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-search-results-and-entity-type-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-search-results-and-entity-type-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Track competitor YouTube uploads in one sheet](https://www.youtube.com/shorts/cENEfxTSy1Y)
 
 ## When to use
 

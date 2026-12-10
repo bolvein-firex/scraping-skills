@@ -8,7 +8,7 @@ description: "Search Himalayas remote job listings by keyword or company and get
 Search Himalayas remote job listings by keyword or company and get salary range, employment type, tech stack and job page link for each role.
 
 - Actor: https://apify.com/vexaloom-labs/himalayas-remote-job-finder-with-salary-and-tech (ID `vexaloom-labs~himalayas-remote-job-finder-with-salary-and-tech`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/himalayas-remote-job-finder-with-salary-and-tech-stack.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

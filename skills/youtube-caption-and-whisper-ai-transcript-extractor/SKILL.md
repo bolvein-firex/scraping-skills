@@ -1,6 +1,6 @@
 ---
 name: youtube-caption-and-whisper-ai-transcript-extractor
-description: "Get timestamped transcripts from YouTube videos in your preferred language, with optional AI transcription for videos that have no captions at all. Returns full text, timed segments, and core video metadata. Output fields: video_id, title, channel_name, publishedAt, transcript_language and more, as JSON rows. Use it for requests like \"YouTube caption scraper\", or a CSV/JSON export of public YouTube data."
+description: "Get timestamped transcripts from YouTube videos in your preferred language, with optional AI transcription for videos that have no captions at all. Returns full text, timed segments, and core video metadata. Output fields: video_id, title, channel_name, publishedAt, commentCount and more, as JSON rows. Use it for requests like \"YouTube caption scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
 # YouTube Caption & Whisper AI Transcript Extractor
@@ -8,7 +8,7 @@ description: "Get timestamped transcripts from YouTube videos in your preferred 
 Get timestamped transcripts from YouTube videos in your preferred language, with optional AI transcription for videos that have no captions at all. Returns full text, timed segments, and core video metadata.
 
 - Actor: https://apify.com/nimbryxo-studio/youtube-caption-and-whisper-ai-transcript (ID `nimbryxo-studio~youtube-caption-and-whisper-ai-transcript`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-caption-and-whisper-ai-transcript-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-caption-and-whisper-ai-transcript-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
@@ -31,15 +31,23 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `channel_name`: Channel name
 - `publishedAt`: Published At
 - `transcript_language`: Transcript language
+- `language_matched`: Language matched
 - `segment_count`: Segment count
 - `success`: Success
 - `transcript_available`: Transcript available
 - `transcript_source`: Transcript source
+- `outputFormat`: Output Format
 - `accessStatus`: Access Status
+- `is_live_content`: Is live content
+- `is_upcoming`: Is upcoming
+- `liveStatus`: Live Status
+- `wasLive`: Was Live
+- `scheduledStartTime`: Scheduled Start Time
+- `commentCount`: Comment Count
+- `subscriberCount`: Subscriber Count
 - `errorCode`: Error Code
-- `duration_seconds`: Duration seconds
 
-All 31 declared fields: `references/output-fields.json`.
+All 45 declared fields: `references/output-fields.json`.
 
 ## Inputs
 
@@ -56,9 +64,11 @@ All 31 declared fields: `references/output-fields.json`.
 | `useWhisper` | boolean | no | true | When YouTube has no transcript (disabled captions, music-only, or blocked), download the audio and transcribe with Whisper AI (faster-whisper, CPU). Adds ~30-180 s per video. |
 | `whisperModel` | string | no | base | Whisper model size to use when `useWhisper` is enabled. Larger = more accurate but slower and more RAM. 'base' is balanced. |
 | `includeWordTimings` | boolean | no | false | Add a wordTimings array with word-level start/end times. Only auto-generated YouTube captions expose word timings; manual captions and AI transcripts do not. |
+| `exactCommentCount` | boolean | no | false | Fetch the exact comment count from YouTube's comments header. Adds one request per video; off by default, where commentCount is an approximation parsed from the display text. |
+| `includeNextMetadata` | boolean | no | false | Call YouTube's next endpoint once per video to fill missing chapters, heatmap, subscriber counts, and the exact comment count. |
 | `maxWhisperMinutes` | integer | no |  | Leave unset for the legacy behavior (AI enabled with no length limit). Set to 0 explicitly to disable AI transcription. |
-| `proxyCountry` | string | no | US | Country/region for the proxy IP. Useful if transcripts are geo-blocked in the default US region. |
-| `outputFormat` | string | no | full | How transcript data is included. 'full' = segments and full_text; 'text_only' = full_text only; 'segments_only' = segments only; 'srt' / 'vtt' = ready-to-use subtitle text derived… |
+
+2 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

@@ -8,7 +8,7 @@ description: "Search Apartments.com rentals by city, bedroom count, price, prope
 Search Apartments.com rentals by city, bedroom count, price, property type, pet policy, and amenities, or scrape specific listing URLs directly. Returns rent ranges, per-unit floor plans, walkability scores, amenities, and leasing contact details.
 
 - Actor: https://apify.com/dataspryva/apartments-com-rental-listing-and-floor-plan (ID `dataspryva~apartments-com-rental-listing-and-floor-plan`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/apartments-com-rental-listing-and-floor-plan-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/apartments-com-rental-listing-and-floor-plan-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

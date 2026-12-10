@@ -1,0 +1,76 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/crunchbase-news-and-funding-coverage-scraper",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "publishedDate",
+      "label": "Published"
+    },
+    {
+      "field": "authorName",
+      "label": "Author"
+    },
+    {
+      "field": "categoryNames",
+      "label": "Categories"
+    },
+    {
+      "field": "readingTimeMinutes",
+      "label": "Read (min)"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "title",
+    "publishedDate",
+    "authorName",
+    "categoryNames",
+    "readingTimeMinutes",
+    "url",
+    "id",
+    "excerpt",
+    "modifiedDate",
+    "tagNames",
+    "wordCount",
+    "featuredImageUrl",
+    "scrapedAt",
+    "roundTypes",
+    "fundingAmounts",
+    "mentionedOrganizations",
+    "slug",
+    "content",
+    "publishedDateGmt",
+    "modifiedDateGmt",
+    "authorId",
+    "authorSlug",
+    "authorUrl",
+    "authorIds",
+    "authorNames",
+    "authorSlugs",
+    "categoryIds",
+    "categorySlugs",
+    "tagIds",
+    "tagSlugs",
+    "featuredImageId",
+    "featuredImageAlt",
+    "featuredImageCaption",
+    "featuredImageWidth",
+    "featuredImageHeight",
+    "featuredImageMimeType",
+    "featuredImageThumbnailUrl",
+    "metaDescription",
+    "canonicalUrl",
+    "keywords",
+    "inLanguage",
+    "isFeatured",
+    "mentionedPeople"
+  ]
+}

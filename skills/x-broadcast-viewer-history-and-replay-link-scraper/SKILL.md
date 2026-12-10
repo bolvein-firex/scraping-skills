@@ -8,10 +8,13 @@ description: "Get a public X broadcast's title, state, start/end times, viewer c
 Get a public X broadcast's title, state, start/end times, viewer counts over time, thumbnail, broadcaster profile, and an optional replay stream link, resolved from a broadcast link or ID.
 
 - Actor: https://apify.com/dataspryva/x-broadcast-viewer-history-and-replay-link-scraper (ID `dataspryva~x-broadcast-viewer-history-and-replay-link-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/x-broadcast-viewer-history-and-replay-link-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/x-broadcast-viewer-history-and-replay-link-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Keep client X broadcasts in one sheet](https://www.youtube.com/shorts/qz4_2L_skN8)
 
 ## When to use
 

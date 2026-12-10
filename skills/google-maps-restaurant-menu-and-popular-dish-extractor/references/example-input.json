@@ -1,0 +1,7 @@
+{
+  "placeUrls": [
+    "https://www.google.com/maps/place/Sicily+Osteria/@40.7601601,-73.9891863,17z/data=!3m1!4b1!4m6!3m5!1s0x89c25932322b79d3:0x7c085aeae6751161!8m2!3d40.7601601!4d-73.9891863"
+  ],
+  "maxPlacesPerQuery": 25,
+  "maxItemsPerPlace": 3
+}

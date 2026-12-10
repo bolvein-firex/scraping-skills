@@ -64,6 +64,87 @@
       "minimum": 0,
       "maximum": 500
     },
+    "includeAudience": {
+      "title": "Build a deduplicated engaged audience",
+      "type": "boolean",
+      "description": "Add one row per unique account that replied to, quoted or reposted any requested post, plus optional person-to-post rows. Followers, following and list members are not available to logged-out visitors.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Audience export",
+      "sectionDescription": "Deduplicate people across all requested posts and engagement types. Regular post, reply and quote rows are still returned unless you turn them off."
+    },
+    "engagementTypes": {
+      "title": "Engagement types in the audience",
+      "type": "array",
+      "editor": "select",
+      "description": "Which public engagement types feed the audience rows when the audience export is on.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "reply",
+          "quote",
+          "retweet"
+        ],
+        "enumTitles": [
+          "Replies",
+          "Quote posts",
+          "Reposts"
+        ]
+      },
+      "default": [
+        "reply",
+        "quote",
+        "retweet"
+      ],
+      "prefill": [
+        "reply",
+        "quote",
+        "retweet"
+      ],
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "maxPeoplePerTweet": {
+      "title": "Maximum people per engagement type per post",
+      "type": "integer",
+      "description": "Stop collecting each selected engagement type after this many unique people for a post (1-1000).",
+      "default": 250,
+      "prefill": 250,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "maxUniquePeople": {
+      "title": "Maximum unique people in the audience",
+      "type": "integer",
+      "description": "Global cap after merging the same account across posts and engagement types (1-5000).",
+      "default": 1000,
+      "prefill": 1000,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "includeAudienceEdges": {
+      "title": "Include person-to-post rows",
+      "type": "boolean",
+      "description": "Add one engagement row per person, post and engagement type, with reply or quote text and timestamps. Turn off for a compact people-only table.",
+      "default": true,
+      "prefill": true
+    },
+    "includeProfileDetails": {
+      "title": "Enrich audience profiles",
+      "type": "boolean",
+      "description": "Attach a bounded public profile snapshot (bio, followers, verification) to audience person rows using X's public profile lookup.",
+      "default": false,
+      "prefill": false
+    },
+    "maxProfileLookups": {
+      "title": "Maximum profile enrichments",
+      "type": "integer",
+      "description": "Maximum unique people to enrich when profile enrichment is on (1-500).",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 1,
+      "maximum": 500
+    },
     "includeQuotedTweet": {
       "title": "Include the post each result quotes",
       "type": "boolean",

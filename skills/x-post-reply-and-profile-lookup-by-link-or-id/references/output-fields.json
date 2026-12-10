@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/vexaloom-labs/x-post-reply-and-profile-lookup-by-link-or-id",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
     {
       "field": "text",
@@ -45,6 +45,15 @@
     "retweetCount",
     "replyCount",
     "viewCount",
-    "url"
+    "url",
+    "recordType",
+    "username",
+    "name",
+    "engagementTypes",
+    "engagementCounts",
+    "edgeCount",
+    "sourceTweetCount",
+    "followers",
+    "profileUrl"
   ]
 }

@@ -8,7 +8,7 @@ description: "Extract a Shopify store's product catalog with titles, prices, com
 Extract a Shopify store's product catalog with titles, prices, compare-at prices, variants, SKUs, images and stock availability from any custom or myshopify.com domain.
 
 - Actor: https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor (ID `nimbryxo-studio~shopify-store-catalog-and-pricing-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/shopify-store-catalog-and-pricing-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/shopify-store-catalog-and-pricing-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

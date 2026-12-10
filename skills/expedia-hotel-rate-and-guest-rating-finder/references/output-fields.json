@@ -1,0 +1,107 @@
+{
+  "actor": "https://apify.com/dataspryva/expedia-hotel-rate-and-guest-rating-finder",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Hotel"
+    },
+    {
+      "field": "starRating",
+      "label": "Stars"
+    },
+    {
+      "field": "guestRating",
+      "label": "Guest rating"
+    },
+    {
+      "field": "guestReviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "pricePerNight",
+      "label": "Per night"
+    },
+    {
+      "field": "priceTotal",
+      "label": "Total"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Currency"
+    },
+    {
+      "field": "neighborhood",
+      "label": "Area"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    },
+    {
+      "field": "dataSource",
+      "label": "Data Source"
+    },
+    {
+      "field": "reviewSummary",
+      "label": "Review Summary"
+    }
+  ],
+  "all": [
+    "name",
+    "starRating",
+    "guestRating",
+    "guestReviewCount",
+    "pricePerNight",
+    "priceTotal",
+    "priceCurrency",
+    "neighborhood",
+    "url",
+    "dataSource",
+    "reviewSummary",
+    "reviews",
+    "type",
+    "hotelId",
+    "ratingText",
+    "price",
+    "totalPrice",
+    "priceStrikethrough",
+    "freeCancellation",
+    "cancellationPolicy",
+    "roomRates",
+    "address",
+    "latitude",
+    "longitude",
+    "amenities",
+    "topAmenities",
+    "imageUrl",
+    "images",
+    "badges",
+    "checkInTime",
+    "checkOutTime",
+    "propertyDescription",
+    "propertyType",
+    "policies",
+    "importantInfo",
+    "faqs",
+    "description",
+    "destination",
+    "resolvedDestination",
+    "regionId",
+    "checkIn",
+    "checkOut",
+    "adults",
+    "rooms",
+    "childrenAges",
+    "searchUrl",
+    "searchPosition",
+    "isSponsored",
+    "scrapedAt",
+    "rating",
+    "reviewCount",
+    "dataIsLive",
+    "detailsSource",
+    "detailsArchivedAt"
+  ]
+}

@@ -8,10 +8,13 @@ description: "Read a YouTube channel's Community tab and get structured records 
 Read a YouTube channel's Community tab and get structured records for every text post, image, poll, and shared video, with vote counts and optional comment threads.
 
 - Actor: https://apify.com/dataspryva/youtube-community-tab-post-and-poll-scraper (ID `dataspryva~youtube-community-tab-post-and-poll-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-community-tab-post-and-poll-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-community-tab-post-and-poll-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Turn channel posts into a planning sheet](https://www.youtube.com/shorts/1C7fkD7-Irg)
 
 ## When to use
 

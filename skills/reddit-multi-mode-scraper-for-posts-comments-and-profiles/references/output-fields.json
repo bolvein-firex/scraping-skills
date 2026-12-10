@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/reddit-multi-mode-scraper-for-posts-comments",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "2.0.3",
   "shown": [
     {
       "field": "subreddit_prefixed",

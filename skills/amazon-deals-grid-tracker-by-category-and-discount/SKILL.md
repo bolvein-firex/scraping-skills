@@ -8,7 +8,7 @@ description: "Pull Amazon's Today's Deals grid across 23 marketplaces, with deal
 Pull Amazon's Today's Deals grid across 23 marketplaces, with deal price, list price, savings amount/percent, deal type, brand, and department for each product. Filter by category, brand, price range, and discount range.
 
 - Actor: https://apify.com/dataspryva/amazon-deals-grid-tracker-by-category-and-discount (ID `dataspryva~amazon-deals-grid-tracker-by-category-and-discount`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/amazon-deals-grid-tracker-by-category-and-discount.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-deals-grid-tracker-by-category-and-discount/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

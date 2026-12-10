@@ -8,7 +8,7 @@ description: "Find Washington State hikes by region or keyword with length, elev
 Find Washington State hikes by region or keyword with length, elevation, rating and feature data, pull full trail stats and coordinates by hike URL, or check recent trip report activity.
 
 - Actor: https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report (ID `dataspryva~washington-trails-association-hike-and-trip-report`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/washington-trails-association-hike-and-trip-report-finder.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

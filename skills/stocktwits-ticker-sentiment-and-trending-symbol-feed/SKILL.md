@@ -8,10 +8,13 @@ description: "Reads StockTwits' public message stream for any ticker or user, th
 Reads StockTwits' public message stream for any ticker or user, the market-wide trending-symbols list with trend summaries, and ticker search, including each post's self-tagged sentiment.
 
 - Actor: https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol (ID `dataspryva~stocktwits-ticker-sentiment-and-trending-symbol`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/stocktwits-ticker-sentiment-and-trending-symbol-feed.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/stocktwits-ticker-sentiment-and-trending-symbol-feed/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See ticker sentiment before your Friday sheet](https://www.youtube.com/shorts/Xv7gw9VMcEc)
 
 ## When to use
 

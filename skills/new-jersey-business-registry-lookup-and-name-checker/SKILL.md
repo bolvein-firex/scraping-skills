@@ -8,7 +8,7 @@ description: "Look up New Jersey registered businesses by name, keyword or entit
 Look up New Jersey registered businesses by name, keyword or entity ID, and check whether a candidate business name is available for a new filing. Returns entity ID, entity type, city and incorporation date.
 
 - Actor: https://apify.com/vexaloom-labs/new-jersey-business-registry-lookup-and-name (ID `vexaloom-labs~new-jersey-business-registry-lookup-and-name`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/new-jersey-business-registry-lookup-and-name-checker.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/new-jersey-business-registry-lookup-and-name-checker/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

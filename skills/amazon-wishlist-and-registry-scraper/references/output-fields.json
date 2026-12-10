@@ -1,0 +1,56 @@
+{
+  "actor": "https://apify.com/dataspryva/amazon-wishlist-and-registry-scraper",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "accessClassification",
+      "label": "Access Classification"
+    },
+    {
+      "field": "asin",
+      "label": "Asin"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "requestedQuantity",
+      "label": "Requested Quantity"
+    },
+    {
+      "field": "purchasedQuantity",
+      "label": "Purchased Quantity"
+    },
+    {
+      "field": "eventDate",
+      "label": "Event Date"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "type",
+    "accessClassification",
+    "asin",
+    "price",
+    "requestedQuantity",
+    "purchasedQuantity",
+    "eventDate",
+    "description",
+    "rating"
+  ]
+}

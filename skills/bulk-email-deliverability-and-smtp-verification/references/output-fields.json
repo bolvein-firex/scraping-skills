@@ -1,0 +1,66 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification",
+  "source": "dataset-schema",
+  "build": "1.2.1",
+  "shown": [
+    {
+      "field": "email",
+      "label": "Email"
+    },
+    {
+      "field": "verdict",
+      "label": "Verdict"
+    },
+    {
+      "field": "confidence",
+      "label": "Confidence"
+    },
+    {
+      "field": "riskLevel",
+      "label": "Risk"
+    },
+    {
+      "field": "recommendedAction",
+      "label": "Action"
+    },
+    {
+      "field": "mxProvider",
+      "label": "MX Provider"
+    },
+    {
+      "field": "didYouMean",
+      "label": "Did You Mean"
+    },
+    {
+      "field": "reason",
+      "label": "Reason"
+    }
+  ],
+  "all": [
+    "email",
+    "verdict",
+    "confidence",
+    "riskLevel",
+    "recommendedAction",
+    "mxProvider",
+    "didYouMean",
+    "reason",
+    "normalizedEmail",
+    "sourceData",
+    "checks",
+    "mxHost",
+    "mxRecords",
+    "aRecordFallback",
+    "domainExists",
+    "isAlias",
+    "plusTag",
+    "smtpAttempted",
+    "smtpVerifiable",
+    "smtpCode",
+    "smtpMessage",
+    "catchAllConfidence",
+    "catchAllMethod",
+    "domainHealth",
+    "verifiedAt"
+  ]
+}

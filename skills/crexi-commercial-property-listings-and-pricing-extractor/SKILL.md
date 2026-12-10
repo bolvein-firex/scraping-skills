@@ -8,7 +8,7 @@ description: "Collects active commercial real estate listings from Crexi across 
 Collects active commercial real estate listings from Crexi across any US state and 14 property types, with asking price, square footage, location, and brokerage details.
 
 - Actor: https://apify.com/dataspryva/crexi-commercial-property-listings-and-pricing (ID `dataspryva~crexi-commercial-property-listings-and-pricing`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/crexi-commercial-property-listings-and-pricing-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/crexi-commercial-property-listings-and-pricing-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

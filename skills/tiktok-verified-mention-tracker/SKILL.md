@@ -8,7 +8,7 @@ description: "Find TikTok posts that tag a specific creator or brand handle, wit
 Find TikTok posts that tag a specific creator or brand handle, with each result checked against TikTok's own mention markup so you can tell a real @mention from a caption that merely contains the name.
 
 - Actor: https://apify.com/nimbryxo-studio/tiktok-profile-mention-scraper (ID `nimbryxo-studio~tiktok-profile-mention-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/tiktok-verified-mention-tracker.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-verified-mention-tracker/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

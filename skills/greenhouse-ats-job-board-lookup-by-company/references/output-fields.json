@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
     {
       "field": "title",

@@ -8,7 +8,7 @@ description: "Search Dailymotion by keyword, browse trending or topic videos, or
 Search Dailymotion by keyword, browse trending or topic videos, or pull a channel's uploads, with language, country, and duration filters, views, likes, tags, and owner details per video.
 
 - Actor: https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel (ID `dataspryva~dailymotion-video-discovery-by-topic-and-channel`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/dailymotion-video-discovery-by-topic-and-channel.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -8,10 +8,13 @@ description: "Reads DeviantArt's public feeds to find deviations by keyword, bro
 Reads DeviantArt's public feeds to find deviations by keyword, browse an artist's full gallery, or pull the current trending artwork feed by category.
 
 - Actor: https://apify.com/dataspryva/deviantart-artwork-search-gallery-and-trending (ID `dataspryva~deviantart-artwork-search-gallery-and-trending`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/deviantart-artwork-search-gallery-and-trending-feed.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/deviantart-artwork-search-gallery-and-trending-feed/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See which fantasy art is moving](https://www.youtube.com/shorts/PWCUtkVE180)
 
 ## When to use
 

@@ -8,7 +8,7 @@ description: "Collect Pinterest's public featured and editorial trend topics, it
 Collect Pinterest's public featured and editorial trend topics, its shopping category taxonomy, and shopping-category click metrics with history and forecast, by region.
 
 - Actor: https://apify.com/vexaloom-labs/pinterest-trending-topics-and-shopping-category (ID `vexaloom-labs~pinterest-trending-topics-and-shopping-category`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/pinterest-trending-topics-and-shopping-category-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

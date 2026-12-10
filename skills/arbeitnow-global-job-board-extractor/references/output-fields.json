@@ -1,0 +1,44 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/arbeitnow-global-job-board-extractor",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "remote",
+      "label": "Remote"
+    },
+    {
+      "field": "jobTypes",
+      "label": "Job Types"
+    },
+    {
+      "field": "postedAt",
+      "label": "Posted At"
+    },
+    {
+      "field": "applyUrl",
+      "label": "Apply Url"
+    }
+  ],
+  "all": [
+    "title",
+    "company",
+    "location",
+    "remote",
+    "jobTypes",
+    "postedAt",
+    "applyUrl"
+  ]
+}

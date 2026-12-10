@@ -8,7 +8,7 @@ description: "Pull open job postings from one or more Lever.co company boards, o
 Pull open job postings from one or more Lever.co company boards, or fetch specific postings by ID, with location, team, salary range, requirements, and apply links, filterable by team, location, and commitment type.
 
 - Actor: https://apify.com/vexaloom-labs/lever-job-board-postings-by-company-slug (ID `vexaloom-labs~lever-job-board-postings-by-company-slug`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/lever-job-board-postings-by-company-slug.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/lever-job-board-postings-by-company-slug/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

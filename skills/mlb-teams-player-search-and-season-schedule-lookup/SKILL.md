@@ -8,7 +8,7 @@ description: "Look up every current MLB team, search for a player by name, or pu
 Look up every current MLB team, search for a player by name, or pull a full season's schedule and scores, with stadium, roster, and matchup details for each record.
 
 - Actor: https://apify.com/vexaloom-labs/mlb-teams-player-search-and-season-schedule-lookup (ID `vexaloom-labs~mlb-teams-player-search-and-season-schedule-lookup`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/mlb-teams-player-search-and-season-schedule-lookup.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/mlb-teams-player-search-and-season-schedule-lookup/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

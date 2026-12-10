@@ -8,10 +8,13 @@ description: "Search Lowe's products by keyword, browse a category, or fetch det
 Search Lowe's products by keyword, browse a category, or fetch details by item ID or URL. Get price, original price, discount percent, stock status, ratings, model number, and full specifications for each product.
 
 - Actor: https://apify.com/dataspryva/lowes-price-stock-and-specification-scraper (ID `dataspryva~lowes-price-stock-and-specification-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/lowe-s-price-stock-and-specification-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/lowe-s-price-stock-and-specification-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See Lowe's drill prices in one sheet](https://www.youtube.com/shorts/9XQOM-dOnq4)
 
 ## When to use
 

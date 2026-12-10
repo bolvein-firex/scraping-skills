@@ -8,7 +8,7 @@ description: "Pull posts, replies, media, reposts, keyword search, hashtag searc
 Pull posts, replies, media, reposts, keyword search, hashtag search, or a post's reply thread from Threads, with real engagement counts, captions, media, and profile bios.
 
 - Actor: https://apify.com/vexaloom-labs/threads-public-post-reply-and-profile-data (ID `vexaloom-labs~threads-public-post-reply-and-profile-data`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/threads-public-post-reply-and-profile-data-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/threads-public-post-reply-and-profile-data-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -8,10 +8,13 @@ description: "Get video lists for YouTube's Gaming, Music, News, Movies and Tren
 Get video lists for YouTube's Gaming, Music, News, Movies and Trending sections in any of 31 regional markets, with views, duration and channel details; rows from a fallback search are labeled.
 
 - Actor: https://apify.com/nimbryxo-studio/youtube-trending-feed-extractor-by-category (ID `nimbryxo-studio~youtube-trending-feed-extractor-by-category`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-trending-feed-extractor-by-category-and-market.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-trending-feed-extractor-by-category-and-market/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Your YouTube trend scan, in one sheet](https://www.youtube.com/shorts/IntXPE8numc)
 
 ## When to use
 

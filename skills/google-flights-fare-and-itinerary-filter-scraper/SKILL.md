@@ -8,7 +8,7 @@ description: "Search Google Flights for one-way or round-trip fares across any c
 Search Google Flights for one-way or round-trip fares across any cabin class, then narrow results by stops, total duration, airline, and price range, with an optional price-alert flag.
 
 - Actor: https://apify.com/vexaloom-labs/google-flights-fare-and-itinerary-filter-scraper (ID `vexaloom-labs~google-flights-fare-and-itinerary-filter-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/google-flights-fare-and-itinerary-filter-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-flights-fare-and-itinerary-filter-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

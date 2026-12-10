@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/dataspryva/global-b2b-supplier-finder-by-product-and-country",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "companyTypes",
+      "label": "Company Types"
+    },
+    {
+      "field": "employees",
+      "label": "Employees"
+    },
+    {
+      "field": "email",
+      "label": "Email"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "companyUrl",
+      "label": "Company Url"
+    }
+  ],
+  "all": [
+    "companyName",
+    "country",
+    "city",
+    "companyTypes",
+    "employees",
+    "email",
+    "phone",
+    "companyUrl"
+  ]
+}

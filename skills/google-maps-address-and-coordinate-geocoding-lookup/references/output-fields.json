@@ -1,0 +1,106 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "mode",
+      "label": "Mode"
+    },
+    {
+      "field": "inputAddress",
+      "label": "Input Address"
+    },
+    {
+      "field": "inputLocation",
+      "label": "Input Location"
+    },
+    {
+      "field": "inputPlaceId",
+      "label": "Input Place Id"
+    },
+    {
+      "field": "resolved",
+      "label": "Resolved"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "formattedAddress",
+      "label": "Formatted Address"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "placeId",
+      "label": "Place Id"
+    },
+    {
+      "field": "featureId",
+      "label": "Feature Id"
+    },
+    {
+      "field": "plusCode",
+      "label": "Plus Code"
+    },
+    {
+      "field": "addressComponents",
+      "label": "Address Components"
+    },
+    {
+      "field": "categoryName",
+      "label": "Category Name"
+    },
+    {
+      "field": "timezone",
+      "label": "Timezone"
+    },
+    {
+      "field": "countryCode",
+      "label": "Country Code"
+    },
+    {
+      "field": "resultLevel",
+      "label": "Result Level"
+    },
+    {
+      "field": "distanceMeters",
+      "label": "Distance Meters"
+    },
+    {
+      "field": "googleMapsUrl",
+      "label": "Google Maps Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "mode",
+    "inputAddress",
+    "inputLocation",
+    "inputPlaceId",
+    "resolved",
+    "name",
+    "formattedAddress",
+    "location",
+    "placeId",
+    "featureId",
+    "plusCode",
+    "addressComponents",
+    "categoryName",
+    "timezone",
+    "countryCode",
+    "resultLevel",
+    "distanceMeters",
+    "googleMapsUrl",
+    "sourceUrl",
+    "scrapedAt",
+    "plusCodeGlobal",
+    "plusCodeCompound",
+    "categories",
+    "language"
+  ]
+}

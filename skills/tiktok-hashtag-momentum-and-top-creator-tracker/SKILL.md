@@ -8,7 +8,7 @@ description: "Reads TikTok Creative Center's trending-hashtag list for any count
 Reads TikTok Creative Center's trending-hashtag list for any country and returns rank, post and view counts, a day-by-day momentum curve, and top creators behind each trend.
 
 - Actor: https://apify.com/dataspryva/tiktok-hashtag-momentum-and-top-creator-tracker (ID `dataspryva~tiktok-hashtag-momentum-and-top-creator-tracker`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/tiktok-hashtag-momentum-and-top-creator-tracker.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-hashtag-momentum-and-top-creator-tracker/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

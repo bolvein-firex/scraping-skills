@@ -8,7 +8,7 @@ description: "Search TikTok by keyword or phrase and get matching videos with en
 Search TikTok by keyword or phrase and get matching videos with engagement stats, author profiles, music metadata, hashtags, and location tags, with optional discovery expansion for more results.
 
 - Actor: https://apify.com/vexaloom-labs/tiktok-keyword-search-and-discovery-scraper (ID `vexaloom-labs~tiktok-keyword-search-and-discovery-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/tiktok-keyword-search-and-discovery-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-keyword-search-and-discovery-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

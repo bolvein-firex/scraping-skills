@@ -8,7 +8,7 @@ description: "Search Booking.com for a destination and dates, and collect each p
 Search Booking.com for a destination and dates, and collect each property's price, rating, review count, amenities, and breakfast info for the stay you specify.
 
 - Actor: https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper (ID `nimbryxo-studio~booking-com-hotel-price-and-amenity-search-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/booking-com-hotel-price-and-amenity-search-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/booking-com-hotel-price-and-amenity-search-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
@@ -76,8 +76,8 @@ Example (`references/example-input.json`):
 {
   "mode": "search",
   "destination": "Paris",
-  "checkIn": "2026-12-01",
-  "checkOut": "2026-12-03",
+  "checkIn": "2027-01-01",
+  "checkOut": "2027-01-03",
   "adults": 2,
   "rooms": 1,
   "currency": "USD",

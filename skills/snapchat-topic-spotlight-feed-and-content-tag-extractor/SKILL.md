@@ -8,10 +8,13 @@ description: "Reads a Snapchat topic's public Spotlight feed and returns each vi
 Reads a Snapchat topic's public Spotlight feed and returns each video with creator, engagement counts, AI-generated title/keywords, and related content-classification tags.
 
 - Actor: https://apify.com/dataspryva/snapchat-topic-spotlight-feed-and-content-tag (ID `dataspryva~snapchat-topic-spotlight-feed-and-content-tag`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/snapchat-topic-spotlight-feed-and-content-tag-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/snapchat-topic-spotlight-feed-and-content-tag-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Compare Snapchat creators without opening tabs](https://www.youtube.com/shorts/8X4vE4jUEWo)
 
 ## When to use
 

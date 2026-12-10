@@ -1,0 +1,806 @@
+{
+  "title": "AutoScout24 Scraper Input",
+  "description": "Search AutoScout24 across 8 HTML markets plus the Swiss API, fetch detail pages, follow search/dealer URLs, or resolve listing IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to do: search by filters, fetch listing URLs, replay search URLs, read dealer inventory, or resolve listing IDs.",
+      "editor": "select",
+      "enum": [
+        "searchCars",
+        "getCarDetails",
+        "searchByUrl",
+        "dealerInventory",
+        "listingIds"
+      ],
+      "enumTitles": [
+        "Search cars by filters",
+        "Get car details by listing URLs",
+        "Search using AutoScout24 search URLs",
+        "Dealer inventory",
+        "Resolve listing IDs"
+      ],
+      "default": "searchCars",
+      "prefill": "searchCars"
+    },
+    "make": {
+      "title": "Car Make",
+      "type": "string",
+      "description": "Car brand/manufacturer to filter by (e.g. BMW, Mercedes-Benz, Volkswagen, Audi, Toyota).",
+      "editor": "select",
+      "enum": [
+        "",
+        "Alfa Romeo",
+        "Audi",
+        "BMW",
+        "Chevrolet",
+        "Citroen",
+        "Dacia",
+        "Fiat",
+        "Ford",
+        "Honda",
+        "Hyundai",
+        "Jaguar",
+        "Jeep",
+        "Kia",
+        "Land Rover",
+        "Lexus",
+        "Mazda",
+        "Mercedes-Benz",
+        "Mini",
+        "Mitsubishi",
+        "Nissan",
+        "Opel",
+        "Peugeot",
+        "Porsche",
+        "Renault",
+        "SEAT",
+        "Skoda",
+        "Subaru",
+        "Suzuki",
+        "Tesla",
+        "Toyota",
+        "Volkswagen",
+        "Volvo"
+      ],
+      "enumTitles": [
+        "Any make",
+        "Alfa Romeo",
+        "Audi",
+        "BMW",
+        "Chevrolet",
+        "Citroen",
+        "Dacia",
+        "Fiat",
+        "Ford",
+        "Honda",
+        "Hyundai",
+        "Jaguar",
+        "Jeep",
+        "Kia",
+        "Land Rover",
+        "Lexus",
+        "Mazda",
+        "Mercedes-Benz",
+        "Mini",
+        "Mitsubishi",
+        "Nissan",
+        "Opel",
+        "Peugeot",
+        "Porsche",
+        "Renault",
+        "SEAT",
+        "Skoda",
+        "Subaru",
+        "Suzuki",
+        "Tesla",
+        "Toyota",
+        "Volkswagen",
+        "Volvo"
+      ],
+      "prefill": "BMW"
+    },
+    "model": {
+      "title": "Car Model",
+      "type": "string",
+      "description": "Model name to filter (e.g. 3 Series, Golf, A4). Leave empty for all models.",
+      "editor": "textfield"
+    },
+    "searchQuery": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Free-text keyword applied to the search (e.g. panoramic, quattro).",
+      "editor": "textfield"
+    },
+    "yearFrom": {
+      "title": "Year From",
+      "type": "integer",
+      "description": "Minimum first registration year (1900-2026).",
+      "minimum": 1900,
+      "maximum": 2026
+    },
+    "yearTo": {
+      "title": "Year To",
+      "type": "integer",
+      "description": "Maximum first registration year (1900-2026).",
+      "minimum": 1900,
+      "maximum": 2026
+    },
+    "priceFrom": {
+      "title": "Price From",
+      "type": "integer",
+      "description": "Minimum price in the selected market's currency (EUR everywhere except Switzerland, which uses CHF).",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "priceTo": {
+      "title": "Price To",
+      "type": "integer",
+      "description": "Maximum price in the selected market's currency.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "mileageMax": {
+      "title": "Max Mileage (km)",
+      "type": "integer",
+      "description": "Maximum mileage in kilometres.",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "fuelType": {
+      "title": "Fuel Type",
+      "type": "string",
+      "description": "Fuel type filter. 'hybrid' matches all hybrid and plug-in hybrid listings.",
+      "editor": "select",
+      "enum": [
+        "",
+        "petrol",
+        "diesel",
+        "electric",
+        "hybrid",
+        "plug-in-hybrid-petrol",
+        "plug-in-hybrid-diesel",
+        "cng",
+        "lpg",
+        "ethanol",
+        "hydrogen",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Petrol",
+        "Diesel",
+        "Electric",
+        "Hybrid (all)",
+        "Plug-in hybrid petrol",
+        "Plug-in hybrid diesel",
+        "CNG",
+        "LPG",
+        "Ethanol",
+        "Hydrogen",
+        "Other"
+      ],
+      "default": ""
+    },
+    "transmission": {
+      "title": "Transmission",
+      "type": "string",
+      "description": "Transmission type filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "automatic",
+        "manual",
+        "semi-automatic"
+      ],
+      "enumTitles": [
+        "Any",
+        "Automatic",
+        "Manual",
+        "Semi-automatic"
+      ],
+      "default": ""
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Market to search. 'all' loops the 8 HTML markets plus Switzerland. '.com' is URL-only and is not part of 'all'.",
+      "editor": "select",
+      "enum": [
+        "de",
+        "at",
+        "be",
+        "fr",
+        "it",
+        "nl",
+        "pl",
+        "es",
+        "ch",
+        "all"
+      ],
+      "enumTitles": [
+        "Germany",
+        "Austria",
+        "Belgium",
+        "France",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Switzerland (API)",
+        "All 9 markets"
+      ],
+      "default": "de",
+      "prefill": "de"
+    },
+    "condition": {
+      "title": "Condition",
+      "type": "string",
+      "description": "Vehicle condition. N=new, U=used, J=young used, O=oldtimer, D=demonstrator, S=other. Sent as `offer`, never `ustate`.",
+      "editor": "select",
+      "enum": [
+        "",
+        "N",
+        "U",
+        "J",
+        "O",
+        "D",
+        "S"
+      ],
+      "enumTitles": [
+        "Any",
+        "New",
+        "Used",
+        "Young used",
+        "Oldtimer",
+        "Demonstrator",
+        "Other"
+      ],
+      "default": ""
+    },
+    "bodyType": {
+      "title": "Body Type",
+      "type": "string",
+      "description": "Vehicle body type filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "12",
+        "13"
+      ],
+      "enumTitles": [
+        "Any",
+        "Small car",
+        "Convertible / Cabrio",
+        "Coupe",
+        "SUV / Off-road / Pickup",
+        "Estate / Kombi",
+        "Sedan / Limousine",
+        "Other",
+        "Van / Minibus",
+        "Panel van / Transporter"
+      ],
+      "default": ""
+    },
+    "vehicleType": {
+      "title": "Vehicle Category",
+      "type": "string",
+      "description": "Vehicle category. HTML sends `atype` (C/B/N/X) and uses `/lst-moto`, `/lst-caravan` or `/lst-transporter` for motorcycles, campers and utility vehicles; Switzerland sends the plural `vehicleCategories` field with car/motorcycle/camper/utility/truck.",
+      "editor": "select",
+      "enum": [
+        "car",
+        "motorcycle",
+        "caravan",
+        "camper",
+        "transporter",
+        "utility",
+        "truck"
+      ],
+      "enumTitles": [
+        "Cars",
+        "Motorcycles",
+        "Caravans",
+        "Campers / motorhomes",
+        "Transporters / vans",
+        "Utility vehicles",
+        "Trucks"
+      ],
+      "default": "car"
+    },
+    "drivetrain": {
+      "title": "Drivetrain",
+      "type": "string",
+      "description": "Drivetrain filter (HTML `dtrain`, CH equivalent).",
+      "editor": "select",
+      "enum": [
+        "",
+        "awd",
+        "fwd",
+        "rwd"
+      ],
+      "enumTitles": [
+        "Any",
+        "All-wheel drive",
+        "Front-wheel drive",
+        "Rear-wheel drive"
+      ],
+      "default": ""
+    },
+    "bodyColor": {
+      "title": "Exterior Colour",
+      "type": "string",
+      "description": "Exterior colour filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "black",
+        "blue",
+        "brown",
+        "beige",
+        "gold",
+        "green",
+        "grey",
+        "orange",
+        "red",
+        "silver",
+        "white",
+        "yellow",
+        "purple",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Black",
+        "Blue",
+        "Brown",
+        "Beige",
+        "Gold",
+        "Green",
+        "Grey",
+        "Orange",
+        "Red",
+        "Silver",
+        "White",
+        "Yellow",
+        "Purple",
+        "Other"
+      ],
+      "default": ""
+    },
+    "interiorColor": {
+      "title": "Interior Colour",
+      "type": "string",
+      "description": "Interior colour filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "black",
+        "blue",
+        "brown",
+        "beige",
+        "gold",
+        "green",
+        "grey",
+        "orange",
+        "red",
+        "silver",
+        "white",
+        "yellow",
+        "purple",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Black",
+        "Blue",
+        "Brown",
+        "Beige",
+        "Gold",
+        "Green",
+        "Grey",
+        "Orange",
+        "Red",
+        "Silver",
+        "White",
+        "Yellow",
+        "Purple",
+        "Other"
+      ],
+      "default": ""
+    },
+    "upholstery": {
+      "title": "Upholstery",
+      "type": "string",
+      "description": "Interior upholstery filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "alcantara",
+        "cloth",
+        "full-leather",
+        "partial-leather",
+        "vinyl",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Alcantara",
+        "Cloth",
+        "Full leather",
+        "Partial leather",
+        "Vinyl",
+        "Other"
+      ],
+      "default": ""
+    },
+    "equipment": {
+      "title": "Equipment IDs",
+      "type": "array",
+      "description": "AutoScout24 equipment taxonomy IDs passed as `eq` (HTML) or `equipmentSearchAttributes` (CH).",
+      "editor": "stringList"
+    },
+    "emissionStandard": {
+      "title": "Emission Standard",
+      "type": "string",
+      "description": "Emission standard code 1-11 (HTML `emclass`).",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "enumTitles": [
+        "Any",
+        "Euro 1",
+        "Euro 2",
+        "Euro 3",
+        "Euro 4",
+        "Euro 5",
+        "Euro 6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "default": ""
+    },
+    "previousOwnersMax": {
+      "title": "Previous Owners (max)",
+      "type": "string",
+      "description": "Maximum previous owners (HTML `prevownersid`).",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4+"
+      ],
+      "enumTitles": [
+        "Any",
+        "1",
+        "2",
+        "3",
+        "4 or more"
+      ],
+      "default": ""
+    },
+    "listedWithinDays": {
+      "title": "Listed Within (days)",
+      "type": "string",
+      "description": "Only listings created within this many days (HTML `adage`).",
+      "editor": "select",
+      "enum": [
+        "",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "14"
+      ],
+      "enumTitles": [
+        "Any",
+        "Today",
+        "1 day",
+        "2 days",
+        "3 days",
+        "4 days",
+        "5 days",
+        "6 days",
+        "7 days",
+        "14 days"
+      ],
+      "default": ""
+    },
+    "powerFrom": {
+      "title": "Power From",
+      "type": "integer",
+      "description": "Minimum engine power in the unit set by Power Unit. HP is converted to kW before the request.",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "powerTo": {
+      "title": "Power To",
+      "type": "integer",
+      "description": "Maximum engine power in the unit set by Power Unit. HP is converted to kW before the request.",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "powerUnit": {
+      "title": "Power Unit",
+      "type": "string",
+      "description": "Unit for Power From / Power To. Bounds are always sent to AutoScout24 in kW.",
+      "editor": "select",
+      "enum": [
+        "kw",
+        "hp"
+      ],
+      "enumTitles": [
+        "kW",
+        "HP (PS)"
+      ],
+      "default": "kw",
+      "prefill": "kw"
+    },
+    "doorsFrom": {
+      "title": "Doors From",
+      "type": "integer",
+      "description": "Minimum number of doors.",
+      "minimum": 2,
+      "maximum": 7
+    },
+    "doorsTo": {
+      "title": "Doors To",
+      "type": "integer",
+      "description": "Maximum number of doors.",
+      "minimum": 2,
+      "maximum": 7
+    },
+    "seatsFrom": {
+      "title": "Seats From",
+      "type": "integer",
+      "description": "Minimum number of seats.",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "seatsTo": {
+      "title": "Seats To",
+      "type": "integer",
+      "description": "Maximum number of seats.",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "rangeFromKm": {
+      "title": "Electric Range From (km)",
+      "type": "integer",
+      "description": "Minimum electric range. CH applies it server-side; HTML applies it when a detail record carries a range.",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "engineSizeFromCc": {
+      "title": "Engine Size From (cc)",
+      "type": "integer",
+      "description": "Minimum engine displacement in cc (HTML `ccmfrom`, CH `cubicCapacityFrom`).",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "engineSizeToCc": {
+      "title": "Engine Size To (cc)",
+      "type": "integer",
+      "description": "Maximum engine displacement in cc (HTML `ccmto`, CH `cubicCapacityTo`).",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "vatDeductibleOnly": {
+      "title": "VAT Deductible Only",
+      "type": "boolean",
+      "description": "Only VAT-deductible listings (HTML `vatded=true`). CH has no equivalent filter.",
+      "default": false,
+      "prefill": false
+    },
+    "damagedListings": {
+      "title": "Damaged Listings",
+      "type": "string",
+      "description": "Whether to exclude, include, or return only damaged listings.",
+      "editor": "select",
+      "enum": [
+        "exclude",
+        "include",
+        "only"
+      ],
+      "enumTitles": [
+        "Exclude damaged",
+        "Include damaged",
+        "Damaged only"
+      ],
+      "default": "exclude"
+    },
+    "zipCode": {
+      "title": "ZIP / Postal Code",
+      "type": "string",
+      "description": "Postal code for the radius filter (HTML `zip`; CH geo lookup).",
+      "editor": "textfield"
+    },
+    "radiusKm": {
+      "title": "Radius (km)",
+      "type": "string",
+      "description": "Radius around the ZIP/postal code.",
+      "editor": "select",
+      "enum": [
+        "0",
+        "10",
+        "20",
+        "50",
+        "100",
+        "150",
+        "200",
+        "250",
+        "300",
+        "400"
+      ],
+      "enumTitles": [
+        "0 km",
+        "10 km",
+        "20 km",
+        "50 km",
+        "100 km",
+        "150 km",
+        "200 km",
+        "250 km",
+        "300 km",
+        "400 km"
+      ],
+      "default": "50"
+    },
+    "sellerType": {
+      "title": "Seller Type",
+      "type": "string",
+      "description": "Filter by dealer or private seller.",
+      "editor": "select",
+      "enum": [
+        "",
+        "dealer",
+        "private"
+      ],
+      "enumTitles": [
+        "Any",
+        "Dealer",
+        "Private seller"
+      ],
+      "default": ""
+    },
+    "sortBy": {
+      "title": "Sort By",
+      "type": "string",
+      "description": "Result ordering. `distance` requires zipCode; `power` and `make` are not exposed because they are unreliable or empty.",
+      "editor": "select",
+      "enum": [
+        "standard",
+        "price",
+        "mileage",
+        "year",
+        "age",
+        "distance"
+      ],
+      "enumTitles": [
+        "Standard",
+        "Price",
+        "Mileage",
+        "First registration year",
+        "Listing age",
+        "Distance"
+      ],
+      "default": "standard"
+    },
+    "sortOrder": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Ascending or descending.",
+      "editor": "select",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "enumTitles": [
+        "Ascending",
+        "Descending"
+      ],
+      "default": "asc"
+    },
+    "startPage": {
+      "title": "Start Page",
+      "type": "integer",
+      "description": "First result page (1-based, 200 listings per page).",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1
+    },
+    "endPage": {
+      "title": "End Page",
+      "type": "integer",
+      "description": "Last result page (inclusive). Clamped to the server's maximum page.",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "listingUrls": {
+      "title": "Listing URLs (mode=getCarDetails)",
+      "type": "array",
+      "description": "AutoScout24 detail URLs (absolute or market-relative) to fetch details for.",
+      "editor": "stringList"
+    },
+    "searchUrls": {
+      "title": "Search URLs (mode=searchByUrl)",
+      "type": "array",
+      "description": "AutoScout24 search URLs. Their filters are parsed and replayed; page/size/tracking params are dropped. A user-supplied `cy` on a `.com` URL is preserved because it selects the real country feed there; `/lst-moto` paths switch to motorcycles.",
+      "editor": "requestListSources"
+    },
+    "dealerUrls": {
+      "title": "Dealer URLs (mode=dealerInventory)",
+      "type": "array",
+      "description": "AutoScout24 dealer/stock URLs. The actor reads the dealer page and, when possible, follows its stock search.",
+      "editor": "requestListSources"
+    },
+    "dealerIds": {
+      "title": "Dealer IDs",
+      "type": "array",
+      "description": "HTML dealer customer IDs (cid) or Swiss seller IDs. Used by dealerInventory.",
+      "editor": "stringList"
+    },
+    "listingIds": {
+      "title": "Listing IDs (mode=listingIds)",
+      "type": "array",
+      "description": "UUIDs, Swiss numeric IDs, or full listing URLs.",
+      "editor": "stringList"
+    },
+    "includeDetails": {
+      "title": "Include Detail Enrichment",
+      "type": "boolean",
+      "description": "Fetch each listing's detail page (or CH detail + equipment) to fill body, colour, doors, seats, equipment, history, VAT, seller, GPS, price evaluation, view/favourite counters, mileage-history URL, Carfax (with partner-integration fallback) and created date. Failures keep the search card.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSellerProfile": {
+      "title": "Include Seller Profile",
+      "type": "boolean",
+      "description": "Fetch the dealer/seller profile once per seller from `dealerInfoPage` for website, email, VAT/UID, phones, address, contact name, opening hours, imprint, ratings and up to 10 reviews. No extra request is made when this option is off; failures do not drop the listing.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum listings to return. Values above the 4,000/query ceiling use year/price slicing; the hard maximum is 10,000. Prefill uses 3 so scheduled checks stay fast.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

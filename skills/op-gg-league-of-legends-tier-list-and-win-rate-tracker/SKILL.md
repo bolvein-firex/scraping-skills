@@ -8,10 +8,13 @@ description: "Reads OP.GG's League of Legends champion tier lists for any lane a
 Reads OP.GG's League of Legends champion tier lists for any lane and returns tier, win rate, pick rate, ban rate, and patch version per champion.
 
 - Actor: https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate (ID `dataspryva~op-gg-league-of-legends-tier-list-and-win-rate`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/op-gg-league-of-legends-tier-list-and-win-rate-tracker.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See which champions moved this patch](https://www.youtube.com/shorts/8n_zHdGyO-4)
 
 ## When to use
 

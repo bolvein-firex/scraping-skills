@@ -8,7 +8,7 @@ description: "Search Decrypt's crypto, Web3, and AI news by keyword or category,
 Search Decrypt's crypto, Web3, and AI news by keyword or category, or look up specific articles, for full article text, authors, tags, mentioned coins, and featured images.
 
 - Actor: https://apify.com/dataspryva/decrypt-crypto-news-finder-by-category-and-keyword (ID `dataspryva~decrypt-crypto-news-finder-by-category-and-keyword`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/decrypt-crypto-news-finder-by-category-and-keyword.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/decrypt-crypto-news-finder-by-category-and-keyword/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

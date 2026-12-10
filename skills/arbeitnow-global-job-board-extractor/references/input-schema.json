@@ -1,0 +1,270 @@
+{
+  "title": "Arbeitnow Job Listings Scraper Input",
+  "description": "Search current Arbeitnow job listings by keyword, category, tags, company or city, or paste specific Arbeitnow job URLs. No login, cookies or proxy needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose how to find jobs. Search uses Arbeitnow's own search and filters; By URLs reads the exact listing pages you paste.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byUrls"
+      ],
+      "enumTitles": [
+        "Search jobs",
+        "Scrape these job URLs"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to scrape",
+      "sectionDescription": "Use search for keywords and filters, or paste specific Arbeitnow job links."
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Keyword matched by Arbeitnow's search across job title, company and description (e.g. \"python developer\", \"data engineer\", \"sales\"). Leave blank to list all jobs matching the other filters.",
+      "editor": "textfield",
+      "prefill": "python developer"
+    },
+    "category": {
+      "title": "Category or city",
+      "type": "string",
+      "description": "Use one of Arbeitnow's own topic, city or collection pages, such as Python, Berlin, Remote, Visa sponsorship or English speaking. Choose 'Any' for no category filter.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "english speaking",
+        "visa sponsorship",
+        "jobs with relocation",
+        "4 day work week",
+        "ai",
+        "android",
+        "backend",
+        "customer-service",
+        "data",
+        "data-analyst",
+        "design",
+        "developer",
+        "devops",
+        "engineering",
+        "entwickler",
+        "freelance",
+        "frontend",
+        "homeoffice",
+        "ios",
+        "it",
+        "javascript",
+        "junior",
+        "laravel",
+        "marketing",
+        "part-time",
+        "php",
+        "product-manager",
+        "python",
+        "qa",
+        "recruiter",
+        "seo",
+        "social-media",
+        "startup",
+        "aachen",
+        "augsburg",
+        "berlin",
+        "bielefeld",
+        "bochum",
+        "bonn",
+        "bremen",
+        "cologne",
+        "dortmund",
+        "dresden",
+        "dusseldorf",
+        "frankfurt",
+        "freiburg",
+        "hamburg",
+        "hanover",
+        "karlsruhe",
+        "leipzig",
+        "mainz",
+        "munich",
+        "nuremberg",
+        "potsdam",
+        "remote",
+        "stuttgart"
+      ],
+      "enumTitles": [
+        "Any / all jobs",
+        "English speaking",
+        "Visa sponsorship",
+        "Jobs with relocation",
+        "4 day work week",
+        "AI",
+        "Android",
+        "Backend",
+        "Customer Service",
+        "Data",
+        "Data Analyst",
+        "Design",
+        "Developer",
+        "DevOps",
+        "Engineering",
+        "Entwickler",
+        "Freelance",
+        "Frontend",
+        "Home Office",
+        "iOS",
+        "IT",
+        "JavaScript",
+        "Junior",
+        "Laravel",
+        "Marketing",
+        "Part Time",
+        "PHP",
+        "Product Manager",
+        "Python",
+        "QA",
+        "Recruiter",
+        "SEO",
+        "Social Media",
+        "Startup",
+        "Aachen",
+        "Augsburg",
+        "Berlin",
+        "Bielefeld",
+        "Bochum",
+        "Bonn",
+        "Bremen",
+        "Cologne",
+        "Dortmund",
+        "Dresden",
+        "Düsseldorf",
+        "Frankfurt",
+        "Freiburg",
+        "Hamburg",
+        "Hanover",
+        "Karlsruhe",
+        "Leipzig",
+        "Mainz",
+        "Munich",
+        "Nuremberg",
+        "Potsdam",
+        "Remote",
+        "Stuttgart"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "description": "Keep jobs carrying every tag listed here (case-insensitive), e.g. [\"Software Development\", \"Remote\"]. Tags are Arbeitnow's category/tech labels, not free-text keywords.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Keep jobs from these companies. Accepts company names, company slugs or company page URLs, e.g. [\"Zattoo\", \"https://www.arbeitnow.com/jobs/companies/n8n\"]. Any match is kept.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "location": {
+      "title": "Location contains",
+      "type": "string",
+      "description": "Keep jobs whose location text contains this phrase (case-insensitive), e.g. \"Berlin\", \"Munich\" or \"Germany\". Leave blank for any location.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "urls": {
+      "title": "Job URLs",
+      "type": "array",
+      "description": "Used only in 'Scrape these job URLs' mode. Paste full Arbeitnow job links, e.g. https://www.arbeitnow.com/jobs/companies/zattoo/senior-backend-engineer-python-berlin-435689.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "remote": {
+      "title": "Remote only",
+      "type": "boolean",
+      "description": "Only return jobs that Arbeitnow flags as remote. Arbeitnow's flag is sparse; the Remote category also finds jobs whose location or title says remote.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Filters",
+      "sectionDescription": "Optional filters. Search mode applies them through Arbeitnow's search where possible, then verifies each row."
+    },
+    "jobTypes": {
+      "title": "Job types",
+      "type": "array",
+      "description": "Keep jobs whose employment labels contain any of these phrases, e.g. [\"Full Time\"], [\"Internship\"], [\"Werkstudent\"], [\"Freelance\"]. Leave empty for all types.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "datePosted": {
+      "title": "Posted within",
+      "type": "string",
+      "description": "Arbeitnow's feed holds roughly the last seven days of jobs. Choose a shorter window for fresher listings.",
+      "editor": "select",
+      "enum": [
+        "24h",
+        "3d",
+        "7d"
+      ],
+      "enumTitles": [
+        "Last 24 hours",
+        "Last 3 days",
+        "Last 7 days"
+      ],
+      "default": "7d",
+      "prefill": "7d"
+    },
+    "sortBy": {
+      "title": "Sort results",
+      "type": "string",
+      "description": "Newest returns the most recently posted jobs first. Relevance uses Arbeitnow's keyword ranking when a search query is set.",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "relevance"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Most relevant"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "includeDetails": {
+      "title": "Fetch detail-page extras",
+      "type": "boolean",
+      "description": "Open each selected job page to add the company logo, expiry date, employment type and curated benefits (visa sponsorship, relocation, English-friendly). Slower but richer.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Details",
+      "sectionDescription": "Optional enrichment from the job's detail page."
+    },
+    "maxItems": {
+      "title": "Maximum jobs",
+      "type": "integer",
+      "description": "Stop after this many matching jobs. The whole current feed is about 5,900 jobs; larger runs take longer and read more pages.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3,
+      "sectionCaption": "Limits",
+      "sectionDescription": "Cap the run so schedules stay predictable."
+    }
+  },
+  "required": []
+}

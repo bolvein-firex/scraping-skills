@@ -8,7 +8,7 @@ description: "Search NetEase Cloud Music songs, fetch song details by URL, pull 
 Search NetEase Cloud Music songs, fetch song details by URL, pull an artist's top songs or album list, browse playlists by genre, or get any top-100 chart. Returns artist, album, duration, cover art, and popularity for each track.
 
 - Actor: https://apify.com/dataspryva/netease-cloud-music-song-chart-and-playlist (ID `dataspryva~netease-cloud-music-song-chart-and-playlist`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/netease-cloud-music-song-chart-and-playlist-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/netease-cloud-music-song-chart-and-playlist-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

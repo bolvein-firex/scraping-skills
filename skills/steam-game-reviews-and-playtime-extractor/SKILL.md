@@ -8,7 +8,7 @@ description: "Pull Steam customer reviews for any game by URL or name, with thum
 Pull Steam customer reviews for any game by URL or name, with thumbs up/down verdicts, reviewer playtime, helpfulness votes, and language filters.
 
 - Actor: https://apify.com/dataspryva/steam-game-reviews-and-playtime-extractor (ID `dataspryva~steam-game-reviews-and-playtime-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/steam-game-reviews-and-playtime-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/steam-game-reviews-and-playtime-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

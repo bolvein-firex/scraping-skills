@@ -8,7 +8,7 @@ description: "Get SofaScore live scores, scheduled fixtures, league standings an
 Get SofaScore live scores, scheduled fixtures, league standings and team/player/tournament search results across 17 sports including football, basketball and tennis.
 
 - Actor: https://apify.com/vexaloom-labs/sofascore-live-scores-standings-and-team-search (ID `vexaloom-labs~sofascore-live-scores-standings-and-team-search`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/sofascore-live-scores-standings-and-team-search-data.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/sofascore-live-scores-standings-and-team-search-data/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -8,7 +8,7 @@ description: "Reads We Work Remotely category pages or keyword search results an
 Reads We Work Remotely category pages or keyword search results and follows each listing for salary range, employment type, skills, applicant region requirements, and company details.
 
 - Actor: https://apify.com/dataspryva/we-work-remotely-job-listings-and-salary-extractor (ID `dataspryva~we-work-remotely-job-listings-and-salary-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/we-work-remotely-job-listings-and-salary-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/we-work-remotely-job-listings-and-salary-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

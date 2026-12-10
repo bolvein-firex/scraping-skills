@@ -8,7 +8,7 @@ description: "Pull live and recent scores, league standings, team rosters, news 
 Pull live and recent scores, league standings, team rosters, news headlines, and full game boxscores for NFL, NBA, MLB, NHL, MLS, Premier League, La Liga, F1, UFC, PGA Golf, ATP Tennis, and more.
 
 - Actor: https://apify.com/vexaloom-labs/espn-scores-standings-teams-and-news-by-league (ID `vexaloom-labs~espn-scores-standings-teams-and-news-by-league`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/espn-scores-standings-teams-and-news-by-league.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/espn-scores-standings-teams-and-news-by-league/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

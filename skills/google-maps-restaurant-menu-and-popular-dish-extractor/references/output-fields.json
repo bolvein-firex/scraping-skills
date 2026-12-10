@@ -1,0 +1,162 @@
+{
+  "actor": "https://apify.com/dataspryva/google-maps-restaurant-menu-and-popular-dish",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "businessName",
+      "label": "Business"
+    },
+    {
+      "field": "placeId",
+      "label": "Place ID"
+    },
+    {
+      "field": "featureId",
+      "label": "Feature ID"
+    },
+    {
+      "field": "placeUrl",
+      "label": "Google Maps URL"
+    },
+    {
+      "field": "menuFound",
+      "label": "Menu Found"
+    },
+    {
+      "field": "menuSource",
+      "label": "Menu Source"
+    },
+    {
+      "field": "menuProvider",
+      "label": "Menu Provider"
+    },
+    {
+      "field": "menuSurfaceRendered",
+      "label": "Google Menu Surface Rendered"
+    },
+    {
+      "field": "itemCount",
+      "label": "Item Count"
+    },
+    {
+      "field": "totalItems",
+      "label": "Total Items"
+    },
+    {
+      "field": "itemName",
+      "label": "Item"
+    },
+    {
+      "field": "menuSection",
+      "label": "Menu Section"
+    },
+    {
+      "field": "itemDescription",
+      "label": "Description"
+    },
+    {
+      "field": "priceText",
+      "label": "Price"
+    },
+    {
+      "field": "price",
+      "label": "Price Value"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "isPopular",
+      "label": "Popular"
+    },
+    {
+      "field": "itemImage",
+      "label": "Photo"
+    },
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "menuUrl",
+      "label": "Menu URL"
+    },
+    {
+      "field": "menuCategories",
+      "label": "Menu Sections"
+    },
+    {
+      "field": "placeAddress",
+      "label": "Address"
+    },
+    {
+      "field": "placeRating",
+      "label": "Rating"
+    },
+    {
+      "field": "placeReviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "placePriceLevel",
+      "label": "Price Level"
+    },
+    {
+      "field": "placeCategories",
+      "label": "Categories"
+    },
+    {
+      "field": "placeWebsite",
+      "label": "Website"
+    },
+    {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
+      "field": "popularDishes",
+      "label": "Popular Dishes"
+    }
+  ],
+  "all": [
+    "recordType",
+    "businessName",
+    "placeId",
+    "featureId",
+    "placeUrl",
+    "menuFound",
+    "menuSource",
+    "menuProvider",
+    "menuSurfaceRendered",
+    "itemCount",
+    "totalItems",
+    "itemName",
+    "menuSection",
+    "itemDescription",
+    "priceText",
+    "price",
+    "currency",
+    "isPopular",
+    "itemImage",
+    "rank",
+    "menuUrl",
+    "menuCategories",
+    "placeAddress",
+    "placeRating",
+    "placeReviewCount",
+    "placePriceLevel",
+    "placeCategories",
+    "placeWebsite",
+    "latitude",
+    "longitude",
+    "popularDishes",
+    "sourceUrl",
+    "scrapedAt"
+  ]
+}

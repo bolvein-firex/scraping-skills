@@ -8,10 +8,13 @@ description: "Collect trending posts from TikTok's Explore feed across one or mo
 Collect trending posts from TikTok's Explore feed across one or more content categories, with engagement stats, author snapshot, sound and video details. Can also try to discover category IDs.
 
 - Actor: https://apify.com/nimbryxo-studio/tiktok-explore-feed-trending-post-scraper (ID `nimbryxo-studio~tiktok-explore-feed-trending-post-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/tiktok-explore-feed-trending-post-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-explore-feed-trending-post-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Catch the food trend before the planning meeting](https://www.youtube.com/shorts/EfkUb9StRys)
 
 ## When to use
 

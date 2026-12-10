@@ -8,7 +8,7 @@ description: "Extract public Facebook Marketplace listings by city feed, categor
 Extract public Facebook Marketplace listings by city feed, category, keyword search, or direct item URL, with price, location, photos, delivery method, seller, and listing status per item.
 
 - Actor: https://apify.com/nimbryxo-studio/facebook-marketplace-listing-and-price-extractor (ID `nimbryxo-studio~facebook-marketplace-listing-and-price-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/facebook-marketplace-listing-and-price-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/facebook-marketplace-listing-and-price-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -8,10 +8,13 @@ description: "Search GulfTalent by keyword, category, industry, job type or nati
 Search GulfTalent by keyword, category, industry, job type or nationality preference, or browse one employer's careers page, and get salary, description and preference details.
 
 - Actor: https://apify.com/vexaloom-labs/gulftalent-job-listings-across-16-middle-east (ID `vexaloom-labs~gulftalent-job-listings-across-16-middle-east`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/gulftalent-job-listings-across-16-middle-east-markets.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [UAE executive roles and salary in one sheet](https://www.youtube.com/shorts/QleqU-hmQcI)
 
 ## When to use
 

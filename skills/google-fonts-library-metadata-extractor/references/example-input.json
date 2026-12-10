@@ -1,0 +1,6 @@
+{
+  "maxItems": 25,
+  "maxFilesPerFamily": 10,
+  "mode": "byFamily",
+  "search": "New York, NY"
+}

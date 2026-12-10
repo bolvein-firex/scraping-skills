@@ -1,0 +1,81 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor",
+  "source": "dataset-schema",
+  "build": "1.2.3",
+  "shown": [
+    {
+      "field": "family",
+      "label": "Family"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "isVariable",
+      "label": "Is Variable"
+    },
+    {
+      "field": "weights",
+      "label": "Weights"
+    },
+    {
+      "field": "subsets",
+      "label": "Subsets"
+    },
+    {
+      "field": "designers",
+      "label": "Designers"
+    },
+    {
+      "field": "popularity",
+      "label": "Popularity"
+    },
+    {
+      "field": "trending",
+      "label": "Trending"
+    },
+    {
+      "field": "dateAdded",
+      "label": "Date Added"
+    },
+    {
+      "field": "license",
+      "label": "License"
+    },
+    {
+      "field": "googleFontsUrl",
+      "label": "Google Fonts Url"
+    },
+    {
+      "field": "css2UrlFull",
+      "label": "Css2 Url Full"
+    },
+    {
+      "field": "fileCount",
+      "label": "File Count"
+    }
+  ],
+  "all": [
+    "family",
+    "category",
+    "isVariable",
+    "weights",
+    "subsets",
+    "designers",
+    "popularity",
+    "trending",
+    "dateAdded",
+    "license",
+    "googleFontsUrl",
+    "css2UrlFull",
+    "fileCount",
+    "name",
+    "codepointHex",
+    "categories",
+    "tags",
+    "sizesPx",
+    "supportedFamilies",
+    "version"
+  ]
+}

@@ -8,7 +8,7 @@ description: "Scrape free stock photos and videos from Pexels. Search by keyword
 Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more.
 
 - Actor: https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2 (ID `nimbryxo-studio~pexels-stock-media-scraper-2`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/pexels-stock-media-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/pexels-stock-media-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

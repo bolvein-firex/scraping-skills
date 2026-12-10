@@ -1,6 +1,6 @@
 ---
 name: x-post-reply-and-profile-lookup-by-link-or-id
-description: "Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, engagement metrics and replies, or resolve a handle into that account's public profile. Output fields: text, author.username, createdAt, likeCount, viewCount and more, as JSON rows. Use it for requests like \"X post, reply\", or a CSV/JSON export of public Twitter data."
+description: "Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, engagement metrics and replies, or resolve a handle into that account's public profile. Output fields: text, author.username, createdAt, likeCount, viewCount and more, as JSON rows. Use it for requests like \"X post, reply\", or a CSV/JSON export of public X data."
 ---
 
 # X Post, Reply & Profile Lookup by Link or ID
@@ -8,17 +8,20 @@ description: "Resolve X post links or IDs into text, author, media, polls, quote
 Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, engagement metrics and replies, or resolve a handle into that account's public profile.
 
 - Actor: https://apify.com/vexaloom-labs/x-post-reply-and-profile-lookup-by-link-or-id (ID `vexaloom-labs~x-post-reply-and-profile-lookup-by-link-or-id`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/x-post-reply-and-profile-lookup-by-link-or-id.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/x-post-reply-and-profile-lookup-by-link-or-id/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [See client posts, metrics, and reply trails](https://www.youtube.com/shorts/KNhmHdh3ySA)
 
 ## When to use
 
 Use this skill when the user wants:
 
 - X post, reply
-- a repeatable export of public Twitter data as CSV or JSON
+- a repeatable export of public X data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 
@@ -35,7 +38,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `viewCount`: View Count
 - `url`: Url
 
-All 9 declared fields: `references/output-fields.json`.
+All 18 declared fields: `references/output-fields.json`.
 
 ## Inputs
 
@@ -48,11 +51,15 @@ All 9 declared fields: `references/output-fields.json`.
 | `maxQuotes` | integer | no | 50 | How many quote posts to collect for each requested post (0-500). |
 | `includeRetweeters` | boolean | no | false | Collect the handles of accounts that reposted each requested post. X only exposes a search-index sample of visible reposts, so this is an approximate, recent-biased list. |
 | `maxRetweeters` | integer | no | 50 | How many retweeter handles to collect for each post (0-500). |
-| `includeQuotedTweet` | boolean | no | true | When a collected post quotes another post, attach the quoted post's text, author and metrics. |
-| `includeParentTweet` | boolean | no | true | When a collected post is a reply, attach the post it answers under parentTweet. |
-| `includeThreadAncestors` | boolean | no | false | When a requested post is a reply, walk up to 10 posts back to the start of the thread and attach them under threadAncestors (root first). |
-| `includeMedia` | boolean | no | true | Include image links, video links and video variants for each post. |
-| `includeAuthorProfile` | boolean | no | true | Attach the author's public profile details (followers, bio, verification) to every post, reply and quote row under author and authorProfile. |
+| `includeAudience` | boolean | no | false | Add one row per unique account that replied to, quoted or reposted any requested post, plus optional person-to-post rows. |
+| `engagementTypes` | array | no | ["reply","quote","retweet"] | Which public engagement types feed the audience rows when the audience export is on. |
+| `maxPeoplePerTweet` | integer | no | 250 | Stop collecting each selected engagement type after this many unique people for a post (1-1000). |
+| `maxUniquePeople` | integer | no | 1000 | Global cap after merging the same account across posts and engagement types (1-5000). |
+| `includeAudienceEdges` | boolean | no | true | Add one engagement row per person, post and engagement type, with reply or quote text and timestamps. Turn off for a compact people-only table. |
+| `includeProfileDetails` | boolean | no | false | Attach a bounded public profile snapshot (bio, followers, verification) to audience person rows using X's public profile lookup. |
+| `maxProfileLookups` | integer | no | 100 | Maximum unique people to enrich when profile enrichment is on (1-500). |
+
+5 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

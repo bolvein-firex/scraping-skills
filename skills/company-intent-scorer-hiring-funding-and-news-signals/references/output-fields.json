@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/dataspryva/company-intent-scorer-hiring-funding-and-news",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "companyName",
+      "label": "Company"
+    },
+    {
+      "field": "domain",
+      "label": "Domain"
+    },
+    {
+      "field": "grade",
+      "label": "Grade"
+    },
+    {
+      "field": "score",
+      "label": "Score"
+    },
+    {
+      "field": "priorityFlag",
+      "label": "Priority"
+    },
+    {
+      "field": "topSignal",
+      "label": "Top Signal"
+    },
+    {
+      "field": "rationale",
+      "label": "Rationale"
+    }
+  ],
+  "all": [
+    "companyName",
+    "domain",
+    "grade",
+    "score",
+    "priorityFlag",
+    "topSignal",
+    "rationale",
+    "ats",
+    "careersUrl",
+    "hiringSignal",
+    "fundingSignal",
+    "newsSignal",
+    "execChangeSignal",
+    "riskSignal",
+    "techStackSignal",
+    "targetTechnology",
+    "monitor"
+  ]
+}

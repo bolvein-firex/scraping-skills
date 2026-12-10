@@ -8,7 +8,7 @@ description: "Collect Amazon customer reviews and rating summaries by product UR
 Collect Amazon customer reviews and rating summaries by product URL, ASIN, or keyword across 19 marketplaces, with star-rating and sort filters, reviewer images, and an optional session for deeper review history.
 
 - Actor: https://apify.com/dataspryva/amazon-review-aggregates-and-extended-history (ID `dataspryva~amazon-review-aggregates-and-extended-history`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/amazon-review-aggregates-and-extended-history-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-review-aggregates-and-extended-history-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

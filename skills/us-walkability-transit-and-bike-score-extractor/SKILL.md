@@ -8,7 +8,7 @@ description: "Looks up Walk Score, Transit Score, and Bike Score for any US city
 Looks up Walk Score, Transit Score, and Bike Score for any US city or street address, returning each 0-100 score with its rating label and nearby amenity categories.
 
 - Actor: https://apify.com/dataspryva/us-walkability-transit-and-bike-score-extractor (ID `dataspryva~us-walkability-transit-and-bike-score-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/us-walkability-transit-and-bike-score-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/us-walkability-transit-and-bike-score-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

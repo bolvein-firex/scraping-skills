@@ -1,0 +1,171 @@
+{
+  "title": "Any News Site Article Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "articleUrls": {
+      "title": "Article URLs",
+      "type": "array",
+      "description": "Paste one or more article URLs to extract directly. Any news site works, and no discovery is needed. When both this and News website URL are set, these URLs are processed first.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "https://www.bbc.com/news/articles/example-article"
+      ]
+    },
+    "websiteUrl": {
+      "title": "News website URL",
+      "type": "string",
+      "description": "Homepage, section page, or newsroom URL to discover articles from. The actor reads the site's sitemaps first (including robots.txt entries and gzipped sitemaps) and falls back to article-shaped links on the page itself. Leave blank when using Article URLs.",
+      "editor": "textfield",
+      "prefill": "https://techcrunch.com",
+      "example": "https://techcrunch.com"
+    },
+    "maxArticles": {
+      "title": "Maximum articles",
+      "type": "integer",
+      "description": "Hard cap on the number of articles returned across all input URLs.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 500,
+      "prefill": 1
+    },
+    "keywordFilter": {
+      "title": "Keyword filter",
+      "type": "string",
+      "description": "Boolean expression applied to each article's title and body. Supports AND, OR, NOT and parentheses, case-insensitive. Examples: `AI AND NOT crypto`, `(startup OR funding) AND SaaS`. Leave blank to keep every article.",
+      "editor": "textfield",
+      "example": "AI AND startup"
+    },
+    "minWordCount": {
+      "title": "Minimum article word count",
+      "type": "integer",
+      "description": "Drop articles whose extracted body text is shorter than this.",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of articles fetched in parallel. Higher is faster but more likely to trigger rate limits on small sites.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "extractKeywords": {
+      "title": "Extract keywords",
+      "type": "boolean",
+      "description": "Compute the top 10 most frequent content words per article (stopwords removed).",
+      "default": true,
+      "prefill": true
+    },
+    "extractSummary": {
+      "title": "Extract summary",
+      "type": "boolean",
+      "description": "Emit the first three sentences of each article as a summary, with a meta-description fallback.",
+      "default": true,
+      "prefill": true
+    },
+    "language": {
+      "title": "Article language",
+      "type": "string",
+      "description": "Language hint for the articles. Use `auto` to detect from site metadata. An explicit language also filters out articles that declare a different one.",
+      "editor": "select",
+      "default": "auto",
+      "enum": [
+        "auto",
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "sv",
+        "da",
+        "no",
+        "fi",
+        "pl",
+        "ru",
+        "uk",
+        "cs",
+        "sk",
+        "hu",
+        "ro",
+        "bg",
+        "hr",
+        "sr",
+        "sl",
+        "et",
+        "lt",
+        "lv",
+        "el",
+        "tr",
+        "he",
+        "ar",
+        "fa",
+        "hi",
+        "bn",
+        "th",
+        "vi",
+        "id",
+        "ms",
+        "ja",
+        "ko",
+        "zh"
+      ],
+      "enumTitles": [
+        "Auto-detect",
+        "English",
+        "German",
+        "French",
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Swedish",
+        "Danish",
+        "Norwegian",
+        "Finnish",
+        "Polish",
+        "Russian",
+        "Ukrainian",
+        "Czech",
+        "Slovak",
+        "Hungarian",
+        "Romanian",
+        "Bulgarian",
+        "Croatian",
+        "Serbian",
+        "Slovenian",
+        "Estonian",
+        "Lithuanian",
+        "Latvian",
+        "Greek",
+        "Turkish",
+        "Hebrew",
+        "Arabic",
+        "Persian",
+        "Hindi",
+        "Bengali",
+        "Thai",
+        "Vietnamese",
+        "Indonesian",
+        "Malay",
+        "Japanese",
+        "Korean",
+        "Chinese"
+      ]
+    },
+    "autoProxyFallback": {
+      "title": "Auto-retry via proxy when the direct fetch fails",
+      "type": "boolean",
+      "description": "When a direct datacenter-IP fetch is blocked (0 candidates or 0 extracted articles), retry the same requests once through Apify residential proxy. Sites that work directly never trigger it. Turn off to guarantee zero proxy spend.",
+      "default": true,
+      "prefill": true
+    }
+  }
+}

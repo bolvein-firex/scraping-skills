@@ -8,10 +8,13 @@ description: "Search Coursera's course and specialization catalog by keyword, di
 Search Coursera's course and specialization catalog by keyword, difficulty or partner university, with rating, learner count, enrollment type and course links.
 
 - Actor: https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper (ID `nimbryxo-studio~coursera-course-and-specialization-catalog-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/coursera-course-and-specialization-catalog-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Stop copying course listings; pull the catalog](https://www.youtube.com/shorts/cgWw3sAeIOI)
 
 ## When to use
 

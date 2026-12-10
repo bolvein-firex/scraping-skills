@@ -8,7 +8,7 @@ description: "Pick one of five modes to pull subreddit posts, full comment threa
 Pick one of five modes to pull subreddit posts, full comment threads, user profiles, keyword search results or curated community listings from Reddit, each with deep post/comment filters. No account or API key needed.
 
 - Actor: https://apify.com/nimbryxo-studio/reddit-multi-mode-scraper-for-posts-comments (ID `nimbryxo-studio~reddit-multi-mode-scraper-for-posts-comments`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/reddit-multi-mode-scraper-for-posts-comments-and-profiles.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/reddit-multi-mode-scraper-for-posts-comments-and-profiles/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
@@ -47,19 +47,19 @@ All 9 declared fields: `references/output-fields.json`.
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `mode` | string | yes | subreddit | What to scrape: a subreddit listing, post URLs with comments, a user profile, or keyword search. |
-| `source` | string | no | auto | auto uses live Reddit first and the Arctic Shift archive for depth/bulk or as a fallback. archive is faster and cheaper but lags live Reddit by several hours; live never uses… |
+| `source` | string | no | auto | auto uses live Reddit first and the Arctic Shift archive for depth/bulk or as a fallback, then Reddit RSS as a final listing/search fallback. |
 | `subreddits` | array | no | ["programming"] | Subreddits to scrape (mode=subreddit). Accepts names, r/ names or URLs. |
 | `postUrls` | array | no | [] | Post URLs, comment URLs, share links or bare post IDs (mode=post). |
 | `usernames` | array | no | [] | Reddit usernames to scrape (mode=profile). Accepts names, u/ names or profile URLs. |
 | `searchQuery` | string | no |  | Keyword or phrase to search for (mode=search). Reddit search syntax such as "exact phrase", author:name, subreddit:name and -exclude is supported by live search. |
 | `maxItems` | integer | no | 50 | Hard cap on all records pushed by the run, across every target. |
 | `maxPosts` | integer | no | 25 | Posts per subreddit, keyword or profile section. |
-| `maxComments` | integer | no | 100 | Comments per post, keyword, or profile comment section. 0 disables comment records. |
+| `maxComments` | integer | no | 100 | Comments per post, keyword, or profile comment section. The live path expands Reddit's unloaded comment batches with their real cursors until this cap; 0 disables comment records. |
 | `maxDepth` | integer | no | 6 | Deepest reply level to emit (0 = top-level comments only). |
 | `includeComments` | boolean | no | true | Emit comment records for each post. Disable to fetch only the parent post. |
 | `includePost` | boolean | no | true | Emit the post record before its comments. |
-| `sort` | string | no | hot | Post/listing sort. Search accepts relevance, hot, top, new or comments; other modes use hot, new, top, rising, controversial or best. |
-| `timeFilter` | string | no | day | Time window for top/controversial sorts and search. |
+| `sort` | string | no | hot | Subreddit, profile and search ordering. Search accepts relevance, hot, top, new or comments; subreddit mode uses hot, new, top, rising, controversial or best; profile mode uses… |
+| `timeFilter` | string | no | day | Time window for top/controversial sorts and search. The archive path enforces this window with its `after` parameter; live uses Reddit's own `t` parameter. |
 
 53 more optional fields on the Actor's Input tab.
 

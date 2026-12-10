@@ -8,7 +8,7 @@ description: "Get final scores for a season across 10 major soccer, football, ba
 Get final scores for a season across 10 major soccer, football, basketball, baseball, and hockey leagues, or look up every team's roster details for a league in one run.
 
 - Actor: https://apify.com/dataspryva/multi-league-season-results-and-team-lookup (ID `dataspryva~multi-league-season-results-and-team-lookup`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/multi-league-season-results-and-team-lookup.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

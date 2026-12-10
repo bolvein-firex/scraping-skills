@@ -8,7 +8,7 @@ description: "Search Google Scholar by keyword and get structured records for pa
 Search Google Scholar by keyword and get structured records for papers and citations, with author, venue, year, citation counts, and links to PDFs and related work. Filter by year range, document format, and article type.
 
 - Actor: https://apify.com/dataspryva/google-scholar-paper-and-citation-search-scraper (ID `dataspryva~google-scholar-paper-and-citation-search-scraper`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/google-scholar-paper-and-citation-search-scraper.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-scholar-paper-and-citation-search-scraper/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`

@@ -1,0 +1,146 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/airline-mileage-chart-redemption-rate-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "issuer",
+      "label": "Issuer"
+    },
+    {
+      "field": "issuerName",
+      "label": "Issuer Name"
+    },
+    {
+      "field": "originRegion",
+      "label": "Origin Region"
+    },
+    {
+      "field": "destinationRegion",
+      "label": "Destination Region"
+    },
+    {
+      "field": "originZone",
+      "label": "Origin Zone"
+    },
+    {
+      "field": "destinationZone",
+      "label": "Destination Zone"
+    },
+    {
+      "field": "cabin",
+      "label": "Cabin"
+    },
+    {
+      "field": "awardType",
+      "label": "Award Type"
+    },
+    {
+      "field": "miles",
+      "label": "Miles"
+    },
+    {
+      "field": "milesOneWay",
+      "label": "Miles One Way"
+    },
+    {
+      "field": "milesRoundTrip",
+      "label": "Miles Round Trip"
+    },
+    {
+      "field": "nativeDirection",
+      "label": "Native Direction"
+    },
+    {
+      "field": "isPartner",
+      "label": "Is Partner"
+    },
+    {
+      "field": "partnerName",
+      "label": "Partner Name"
+    },
+    {
+      "field": "distanceBandMin",
+      "label": "Distance Band Min"
+    },
+    {
+      "field": "distanceBandMax",
+      "label": "Distance Band Max"
+    },
+    {
+      "field": "season",
+      "label": "Season"
+    },
+    {
+      "field": "isPeak",
+      "label": "Is Peak"
+    },
+    {
+      "field": "verificationStatus",
+      "label": "Verification Status"
+    },
+    {
+      "field": "sourceEffectiveDate",
+      "label": "Source Effective Date"
+    },
+    {
+      "field": "retrievedAt",
+      "label": "Retrieved At"
+    },
+    {
+      "field": "parserVersion",
+      "label": "Parser Version"
+    },
+    {
+      "field": "contentHash",
+      "label": "Content Hash"
+    },
+    {
+      "field": "milesNote",
+      "label": "Miles Note"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "statusMessage",
+      "label": "Status Message"
+    },
+    {
+      "field": "recordsReturned",
+      "label": "Records Returned"
+    }
+  ],
+  "all": [
+    "recordType",
+    "issuer",
+    "issuerName",
+    "originRegion",
+    "destinationRegion",
+    "originZone",
+    "destinationZone",
+    "cabin",
+    "awardType",
+    "miles",
+    "milesOneWay",
+    "milesRoundTrip",
+    "nativeDirection",
+    "isPartner",
+    "partnerName",
+    "distanceBandMin",
+    "distanceBandMax",
+    "season",
+    "isPeak",
+    "verificationStatus",
+    "sourceEffectiveDate",
+    "retrievedAt",
+    "parserVersion",
+    "contentHash",
+    "milesNote",
+    "status",
+    "statusMessage",
+    "recordsReturned",
+    "sourceUrl"
+  ]
+}

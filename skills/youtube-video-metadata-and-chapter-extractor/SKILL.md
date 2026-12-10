@@ -8,10 +8,13 @@ description: "Get full metadata for any YouTube video or Short: channel info, ch
 Get full metadata for any YouTube video or Short: channel info, chapters, endscreen elements, caption track list, related videos and comments, from a URL or video ID.
 
 - Actor: https://apify.com/vexaloom-labs/youtube-video-metadata-and-chapter-extractor (ID `vexaloom-labs~youtube-video-metadata-and-chapter-extractor`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/youtube-video-metadata-and-chapter-extractor.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-video-metadata-and-chapter-extractor/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
+
+Short video breakdown:
+- [Put YouTube research in one sheet](https://www.youtube.com/shorts/7aje3REbe24)
 
 ## When to use
 

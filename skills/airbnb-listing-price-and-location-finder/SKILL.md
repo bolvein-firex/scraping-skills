@@ -8,7 +8,7 @@ description: "Search Airbnb by location and stay dates for listing price, rating
 Search Airbnb by location and stay dates for listing price, rating, Superhost and verification status, GPS coordinates, and photos per property.
 
 - Actor: https://apify.com/nimbryxo-studio/airbnb-listing-price-and-location-finder (ID `nimbryxo-studio~airbnb-listing-price-and-location-finder`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/airbnb-listing-price-and-location-finder.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/airbnb-listing-price-and-location-finder/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
@@ -70,8 +70,8 @@ Example (`references/example-input.json`):
 {
   "mode": "search",
   "location": "Miami, FL",
-  "checkIn": "2026-12-01",
-  "checkOut": "2026-12-03",
+  "checkIn": "2027-01-01",
+  "checkOut": "2027-01-03",
   "adults": 2,
   "maxListings": 20
 }

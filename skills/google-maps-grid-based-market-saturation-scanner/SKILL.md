@@ -8,7 +8,7 @@ description: "Cover a bounding box, circle, or custom polygon with a search grid
 Cover a bounding box, circle, or custom polygon with a search grid to collect every business Google Maps exposes for a query, well beyond the usual 120-result cap on a single search.
 
 - Actor: https://apify.com/dataspryva/google-maps-grid-based-market-saturation-scanner (ID `dataspryva~google-maps-grid-based-market-saturation-scanner`)
-- n8n workflow for the same Actor: https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/google-maps-grid-based-market-saturation-scanner.md
+- n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-maps-grid-based-market-saturation-scanner/
 - Example input: `references/example-input.json`
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
