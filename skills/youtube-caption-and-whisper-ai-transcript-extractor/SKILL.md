@@ -1,11 +1,11 @@
 ---
 name: youtube-caption-and-whisper-ai-transcript-extractor
-description: "Get timestamped transcripts from YouTube videos in your preferred language, with optional AI transcription for videos that have no captions at all. Returns full text, timed segments, and core video metadata. Output fields: video_id, title, channel_name, publishedAt, commentCount and more, as JSON rows. Use it for requests like \"YouTube caption scraper\", or a CSV/JSON export of public YouTube data."
+description: "Timestamped transcripts and rich metadata from YouTube videos, channels, and playlists: full text, timed segments, SRT/VTT/TTML subtitles, chapters, caption tracks, and optional AI transcription when captions are missing. Output fields: video_id, title, channel_name, publishedAt, commentCount and more, as JSON rows. Use it for requests like \"YouTube caption scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
 # YouTube Caption & Whisper AI Transcript Extractor
 
-Get timestamped transcripts from YouTube videos in your preferred language, with optional AI transcription for videos that have no captions at all. Returns full text, timed segments, and core video metadata.
+Timestamped transcripts and rich metadata from YouTube videos, channels, and playlists: full text, timed segments, SRT/VTT/TTML subtitles, chapters, caption tracks, and optional AI transcription when captions are missing.
 
 - Actor: https://apify.com/nimbryxo-studio/youtube-caption-and-whisper-ai-transcript (ID `nimbryxo-studio~youtube-caption-and-whisper-ai-transcript`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-caption-and-whisper-ai-transcript-extractor/

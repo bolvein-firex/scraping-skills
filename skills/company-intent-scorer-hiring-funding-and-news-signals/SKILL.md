@@ -1,11 +1,11 @@
 ---
 name: company-intent-scorer-hiring-funding-and-news-signals
-description: "Grade a list of companies A-D on real buying-readiness signals - hiring activity, funding events, and news momentum - with a plain-English reason behind every score for sales prioritization. Output fields: companyName, domain, grade, score, priorityFlag and more, as JSON rows. Use it for requests like \"Company intent scorer\", or a CSV/JSON export of public Company data."
+description: "Score a company list A-D on ATS hiring, SEC and press funding, entity-filtered news, executive changes, layoffs and tech stack, with evidence and change monitoring for sales prioritization. Output fields: companyName, domain, grade, score, priorityFlag and more, as JSON rows. Use it for requests like \"Company intent scorer\", or a CSV/JSON export of public Company data."
 ---
 
 # Company Intent Scorer: Hiring, Funding & News Signals
 
-Grade a list of companies A-D on real buying-readiness signals - hiring activity, funding events, and news momentum - with a plain-English reason behind every score for sales prioritization.
+Score a company list A-D on ATS hiring, SEC and press funding, entity-filtered news, executive changes, layoffs and tech stack, with evidence and change monitoring for sales prioritization.
 
 - Actor: https://apify.com/dataspryva/company-intent-scorer-hiring-funding-and-news (ID `dataspryva~company-intent-scorer-hiring-funding-and-news`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/company-intent-scorer-hiring-funding-and-news-signals/

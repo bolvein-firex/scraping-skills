@@ -1,11 +1,11 @@
 ---
 name: google-news-keyword-and-full-text-article-scraper
-description: "Search Google News by keyword with real resolved article links, headlines, sources, and dates, plus optional full article text and image extraction, filterable by date, language, and publisher. Output fields: title, source, domain, publishedAt, url and more, as JSON rows. Use it for requests like \"Google News keyword scraper\", or a CSV/JSON export of public Google News data."
+description: "Search Google News by keyword or topic, convert Google News URLs and RSS feeds, and extract article text. Returns clean titles, real publisher URLs, canonical-URL deduplication, date-correct results, and a per-record extraction status instead of silent nulls. Output fields: title, source, domain, publishedAt, url and more, as JSON rows. Use it for requests like \"Google News keyword scraper\", or a CSV/JSON export of public Google News data."
 ---
 
 # Google News Keyword & Full-Text Article Scraper
 
-Search Google News by keyword with real resolved article links, headlines, sources, and dates, plus optional full article text and image extraction, filterable by date, language, and publisher.
+Search Google News by keyword or topic, convert Google News URLs and RSS feeds, and extract article text. Returns clean titles, real publisher URLs, canonical-URL deduplication, date-correct results, and a per-record extraction status instead of silent nulls.
 
 - Actor: https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper (ID `nimbryxo-studio~google-news-keyword-and-full-text-article-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-news-keyword-and-full-text-article-scraper/

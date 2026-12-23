@@ -1,11 +1,11 @@
 ---
 name: washington-trails-association-hike-and-trip-report-finder
-description: "Find Washington State hikes by region or keyword with length, elevation, rating and feature data, pull full trail stats and coordinates by hike URL, or check recent trip report activity. Output fields: trailName, region, lengthMiles, rating, reviewCount and more, as JSON rows. Use it for requests like \"Washington Trails Association hike\", or a CSV/JSON export of public Washington Trails Association data."
+description: "Scrape all 4,278 Washington Trails Association hikes with stats, coordinates, difficulty, passes, alerts and 288,600 trip reports. Filter by region, features, length, rating and more. Output fields: trailName, region, lengthMiles, rating, reviewCount and more, as JSON rows. Use it for requests like \"WTA washington trails, hike details\", or a CSV/JSON export of public WTA data."
 ---
 
-# Washington Trails Association Hike & Trip Report Finder
+# WTA Washington Trails, Hike Details & Trip Reports
 
-Find Washington State hikes by region or keyword with length, elevation, rating and feature data, pull full trail stats and coordinates by hike URL, or check recent trip report activity.
+Scrape all 4,278 Washington Trails Association hikes with stats, coordinates, difficulty, passes, alerts and 288,600 trip reports. Filter by region, features, length, rating and more.
 
 - Actor: https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report (ID `dataspryva~washington-trails-association-hike-and-trip-report`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder/
@@ -20,8 +20,8 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Washington Trails Association hike
-- a repeatable export of public Washington Trails Association data as CSV or JSON
+- WTA washington trails, hike details
+- a repeatable export of public WTA data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 

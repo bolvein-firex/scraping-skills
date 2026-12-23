@@ -1,11 +1,11 @@
 ---
 name: autoscout24-car-search-across-9-european-markets
-description: "Search AutoScout24 car listings across nine European countries by make, price, mileage, fuel type and body type, or fetch full detail records for specific listing URLs. Output fields: title, make, priceEur, priceAmount, priceCurrency and more, as JSON rows. Use it for requests like \"AutoScout24 car search across 9 european markets\", or a CSV/JSON export of public AutoScout24 data."
+description: "Search AutoScout24 car listings across eight HTML markets plus the Swiss API by make, price, mileage, fuel type and body type, fetch full detail records for listing URLs, replay search/dealer URLs, or resolve listing IDs. Output fields: title, make, priceEur, priceAmount, priceCurrency and more, as JSON rows. Use it for requests like \"AutoScout24 car search across 9 european markets\", or a CSV/JSON export of public AutoScout24 data."
 ---
 
 # AutoScout24 Car Search Across 9 European Markets
 
-Search AutoScout24 car listings across nine European countries by make, price, mileage, fuel type and body type, or fetch full detail records for specific listing URLs.
+Search AutoScout24 car listings across eight HTML markets plus the Swiss API by make, price, mileage, fuel type and body type, fetch full detail records for listing URLs, replay search/dealer URLs, or resolve listing IDs.
 
 - Actor: https://apify.com/nimbryxo-studio/autoscout24-car-search-across-9-european-markets (ID `nimbryxo-studio~autoscout24-car-search-across-9-european-markets`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/autoscout24-car-search-across-9-european-markets/

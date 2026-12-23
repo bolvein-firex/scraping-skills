@@ -1,11 +1,11 @@
 ---
 name: google-scholar-paper-and-citation-search-scraper
-description: "Search Google Scholar by keyword and get structured records for papers and citations, with author, venue, year, citation counts, and links to PDFs and related work. Filter by year range, document format, and article type. Output fields: title, name, authors, year, publication and more, as JSON rows. Use it for requests like \"Google Scholar paper scraper\", or a CSV/JSON export of public Google Scholar data."
+description: "Search Google Scholar papers, list citing papers, and export public author profiles. Get authors, venue, year, citation counts, PDF links, cluster IDs, and h-index metrics. Output fields: title, name, authors, year, publication and more, as JSON rows. Use it for requests like \"Google Scholar paper scraper\", or a CSV/JSON export of public Google Scholar data."
 ---
 
 # Google Scholar Paper & Citation Search Scraper
 
-Search Google Scholar by keyword and get structured records for papers and citations, with author, venue, year, citation counts, and links to PDFs and related work. Filter by year range, document format, and article type.
+Search Google Scholar papers, list citing papers, and export public author profiles. Get authors, venue, year, citation counts, PDF links, cluster IDs, and h-index metrics.
 
 - Actor: https://apify.com/dataspryva/google-scholar-paper-and-citation-search-scraper (ID `dataspryva~google-scholar-paper-and-citation-search-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-scholar-paper-and-citation-search-scraper/

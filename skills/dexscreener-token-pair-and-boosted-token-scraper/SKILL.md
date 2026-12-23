@@ -1,11 +1,11 @@
 ---
 name: dexscreener-token-pair-and-boosted-token-scraper
-description: "Look up decentralized exchange trading pairs by token or pair address, search tokens by name or symbol, or pull the latest boosted tokens and token profiles across 20 blockchains. Returns price, liquidity, volume, and transaction counts. Output fields: pairAddress, tokenSymbol, quoteTokenSymbol, priceUsd, liquidity and more, as JSON rows. Use it for requests like \"DexScreener token pair scraper\", or a CSV/JSON export of public DexScreener data."
+description: "Track DEX tokens, pools and markets from DexScreener, GeckoTerminal, Birdeye, Raydium, Orca, Zora, CoinGecko, Jupiter and DefiLlama across 50+ chains. Get prices, liquidity, volume, transactions, APR, TVL, OHLCV candles, boosted and trending tokens, new listings and DEX analytics. Output fields: pairAddress, tokenSymbol, quoteTokenSymbol, priceUsd, liquidity and more, as JSON rows. Use it for requests like \"DexScreener, GeckoTerminal\", or a CSV/JSON export of public DexScreener data."
 ---
 
-# DexScreener Token Pair & Boosted Token Scraper
+# DexScreener, GeckoTerminal & Birdeye DEX Token Tracker
 
-Look up decentralized exchange trading pairs by token or pair address, search tokens by name or symbol, or pull the latest boosted tokens and token profiles across 20 blockchains. Returns price, liquidity, volume, and transaction counts.
+Track DEX tokens, pools and markets from DexScreener, GeckoTerminal, Birdeye, Raydium, Orca, Zora, CoinGecko, Jupiter and DefiLlama across 50+ chains. Get prices, liquidity, volume, transactions, APR, TVL, OHLCV candles, boosted and trending tokens, new listings and DEX analytics.
 
 - Actor: https://apify.com/dataspryva/dexscreener-token-pair-and-boosted-token-scraper (ID `dataspryva~dexscreener-token-pair-and-boosted-token-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/dexscreener-token-pair-and-boosted-token-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- DexScreener token pair scraper
+- DexScreener, GeckoTerminal
 - a repeatable export of public DexScreener data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -38,30 +38,31 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `liquidity`: Liquidity
 - `volume`: Volume
 - `marketCap`: Market Cap
-- `info`: Info
-- `flags`: Flags
+- `source`: Source
 - `pairUrl`: Pair Url
+
+All 19 declared fields: `references/output-fields.json`.
 
 ## Inputs
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | What to collect. Each mode uses its own fields below. |
+| `mode` | string | yes | search | Mode of the selected source. Each mode uses its own fields below. DexScreener, GeckoTerminal, Birdeye, Raydium, Orca, Zora, CoinGecko, Jupiter and DefiLlama modes are supported. |
+| `source` | string | no | dexscreener | Which DEX data source to query. Keep DexScreener for the original DexScreener modes, or pick another source/API. 'auto' detects the source from pasted URLs. |
 | `queries` | array | no |  | Token names, symbols, pair text such as SOL/USDC, token addresses, or DexScreener URLs. Multiple queries fan out. (mode=search) |
 | `tokenAddresses` | string | no |  | One or more token contract addresses or DexScreener token URLs, separated by commas or new lines. (mode=byToken, orders) |
 | `pairAddresses` | array | no |  | Pair URLs, chain:pairAddress, or bare pair addresses. Bare addresses need a specific chain. (mode=byPair) |
+| `poolAddress` | string | no |  | Pool/pair address for GeckoTerminal poolDetails (or a fallback for pair lookup). Required with a specific chainId for poolDetails. |
 | `chainId` | string | no | all | Blockchain to read. Required for byToken when not 'all', for bare pair addresses, and for orders. Also filters search and promotion feeds locally. |
 | `customChainId` | string | no |  | Optional override for a chain added after this release, e.g. 'newchain'. When set it replaces Chain. |
 | `feed` | string | no | boostedTop | Which live promotion feed to read. (mode=discovery) |
 | `metaSlugs` | array | no |  | Narrative slugs such as ai, dog, cat, or x402. Run mode=metas to discover live slugs. (mode=metaPairs) |
+| `newListingType` | string | no | All | Birdeye newListings filter: All, Liquidity or PriceIncrease. |
+| `timeFrame` | string | no | 24h | Birdeye topMarket window: 24h or 7d. |
 | `allPools` | boolean | no | false | When on, byToken returns every pool of each token on the chain. When off, it returns the best pair per token. |
 | `minLiquidityUsd` | number | no |  | Skip pairs with liquidity below this USD value. |
-| `maxLiquidityUsd` | number | no |  | Skip pairs with liquidity above this USD value. |
-| `minVolume24hUsd` | number | no |  | Skip pairs with 24-hour volume below this USD value. |
-| `maxVolume24hUsd` | number | no |  | Skip pairs with 24-hour volume above this USD value. |
-| `minMarketCapUsd` | number | no |  | Skip pairs below this market cap. Uses FDV when market cap is missing. |
 
-22 more optional fields on the Actor's Input tab.
+31 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

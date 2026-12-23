@@ -1,0 +1,88 @@
+{
+  "actor": "https://apify.com/dataspryva/instagram-transcript-scraper-reels-and-video",
+  "source": "dataset-schema",
+  "build": "0.0.6",
+  "shown": [
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "postUrl",
+      "label": "Post Url"
+    },
+    {
+      "field": "shortCode",
+      "label": "Short Code"
+    },
+    {
+      "field": "videoIndex",
+      "label": "Video Index"
+    },
+    {
+      "field": "userName",
+      "label": "User Name"
+    },
+    {
+      "field": "userFullName",
+      "label": "User Full Name"
+    },
+    {
+      "field": "pubDate",
+      "label": "Pub Date"
+    },
+    {
+      "field": "likeCount",
+      "label": "Like Count"
+    },
+    {
+      "field": "commentCount",
+      "label": "Comment Count"
+    },
+    {
+      "field": "fullText",
+      "label": "Full Text"
+    },
+    {
+      "field": "transcriptionMethod",
+      "label": "Transcription Method"
+    },
+    {
+      "field": "segments",
+      "label": "Segments"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    },
+    {
+      "field": "columns",
+      "label": "Columns"
+    }
+  ],
+  "all": [
+    "status",
+    "postUrl",
+    "shortCode",
+    "videoIndex",
+    "userName",
+    "userFullName",
+    "pubDate",
+    "likeCount",
+    "commentCount",
+    "fullText",
+    "transcriptionMethod",
+    "segments",
+    "createdAt",
+    "columns",
+    "profileUrl",
+    "pk",
+    "id",
+    "postDescription",
+    "thumbnailUrl",
+    "videoUrl",
+    "audioUrl",
+    "userId",
+    "avatarUri"
+  ]
+}

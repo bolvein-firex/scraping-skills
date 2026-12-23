@@ -1,11 +1,11 @@
 ---
 name: crunchbase-news-and-funding-coverage-scraper
-description: "Extract Crunchbase's editorial news articles on startup funding, M&A, IPOs and tech trends: full text, author, publish date, categories, tags and featured image. Filter by keyword, category or date. Output fields: title, publishedDate, authorName, categoryNames, readingTimeMinutes and more, as JSON rows. Use it for requests like \"Crunchbase news scraper\", or a CSV/JSON export of public Crunchbase data."
+description: "Extract Crunchbase News articles on startup funding, M&A, IPOs and tech trends. Search by keyword or filter by category, tag, author or date. Returns full text, authors, taxonomy, media, SEO metadata and funding hints. Output fields: title, publishedDate, authorName, categoryNames, readingTimeMinutes and more, as JSON rows. Use it for requests like \"Crunchbase news scraper\", or a CSV/JSON export of public Crunchbase data."
 ---
 
 # Crunchbase News & Funding Coverage Scraper
 
-Extract Crunchbase's editorial news articles on startup funding, M&A, IPOs and tech trends: full text, author, publish date, categories, tags and featured image. Filter by keyword, category or date.
+Extract Crunchbase News articles on startup funding, M&A, IPOs and tech trends. Search by keyword or filter by category, tag, author or date. Returns full text, authors, taxonomy, media, SEO metadata and funding hints.
 
 - Actor: https://apify.com/vexaloom-labs/crunchbase-news-and-funding-coverage-scraper (ID `vexaloom-labs~crunchbase-news-and-funding-coverage-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/crunchbase-news-and-funding-coverage-scraper/

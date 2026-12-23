@@ -1,11 +1,11 @@
 ---
 name: lever-job-board-postings-by-company-slug
-description: "Pull open job postings from one or more Lever.co company boards, or fetch specific postings by ID, with location, team, salary range, requirements, and apply links, filterable by team, location, and commitment type. Output fields: title, companySlug, location, salaryText, createdAt and more, as JSON rows. Use it for requests like \"Lever job board postings\", or a CSV/JSON export of public Lever data."
+description: "Scrape open roles from Lever job boards by company slug or URL, global or EU. Get full descriptions, locations, workplace type, country, employment type, salary ranges, apply links and filters for team, location, commitment and remote work. Output fields: title, companySlug, location, salaryText, createdAt and more, as JSON rows. Use it for requests like \"Lever job board — global scraper\", or a CSV/JSON export of public Lever data."
 ---
 
-# Lever Job Board Postings by Company Slug
+# Lever Job Board Scraper — Global & EU Boards
 
-Pull open job postings from one or more Lever.co company boards, or fetch specific postings by ID, with location, team, salary range, requirements, and apply links, filterable by team, location, and commitment type.
+Scrape open roles from Lever job boards by company slug or URL, global or EU. Get full descriptions, locations, workplace type, country, employment type, salary ranges, apply links and filters for team, location, commitment and remote work.
 
 - Actor: https://apify.com/vexaloom-labs/lever-job-board-postings-by-company-slug (ID `vexaloom-labs~lever-job-board-postings-by-company-slug`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/lever-job-board-postings-by-company-slug/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Lever job board postings
+- Lever job board — global scraper
 - a repeatable export of public Lever data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

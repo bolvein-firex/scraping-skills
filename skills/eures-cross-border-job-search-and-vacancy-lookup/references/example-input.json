@@ -1,4 +1,7 @@
 {
+  "source": "eures",
   "maxItems": 25,
-  "mode": "search"
+  "maxPages": 1,
+  "mode": "search",
+  "location": "New York, NY"
 }

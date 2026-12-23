@@ -1,11 +1,11 @@
 ---
 name: youtube-community-tab-post-and-poll-scraper
-description: "Read a YouTube channel's Community tab and get structured records for every text post, image, poll, and shared video, with vote counts and optional comment threads. Output fields: channelName, contentText, publishedAt, likeCount, commentCount and more, as JSON rows. Use it for requests like \"YouTube community tab post scraper\", or a CSV/JSON export of public YouTube data."
+description: "Scrape YouTube Community-tab posts, polls, quizzes, images, videos, playlists and reposts from any channel, or fetch exact post details and comment threads by URL or ID. Output fields: channelName, contentText, publishedAt, likeCount, commentCount and more, as JSON rows. Use it for requests like \"YouTube community posts, polls scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
-# YouTube Community Tab Post & Poll Scraper
+# YouTube Community Posts, Polls & Comments Scraper
 
-Read a YouTube channel's Community tab and get structured records for every text post, image, poll, and shared video, with vote counts and optional comment threads.
+Scrape YouTube Community-tab posts, polls, quizzes, images, videos, playlists and reposts from any channel, or fetch exact post details and comment threads by URL or ID.
 
 - Actor: https://apify.com/dataspryva/youtube-community-tab-post-and-poll-scraper (ID `dataspryva~youtube-community-tab-post-and-poll-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-community-tab-post-and-poll-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- YouTube community tab post scraper
+- YouTube community posts, polls scraper
 - a repeatable export of public YouTube data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

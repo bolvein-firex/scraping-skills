@@ -1,11 +1,11 @@
 ---
 name: fiverr-gig-and-seller-sitemap-directory-scraper
-description: "List live Fiverr gigs, seller profiles, categories, search tags and Logo Maker ideas straight from Fiverr's own directories, with best-effort full gig detail by URL. Output fields: title, gigUrl, priceMin, priceMax, rating and more, as JSON rows. Use it for requests like \"Fiverr gig scraper\", or a CSV/JSON export of public Fiverr data."
+description: "Search live Fiverr gigs, fetch full gig and seller details, and list gigs, sellers, categories, tags and Logo Maker ideas from Fiverr sitemaps. Output fields: title, gigUrl, priceMin, priceMax, rating and more, as JSON rows. Use it for requests like \"Fiverr gig scraper\", or a CSV/JSON export of public Fiverr data."
 ---
 
 # Fiverr Gig & Seller Sitemap Directory Scraper
 
-List live Fiverr gigs, seller profiles, categories, search tags and Logo Maker ideas straight from Fiverr's own directories, with best-effort full gig detail by URL.
+Search live Fiverr gigs, fetch full gig and seller details, and list gigs, sellers, categories, tags and Logo Maker ideas from Fiverr sitemaps.
 
 - Actor: https://apify.com/vexaloom-labs/fiverr-gig-and-seller-sitemap-directory-scraper (ID `vexaloom-labs~fiverr-gig-and-seller-sitemap-directory-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/fiverr-gig-and-seller-sitemap-directory-scraper/

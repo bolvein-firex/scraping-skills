@@ -1,0 +1,191 @@
+{
+  "title": "ChatGPT Search Answer & Citation Tracker",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "sectionCaption": "Prompts and conversation",
+      "title": "Mode",
+      "type": "string",
+      "description": "Ask each prompt in its own fresh chat, or keep all prompts in one conversation.",
+      "editor": "select",
+      "default": "answers",
+      "prefill": "answers",
+      "enum": [
+        "answers",
+        "conversation"
+      ],
+      "enumTitles": [
+        "One answer per prompt",
+        "One conversation (turns)"
+      ]
+    },
+    "prompts": {
+      "title": "Prompts",
+      "type": "array",
+      "description": "The questions to ask ChatGPT. Each prompt is one fresh chat in answers mode, or one turn in conversation mode.",
+      "editor": "stringList",
+      "prefill": [
+        "best running shoes for marathon training"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "followUpPrompt": {
+      "title": "Follow-up prompt",
+      "type": "string",
+      "description": "Optional follow-up asked in the same chat. In answers mode it is asked after every prompt; in conversation mode it is added as the last turn.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum prompts",
+      "type": "integer",
+      "description": "Maximum number of prompts (or conversation turns) to process.",
+      "editor": "number",
+      "default": 3,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "forceWebSearch": {
+      "sectionCaption": "Search behaviour",
+      "title": "Force web search",
+      "type": "boolean",
+      "description": "Turn ChatGPT's web search on for every prompt. The row still reports whether a search actually ran.",
+      "default": true,
+      "prefill": true
+    },
+    "trackBrands": {
+      "title": "Brands or domains to track",
+      "type": "array",
+      "description": "Brand names or domains (for example HubSpot or salesforce.com). Each row reports whether each one is mentioned, how early, whether its site is cited, and a simple sentiment.",
+      "editor": "stringList",
+      "prefill": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "language": {
+      "title": "Answer language",
+      "type": "string",
+      "description": "Ask ChatGPT to answer in this language. The exact prompt sent is recorded in promptSent.",
+      "editor": "select",
+      "default": "auto",
+      "prefill": "auto",
+      "enum": [
+        "auto",
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Polish",
+        "Turkish",
+        "Arabic",
+        "Hindi",
+        "Urdu",
+        "Chinese (Simplified)",
+        "Japanese",
+        "Korean",
+        "Russian",
+        "Ukrainian",
+        "Indonesian",
+        "Vietnamese",
+        "Thai",
+        "Swedish",
+        "Danish",
+        "Norwegian",
+        "Finnish",
+        "Czech",
+        "Romanian",
+        "Greek",
+        "Hebrew"
+      ],
+      "enumTitles": [
+        "Same as the prompt",
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Polish",
+        "Turkish",
+        "Arabic",
+        "Hindi",
+        "Urdu",
+        "Chinese (Simplified)",
+        "Japanese",
+        "Korean",
+        "Russian",
+        "Ukrainian",
+        "Indonesian",
+        "Vietnamese",
+        "Thai",
+        "Swedish",
+        "Danish",
+        "Norwegian",
+        "Finnish",
+        "Czech",
+        "Romanian",
+        "Greek",
+        "Hebrew"
+      ]
+    },
+    "marketHint": {
+      "title": "Market or country hint",
+      "type": "string",
+      "description": "Optional country or region to ask ChatGPT to use for local sources and prices (for example Germany or India). Recorded in promptSent.",
+      "editor": "textfield"
+    },
+    "includeSearchResults": {
+      "sectionCaption": "Output",
+      "title": "Include all search results",
+      "type": "boolean",
+      "description": "Include the pages ChatGPT read, not only the pages it cited.",
+      "default": true,
+      "prefill": true
+    },
+    "stripUtm": {
+      "title": "Remove ChatGPT UTM tags",
+      "type": "boolean",
+      "description": "Remove utm_source=chatgpt.com from source URLs.",
+      "default": true,
+      "prefill": true
+    },
+    "responseTimeoutSecs": {
+      "sectionCaption": "Reliability",
+      "title": "Answer timeout (seconds)",
+      "type": "integer",
+      "description": "How long to wait for each answer before marking the row TIMEOUT.",
+      "editor": "number",
+      "default": 120,
+      "prefill": 120,
+      "minimum": 30,
+      "maximum": 300
+    },
+    "retries": {
+      "title": "Retries per prompt",
+      "type": "integer",
+      "description": "How many times to retry a prompt that times out or returns no answer.",
+      "editor": "number",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 0,
+      "maximum": 3
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional. The actor works without a proxy; provide one only if you want to route the browser yourself.",
+      "editor": "proxy"
+    }
+  },
+  "required": [
+    "prompts"
+  ]
+}

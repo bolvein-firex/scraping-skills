@@ -1,0 +1,204 @@
+{
+  "title": "Google Status History Input",
+  "description": "Collect ranking updates and incidents from Google's official status dashboards, filtered by source, date, product, type, severity and ongoing state.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Status sources",
+      "type": "array",
+      "description": "Pick one or more official Google dashboards. Search covers ranking, crawling, indexing and serving; Cloud covers GCP products and regions; Workspace covers Gmail, Drive, Meet and other apps. Security and Looker are the sub-dashboards linked from Google Cloud status.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "search",
+          "cloud",
+          "workspace",
+          "cloudSecurity",
+          "looker"
+        ],
+        "enumTitles": [
+          "Google Search ranking updates & incidents",
+          "Google Cloud service health",
+          "Google Workspace apps",
+          "Google Security Products",
+          "Looker (Original)"
+        ]
+      },
+      "default": [
+        "search",
+        "cloud",
+        "workspace"
+      ],
+      "prefill": [
+        "search"
+      ],
+      "sectionCaption": "Sources and mode",
+      "sectionDescription": "Choose where to look and whether to return history or only changes."
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "History returns incidents in the date range, reading each product's history page for older entries. Monitoring reads the live feeds and returns only incidents that are new or changed since the previous run with the same filters.",
+      "editor": "select",
+      "enum": [
+        "history",
+        "monitoring"
+      ],
+      "enumTitles": [
+        "History (date range)",
+        "Monitoring (new or changed only)"
+      ],
+      "default": "history",
+      "prefill": "history"
+    },
+    "dateFrom": {
+      "title": "From date",
+      "type": "string",
+      "description": "Start of the incident range in YYYY-MM-DD or an ISO timestamp. Leave empty to use the last 90 days in history mode, or no lower bound in monitoring mode. Use 2000-01-01 for the full available archive.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "",
+      "sectionCaption": "Date range",
+      "sectionDescription": "Dates are interpreted in UTC. Incident times in the output are always UTC."
+    },
+    "dateTo": {
+      "title": "To date",
+      "type": "string",
+      "description": "End of the incident range in YYYY-MM-DD or an ISO timestamp. Leave empty to include everything up to now.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "products": {
+      "title": "Products or apps",
+      "type": "array",
+      "description": "Optional product, service or app names such as Gmail, Google Compute Engine, Cloud Run or Ranking. Matching is case-insensitive and partial. A filter also narrows the history pages that are downloaded.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "sectionCaption": "Filters",
+      "sectionDescription": "All filters are combined. Empty lists mean no restriction."
+    },
+    "incidentTypes": {
+      "title": "Incident types",
+      "type": "array",
+      "description": "Ranking updates are the Search algorithm announcements (core, spam, reviews, Discover and similar). Service incidents are outages, disruptions and other status events on any dashboard.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ranking-update",
+          "service-incident"
+        ],
+        "enumTitles": [
+          "Search ranking update",
+          "Service incident"
+        ]
+      },
+      "default": [
+        "ranking-update",
+        "service-incident"
+      ],
+      "prefill": [
+        "ranking-update",
+        "service-incident"
+      ]
+    },
+    "rankingUpdateTypes": {
+      "title": "Ranking update kinds",
+      "type": "array",
+      "description": "Optional filter for Search ranking updates only. Selecting a kind returns only ranking updates of that kind; leave empty for all ranking updates and service incidents.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "core",
+          "spam",
+          "reviews",
+          "product-reviews",
+          "discover",
+          "helpful-content",
+          "other"
+        ],
+        "enumTitles": [
+          "Core update",
+          "Spam update",
+          "Reviews update",
+          "Product reviews update",
+          "Discover update",
+          "Helpful content update",
+          "Other update"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "severities": {
+      "title": "Severities",
+      "type": "array",
+      "description": "Optional severity filter. Severity comes from Google's severity value or the worst status icon in the incident timeline: information=low, disruption=medium, outage=high.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "enumTitles": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "onlyOngoing": {
+      "title": "Only ongoing incidents",
+      "type": "boolean",
+      "description": "Return only incidents that have started and have no end time yet.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max incidents",
+      "type": "integer",
+      "description": "Stop after this many incidents. History mode fetches one detail page per returned incident beyond the live feed.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 100,
+      "prefill": 3,
+      "sectionCaption": "Output",
+      "sectionDescription": "Control the size and order of the dataset."
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Newest first is best for updates and monitoring; oldest first is best for full timelines and research.",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "oldest"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Oldest first"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "monitoringStateKey": {
+      "title": "Monitoring state key",
+      "type": "string",
+      "description": "Optional name for this monitor. Leave empty to derive a key from the filters, so separate schedules keep separate state.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    }
+  }
+}

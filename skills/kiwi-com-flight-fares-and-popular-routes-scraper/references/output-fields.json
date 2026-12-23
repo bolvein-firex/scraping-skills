@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/kiwi-com-flight-fares-and-popular-routes-scraper",
+  "source": "dataset-schema",
+  "build": "1.1.2",
+  "shown": [
+    {
+      "field": "tripType",
+      "label": "Trip Type"
+    },
+    {
+      "field": "originCity",
+      "label": "Origin City"
+    },
+    {
+      "field": "destinationCity",
+      "label": "Destination City"
+    },
+    {
+      "field": "departureDate",
+      "label": "Departure Date"
+    },
+    {
+      "field": "returnDate",
+      "label": "Return Date"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "airlines",
+      "label": "Airlines"
+    },
+    {
+      "field": "stops",
+      "label": "Stops"
+    },
+    {
+      "field": "bookingUrl",
+      "label": "Booking Url"
+    }
+  ],
+  "all": [
+    "tripType",
+    "originCity",
+    "destinationCity",
+    "departureDate",
+    "returnDate",
+    "price",
+    "currency",
+    "airlines",
+    "stops",
+    "bookingUrl",
+    "sourceUrl"
+  ]
+}

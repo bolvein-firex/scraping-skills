@@ -1,0 +1,71 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/importyeti-us-importer-and-global-supplier-search",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "dataset",
+      "label": "Dataset"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "totalShipments",
+      "label": "Total Shipments"
+    },
+    {
+      "field": "shipments12m",
+      "label": "Shipments12m"
+    },
+    {
+      "field": "mostRecentShipment",
+      "label": "Most Recent Shipment"
+    },
+    {
+      "field": "bol",
+      "label": "Bol"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    },
+    {
+      "field": "counterpartyName",
+      "label": "Counterparty Name"
+    },
+    {
+      "field": "hsCode",
+      "label": "Hs Code"
+    },
+    {
+      "field": "companyUrl",
+      "label": "Company Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "companyName",
+    "type",
+    "dataset",
+    "country",
+    "address",
+    "totalShipments",
+    "shipments12m",
+    "mostRecentShipment",
+    "bol",
+    "date",
+    "counterpartyName",
+    "hsCode",
+    "companyUrl"
+  ]
+}

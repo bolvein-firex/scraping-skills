@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/dataspryva/lowes-price-stock-and-specification-scraper",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.1.2",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Title"
@@ -16,20 +20,16 @@
       "label": "Price"
     },
     {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
       "field": "originalPrice",
       "label": "Original Price"
     },
     {
       "field": "inStock",
       "label": "In Stock"
-    },
-    {
-      "field": "storeNumber",
-      "label": "Store Number"
-    },
-    {
-      "field": "storeQuantity",
-      "label": "Store Quantity"
     },
     {
       "field": "rating",
@@ -45,13 +45,13 @@
     }
   ],
   "all": [
+    "source",
     "title",
     "brand",
     "price",
+    "currency",
     "originalPrice",
     "inStock",
-    "storeNumber",
-    "storeQuantity",
     "rating",
     "reviewCount",
     "url"

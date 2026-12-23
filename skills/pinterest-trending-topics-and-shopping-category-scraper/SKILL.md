@@ -1,11 +1,11 @@
 ---
 name: pinterest-trending-topics-and-shopping-category-scraper
-description: "Collect Pinterest's public featured and editorial trend topics, its shopping category taxonomy, and shopping-category click metrics with history and forecast, by region. Output fields: term, title, name, region, rank and more, as JSON rows. Use it for requests like \"Pinterest trending topics scraper\", or a CSV/JSON export of public Pinterest data."
+description: "Collect Pinterest's public trending searches and keyword research for 26 markets: interest over time, US forecasts, related terms, audience demographics, images, suggestions, seasonal moments, plus featured, editorial and shopping trend data. Output fields: term, title, name, region, rank and more, as JSON rows. Use it for requests like \"Pinterest search demand\", or a CSV/JSON export of public Pinterest data."
 ---
 
-# Pinterest Trending Topics & Shopping Category Scraper
+# Pinterest Search Demand & Keyword Insights
 
-Collect Pinterest's public featured and editorial trend topics, its shopping category taxonomy, and shopping-category click metrics with history and forecast, by region.
+Collect Pinterest's public trending searches and keyword research for 26 markets: interest over time, US forecasts, related terms, audience demographics, images, suggestions, seasonal moments, plus featured, editorial and shopping trend data.
 
 - Actor: https://apify.com/vexaloom-labs/pinterest-trending-topics-and-shopping-category (ID `vexaloom-labs~pinterest-trending-topics-and-shopping-category`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Pinterest trending topics scraper
+- Pinterest search demand
 - a repeatable export of public Pinterest data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/vexaloom-labs/google-shopping-price-comparison-and-deal-finder",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Product"
@@ -29,6 +33,7 @@
     }
   ],
   "all": [
+    "source",
     "query",
     "position",
     "title",
@@ -45,6 +50,8 @@
     "offers",
     "priceHistory",
     "productUrl",
+    "searchKeyword",
+    "category",
     "brand",
     "description",
     "priceValue",
@@ -57,6 +64,8 @@
     "reviewCountValue",
     "imageUrl",
     "imageUrls",
+    "imageUrlOriginal",
+    "imageUrlsOriginal",
     "delivery",
     "shipping",
     "shippingValue",
@@ -74,6 +83,9 @@
     "variants",
     "discussions",
     "dealFlags",
-    "scrapedAt"
+    "scrapedAt",
+    "ratingPercent",
+    "metascore",
+    "gtins"
   ]
 }

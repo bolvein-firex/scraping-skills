@@ -1,11 +1,11 @@
 ---
 name: deviantart-artwork-search-gallery-and-trending-feed
-description: "Reads DeviantArt's public feeds to find deviations by keyword, browse an artist's full gallery, or pull the current trending artwork feed by category. Output fields: title, artistUsername, publishedAt, views, favourites and more, as JSON rows. Use it for requests like \"DeviantArt artwork search, gallery\", or a CSV/JSON export of public DeviantArt data."
+description: "Collect DeviantArt artwork by keyword, tag, artist gallery, Daily Deviations or direct URL. Returns signed images, stats, AI and maturity flags, licence, dimensions, tags and artist profile data. Output fields: title, artistUsername, publishedAt, views, favourites and more, as JSON rows. Use it for requests like \"DeviantArt artwork search, gallery\", or a CSV/JSON export of public DeviantArt data."
 ---
 
 # DeviantArt Artwork Search, Gallery & Trending Feed
 
-Reads DeviantArt's public feeds to find deviations by keyword, browse an artist's full gallery, or pull the current trending artwork feed by category.
+Collect DeviantArt artwork by keyword, tag, artist gallery, Daily Deviations or direct URL. Returns signed images, stats, AI and maturity flags, licence, dimensions, tags and artist profile data.
 
 - Actor: https://apify.com/dataspryva/deviantart-artwork-search-gallery-and-trending (ID `dataspryva~deviantart-artwork-search-gallery-and-trending`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/deviantart-artwork-search-gallery-and-trending-feed/

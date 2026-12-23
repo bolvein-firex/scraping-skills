@@ -1,11 +1,11 @@
 ---
 name: amazon-multi-domain-product-price-and-detail-scraper
-description: "Pull pricing, ratings, seller, variant and technical detail for Amazon products by URL or ASIN, across 21 country domains, with optional delivery postal-code targeting. Output fields: title, asin, price, stars, reviewsCount and more, as JSON rows. Use it for requests like \"Amazon price tracking\", \"Amazon product scraper\", \"ASIN price lookup\", or a CSV/JSON export of public Amazon data."
+description: "Scrape Amazon products and discovery lists across 21 marketplaces: price, coupon, deal, rating, BSR, seller/buybox, offers, variants, specs, media, and top review snippets by URL, ASIN, keyword, search URL, or bestseller list. Output fields: title, asin, price, stars, reviewsCount and more, as JSON rows. Use it for requests like \"Amazon price tracking\", \"Amazon product scraper\", \"ASIN price lookup\", or a CSV/JSON export of public Amazon data."
 ---
 
 # Amazon Multi-Domain Product Price & Detail Scraper
 
-Pull pricing, ratings, seller, variant and technical detail for Amazon products by URL or ASIN, across 21 country domains, with optional delivery postal-code targeting.
+Scrape Amazon products and discovery lists across 21 marketplaces: price, coupon, deal, rating, BSR, seller/buybox, offers, variants, specs, media, and top review snippets by URL, ASIN, keyword, search URL, or bestseller list.
 
 - Actor: https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail (ID `nimbryxo-studio~amazon-multi-domain-product-price-and-detail`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-multi-domain-product-price-and-detail-scraper/

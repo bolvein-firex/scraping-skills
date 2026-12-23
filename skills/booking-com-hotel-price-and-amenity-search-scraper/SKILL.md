@@ -1,11 +1,11 @@
 ---
 name: booking-com-hotel-price-and-amenity-search-scraper
-description: "Search Booking.com for a destination and dates, and collect each property's price, rating, review count, amenities, and breakfast info for the stay you specify. Output fields: name, price, pricePerNight, rating, reviewCount and more, as JSON rows. Use it for requests like \"Booking.com hotel prices for your dates\", \"hotel rate shopping\", \"Booking.com scraper\", or a CSV/JSON export of public Booking.com data."
+description: "Search Booking.com or paste hotel URLs to get stay prices, room rates, guest scores, review subscores, amenities, photos and policies in one dataset. Output fields: name, price, pricePerNight, rating, reviewCount and more, as JSON rows. Use it for requests like \"Booking.com hotel prices for your dates\", \"hotel rate shopping\", \"Booking.com scraper\", or a CSV/JSON export of public Booking.com data."
 ---
 
-# Booking.com Hotel Price & Amenity Search Scraper
+# Booking.com Hotel Search & Details Scraper
 
-Search Booking.com for a destination and dates, and collect each property's price, rating, review count, amenities, and breakfast info for the stay you specify.
+Search Booking.com or paste hotel URLs to get stay prices, room rates, guest scores, review subscores, amenities, photos and policies in one dataset.
 
 - Actor: https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper (ID `nimbryxo-studio~booking-com-hotel-price-and-amenity-search-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/booking-com-hotel-price-and-amenity-search-scraper/
@@ -76,8 +76,8 @@ Example (`references/example-input.json`):
 {
   "mode": "search",
   "destination": "Paris",
-  "checkIn": "2027-01-01",
-  "checkOut": "2027-01-03",
+  "checkIn": "2027-01-15",
+  "checkOut": "2027-01-17",
   "adults": 2,
   "rooms": 1,
   "currency": "USD",

@@ -1,11 +1,11 @@
 ---
 name: arbeitnow-global-job-board-extractor
-description: "Collect current Arbeitnow job listings worldwide, filtered by keyword, category tag or remote-only status, with company, location and job type for each role. Output fields: title, company, location, remote, jobTypes and more, as JSON rows. Use it for requests like \"Arbeitnow global job board scraper\", or a CSV/JSON export of public Arbeitnow data."
+description: "Collect current Arbeitnow job listings with keyword, category, tag, company, city and remote filters, plus optional detail-page benefits and apply links. Output fields: title, company, location, remote, jobTypes and more, as JSON rows. Use it for requests like \"Arbeitnow global job board scraper\", or a CSV/JSON export of public Arbeitnow data."
 ---
 
 # Arbeitnow Global Job Board Extractor
 
-Collect current Arbeitnow job listings worldwide, filtered by keyword, category tag or remote-only status, with company, location and job type for each role.
+Collect current Arbeitnow job listings with keyword, category, tag, company, city and remote filters, plus optional detail-page benefits and apply links.
 
 - Actor: https://apify.com/vexaloom-labs/arbeitnow-global-job-board-extractor (ID `vexaloom-labs~arbeitnow-global-job-board-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/arbeitnow-global-job-board-extractor/

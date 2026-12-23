@@ -1,0 +1,71 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search",
+  "source": "dataset-schema",
+  "build": "1.2.1",
+  "shown": [
+    {
+      "field": "imdbId",
+      "label": "Imdb Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "ratingCount",
+      "label": "Rating Count"
+    },
+    {
+      "field": "seriesTitle",
+      "label": "Series Title"
+    },
+    {
+      "field": "seasonNumber",
+      "label": "Season Number"
+    },
+    {
+      "field": "episodeNumber",
+      "label": "Episode Number"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "authorRating",
+      "label": "Author Rating"
+    },
+    {
+      "field": "genres",
+      "label": "Genres"
+    },
+    {
+      "field": "imdbUrl",
+      "label": "Imdb Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "imdbId",
+    "title",
+    "year",
+    "type",
+    "rating",
+    "ratingCount",
+    "seriesTitle",
+    "seasonNumber",
+    "episodeNumber",
+    "author",
+    "authorRating",
+    "genres",
+    "imdbUrl"
+  ]
+}

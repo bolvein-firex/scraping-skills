@@ -1,11 +1,11 @@
 ---
 name: gitlab-careers-job-listings-and-company-profile-extractor
-description: "Get live GitLab job openings by keyword, department, or job ID/URL with location, publish/update dates, and full descriptions, plus a GitLab company careers profile record. Output fields: title, companyName, salaryMin, salaryMax, salaryCurrency and more, as JSON rows. Use it for requests like \"GitLab careers job listings scraper\", or a CSV/JSON export of public GitLab data."
+description: "Get every live GitLab job opening with salary ranges, department paths, divisions, offices, remote status, publish/update dates, and full descriptions, plus future-opportunity forms and a rich GitLab careers company profile. Output fields: title, companyName, salaryMin, salaryMax, salaryCurrency and more, as JSON rows. Use it for requests like \"GitLab careers job listings scraper\", or a CSV/JSON export of public GitLab data."
 ---
 
 # GitLab Careers Job Listings & Company Profile Extractor
 
-Get live GitLab job openings by keyword, department, or job ID/URL with location, publish/update dates, and full descriptions, plus a GitLab company careers profile record.
+Get every live GitLab job opening with salary ranges, department paths, divisions, offices, remote status, publish/update dates, and full descriptions, plus future-opportunity forms and a rich GitLab careers company profile.
 
 - Actor: https://apify.com/dataspryva/gitlab-careers-job-listings-and-company-profile (ID `dataspryva~gitlab-careers-job-listings-and-company-profile`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/gitlab-careers-job-listings-and-company-profile-extractor/

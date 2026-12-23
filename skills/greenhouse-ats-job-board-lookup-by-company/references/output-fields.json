@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company",
   "source": "dataset-schema",
-  "build": "1.0.3",
+  "build": "2.0.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Title"
@@ -28,6 +32,10 @@
       "label": "Employment Type"
     },
     {
+      "field": "workplaceType",
+      "label": "Workplace Type"
+    },
+    {
       "field": "publishedAt",
       "label": "Published At"
     },
@@ -45,12 +53,14 @@
     }
   ],
   "all": [
+    "source",
     "title",
     "companySlug",
     "companyName",
     "location",
     "departments",
     "employmentType",
+    "workplaceType",
     "publishedAt",
     "updatedAt",
     "applyUrl",

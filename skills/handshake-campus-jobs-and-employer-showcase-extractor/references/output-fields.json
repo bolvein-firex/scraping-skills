@@ -1,0 +1,50 @@
+{
+  "actor": "https://apify.com/dataspryva/handshake-campus-jobs-and-employer-showcase",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "employmentType",
+      "label": "Employment Type"
+    },
+    {
+      "field": "salary",
+      "label": "Salary"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "company",
+    "location",
+    "employmentType",
+    "salary",
+    "postedDate",
+    "jobUrl",
+    "name",
+    "industry",
+    "companySize",
+    "website",
+    "reviewCount",
+    "profileUrl"
+  ]
+}

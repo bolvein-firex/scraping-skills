@@ -1,0 +1,76 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/jobicy-remote-tech-and-it-jobs-scraper",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "sector",
+      "label": "Sector"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "jobTypes",
+      "label": "Job Types"
+    },
+    {
+      "field": "levels",
+      "label": "Levels"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "salaryPeriod",
+      "label": "Salary Period"
+    },
+    {
+      "field": "datePosted",
+      "label": "Date Posted"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "sector",
+    "location",
+    "jobTypes",
+    "levels",
+    "salaryMin",
+    "salaryMax",
+    "salaryCurrency",
+    "salaryPeriod",
+    "datePosted",
+    "jobUrl",
+    "jobId",
+    "jobStatus",
+    "checkedAt",
+    "taxonomyType",
+    "taxonomyId",
+    "name",
+    "slug"
+  ]
+}

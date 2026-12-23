@@ -1,0 +1,74 @@
+{
+  "actor": "https://apify.com/dataspryva/instagram-posts-and-reels-data-scraper",
+  "source": "dataset-schema",
+  "build": "0.0.9",
+  "shown": [
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "post_url",
+      "label": "Post URL"
+    },
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "author_meta",
+      "label": "Author"
+    },
+    {
+      "field": "media_type",
+      "label": "Type"
+    },
+    {
+      "field": "like_count",
+      "label": "Likes"
+    },
+    {
+      "field": "comment_count",
+      "label": "Comments"
+    },
+    {
+      "field": "pub_date",
+      "label": "Published"
+    },
+    {
+      "field": "caption",
+      "label": "Caption"
+    },
+    {
+      "field": "thumbnail_url",
+      "label": "Thumbnail"
+    }
+  ],
+  "all": [
+    "status",
+    "post_url",
+    "username",
+    "author_meta",
+    "media_type",
+    "like_count",
+    "comment_count",
+    "pub_date",
+    "caption",
+    "thumbnail_url",
+    "shortcode",
+    "post_id",
+    "collaborators",
+    "hashtags",
+    "mentions",
+    "media_count",
+    "media_items",
+    "likes_hidden",
+    "comments_disabled",
+    "tagged_users",
+    "accessibility_caption",
+    "location",
+    "music",
+    "scraped_at",
+    "caption_is_edited"
+  ]
+}

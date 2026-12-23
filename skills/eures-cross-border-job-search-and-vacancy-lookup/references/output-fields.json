@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/vexaloom-labs/eures-cross-border-job-search-and-vacancy-lookup",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "2.1.3",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Title"
@@ -16,12 +20,12 @@
       "label": "Countries"
     },
     {
-      "field": "positionScheduleCodes",
-      "label": "Position Schedule Codes"
+      "field": "locations",
+      "label": "Locations"
     },
     {
-      "field": "positionOfferingCode",
-      "label": "Position Offering Code"
+      "field": "salaryText",
+      "label": "Salary Text"
     },
     {
       "field": "publicationDate",
@@ -29,11 +33,12 @@
     }
   ],
   "all": [
+    "source",
     "title",
     "employerName",
     "countries",
-    "positionScheduleCodes",
-    "positionOfferingCode",
+    "locations",
+    "salaryText",
     "publicationDate",
     "sourceUrl"
   ]

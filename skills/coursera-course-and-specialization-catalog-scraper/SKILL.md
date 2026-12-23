@@ -1,11 +1,11 @@
 ---
 name: coursera-course-and-specialization-catalog-scraper
-description: "Search Coursera's course and specialization catalog by keyword, difficulty or partner university, with rating, learner count, enrollment type and course links. Output fields: name, partnerName, difficultyLevel, avgRating, learnerCount and more, as JSON rows. Use it for requests like \"Coursera course scraper\", or a CSV/JSON export of public Coursera data."
+description: "Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links. Output fields: name, partnerName, difficultyLevel, avgRating, learnerCount and more, as JSON rows. Use it for requests like \"Coursera course scraper\", or a CSV/JSON export of public Coursera data."
 ---
 
 # Coursera Course & Specialization Catalog Scraper
 
-Search Coursera's course and specialization catalog by keyword, difficulty or partner university, with rating, learner count, enrollment type and course links.
+Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links.
 
 - Actor: https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper (ID `nimbryxo-studio~coursera-course-and-specialization-catalog-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/

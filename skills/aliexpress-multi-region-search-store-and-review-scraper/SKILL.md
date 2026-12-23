@@ -1,11 +1,11 @@
 ---
 name: aliexpress-multi-region-search-store-and-review-scraper
-description: "Search AliExpress or fetch product, store, and review records by ID or URL across 18 regional storefronts and 42 currencies, with price, rating, and ship-from/ship-to filters. Output fields: title, salePrice, originalPrice, discountPercent, rating and more, as JSON rows. Use it for requests like \"AliExpress product search export\", \"AliExpress scraper\", \"dropshipping product research\", or a CSV/JSON export of public AliExpress data."
+description: "Search AliExpress across 19 shopper regions, collect product cards with prices, ratings and sales, and pull customer reviews with translation. Store and product lookups included; no login or cookies. Output fields: title, salePrice, originalPrice, discountPercent, rating and more, as JSON rows. Use it for requests like \"AliExpress product search export\", \"AliExpress scraper\", \"dropshipping product research\", or a CSV/JSON export of public AliExpress data."
 ---
 
 # AliExpress Multi-Region Search, Store & Review Scraper
 
-Search AliExpress or fetch product, store, and review records by ID or URL across 18 regional storefronts and 42 currencies, with price, rating, and ship-from/ship-to filters.
+Search AliExpress across 19 shopper regions, collect product cards with prices, ratings and sales, and pull customer reviews with translation. Store and product lookups included; no login or cookies.
 
 - Actor: https://apify.com/vexaloom-labs/aliexpress-multi-region-search-store-and-review (ID `vexaloom-labs~aliexpress-multi-region-search-store-and-review`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/aliexpress-multi-region-search-store-and-review-scraper/

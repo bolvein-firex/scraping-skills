@@ -1,0 +1,5 @@
+{
+  "includeBoxscore": false,
+  "maxItems": 25,
+  "mode": "teamStats"
+}

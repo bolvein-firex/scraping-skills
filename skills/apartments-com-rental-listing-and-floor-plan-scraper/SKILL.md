@@ -1,11 +1,11 @@
 ---
 name: apartments-com-rental-listing-and-floor-plan-scraper
-description: "Search Apartments.com rentals by city, bedroom count, price, property type, pet policy, and amenities, or scrape specific listing URLs directly. Returns rent ranges, per-unit floor plans, walkability scores, amenities, and leasing contact details. Output fields: name, address, priceMin, priceMax, priceCurrency and more, as JSON rows. Use it for requests like \"Apartments.com rental listing scraper\", or a CSV/JSON export of public Apartments.com data."
+description: "Search US apartment rentals on Apartments.com, ApartmentFinder, Zumper and RentCafe by city, ZIP or URL. Get rent by bedroom, floor plans, units, fees, rent specials, amenities, pet policies, office contacts and photos. Output fields: source, name, priceMin, priceMax, priceCurrency and more, as JSON rows. Use it for requests like \"Apartments.com, ApartmentFinder, zumper\", or a CSV/JSON export of public Apartments.com data."
 ---
 
-# Apartments.com Rental Listing & Floor Plan Scraper
+# Apartments.com, ApartmentFinder, Zumper & RentCafe Rentals
 
-Search Apartments.com rentals by city, bedroom count, price, property type, pet policy, and amenities, or scrape specific listing URLs directly. Returns rent ranges, per-unit floor plans, walkability scores, amenities, and leasing contact details.
+Search US apartment rentals on Apartments.com, ApartmentFinder, Zumper and RentCafe by city, ZIP or URL. Get rent by bedroom, floor plans, units, fees, rent specials, amenities, pet policies, office contacts and photos.
 
 - Actor: https://apify.com/dataspryva/apartments-com-rental-listing-and-floor-plan (ID `dataspryva~apartments-com-rental-listing-and-floor-plan`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/apartments-com-rental-listing-and-floor-plan-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Apartments.com rental listing scraper
+- Apartments.com, ApartmentFinder, zumper
 - a repeatable export of public Apartments.com data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `name`: Name
 - `address`: Address
 - `city`: City
@@ -43,28 +44,29 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `rating`: Rating
 - `photoCount`: Photo Count
 - `propertyManager`: Property Manager
+- `phoneNumber`: Phone Number
 - `url`: Url
 
 ## Inputs
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | no | search | How to find listings: `search` uses a city or ZIP plus filters; `urls` uses the Apartments.com URLs you paste; `listingKeys` looks up the listing keys you paste. |
-| `searchLocation` | string | no |  | US city and state (`New York, NY`) or 5-digit ZIP (`10001`). Used only in search mode. |
+| `source` | string | no | apartments | Where to search: `apartments` (Apartments.com), `apartmentfinder`, `zumper`, `rentcafe`, or `auto` (detect from pasted URLs; defaults to Apartments.com for city searches). |
+| `mode` | string | no | search | How to find listings: `search` uses a city, ZIP or location plus filters; `urls` uses pasted listing or search URLs across any supported site; `listingKeys` looks up… |
+| `searchLocation` | string | no |  | US city and state (`Austin, TX`), 5-digit ZIP (`78701`), or a site city slug. Used only in search mode. |
 | `bedrooms` | string | no | any | Match listings with at least one floor plan of this bedroom count. |
+| `minBeds` | integer | no |  | Keep listings whose bedroom range reaches at least this count. Leave unset for no minimum. |
+| `maxBeds` | integer | no |  | Keep listings whose smallest floor plan is at most this count. Leave unset for no maximum. |
 | `bathrooms` | string | no | any | Match listings with a floor plan at or above this bathroom count. |
 | `priceMin` | integer | no |  | Lowest monthly rent to include. Leave unset for no minimum. |
 | `priceMax` | integer | no |  | Highest monthly rent to include. Leave unset for no maximum. |
 | `sqftMin` | integer | no |  | Smallest floor plan to include. Leave unset for no minimum. |
 | `sqftMax` | integer | no |  | Largest floor plan to include. Leave unset for no maximum. |
 | `propertyType` | string | no | any | Restrict results to one property type. |
-| `petPolicy` | string | no | any | Require listings that allow dogs, cats, or both. |
-| `amenities` | array | no | [] | Only return listings that publish every selected amenity. |
-| `rentSpecials` | boolean | no | false | Only return listings advertising a current move-in deal. |
-| `minRating` | string | no | any | Only return listings rated at or above this score (1–5). |
-| `moveInDate` | string | no |  | Only return listings with a unit available on or before this date (YYYY-MM-DD). |
+| `petPolicy` | string | no | any | Require listings that allow dogs, cats, or both. Specific pet rules vary by site. |
+| `byOwner` | boolean | no | false | Only return owner-listed rentals where the source publishes an owner-listing flag or feed (ApartmentFinder and Apartments.com). |
 
-9 more optional fields on the Actor's Input tab.
+13 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

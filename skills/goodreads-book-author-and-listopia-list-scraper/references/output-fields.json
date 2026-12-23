@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/dataspryva/goodreads-book-author-and-listopia-list-scraper",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.1.2",
   "shown": [
     {
       "field": "title",
@@ -26,6 +26,10 @@
     {
       "field": "url",
       "label": "URL"
+    },
+    {
+      "field": "source",
+      "label": "Source"
     }
   ],
   "all": [
@@ -36,6 +40,7 @@
     "ratingsCount",
     "publishedYear",
     "url",
+    "source",
     "bookId",
     "rating",
     "reviewer.name",

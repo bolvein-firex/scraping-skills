@@ -1,11 +1,11 @@
 ---
 name: google-flights-fare-and-itinerary-filter-scraper
-description: "Search Google Flights for one-way or round-trip fares across any cabin class, then narrow results by stops, total duration, airline, and price range, with an optional price-alert flag. Output fields: price, airline, departureAirport, departureTime, arrivalAirport and more, as JSON rows. Use it for requests like \"Google Flights fare scraper\", or a CSV/JSON export of public Google Flights data."
+description: "Search Google Flights fares by route and date with stops, airline, cabin and price filters, flight numbers, layovers and CO2, and add AeroLOPA seat map data with seat pitch, width, recline and per-seat ratings by airline and aircraft. Output fields: source, price, airline, airlineName, pitch and more, as JSON rows. Use it for requests like \"Google Flights fares\", or a CSV/JSON export of public Google Flights data."
 ---
 
-# Google Flights Fare & Itinerary Filter Scraper
+# Google Flights Fares with Airline Seat Map & Pitch Data
 
-Search Google Flights for one-way or round-trip fares across any cabin class, then narrow results by stops, total duration, airline, and price range, with an optional price-alert flag.
+Search Google Flights fares by route and date with stops, airline, cabin and price filters, flight numbers, layovers and CO2, and add AeroLOPA seat map data with seat pitch, width, recline and per-seat ratings by airline and aircraft.
 
 - Actor: https://apify.com/vexaloom-labs/google-flights-fare-and-itinerary-filter-scraper (ID `vexaloom-labs~google-flights-fare-and-itinerary-filter-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-flights-fare-and-itinerary-filter-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Google Flights fare scraper
+- Google Flights fares
 - a repeatable export of public Google Flights data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,16 +29,15 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `price`: Price
-- `currency`: Currency
 - `airline`: Airline
+- `airlineName`: Airline Name
+- `aircraftType`: Aircraft Type
+- `pitch`: Pitch
 - `departureAirport`: Departure Airport
-- `departureTime`: Departure Time
 - `arrivalAirport`: Arrival Airport
-- `arrivalTime`: Arrival Time
-- `durationMinutes`: Duration Minutes
 - `stops`: Stops
-- `emissionsGrams`: Emissions Grams
 - `bookingUrl`: Booking Url
 
 All 12 declared fields: `references/output-fields.json`.
@@ -68,7 +67,7 @@ Example (`references/example-input.json`):
 
 ```json
 {
-  "outboundDate": "2026-12-10",
+  "outboundDate": "2027-01-15",
   "maxResults": 25,
   "includePriceInsights": false,
   "priceGraphDays": 1,

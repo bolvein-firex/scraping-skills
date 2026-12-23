@@ -1,11 +1,11 @@
 ---
 name: shopify-store-catalog-and-pricing-extractor
-description: "Extract a Shopify store's product catalog with titles, prices, compare-at prices, variants, SKUs, images and stock availability from any custom or myshopify.com domain. Output fields: title, price, compareAtPrice, available, vendor and more, as JSON rows. Use it for requests like \"Scrape a Shopify store's products and prices\", \"Shopify product scraper\", \"competitor catalog export\", or a CSV/JSON export of public Shopify data."
+description: "Export products, variants, collections, and prices from any public Shopify store. Multi-store catalog, collection, product, search, and collections modes; optional barcode, weight, and inventory enrichment. No login or API key required. Output fields: title, price, compareAtPrice, available, vendor and more, as JSON rows. Use it for requests like \"Scrape a Shopify store's products and prices\", \"Shopify product scraper\", \"competitor catalog export\", or a CSV/JSON export of public Shopify data."
 ---
 
 # Shopify Store Catalog & Pricing Extractor
 
-Extract a Shopify store's product catalog with titles, prices, compare-at prices, variants, SKUs, images and stock availability from any custom or myshopify.com domain.
+Export products, variants, collections, and prices from any public Shopify store. Multi-store catalog, collection, product, search, and collections modes; optional barcode, weight, and inventory enrichment. No login or API key required.
 
 - Actor: https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor (ID `nimbryxo-studio~shopify-store-catalog-and-pricing-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/shopify-store-catalog-and-pricing-extractor/

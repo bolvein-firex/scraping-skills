@@ -1,11 +1,11 @@
 ---
 name: lowe-s-price-stock-and-specification-scraper
-description: "Search Lowe's products by keyword, browse a category, or fetch details by item ID or URL. Get price, original price, discount percent, stock status, ratings, model number, and full specifications for each product. Output fields: title, brand, price, originalPrice, rating and more, as JSON rows. Use it for requests like \"Lowe's price, stock scraper\", or a CSV/JSON export of public Lowe's data."
+description: "Track home improvement prices and stock across Lowe's, Menards, Sutherlands, Toolstation UK, OBI Germany and Zoro by keyword, department, SKU or URL. Get sale prices, rebates, store stock, fulfilment, ratings, images and specs. Output fields: source, title, price, originalPrice, rating and more, as JSON rows. Use it for requests like \"Lowe's, menards, toolstation\", or a CSV/JSON export of public Lowe's data."
 ---
 
-# Lowe's Price, Stock & Specification Scraper
+# Lowe's, Menards, Toolstation & OBI Home Improvement Prices
 
-Search Lowe's products by keyword, browse a category, or fetch details by item ID or URL. Get price, original price, discount percent, stock status, ratings, model number, and full specifications for each product.
+Track home improvement prices and stock across Lowe's, Menards, Sutherlands, Toolstation UK, OBI Germany and Zoro by keyword, department, SKU or URL. Get sale prices, rebates, store stock, fulfilment, ratings, images and specs.
 
 - Actor: https://apify.com/dataspryva/lowes-price-stock-and-specification-scraper (ID `dataspryva~lowes-price-stock-and-specification-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/lowe-s-price-stock-and-specification-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Lowe's price, stock scraper
+- Lowe's, menards, toolstation
 - a repeatable export of public Lowe's data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,13 +29,13 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `title`: Title
 - `brand`: Brand
 - `price`: Price
+- `currency`: Currency
 - `originalPrice`: Original Price
 - `inStock`: In Stock
-- `storeNumber`: Store Number
-- `storeQuantity`: Store Quantity
 - `rating`: Rating
 - `reviewCount`: Review Count
 - `url`: Url
@@ -44,22 +44,22 @@ One JSON row per result. Columns from the Actor's dataset schema:
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | productDetails | What to look up. |
-| `searchQueries` | array | no | ["power drill"] | Keywords to search for (mode=search). Each query adds its own discovery results. |
-| `category` | string | no | tools | Lowe's department to browse (mode=byCategory). |
-| `itemIds` | array | no | [] | Lowe's item numbers (for example 5013207487) or /pd/ product URLs. Used by mode=productDetails. |
-| `startUrls` | array | no | [] | Lowe's product, search, or /pl/ category URLs. Used by mode=byUrl, and category URLs are also accepted by mode=byCategory. |
-| `storeId` | string | no | 0208 | Four-digit Lowe's store number used for price and stock context. Default 0208 (La Quinta, CA). |
-| `zipCode` | string | no | 92253 | Five-digit ZIP code used with the store number for price and stock context. Default 92253. |
-| `sortBy` | string | no | featured | How to order the products found in this run. |
-| `inStockOnly` | boolean | no | false | Only emit products with at least one fulfilment method available. |
-| `onSaleOnly` | boolean | no | false | Only emit products with a current was/sale price. |
-| `onShelfOnly` | boolean | no | false | Only emit products with pickup quantity above zero at the selected store. |
-| `minPrice` | integer | no |  | Drop products priced below this value. Products without a price are skipped when a price filter is set. |
-| `maxPrice` | integer | no |  | Drop products priced above this value. Products without a price are skipped when a price filter is set. |
-| `minRating` | number | no |  | Drop products rated below this value. Products without a rating are skipped when this filter is set. |
+| `mode` | string | yes | productDetails | What to look up. Use search for keywords, byCategory for a department or category, productDetails or bySku for exact IDs/URLs, byUrl for pasted links, and byBrand for a brand… |
+| `source` | string | no | auto | Retailer to scrape. `auto` detects the retailer from pasted URLs and uses Lowe's when no URL is supplied, so existing Lowe's tasks keep working. |
+| `searchQueries` | array | no | ["power drill"] | Keywords to search for (mode=search). Each query adds results; duplicates are removed. |
+| `category` | string | no | tools | Department or category for mode=byCategory. Shared categories are mapped to each retailer's own taxonomy; use categoryCustom for a store-specific path, ID or URL. |
+| `categoryCustom` | string | no |  | Overrides the category select with a retailer-specific department name, category ID or category URL (mode=byCategory). |
+| `itemIds` | array | no | [] | Exact product identifiers or product URLs for mode=productDetails or mode=bySku. Lowe's item numbers, Menards item IDs, Sutherlands SKUs, Toolstation product codes and OBI/Zoro… |
+| `startUrls` | array | no | [] | Product, search or category URLs for mode=byUrl. In auto mode the retailer is detected from each URL host, and mixed retailers can be supplied together. |
+| `storeId` | string | no | 0208 | Four-digit Lowe's store number used for Lowe's price and stock context (source=lowes / auto). Default 0208 (La Quinta, CA). |
+| `zipCode` | string | no | 92253 | Five-digit ZIP code used with the Lowe's store number for price and stock context (source=lowes / auto). Default 92253. |
+| `sortBy` | string | no | featured | How to order the products returned in this run. |
+| `inStockOnly` | boolean | no | false | Only emit products that the source marks as in stock. |
+| `onSaleOnly` | boolean | no | false | Only emit products with a current sale, discount or rebate below the regular price. |
+| `onShelfOnly` | boolean | no | false | Only emit products with pickup quantity above zero at the selected Lowe's store (source=lowes / auto). |
+| `minPrice` | number | no |  | Drop products priced below this value in the retailer's currency. Products without a price are skipped when a price filter is set. |
 
-2 more optional fields on the Actor's Input tab.
+7 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

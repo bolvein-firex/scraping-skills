@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/dataspryva/multi-league-season-results-and-team-lookup",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.1.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "homeTeam",
       "label": "Home Team"
@@ -45,6 +49,7 @@
     }
   ],
   "all": [
+    "source",
     "homeTeam",
     "awayTeam",
     "homeScore",
@@ -69,6 +74,15 @@
     "city",
     "stadium",
     "coach",
-    "logoUrl"
+    "logoUrl",
+    "recordType",
+    "sport",
+    "season",
+    "eventName",
+    "athleteName",
+    "playerName",
+    "driverName",
+    "raceName",
+    "competitionName"
   ]
 }

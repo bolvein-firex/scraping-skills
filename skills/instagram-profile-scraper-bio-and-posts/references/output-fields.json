@@ -1,0 +1,99 @@
+{
+  "actor": "https://apify.com/dataspryva/instagram-profile-scraper-bio-and-posts",
+  "source": "dataset-schema",
+  "build": "0.0.10",
+  "shown": [
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "post_url",
+      "label": "Post URL"
+    },
+    {
+      "field": "media_type",
+      "label": "Type"
+    },
+    {
+      "field": "caption",
+      "label": "Caption"
+    },
+    {
+      "field": "like_count",
+      "label": "Likes"
+    },
+    {
+      "field": "comment_count",
+      "label": "Comments"
+    },
+    {
+      "field": "pub_date",
+      "label": "Published"
+    },
+    {
+      "field": "media_count",
+      "label": "Media Count"
+    },
+    {
+      "field": "thumbnail_url",
+      "label": "Thumbnail"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "author_meta.full_name",
+      "label": "Name"
+    },
+    {
+      "field": "author_meta.followers_count",
+      "label": "Followers"
+    },
+    {
+      "field": "author_meta.is_verified",
+      "label": "Verified"
+    },
+    {
+      "field": "author_meta.is_business",
+      "label": "Business"
+    },
+    {
+      "field": "author_meta.category",
+      "label": "Author meta.category"
+    }
+  ],
+  "all": [
+    "username",
+    "post_url",
+    "media_type",
+    "caption",
+    "like_count",
+    "comment_count",
+    "pub_date",
+    "media_count",
+    "thumbnail_url",
+    "status",
+    "scraped_at",
+    "author_meta.full_name",
+    "author_meta.followers_count",
+    "author_meta.is_verified",
+    "author_meta.is_business",
+    "author_meta.category",
+    "shortcode",
+    "post_id",
+    "author_meta",
+    "hashtags",
+    "mentions",
+    "tagged_users",
+    "collaborators",
+    "caption_is_edited",
+    "media_items",
+    "accessibility_caption",
+    "likes_hidden",
+    "comments_disabled",
+    "location",
+    "music"
+  ]
+}

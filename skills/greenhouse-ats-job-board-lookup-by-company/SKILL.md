@@ -1,11 +1,11 @@
 ---
 name: greenhouse-ats-job-board-lookup-by-company
-description: "Pull every open role from one or more Greenhouse company boards, or look up specific postings by job ID, with location, department, employment type, salary, and apply link for each. Output fields: title, companySlug, companyName, location, departments and more, as JSON rows. Use it for requests like \"Greenhouse ATS job board\", or a CSV/JSON export of public Greenhouse data."
+description: "Scrape roles from Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Teamtailor, BambooHR, Breezy HR, Pinpoint and Rippling by slug, URL, name or domain. Get pay, locations, departments, dates, descriptions and apply links. Output fields: source, title, companySlug, companyName, location and more, as JSON rows. Use it for requests like \"Greenhouse & ATS job board scraper\", or a CSV/JSON export of public Greenhouse data."
 ---
 
-# Greenhouse ATS Job Board Lookup by Company
+# Greenhouse & ATS Job Board Scraper: Open Roles by Company
 
-Pull every open role from one or more Greenhouse company boards, or look up specific postings by job ID, with location, department, employment type, salary, and apply link for each.
+Scrape roles from Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Teamtailor, BambooHR, Breezy HR, Pinpoint and Rippling by slug, URL, name or domain. Get pay, locations, departments, dates, descriptions and apply links.
 
 - Actor: https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company (ID `dataspryva~greenhouse-ats-job-board-lookup-by-company`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company/
@@ -17,7 +17,7 @@ Pull every open role from one or more Greenhouse company boards, or look up spec
 
 Use this skill when the user wants:
 
-- Greenhouse ATS job board
+- Greenhouse & ATS job board scraper
 - a repeatable export of public Greenhouse data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -26,12 +26,14 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `title`: Title
 - `companySlug`: Company Slug
 - `companyName`: Company Name
 - `location`: Location
 - `departments`: Departments
 - `employmentType`: Employment Type
+- `workplaceType`: Workplace Type
 - `publishedAt`: Published At
 - `updatedAt`: Updated At
 - `applyUrl`: Apply Url

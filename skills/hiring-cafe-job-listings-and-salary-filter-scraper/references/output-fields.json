@@ -1,0 +1,72 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/hiring-cafe-job-listings-and-salary-filter-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company"
+    },
+    {
+      "field": "workplaceType",
+      "label": "Workplace"
+    },
+    {
+      "field": "seniorityLevel",
+      "label": "Seniority"
+    },
+    {
+      "field": "commitment",
+      "label": "Commitment"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Min Salary"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Max Salary"
+    },
+    {
+      "field": "applyUrl",
+      "label": "Apply"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "workplaceType",
+    "seniorityLevel",
+    "commitment",
+    "salaryMin",
+    "salaryMax",
+    "applyUrl",
+    "id",
+    "source",
+    "category",
+    "roleType",
+    "workplaceCountries",
+    "salaryCurrency",
+    "technicalTools",
+    "minYearsExperience",
+    "latitude",
+    "longitude",
+    "companyIndustries",
+    "companyHqCountry",
+    "scrapedAt",
+    "objectID",
+    "boardToken",
+    "coreJobTitle",
+    "workplaceStates",
+    "workplaceCities",
+    "salaryFrequency",
+    "bachelorsDegreeRequirement",
+    "companyWebsite",
+    "companyEmployees",
+    "isExpired"
+  ]
+}

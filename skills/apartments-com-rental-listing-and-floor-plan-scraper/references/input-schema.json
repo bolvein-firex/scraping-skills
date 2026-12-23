@@ -1,13 +1,37 @@
 {
-  "title": "Apartments.com Scraper Input",
-  "description": "Find Apartments.com rentals by city or ZIP, paste property URLs, or look up listing keys. Filters and extra detail are optional.",
+  "title": "Apartments.com, ApartmentFinder, Zumper & RentCafe Rental Search Input",
+  "description": "Find US apartment rentals on Apartments.com, ApartmentFinder, Zumper or RentCafe by city, ZIP or pasted URL, with shared rent, size, bedroom, pet, amenity, rating and lifestyle filters.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "source": {
+      "title": "Data source",
+      "type": "string",
+      "description": "Where to search: `apartments` (Apartments.com), `apartmentfinder`, `zumper`, `rentcafe`, or `auto` (detect from pasted URLs; defaults to Apartments.com for city searches).",
+      "editor": "select",
+      "enum": [
+        "apartments",
+        "apartmentfinder",
+        "zumper",
+        "rentcafe",
+        "auto"
+      ],
+      "enumTitles": [
+        "Apartments.com",
+        "ApartmentFinder",
+        "Zumper",
+        "RentCafe",
+        "Auto-detect"
+      ],
+      "default": "apartments",
+      "prefill": "apartments",
+      "sectionCaption": "Source and mode",
+      "sectionDescription": "Choose the rental site and how to find listings."
+    },
     "mode": {
       "title": "Mode",
       "type": "string",
-      "description": "How to find listings: `search` uses a city or ZIP plus filters; `urls` uses the Apartments.com URLs you paste; `listingKeys` looks up the listing keys you paste.",
+      "description": "How to find listings: `search` uses a city, ZIP or location plus filters; `urls` uses pasted listing or search URLs across any supported site; `listingKeys` looks up Apartments.com keys or Zumper numeric listing IDs.",
       "editor": "select",
       "enum": [
         "search",
@@ -20,14 +44,12 @@
         "Look up listing keys"
       ],
       "default": "search",
-      "prefill": "search",
-      "sectionCaption": "Mode",
-      "sectionDescription": "Choose how to discover listings."
+      "prefill": "search"
     },
     "searchLocation": {
       "title": "Search location",
       "type": "string",
-      "description": "US city and state (`New York, NY`) or 5-digit ZIP (`10001`). Used only in search mode.",
+      "description": "US city and state (`Austin, TX`), 5-digit ZIP (`78701`), or a site city slug. Used only in search mode.",
       "editor": "textfield",
       "prefill": "New York, NY",
       "sectionCaption": "Search filters",
@@ -59,6 +81,20 @@
       "default": "any",
       "prefill": "any"
     },
+    "minBeds": {
+      "title": "Minimum bedrooms",
+      "type": "integer",
+      "description": "Keep listings whose bedroom range reaches at least this count. Leave unset for no minimum.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "maxBeds": {
+      "title": "Maximum bedrooms",
+      "type": "integer",
+      "description": "Keep listings whose smallest floor plan is at most this count. Leave unset for no maximum.",
+      "minimum": 0,
+      "maximum": 20
+    },
     "bathrooms": {
       "title": "Bathrooms",
       "type": "string",
@@ -84,14 +120,14 @@
       "type": "integer",
       "description": "Lowest monthly rent to include. Leave unset for no minimum.",
       "minimum": 0,
-      "maximum": 50000
+      "maximum": 100000
     },
     "priceMax": {
       "title": "Maximum monthly rent ($)",
       "type": "integer",
       "description": "Highest monthly rent to include. Leave unset for no maximum.",
       "minimum": 0,
-      "maximum": 50000
+      "maximum": 100000
     },
     "sqftMin": {
       "title": "Minimum square feet",
@@ -132,7 +168,7 @@
     "petPolicy": {
       "title": "Pet policy",
       "type": "string",
-      "description": "Require listings that allow dogs, cats, or both.",
+      "description": "Require listings that allow dogs, cats, or both. Specific pet rules vary by site.",
       "editor": "select",
       "enum": [
         "any",
@@ -149,10 +185,17 @@
       "default": "any",
       "prefill": "any"
     },
+    "byOwner": {
+      "title": "For rent by owner only",
+      "type": "boolean",
+      "description": "Only return owner-listed rentals where the source publishes an owner-listing flag or feed (ApartmentFinder and Apartments.com).",
+      "default": false,
+      "prefill": false
+    },
     "amenities": {
       "title": "Required amenities",
       "type": "array",
-      "description": "Only return listings that publish every selected amenity.",
+      "description": "Only return listings that publish every selected amenity. Amenity names are matched across sources.",
       "editor": "select",
       "items": {
         "type": "string",
@@ -284,7 +327,7 @@
     "specialties": {
       "title": "Lifestyle / housing type",
       "type": "array",
-      "description": "Return listings matching at least one selected lifestyle or housing program. Student and senior housing are the most consistently published; other values are applied when the source exposes them.",
+      "description": "Return listings matching at least one selected lifestyle or housing program. Coverage varies by source.",
       "editor": "select",
       "items": {
         "type": "string",
@@ -295,7 +338,8 @@
           "corporate",
           "luxury",
           "affordable",
-          "cheap"
+          "cheap",
+          "short-term"
         ],
         "enumTitles": [
           "Student housing",
@@ -304,7 +348,8 @@
           "Corporate housing",
           "Luxury",
           "Affordable housing",
-          "Cheap"
+          "Cheap",
+          "Short-term rental"
         ]
       },
       "default": [],
@@ -343,28 +388,28 @@
     "startUrls": {
       "title": "Start URLs",
       "type": "array",
-      "description": "Apartments.com city-search or property URLs. Used only in `urls` mode. A listing key is also accepted.",
-      "editor": "requestListSources",
+      "description": "Listing or city-search URLs from Apartments.com, ApartmentFinder, Zumper or RentCafe. Used only in `urls` mode. Apartments.com listing keys are also accepted.",
+      "editor": "json",
       "sectionCaption": "Direct sources",
       "sectionDescription": "Paste URLs or listing keys instead of searching."
     },
     "listingKeys": {
       "title": "Listing keys",
       "type": "array",
-      "description": "Apartments.com listing keys such as `d3pj6rk`. Used only in `listingKeys` mode.",
+      "description": "Apartments.com listing keys (e.g. `d3pj6rk`) or Zumper numeric listing IDs. Used only in `listingKeys` mode.",
       "editor": "stringList"
     },
     "maximizeCoverage": {
       "title": "Maximize coverage",
       "type": "boolean",
-      "description": "When the public listing index cannot fill your request, automatically try the site's search page as a last resort. Off by default.",
+      "description": "Apartments.com only: when the public listing index cannot fill your request, automatically try the site's search page as a last resort. Off by default.",
       "default": false,
       "prefill": false
     },
     "scrapeDetails": {
       "title": "Fetch full details",
       "type": "boolean",
-      "description": "Fetch floor plans, available units, fees, pets, parking, schools, office hours, manager, website and photos for each listing. Turn off for faster card-level results.",
+      "description": "Fetch floor plans, available units, fees, pets, parking, schools, office hours, manager, website, description and photos where the source publishes them. Turn off for faster card-level results.",
       "default": true,
       "prefill": true,
       "sectionCaption": "Output options"
@@ -381,7 +426,7 @@
     "maxPages": {
       "title": "Max search depth (pages)",
       "type": "integer",
-      "description": "How many 40-listing discovery pages to scan in search mode (1–20). Raise it when filters are narrow.",
+      "description": "How many discovery pages to scan in search mode (1–20). Page sizes differ by source (about 25–50 listings). Raise it when filters are narrow.",
       "minimum": 1,
       "maximum": 20,
       "default": 5,

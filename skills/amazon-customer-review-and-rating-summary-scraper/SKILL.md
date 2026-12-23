@@ -1,11 +1,11 @@
 ---
 name: amazon-customer-review-and-rating-summary-scraper
-description: "Get Amazon customer reviews and a product-level rating summary by product URL, keyword, or category, with star-rating and sort filters, across 23 Amazon domains. Output fields: productAsin, ratingScore, reviewTitle, reviewDescription, isVerified and more, as JSON rows. Use it for requests like \"Amazon review scraper\", \"Amazon rating summary\", \"product review export\", or a CSV/JSON export of public Amazon data."
+description: "Get Amazon customer reviews plus a product-level rating summary by URL, ASIN, keyword, or category, with extended history, marketplace merge, and star/verified/keyword/date filters. Output fields: productAsin, ratingScore, reviewTitle, reviewDescription, isVerified and more, as JSON rows. Use it for requests like \"Amazon review scraper\", \"Amazon rating summary\", \"product review export\", or a CSV/JSON export of public Amazon data."
 ---
 
 # Amazon Customer Review & Rating Summary Scraper
 
-Get Amazon customer reviews and a product-level rating summary by product URL, keyword, or category, with star-rating and sort filters, across 23 Amazon domains.
+Get Amazon customer reviews plus a product-level rating summary by URL, ASIN, keyword, or category, with extended history, marketplace merge, and star/verified/keyword/date filters.
 
 - Actor: https://apify.com/vexaloom-labs/amazon-customer-review-and-rating-summary-scraper (ID `vexaloom-labs~amazon-customer-review-and-rating-summary-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-customer-review-and-rating-summary-scraper/

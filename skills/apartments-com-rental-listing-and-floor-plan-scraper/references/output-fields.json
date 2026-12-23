@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/dataspryva/apartments-com-rental-listing-and-floor-plan",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "2.0.2",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "name",
       "label": "Name"
@@ -60,11 +64,16 @@
       "label": "Property Manager"
     },
     {
+      "field": "phoneNumber",
+      "label": "Phone Number"
+    },
+    {
       "field": "url",
       "label": "Url"
     }
   ],
   "all": [
+    "source",
     "name",
     "address",
     "city",
@@ -79,6 +88,7 @@
     "rating",
     "photoCount",
     "propertyManager",
+    "phoneNumber",
     "url"
   ]
 }

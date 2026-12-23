@@ -1,0 +1,28 @@
+{
+  "title": "Instagram Post Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "post_urls": {
+      "title": "Post URLs",
+      "type": "array",
+      "description": "Instagram post, reel or IGTV URLs to scrape. Accepts /p/, /reel/, /reels/, /tv/, and canonical username/p/shortcode formats. Duplicates are silently de-duplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.instagram.com/p/Dew5IIlNfMW/"
+      ],
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "cookies": {
+      "title": "Instagram Cookies (Optional)",
+      "type": "string",
+      "description": "Optional. Leave empty to scrape anonymously. Paste your own Instagram cookies in JSON format to also retry age-restricted and login-protected posts with your account; posts your account still cannot open keep their status, and a private post opens only if your account follows that account. It is a secret input, so the Apify Console hides and encrypts it.\n\nFormat: [{\"name\":\"sessionid\",\"value\":\"...\",\"domain\":\".instagram.com\"}, ...]",
+      "editor": "textarea",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "post_urls"
+  ]
+}

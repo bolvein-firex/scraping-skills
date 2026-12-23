@@ -1,0 +1,64 @@
+{
+  "actor": "https://apify.com/dataspryva/bol-com-product-search-price-and-stock-extractor",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "productId",
+      "label": "Product Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "listPrice",
+      "label": "List Price"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "inStock",
+      "label": "In Stock"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product Url"
+    }
+  ],
+  "all": [
+    "source",
+    "productId",
+    "title",
+    "brand",
+    "price",
+    "currency",
+    "listPrice",
+    "rating",
+    "reviewCount",
+    "inStock",
+    "productUrl"
+  ]
+}

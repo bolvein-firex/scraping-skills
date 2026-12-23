@@ -1,11 +1,11 @@
 ---
 name: domain-scoped-site-crawler-for-markdown-datasets
-description: "Crawl a website from one or more start URLs, staying on the same domain, and get back clean Markdown, text, or HTML per page with title, description, and crawl depth. Built for feeding LLM, RAG, or knowledge-base pipelines. Output fields: url, title, depth, wordCount, httpStatusCode and more, as JSON rows. Use it for requests like \"Domain-Scoped site scraper\", or a CSV/JSON export of public Domain-Scoped data."
+description: "Crawl any website within its domain and get clean Markdown, text or HTML per page with title, author, dates, links and images, plus meta tags, structured data, headings, on-page SEO scores and detected technologies for each page. Output fields: url, title, depth, wordCount, httpStatusCode and more, as JSON rows. Use it for requests like \"Website to markdown scraper\", or a CSV/JSON export of public Website data."
 ---
 
-# Domain-Scoped Site Crawler for Markdown Datasets
+# Website Crawler to Markdown with SEO Metadata & Tech Stack
 
-Crawl a website from one or more start URLs, staying on the same domain, and get back clean Markdown, text, or HTML per page with title, description, and crawl depth. Built for feeding LLM, RAG, or knowledge-base pipelines.
+Crawl any website within its domain and get clean Markdown, text or HTML per page with title, author, dates, links and images, plus meta tags, structured data, headings, on-page SEO scores and detected technologies for each page.
 
 - Actor: https://apify.com/vexaloom-labs/domain-scoped-site-crawler-for-markdown-datasets (ID `vexaloom-labs~domain-scoped-site-crawler-for-markdown-datasets`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/domain-scoped-site-crawler-for-markdown-datasets/
@@ -17,8 +17,8 @@ Crawl a website from one or more start URLs, staying on the same domain, and get
 
 Use this skill when the user wants:
 
-- Domain-Scoped site scraper
-- a repeatable export of public Domain-Scoped data as CSV or JSON
+- Website to markdown scraper
+- a repeatable export of public Website data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 
@@ -31,6 +31,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `depth`: Depth
 - `wordCount`: Words
 - `httpStatusCode`: Status
+- `source`: Source
 
 ## Inputs
 

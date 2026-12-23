@@ -1,0 +1,35 @@
+{
+  "actor": "https://apify.com/xyrelith-data/chatgpt-search-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "prompt",
+      "label": "Prompt"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "answerText",
+      "label": "Answer Text"
+    },
+    {
+      "field": "webSearchTriggered",
+      "label": "Web Search Triggered"
+    },
+    {
+      "field": "citedDomains",
+      "label": "Cited Domains"
+    }
+  ],
+  "all": [
+    "prompt",
+    "status",
+    "answerText",
+    "webSearchTriggered",
+    "citedDomains",
+    "sources"
+  ]
+}

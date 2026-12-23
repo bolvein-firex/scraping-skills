@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.1.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Title"
@@ -33,6 +37,7 @@
     }
   ],
   "all": [
+    "source",
     "recordType",
     "title",
     "ownerUsername",

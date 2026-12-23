@@ -1,11 +1,11 @@
 ---
 name: goodreads-book-author-and-listopia-list-scraper
-description: "Look up Goodreads books by URL, search query, or ISBN, or pull every book by an author, in a series, on a Listopia list, shelf, or genre page. Filter by rating, ratings count, publish year, language, genre, or author. Output fields: title, primaryAuthor, averageRating, ratingsCount, publishedYear and more, as JSON rows. Use it for requests like \"Goodreads book, author scraper\", or a CSV/JSON export of public Goodreads data."
+description: "Scrape books, authors, series, reviews and lists from Goodreads, Hardcover and Open Library, plus GradeSaver study guides. Get ratings, genres, moods, editions, quotes, reading order, synopses and covers. Output fields: title, primaryAuthor, averageRating, ratingsCount, publishedYear and more, as JSON rows. Use it for requests like \"Goodreads, hardcover\", or a CSV/JSON export of public Goodreads data."
 ---
 
-# Goodreads Book, Author & Listopia List Scraper
+# Goodreads, Hardcover & Open Library Book and Author Data
 
-Look up Goodreads books by URL, search query, or ISBN, or pull every book by an author, in a series, on a Listopia list, shelf, or genre page. Filter by rating, ratings count, publish year, language, genre, or author.
+Scrape books, authors, series, reviews and lists from Goodreads, Hardcover and Open Library, plus GradeSaver study guides. Get ratings, genres, moods, editions, quotes, reading order, synopses and covers.
 
 - Actor: https://apify.com/dataspryva/goodreads-book-author-and-listopia-list-scraper (ID `dataspryva~goodreads-book-author-and-listopia-list-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/goodreads-book-author-and-listopia-list-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Goodreads book, author scraper
+- Goodreads, hardcover
 - a repeatable export of public Goodreads data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -35,8 +35,9 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `ratingsCount`: # Ratings
 - `publishedYear`: Year
 - `url`: URL
+- `source`: Source
 
-All 13 declared fields: `references/output-fields.json`.
+All 14 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

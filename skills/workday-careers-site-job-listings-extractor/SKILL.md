@@ -1,11 +1,11 @@
 ---
 name: workday-careers-site-job-listings-extractor
-description: "Pull job postings from any company's Workday careers site: title, location, requisition ID, posting and start dates, time type, remote status and full description. Filter by keyword, location or posting date. Output fields: title, tenant, location, postedOn and more, as JSON rows. Use it for requests like \"Workday careers site job listings scraper\", or a CSV/JSON export of public Workday data."
+description: "Turn any company's Workday careers site into structured job data: exact posting dates, all locations, job family, remote/hybrid status, time type, salary ranges, full descriptions and apply links. Filter by keyword, location, family or date. Output fields: title, tenant, location, postedOn and more, as JSON rows. Use it for requests like \"Workday careers site job listings scraper\", or a CSV/JSON export of public Workday data."
 ---
 
 # Workday Careers Site Job Listings Extractor
 
-Pull job postings from any company's Workday careers site: title, location, requisition ID, posting and start dates, time type, remote status and full description. Filter by keyword, location or posting date.
+Turn any company's Workday careers site into structured job data: exact posting dates, all locations, job family, remote/hybrid status, time type, salary ranges, full descriptions and apply links. Filter by keyword, location, family or date.
 
 - Actor: https://apify.com/nimbryxo-studio/workday-careers-site-job-listings-extractor (ID `nimbryxo-studio~workday-careers-site-job-listings-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/workday-careers-site-job-listings-extractor/

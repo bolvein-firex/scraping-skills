@@ -1,11 +1,11 @@
 ---
 name: stocktwits-ticker-sentiment-and-trending-symbol-feed
-description: "Reads StockTwits' public message stream for any ticker or user, the market-wide trending-symbols list with trend summaries, and ticker search, including each post's self-tagged sentiment. Output fields: symbol, title, sentimentScore, priceLast, pricePercentChange and more, as JSON rows. Use it for requests like \"StockTwits ticker sentiment\", or a CSV/JSON export of public StockTwits data."
+description: "Scrape StockTwits ticker messages, trader posts, aggregate sentiment and its daily history, trending tickers with prices and fundamentals, quotes, price bars, and search. No login or API key. Output fields: symbol, title, sentimentScore, priceLast, pricePercentChange and more, as JSON rows. Use it for requests like \"StockTwits ticker sentiment\", or a CSV/JSON export of public StockTwits data."
 ---
 
 # StockTwits Ticker Sentiment & Trending Symbol Feed
 
-Reads StockTwits' public message stream for any ticker or user, the market-wide trending-symbols list with trend summaries, and ticker search, including each post's self-tagged sentiment.
+Scrape StockTwits ticker messages, trader posts, aggregate sentiment and its daily history, trending tickers with prices and fundamentals, quotes, price bars, and search. No login or API key.
 
 - Actor: https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol (ID `dataspryva~stocktwits-ticker-sentiment-and-trending-symbol`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/stocktwits-ticker-sentiment-and-trending-symbol-feed/

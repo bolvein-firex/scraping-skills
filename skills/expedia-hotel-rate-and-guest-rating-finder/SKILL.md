@@ -1,11 +1,11 @@
 ---
 name: expedia-hotel-rate-and-guest-rating-finder
-description: "Searches Expedia for a destination and travel dates and returns hotel names, nightly and total pricing, guest ratings, neighborhoods, and promotional badges. Output fields: name, starRating, guestRating, guestReviewCount, pricePerNight and more, as JSON rows. Use it for requests like \"Expedia hotel rate\", or a CSV/JSON export of public Expedia data."
+description: "Search Expedia hotels by destination or URL for live nightly and total rates, exact star class, guest ratings, review counts, address, amenities, optional guest reviews, and room rates with cancellation policies. Output fields: name, starRating, guestRating, guestReviewCount, pricePerNight and more, as JSON rows. Use it for requests like \"Expedia hotel rate\", or a CSV/JSON export of public Expedia data."
 ---
 
 # Expedia Hotel Rate & Guest Rating Finder
 
-Searches Expedia for a destination and travel dates and returns hotel names, nightly and total pricing, guest ratings, neighborhoods, and promotional badges.
+Search Expedia hotels by destination or URL for live nightly and total rates, exact star class, guest ratings, review counts, address, amenities, optional guest reviews, and room rates with cancellation policies.
 
 - Actor: https://apify.com/dataspryva/expedia-hotel-rate-and-guest-rating-finder (ID `dataspryva~expedia-hotel-rate-and-guest-rating-finder`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/expedia-hotel-rate-and-guest-rating-finder/

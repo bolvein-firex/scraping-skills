@@ -1,0 +1,10 @@
+{
+  "searchQueries": [
+    "harry potter"
+  ],
+  "sinceDate": "2027-01-15",
+  "maxItems": 25,
+  "maxPages": 1,
+  "mode": "search",
+  "searchQuery": "head of growth"
+}

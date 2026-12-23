@@ -1,11 +1,11 @@
 ---
 name: tiktok-hashtag-momentum-and-top-creator-tracker
-description: "Reads TikTok Creative Center's trending-hashtag list for any country and returns rank, post and view counts, a day-by-day momentum curve, and top creators behind each trend. Output fields: rankIndex, hashtagName, publishCnt, vv and more, as JSON rows. Use it for requests like \"TikTok trending hashtags\", \"TikTok Creative Center hashtags\", \"TikTok trend tracker\", or a CSV/JSON export of public TikTok data."
+description: "Reads TikTok Creative Center's ranked hashtag and video charts for 27 markets: exact post and view counts, popularity curves and momentum signals, top creators, and trending-video engagement metrics. No login or proxy setup. Output fields: rankIndex, hashtagName, publishCnt, vv and more, as JSON rows. Use it for requests like \"TikTok trending hashtags\", \"TikTok Creative Center hashtags\", \"TikTok trend tracker\", or a CSV/JSON export of public TikTok data."
 ---
 
 # TikTok Hashtag Momentum & Top Creator Tracker
 
-Reads TikTok Creative Center's trending-hashtag list for any country and returns rank, post and view counts, a day-by-day momentum curve, and top creators behind each trend.
+Reads TikTok Creative Center's ranked hashtag and video charts for 27 markets: exact post and view counts, popularity curves and momentum signals, top creators, and trending-video engagement metrics. No login or proxy setup.
 
 - Actor: https://apify.com/dataspryva/tiktok-hashtag-momentum-and-top-creator-tracker (ID `dataspryva~tiktok-hashtag-momentum-and-top-creator-tracker`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-hashtag-momentum-and-top-creator-tracker/

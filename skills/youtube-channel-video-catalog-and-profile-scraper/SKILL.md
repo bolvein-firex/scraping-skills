@@ -1,11 +1,11 @@
 ---
 name: youtube-channel-video-catalog-and-profile-scraper
-description: "Get a YouTube channel's profile details (subscribers, description, links, verification) together with its video, Shorts, playlist or live-stream catalog, for one channel or many at once. Output fields: title, viewCount, duration, publishedTimeText, url and more, as JSON rows. Use it for requests like \"YouTube channel video catalog scraper\", or a CSV/JSON export of public YouTube data."
+description: "Get a YouTube channel's profile details (subscribers, description, links, verification) together with its full video, Shorts, playlist, podcast or live-stream catalog — exact views, likes, and publish dates, for one channel or many at once. Output fields: title, viewCount, duration, publishedTimeText, url and more, as JSON rows. Use it for requests like \"YouTube channel video catalog scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
 # YouTube Channel Video Catalog & Profile Scraper
 
-Get a YouTube channel's profile details (subscribers, description, links, verification) together with its video, Shorts, playlist or live-stream catalog, for one channel or many at once.
+Get a YouTube channel's profile details (subscribers, description, links, verification) together with its full video, Shorts, playlist, podcast or live-stream catalog — exact views, likes, and publish dates, for one channel or many at once.
 
 - Actor: https://apify.com/vexaloom-labs/youtube-channel-video-catalog-and-profile-scraper (ID `vexaloom-labs~youtube-channel-video-catalog-and-profile-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-channel-video-catalog-and-profile-scraper/

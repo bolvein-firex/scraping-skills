@@ -1,11 +1,11 @@
 ---
 name: threads-public-post-reply-and-profile-data-extractor
-description: "Pull posts, replies, media, reposts, keyword search, hashtag search, or a post's reply thread from Threads, with real engagement counts, captions, media, and profile bios. Output fields: authorUsername, postText, likeCount, commentCount, shareCount and more, as JSON rows. Use it for requests like \"Threads public post, reply scraper\", or a CSV/JSON export of public Threads data."
+description: "Collect public Threads profiles, posts, replies, media, reposts, keyword or hashtag search results, and full reply threads, with engagement counts, media, hashtags, mentions, and profile details. Output fields: authorUsername, postText, likeCount, commentCount, shareCount and more, as JSON rows. Use it for requests like \"Threads public post, reply scraper\", or a CSV/JSON export of public Threads data."
 ---
 
 # Threads Public Post, Reply & Profile Data Extractor
 
-Pull posts, replies, media, reposts, keyword search, hashtag search, or a post's reply thread from Threads, with real engagement counts, captions, media, and profile bios.
+Collect public Threads profiles, posts, replies, media, reposts, keyword or hashtag search results, and full reply threads, with engagement counts, media, hashtags, mentions, and profile details.
 
 - Actor: https://apify.com/vexaloom-labs/threads-public-post-reply-and-profile-data (ID `vexaloom-labs~threads-public-post-reply-and-profile-data`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/threads-public-post-reply-and-profile-data-extractor/

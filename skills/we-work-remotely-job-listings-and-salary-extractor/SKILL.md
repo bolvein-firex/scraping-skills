@@ -1,11 +1,11 @@
 ---
 name: we-work-remotely-job-listings-and-salary-extractor
-description: "Reads We Work Remotely category pages or keyword search results and follows each listing for salary range, employment type, skills, applicant region requirements, and company details. Output fields: title, company, category, salary, postedAt and more, as JSON rows. Use it for requests like \"We Work Remotely job listings scraper\", or a CSV/JSON export of public We Work Remotely data."
+description: "Collect every live We Work Remotely job from 12 official RSS feeds — parsed salary ranges, applicant regions and countries, skills, full descriptions, company profiles, accurate listing dates. No login or proxy. Output fields: title, company, category, salary, postedAt and more, as JSON rows. Use it for requests like \"We Work Remotely job listings scraper\", or a CSV/JSON export of public We Work Remotely data."
 ---
 
 # We Work Remotely Job Listings & Salary Extractor
 
-Reads We Work Remotely category pages or keyword search results and follows each listing for salary range, employment type, skills, applicant region requirements, and company details.
+Collect every live We Work Remotely job from 12 official RSS feeds — parsed salary ranges, applicant regions and countries, skills, full descriptions, company profiles, accurate listing dates. No login or proxy.
 
 - Actor: https://apify.com/dataspryva/we-work-remotely-job-listings-and-salary-extractor (ID `dataspryva~we-work-remotely-job-listings-and-salary-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/we-work-remotely-job-listings-and-salary-extractor/

@@ -1,11 +1,11 @@
 ---
 name: google-maps-address-and-coordinate-geocoding-lookup
-description: "Convert addresses to coordinates or coordinates back to addresses using Google Maps, in batch, with structured address components, place IDs, plus codes and place categories. Output fields: mode, inputAddress, inputLocation, resolved, name and more, as JSON rows. Use it for requests like \"Google Maps address\", or a CSV/JSON export of public Google Maps data."
+description: "Convert addresses, places and Place IDs to coordinates and back with Google Maps, look up postal codes in ~70 countries, map US coordinates to census FIPS codes, plus US Census, Open-Meteo, UK postcode and ArcGIS lookups. No API key. Output fields: source, mode, inputAddress, inputLocation, resolved and more, as JSON rows. Use it for requests like \"Google Maps geocoder\", or a CSV/JSON export of public Google Maps data."
 ---
 
-# Google Maps Address & Coordinate Geocoding Lookup
+# Google Maps Geocoder with Postal Code & Census FIPS Lookup
 
-Convert addresses to coordinates or coordinates back to addresses using Google Maps, in batch, with structured address components, place IDs, plus codes and place categories.
+Convert addresses, places and Place IDs to coordinates and back with Google Maps, look up postal codes in ~70 countries, map US coordinates to census FIPS codes, plus US Census, Open-Meteo, UK postcode and ArcGIS lookups. No API key.
 
 - Actor: https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding (ID `vexaloom-labs~google-maps-address-and-coordinate-geocoding`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-maps-address-and-coordinate-geocoding-lookup/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Google Maps address
+- Google Maps geocoder
 - a repeatable export of public Google Maps data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `mode`: Mode
 - `inputAddress`: Input Address
 - `inputLocation`: Input Location
@@ -37,18 +38,19 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `name`: Name
 - `formattedAddress`: Formatted Address
 - `location`: Location
+- `latitude`: Latitude
+- `longitude`: Longitude
 - `placeId`: Place Id
 - `featureId`: Feature Id
 - `plusCode`: Plus Code
 - `addressComponents`: Address Components
-- `categoryName`: Category Name
-- `timezone`: Timezone
+- `postalCode`: Postal Code
+- `country`: Country
 - `countryCode`: Country Code
-- `resultLevel`: Result Level
-- `distanceMeters`: Distance Meters
-- `googleMapsUrl`: Google Maps Url
+- `placeName`: Place Name
+- `state`: State
 
-All 25 declared fields: `references/output-fields.json`.
+All 85 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

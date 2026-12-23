@@ -1,0 +1,100 @@
+{
+  "actor": "https://apify.com/dataspryva/malt-freelancer-skill-and-rate-finder",
+  "source": "dataset-schema",
+  "build": "2.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "profileId",
+      "label": "Profile Id"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "headline",
+      "label": "Headline"
+    },
+    {
+      "field": "dailyRateEur",
+      "label": "Daily Rate Eur"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "avgRating",
+      "label": "Avg Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "experienceLevel",
+      "label": "Experience Level"
+    },
+    {
+      "field": "experienceYears",
+      "label": "Experience Years"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "languages",
+      "label": "Languages"
+    },
+    {
+      "field": "skills",
+      "label": "Skills"
+    },
+    {
+      "field": "availabilityStatus",
+      "label": "Availability Status"
+    },
+    {
+      "field": "verified",
+      "label": "Verified"
+    },
+    {
+      "field": "market",
+      "label": "Market"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile Url"
+    }
+  ],
+  "all": [
+    "source",
+    "profileId",
+    "name",
+    "headline",
+    "dailyRateEur",
+    "currency",
+    "avgRating",
+    "reviewCount",
+    "experienceLevel",
+    "experienceYears",
+    "location",
+    "country",
+    "languages",
+    "skills",
+    "availabilityStatus",
+    "verified",
+    "market",
+    "profileUrl",
+    "scrapedAt"
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 name: tiktok-explore-feed-trending-post-scraper
-description: "Collect trending posts from TikTok's Explore feed across one or more content categories, with engagement stats, author snapshot, sound and video details. Can also try to discover category IDs. Output fields: rank, marketRegion, playCount, likeCount, playsPerHour and more, as JSON rows. Use it for requests like \"TikTok explore feed trending post scraper\", or a CSV/JSON export of public TikTok data."
+description: "Collect TikTok Explore posts by category without cookies: HTTP-first polling, 21 categories, country egress, filters, transcripts, post-detail enrichment and stable Key-Value Store media rehosting. Output fields: rank, marketRegion, playCount, likeCount, playsPerHour and more, as JSON rows. Use it for requests like \"TikTok explore feed trending post scraper\", or a CSV/JSON export of public TikTok data."
 ---
 
 # TikTok Explore Feed Trending Post Scraper
 
-Collect trending posts from TikTok's Explore feed across one or more content categories, with engagement stats, author snapshot, sound and video details. Can also try to discover category IDs.
+Collect TikTok Explore posts by category without cookies: HTTP-first polling, 21 categories, country egress, filters, transcripts, post-detail enrichment and stable Key-Value Store media rehosting.
 
 - Actor: https://apify.com/nimbryxo-studio/tiktok-explore-feed-trending-post-scraper (ID `nimbryxo-studio~tiktok-explore-feed-trending-post-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-explore-feed-trending-post-scraper/

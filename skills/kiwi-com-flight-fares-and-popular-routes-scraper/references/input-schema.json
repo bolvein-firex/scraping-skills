@@ -1,0 +1,330 @@
+{
+  "title": "Kiwi.com Flight Fares & Popular Routes Scraper Input",
+  "description": "Search flights on Kiwi.com by route and date or date range, build multi-city trips, chart daily fares, fetch popular routes from a city, or look up airports/cities/stations. No account, API key or proxy setup is needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "multiCity",
+        "priceCalendar",
+        "popularRoutes",
+        "stationLookup"
+      ],
+      "enumTitles": [
+        "Search flights (origin → destination)",
+        "Multi-city trip (2–8 legs)",
+        "Daily price calendar",
+        "Popular routes from a city",
+        "Look up airports, cities and stations"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to fetch"
+    },
+    "tripType": {
+      "title": "Trip type",
+      "type": "string",
+      "description": "Auto (default) is one-way unless returnDate is set, then round-trip. Choose oneWay or roundTrip to force it.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "oneWay",
+        "roundTrip"
+      ],
+      "enumTitles": [
+        "Auto (returnDate decides)",
+        "One-way",
+        "Round-trip"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "origin": {
+      "title": "Origin",
+      "type": "string",
+      "description": "Airport code, city name, or Kiwi place ID. Examples: `LTN`, `london`, `City:london_gb` (search, priceCalendar, popularRoutes, multiCity fallback).",
+      "editor": "textfield",
+      "default": "london",
+      "prefill": "london"
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string",
+      "description": "Airport code, city name, or Kiwi place ID (search, priceCalendar). Use `anywhere` to search every destination.",
+      "editor": "textfield",
+      "default": "paris",
+      "prefill": "paris"
+    },
+    "legs": {
+      "title": "Multi-city legs",
+      "type": "array",
+      "description": "For mode=multiCity: 2–8 objects like `{\"origin\":\"london\",\"destination\":\"paris\",\"date\":\"2026-12-15\"}`. Each leg is a separate flight.",
+      "editor": "json",
+      "default": [],
+      "prefill": []
+    },
+    "stationQuery": {
+      "title": "Station lookup query",
+      "type": "string",
+      "description": "Free-text term to search airports, cities, countries and points of interest (mode=stationLookup).",
+      "editor": "textfield"
+    },
+    "travelDate": {
+      "title": "Departure date",
+      "type": "string",
+      "description": "Outbound departure date (YYYY-MM-DD) for search, priceCalendar and popularRoutes. When omitted, the actor uses today + 30 days.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "sectionCaption": "Dates and passengers"
+    },
+    "travelDateEnd": {
+      "title": "Departure date range end",
+      "type": "string",
+      "description": "Optional last date of a departure range (YYYY-MM-DD). Search requests the whole range in one call; priceCalendar returns one row per day.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "returnDate": {
+      "title": "Return date",
+      "type": "string",
+      "description": "Return date (YYYY-MM-DD) for round-trip search and priceCalendar. For priceCalendar it sets the trip length.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "returnDateEnd": {
+      "title": "Return date range end",
+      "type": "string",
+      "description": "Optional last date of a return range (YYYY-MM-DD) for round-trip search.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "passengers": {
+      "title": "Adults",
+      "type": "integer",
+      "description": "Number of adult passengers (1–9).",
+      "minimum": 1,
+      "maximum": 9,
+      "default": 1,
+      "prefill": 1
+    },
+    "children": {
+      "title": "Children",
+      "type": "integer",
+      "description": "Number of child passengers (0–8).",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "prefill": 0
+    },
+    "infants": {
+      "title": "Infants",
+      "type": "integer",
+      "description": "Number of infant passengers (0–8).",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "prefill": 0
+    },
+    "cabinClass": {
+      "title": "Cabin class",
+      "type": "string",
+      "description": "Cabin class for the search.",
+      "editor": "select",
+      "enum": [
+        "economy",
+        "premium",
+        "business",
+        "first"
+      ],
+      "enumTitles": [
+        "Economy",
+        "Premium",
+        "Business",
+        "First"
+      ],
+      "default": "economy",
+      "prefill": "economy"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "description": "Currency for all prices (ISO 4217).",
+      "editor": "select",
+      "enum": [
+        "usd",
+        "eur",
+        "gbp",
+        "jpy",
+        "aud",
+        "cad",
+        "chf",
+        "cny",
+        "hkd",
+        "sgd",
+        "nzd",
+        "inr",
+        "aed",
+        "sar",
+        "qar",
+        "kwd",
+        "try",
+        "sek",
+        "nok",
+        "dkk",
+        "pln",
+        "czk",
+        "myr",
+        "thb",
+        "idr",
+        "php",
+        "brl",
+        "mxn",
+        "zar"
+      ],
+      "enumTitles": [
+        "US Dollar (USD)",
+        "Euro (EUR)",
+        "British Pound (GBP)",
+        "Japanese Yen (JPY)",
+        "Australian Dollar (AUD)",
+        "Canadian Dollar (CAD)",
+        "Swiss Franc (CHF)",
+        "Chinese Yuan (CNY)",
+        "Hong Kong Dollar (HKD)",
+        "Singapore Dollar (SGD)",
+        "New Zealand Dollar (NZD)",
+        "Indian Rupee (INR)",
+        "UAE Dirham (AED)",
+        "Saudi Riyal (SAR)",
+        "Qatari Riyal (QAR)",
+        "Kuwaiti Dinar (KWD)",
+        "Turkish Lira (TRY)",
+        "Swedish Krona (SEK)",
+        "Norwegian Krone (NOK)",
+        "Danish Krone (DKK)",
+        "Polish Zloty (PLN)",
+        "Czech Koruna (CZK)",
+        "Malaysian Ringgit (MYR)",
+        "Thai Baht (THB)",
+        "Indonesian Rupiah (IDR)",
+        "Philippine Peso (PHP)",
+        "Brazilian Real (BRL)",
+        "Mexican Peso (MXN)",
+        "South African Rand (ZAR)"
+      ],
+      "default": "usd",
+      "prefill": "usd"
+    },
+    "stops": {
+      "title": "Max stops",
+      "type": "string",
+      "description": "Filter by the number of stops on the outbound journey.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "nonstop",
+        "1plus",
+        "2plus"
+      ],
+      "enumTitles": [
+        "Any number of stops",
+        "Nonstop only",
+        "At least 1 stop",
+        "At least 2 stops"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "airlines": {
+      "title": "Include airlines",
+      "type": "array",
+      "description": "Only keep itineraries that include at least one of these 2-letter IATA airline codes, e.g. `U2`, `FR`, `BA`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "excludeAirlines": {
+      "title": "Exclude airlines",
+      "type": "array",
+      "description": "Drop itineraries that include any of these 2-letter IATA airline codes.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "number",
+      "description": "Keep itineraries priced at or above this amount (selected currency).",
+      "minimum": 0,
+      "maximum": 1000000,
+      "sectionCaption": "Filters"
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "number",
+      "description": "Drop itineraries priced above this amount (selected currency).",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "maxDurationMinutes": {
+      "title": "Maximum duration (minutes)",
+      "type": "integer",
+      "description": "Drop itineraries longer than this door-to-door duration. Kiwi's server ignores the duration filter, so this is applied to the returned rows.",
+      "minimum": 30,
+      "maximum": 10000
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "How Kiwi.com sorts the returned itineraries.",
+      "editor": "select",
+      "enum": [
+        "QUALITY",
+        "PRICE",
+        "DURATION",
+        "POPULARITY",
+        "SOURCE_TAKEOFF",
+        "DESTINATION_LANDING",
+        "DESTINATION_TAKEOFF",
+        "SOURCE_LANDING"
+      ],
+      "enumTitles": [
+        "Quality (Kiwi default)",
+        "Cheapest first",
+        "Fastest first",
+        "Popularity",
+        "Earliest departure",
+        "Earliest arrival",
+        "Earliest destination departure",
+        "Earliest source landing"
+      ],
+      "default": "QUALITY",
+      "prefill": "QUALITY"
+    },
+    "containsKeyword": {
+      "title": "Contains keyword",
+      "type": "string",
+      "description": "Only keep flights whose airline, flight number, airport or city contains this text (case-insensitive).",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records (1–1000). Kiwi serves one page per search: up to 500 one-way/return rows and up to 1000 multi-city rows. The live total can be lower; no cursor exists.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 20,
+      "prefill": 1,
+      "sectionCaption": "Output"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

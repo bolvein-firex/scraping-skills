@@ -1,11 +1,11 @@
 ---
 name: sofascore-live-scores-standings-and-team-search-data
-description: "Get SofaScore live scores, scheduled fixtures, league standings and team/player/tournament search results across 17 sports including football, basketball and tennis. Output fields: name, homeTeam, awayTeam, homeScore, awayScore and more, as JSON rows. Use it for requests like \"SofaScore live scores, standings\", or a CSV/JSON export of public SofaScore data."
+description: "Get SofaScore live scores, fixtures, standings, team/player profiles, lineups, stats, odds and rankings across 25 sports. Search by name or paste URLs. No login or API key. Output fields: name, homeTeam, awayTeam, homeScore, awayScore and more, as JSON rows. Use it for requests like \"SofaScore live scores, standings\", or a CSV/JSON export of public SofaScore data."
 ---
 
-# SofaScore Live Scores, Standings & Team Search Data
+# SofaScore Live Scores, Standings & Match Data
 
-Get SofaScore live scores, scheduled fixtures, league standings and team/player/tournament search results across 17 sports including football, basketball and tennis.
+Get SofaScore live scores, fixtures, standings, team/player profiles, lineups, stats, odds and rankings across 25 sports. Search by name or paste URLs. No login or API key.
 
 - Actor: https://apify.com/vexaloom-labs/sofascore-live-scores-standings-and-team-search (ID `vexaloom-labs~sofascore-live-scores-standings-and-team-search`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/sofascore-live-scores-standings-and-team-search-data/

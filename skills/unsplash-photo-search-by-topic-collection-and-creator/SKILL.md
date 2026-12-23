@@ -1,11 +1,11 @@
 ---
 name: unsplash-photo-search-by-topic-collection-and-creator
-description: "Searches Unsplash by keyword or browses a curated topic, numbered collection, or photographer's portfolio, returning photo dimensions, orientation, license, and photographer credit. Output fields: title, photographerName, orientation, width, likes and more, as JSON rows. Use it for requests like \"Unsplash photo search\", or a CSV/JSON export of public Unsplash data."
+description: "Search Unsplash photos by keyword, topic, collection, photographer, photo URL, or related photo. Returns five image sizes, photographer attribution, EXIF, location, tags, topics, likes, and engagement counts. No API key, login, or proxy setup. Output fields: title, photographerName, orientation, width, likes and more, as JSON rows. Use it for requests like \"Unsplash photo search\", or a CSV/JSON export of public Unsplash data."
 ---
 
 # Unsplash Photo Search by Topic, Collection & Creator
 
-Searches Unsplash by keyword or browses a curated topic, numbered collection, or photographer's portfolio, returning photo dimensions, orientation, license, and photographer credit.
+Search Unsplash photos by keyword, topic, collection, photographer, photo URL, or related photo. Returns five image sizes, photographer attribution, EXIF, location, tags, topics, likes, and engagement counts. No API key, login, or proxy setup.
 
 - Actor: https://apify.com/dataspryva/unsplash-photo-search-by-topic-collection (ID `dataspryva~unsplash-photo-search-by-topic-collection`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/unsplash-photo-search-by-topic-collection-and-creator/

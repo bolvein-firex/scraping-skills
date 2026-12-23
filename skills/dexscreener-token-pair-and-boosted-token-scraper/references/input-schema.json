@@ -1,13 +1,45 @@
 {
-  "title": "DexScreener Scraper Input",
-  "description": "Search tokens and pairs, inspect every pool of a token, monitor pairs, or pull promotion feeds, narratives and paid orders from DexScreener's public API.",
+  "title": "DexScreener, GeckoTerminal & Birdeye DEX Token Tracker Input",
+  "description": "Search tokens and pools, inspect every pool of a token, monitor pairs, follow promotion feeds and narratives, and pull DEX analytics from DexScreener, GeckoTerminal, Birdeye, Raydium, Orca, Zora, CoinGecko, Jupiter and DefiLlama.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "source": {
+      "title": "Data source",
+      "type": "string",
+      "description": "Which DEX data source to query. Keep DexScreener for the original DexScreener modes, or pick another source/API. 'auto' detects the source from pasted URLs.",
+      "editor": "select",
+      "enum": [
+        "dexscreener",
+        "auto",
+        "geckoterminal",
+        "birdeye",
+        "raydium",
+        "orca",
+        "zora",
+        "coingecko",
+        "jupiter",
+        "defillama"
+      ],
+      "enumTitles": [
+        "DexScreener (pairs, boosts, profiles, narratives, orders)",
+        "Auto-detect from pasted URLs",
+        "GeckoTerminal (pools, OHLCV, networks)",
+        "Birdeye (tokens, trending, new listings, top markets)",
+        "Raydium (Solana AMM & CLMM pools)",
+        "Orca (Solana Whirlpool pools)",
+        "Zora (onchain creator tokens)",
+        "CoinGecko (coin markets, categories, exchanges)",
+        "Jupiter (Solana token prices, search, recent tokens)",
+        "DefiLlama (DEX protocol volume & chain TVL)"
+      ],
+      "default": "dexscreener",
+      "prefill": "dexscreener"
+    },
     "mode": {
       "title": "Mode",
       "type": "string",
-      "description": "What to collect. Each mode uses its own fields below.",
+      "description": "Mode of the selected source. Each mode uses its own fields below. DexScreener, GeckoTerminal, Birdeye, Raydium, Orca, Zora, CoinGecko, Jupiter and DefiLlama modes are supported.",
       "editor": "select",
       "enum": [
         "search",
@@ -20,7 +52,38 @@
         "byTokenAddress",
         "byPairAddress",
         "trending",
-        "byProfile"
+        "byProfile",
+        "latestListings",
+        "latestBoosts",
+        "topBoosts",
+        "searchPairs",
+        "tokenDetails",
+        "trendingPools",
+        "newPools",
+        "searchPools",
+        "tokenPools",
+        "poolDetails",
+        "listNetworks",
+        "byId",
+        "newListings",
+        "topMarket",
+        "topPools",
+        "clmmPools",
+        "whitelistedPools",
+        "explore",
+        "top",
+        "coinMarkets",
+        "coinCategories",
+        "coinExchanges",
+        "coinSearch",
+        "coinTrending",
+        "coinDetails",
+        "tokenPrices",
+        "tokenSearch",
+        "recentTokens",
+        "dexProtocols",
+        "dexSummary",
+        "chainTvl"
       ],
       "enumTitles": [
         "Search tokens and pairs",
@@ -30,10 +93,41 @@
         "Trending narratives",
         "Pairs inside narratives",
         "Paid orders for tokens",
-        "Token lookup (legacy)",
-        "Pair lookup (legacy)",
-        "Boosted tokens (legacy)",
-        "Token profiles (legacy)"
+        "Token lookup (legacy alias)",
+        "Pair lookup (legacy alias)",
+        "Boosted tokens (legacy alias)",
+        "Token profiles (legacy alias)",
+        "New token profiles (legacy CoinSniper alias)",
+        "Latest boosts (legacy CoinSniper alias)",
+        "Top boosts (legacy CoinSniper alias)",
+        "Pair search (legacy CoinSniper alias)",
+        "Token pairs (legacy CoinSniper alias)",
+        "GeckoTerminal: trending pools",
+        "GeckoTerminal: new pools",
+        "GeckoTerminal/Raydium/Orca: search pools",
+        "GeckoTerminal: pools of a token",
+        "GeckoTerminal: pool details + OHLCV",
+        "GeckoTerminal: list networks",
+        "Birdeye/Zora: lookup by address",
+        "Birdeye: new token listings",
+        "Birdeye: CEX top markets",
+        "Raydium/Orca: top pools",
+        "Raydium: CLMM pools",
+        "Orca: whitelisted pools",
+        "Zora: newest tokens",
+        "Zora: top tokens",
+        "CoinGecko: coin markets",
+        "CoinGecko: categories",
+        "CoinGecko: exchanges",
+        "CoinGecko: search coins",
+        "CoinGecko: trending",
+        "CoinGecko: coin details",
+        "Jupiter: token prices",
+        "Jupiter: token search",
+        "Jupiter: recent tokens",
+        "DefiLlama: DEX protocols",
+        "DefiLlama: DEX protocol summary",
+        "DefiLlama: chain TVL"
       ],
       "default": "search",
       "prefill": "search"
@@ -64,6 +158,12 @@
       "items": {
         "type": "string"
       }
+    },
+    "poolAddress": {
+      "title": "Pool address or URL",
+      "type": "string",
+      "description": "Pool/pair address for GeckoTerminal poolDetails (or a fallback for pair lookup). Required with a specific chainId for poolDetails.",
+      "editor": "textfield"
     },
     "chainId": {
       "title": "Chain",
@@ -132,6 +232,7 @@
         "unichain",
         "worldchain",
         "xrpl",
+        "zora",
         "zksync"
       ],
       "enumTitles": [
@@ -196,6 +297,7 @@
         "Unichain",
         "World Chain",
         "XRP Ledger",
+        "Zora",
         "zkSync"
       ],
       "default": "all",
@@ -239,6 +341,40 @@
       "items": {
         "type": "string"
       }
+    },
+    "newListingType": {
+      "title": "New listing type",
+      "type": "string",
+      "description": "Birdeye newListings filter: All, Liquidity or PriceIncrease.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Liquidity",
+        "PriceIncrease"
+      ],
+      "enumTitles": [
+        "All new listings",
+        "New liquidity",
+        "Price increase"
+      ],
+      "default": "All",
+      "prefill": "All"
+    },
+    "timeFrame": {
+      "title": "Time frame",
+      "type": "string",
+      "description": "Birdeye topMarket window: 24h or 7d.",
+      "editor": "select",
+      "enum": [
+        "24h",
+        "7d"
+      ],
+      "enumTitles": [
+        "24 hours",
+        "7 days"
+      ],
+      "default": "24h",
+      "prefill": "24h"
     },
     "allPools": {
       "title": "All pools per token",
@@ -345,6 +481,57 @@
       "minimum": 0,
       "maximum": 1000000
     },
+    "minApr": {
+      "title": "Min total APR (%)",
+      "type": "number",
+      "description": "Skip pools whose total APR is below this percent (Orca/Raydium pool modes).",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "minApr24h": {
+      "title": "Min 24h APR (%)",
+      "type": "number",
+      "description": "Skip Raydium pools whose 24h APR is below this percent.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "tickSpacing": {
+      "title": "Tick spacing",
+      "type": "string",
+      "description": "Keep only pools at this Orca concentration tier. Empty means all tiers.",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "4",
+        "8",
+        "16",
+        "64",
+        "128",
+        "256"
+      ],
+      "enumTitles": [
+        "All tiers",
+        "1 (Ultra-narrow)",
+        "2",
+        "4",
+        "8",
+        "16",
+        "64",
+        "128",
+        "256 (Wide)"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "whitelistedOnly": {
+      "title": "Whitelisted only",
+      "type": "boolean",
+      "description": "Keep only Orca pools whose tokens are both whitelisted.",
+      "default": false,
+      "prefill": false
+    },
     "dexIds": {
       "title": "DEX filter",
       "type": "array",
@@ -366,14 +553,17 @@
     "sortBy": {
       "title": "Sort by",
       "type": "string",
-      "description": "Sort results within each query, token, or feed. Missing values are always last.",
+      "description": "Sort results within each query, token, pool or feed. Missing values are always last.",
       "editor": "select",
       "enum": [
         "none",
         "liquidity",
+        "tvl",
         "volume24h",
+        "volume_24h",
         "volume1h",
         "volume6h",
+        "volume7d",
         "marketCap",
         "fdv",
         "priceChange5m",
@@ -385,14 +575,28 @@
         "sells24h",
         "buySellRatio24h",
         "pairAge",
-        "boosts"
+        "boosts",
+        "fee24h",
+        "fee_apr",
+        "feeApr",
+        "total_apr",
+        "totalApr",
+        "apr24h",
+        "apr7d",
+        "apr30d",
+        "price",
+        "rank",
+        "marketCapRank"
       ],
       "enumTitles": [
         "Source order",
         "Liquidity",
+        "TVL",
         "24h volume",
+        "24h volume (API)",
         "1h volume",
         "6h volume",
+        "7d volume",
         "Market cap",
         "FDV",
         "5m price change",
@@ -404,7 +608,18 @@
         "24h sells",
         "24h buy/sell ratio",
         "Pair age",
-        "Active boosts"
+        "Active boosts",
+        "24h fees",
+        "Fee APR",
+        "Fee APR (alias)",
+        "Total APR",
+        "Total APR (alias)",
+        "24h APR",
+        "7d APR",
+        "30d APR",
+        "Price",
+        "Rank",
+        "Market cap rank"
       ],
       "default": "none",
       "prefill": "none"
@@ -466,6 +681,13 @@
       "title": "Include risk flags",
       "type": "boolean",
       "description": "Add heuristic flags such as low liquidity, new pair, sell pressure, or no socials.",
+      "default": true,
+      "prefill": true
+    },
+    "includeOhlcv": {
+      "title": "Include OHLCV candles",
+      "type": "boolean",
+      "description": "For GeckoTerminal poolDetails, also fetch and emit the last 24 hourly OHLCV candles.",
       "default": true,
       "prefill": true
     },

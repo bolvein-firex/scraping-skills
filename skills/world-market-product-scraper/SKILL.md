@@ -1,11 +1,11 @@
 ---
 name: world-market-product-scraper
-description: "Get product data from Cost Plus World Market, a US home decor, furniture, and specialty food retailer. Search by keyword or browse by department for price, brand, item number, category, images, availability, and ratings. Output fields: title, price, originalPrice, saleBadge, rating and more, as JSON rows. Use it for requests like \"World Market product scraper\", or a CSV/JSON export of public World Market data."
+description: "Collect Cost Plus World Market products with the exact lowest current price, sale and clearance savings, original price, ratings, image galleries, SKU and variant options, and optional per-store pickup status. Search by keyword, browse a department or collection, or paste product URLs. Output fields: title, price, originalPrice, saleBadge, rating and more, as JSON rows. Use it for requests like \"World Market product scraper\", or a CSV/JSON export of public World Market data."
 ---
 
 # World Market Product Scraper
 
-Get product data from Cost Plus World Market, a US home decor, furniture, and specialty food retailer. Search by keyword or browse by department for price, brand, item number, category, images, availability, and ratings.
+Collect Cost Plus World Market products with the exact lowest current price, sale and clearance savings, original price, ratings, image galleries, SKU and variant options, and optional per-store pickup status. Search by keyword, browse a department or collection, or paste product URLs.
 
 - Actor: https://apify.com/nimbryxo-studio/world-market-product-scraper (ID `nimbryxo-studio~world-market-product-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/world-market-product-scraper/

@@ -1,11 +1,11 @@
 ---
 name: op-gg-league-of-legends-tier-list-and-win-rate-tracker
-description: "Reads OP.GG's League of Legends champion tier lists for any lane and returns tier, win rate, pick rate, ban rate, and patch version per champion. Output fields: championName, tier, tierNumber, tierRank, rankChange and more, as JSON rows. Use it for requests like \"OP.GG league of legends tier list\", or a CSV/JSON export of public OP.GG data."
+description: "Reads OP.GG League of Legends tier lists and champion stats by region, rank, queue, lane, and patch — with counters, win/pick/ban rates, KDA, CS, and gold. Output fields: source, championName, tier, tierNumber, tierRank and more, as JSON rows. Use it for requests like \"OP.GG league of legends tier list\", or a CSV/JSON export of public OP.GG data."
 ---
 
 # OP.GG League of Legends Tier List & Win Rate Tracker
 
-Reads OP.GG's League of Legends champion tier lists for any lane and returns tier, win rate, pick rate, ban rate, and patch version per champion.
+Reads OP.GG League of Legends tier lists and champion stats by region, rank, queue, lane, and patch — with counters, win/pick/ban rates, KDA, CS, and gold.
 
 - Actor: https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate (ID `dataspryva~op-gg-league-of-legends-tier-list-and-win-rate`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `championName`: Champion Name
 - `tier`: Tier
 - `tierNumber`: Tier Number
@@ -42,7 +43,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `queueType`: Queue Type
 - `patch`: Patch
 
-All 22 declared fields: `references/output-fields.json`.
+All 64 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

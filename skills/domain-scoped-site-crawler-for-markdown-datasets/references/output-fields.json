@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/vexaloom-labs/domain-scoped-site-crawler-for-markdown-datasets",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.1.2",
   "shown": [
     {
       "field": "url",
@@ -22,6 +22,10 @@
     {
       "field": "httpStatusCode",
       "label": "Status"
+    },
+    {
+      "field": "source",
+      "label": "Source"
     }
   ],
   "all": [
@@ -29,6 +33,7 @@
     "title",
     "depth",
     "wordCount",
-    "httpStatusCode"
+    "httpStatusCode",
+    "source"
   ]
 }

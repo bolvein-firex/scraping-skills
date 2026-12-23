@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/vexaloom-labs/any-news-site-article-extractor",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "articleUrl",
       "label": "URL"
@@ -49,7 +53,7 @@
     },
     {
       "field": "sourceDomain",
-      "label": "Source"
+      "label": "Domain"
     },
     {
       "field": "articleCanonicalUrl",
@@ -69,6 +73,8 @@
     }
   ],
   "all": [
+    "source",
+    "recordType",
     "articleUrl",
     "articleTitle",
     "articleAuthors",
@@ -81,6 +87,7 @@
     "articleKeywords",
     "articleSummary",
     "sourceDomain",
+    "sourceUrl",
     "scrapedAt",
     "articleCanonicalUrl",
     "articleDescription",

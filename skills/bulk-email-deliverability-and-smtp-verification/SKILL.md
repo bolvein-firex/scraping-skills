@@ -1,11 +1,11 @@
 ---
 name: bulk-email-deliverability-and-smtp-verification
-description: "Check email addresses for syntax, MX records, disposable and role-based domains, and optionally SMTP mailbox existence and catch-all behavior, with a verdict and confidence score per address. Output fields: email, verdict, confidence, riskLevel, recommendedAction and more, as JSON rows. Use it for requests like \"Bulk email deliverability\", or a CSV/JSON export of public Bulk data."
+description: "Verify email lists with syntax, MX and A/AAAA fallback, disposable and role-based detection, typo suggestions, SPF/DMARC/DKIM domain health, best-effort SMTP mailbox probes, catch-all detection, risk scoring and a recommended action per address. Output fields: email, verdict, confidence, riskLevel, recommendedAction and more, as JSON rows. Use it for requests like \"Bulk email deliverability\", or a CSV/JSON export of public Bulk data."
 ---
 
 # Bulk Email Deliverability & SMTP Verification
 
-Check email addresses for syntax, MX records, disposable and role-based domains, and optionally SMTP mailbox existence and catch-all behavior, with a verdict and confidence score per address.
+Verify email lists with syntax, MX and A/AAAA fallback, disposable and role-based detection, typo suggestions, SPF/DMARC/DKIM domain health, best-effort SMTP mailbox probes, catch-all detection, risk scoring and a recommended action per address.
 
 - Actor: https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification (ID `nimbryxo-studio~bulk-email-deliverability-and-smtp-verification`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/bulk-email-deliverability-and-smtp-verification/

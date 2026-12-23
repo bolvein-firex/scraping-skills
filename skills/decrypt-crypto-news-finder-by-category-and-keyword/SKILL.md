@@ -1,11 +1,11 @@
 ---
 name: decrypt-crypto-news-finder-by-category-and-keyword
-description: "Search Decrypt's crypto, Web3, and AI news by keyword or category, or look up specific articles, for full article text, authors, tags, mentioned coins, and featured images. Output fields: title, authors, category, publishedAt, readingTimeMinutes and more, as JSON rows. Use it for requests like \"Decrypt crypto news\", or a CSV/JSON export of public Decrypt data."
+description: "Search crypto and Web3 news from Decrypt, CryptoSlate, Cointelegraph, Bitcoin Magazine and more by keyword, category, tag, coin or author. Get full text, authors, images, dates, coins and CryptoSlate's live coin table. Output fields: title, authors, category, publishedAt, readingTimeMinutes and more, as JSON rows. Use it for requests like \"Crypto news\", or a CSV/JSON export of public Crypto data."
 ---
 
-# Decrypt Crypto News Finder by Category & Keyword
+# Crypto News Finder: Decrypt, CryptoSlate & 10 Outlets
 
-Search Decrypt's crypto, Web3, and AI news by keyword or category, or look up specific articles, for full article text, authors, tags, mentioned coins, and featured images.
+Search crypto and Web3 news from Decrypt, CryptoSlate, Cointelegraph, Bitcoin Magazine and more by keyword, category, tag, coin or author. Get full text, authors, images, dates, coins and CryptoSlate's live coin table.
 
 - Actor: https://apify.com/dataspryva/decrypt-crypto-news-finder-by-category-and-keyword (ID `dataspryva~decrypt-crypto-news-finder-by-category-and-keyword`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/decrypt-crypto-news-finder-by-category-and-keyword/
@@ -20,8 +20,8 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Decrypt crypto news
-- a repeatable export of public Decrypt data as CSV or JSON
+- Crypto news
+- a repeatable export of public Crypto data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 
@@ -35,34 +35,37 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `publishedAt`: Published At
 - `readingTimeMinutes`: Reading Time Minutes
 - `wordCount`: Word Count
+- `source`: Source
+- `url`: Url
 
-All 7 declared fields: `references/output-fields.json`.
+All 9 declared fields: `references/output-fields.json`.
 
 ## Inputs
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | What to fetch. Search matches titles, excerpts and article bodies. The latest mode returns the newest stories. |
-| `searchQuery` | string | no |  | Keyword or phrase matched against article titles, excerpts and bodies (mode=search). E.g. bitcoin, ethereum, NFT. |
-| `category` | string | no |  | One Decrypt category slug (mode=browseByCategory and as a filter in other modes). Leave empty for any category. |
-| `categories` | array | no | [] | Filter by several category slugs at once. Applies to search, latest, tag, coin and author modes. |
-| `tagSlugs` | array | no | [] | Filter by Decrypt tag slugs, e.g. bitcoin, ethereum, regulation. Tag names are not accepted; use the slugs returned in each record. |
-| `coinSlugs` | array | no | [] | Filter by coin slugs, e.g. bitcoin, ethereum, solana. Names and ticker symbols are also accepted and mapped to slugs. |
-| `authorSlugs` | array | no | [] | Filter by author slugs, e.g. jose, stephengraves. Author names are not accepted; use the slugs returned in each record. |
-| `articleIds` | array | no | [] | Article IDs or decrypt.co URLs (mode=byId). Accepts bare IDs, /id/slug, localized /es/id/slug, ?p=id and /resources/slug URLs. |
-| `locale` | string | no |  | Article language. Leave empty to include every locale. |
-| `dateRangeFrom` | string | no |  | Only articles published on or after this date (YYYY-MM-DD). The date range is applied by the source. |
-| `dateRangeTo` | string | no |  | Only articles published on or before this date (YYYY-MM-DD). The date range is applied by the source. |
-| `sortBy` | string | no | newest | Newest first, oldest first, or best match. Best match needs a search query; otherwise newest is used. |
-| `includeContent` | boolean | no | true | Include full HTML and plain-text article bodies, TL;DR content and word count. Turn off for a lighter dataset. |
-| `onlyNew` | boolean | no | false | Skip article IDs returned by earlier runs of this actor. Useful for scheduled monitoring. State is kept automatically. |
+| `mode` | string | yes | search | What to fetch for the selected source. Decrypt supports all article modes; CryptoSlate adds coins and article URL lookup; RSS outlets support latest, search… |
+| `source` | string | no |  | Outlet to read. Leave the default Auto to use Decrypt, or detect CryptoSlate automatically for legacy CryptoSlate modes/inputs; choose a source explicitly to force it. |
+| `searchQuery` | string | no |  | Keyword or phrase matched against titles, excerpts and bodies (mode=search). E.g. bitcoin, ethereum, NFT. On non-Decrypt sources an empty query returns the latest articles. |
+| `category` | string | no |  | One category or topic slug (mode=browseByCategory and as a filter in other modes). Decrypt uses its 47 validated categories; extra topic slugs (bitcoin, ethereum, altcoins… |
+| `categories` | array | no | [] | Filter by several category or topic slugs at once. Applies to the selected source; unknown slugs for a source simply match nothing. |
+| `tagSlugs` | array | no | [] | Filter by tag slugs, e.g. bitcoin, ethereum, regulation. Decrypt tags are native; WordPress outlets resolve tags natively and RSS feeds filter their current items. |
+| `coinSlugs` | array | no | [] | Filter by coin slugs, names or ticker symbols, e.g. bitcoin, ethereum, SOL. Decrypt uses its native coin relation (and can return rows whose article omits coins); other sources… |
+| `authorSlugs` | array | no | [] | Filter by author slugs, e.g. jose, waynej. Decrypt uses native author slugs (returned in each record); other outlets map bylines to slugs. |
+| `articleIds` | array | no | [] | Article IDs or URLs (mode=byId or articleDetails). Accepts Decrypt IDs and localized URLs, or article URLs/slugs from the selected source. Legacy articleUrl is also accepted. |
+| `locale` | string | no |  | Article language. Decrypt supports en, es, fr, ar and zh-hans; other sources publish English content (selecting another locale with a non-Decrypt source returns a clear message). |
+| `dateRangeFrom` | string | no |  | Only articles published on or after this date (YYYY-MM-DD). Server-side on Decrypt and WordPress sources; filtered on the recent feed window for RSS-only outlets. |
+| `dateRangeTo` | string | no |  | Only articles published on or before this date (YYYY-MM-DD). Server-side on Decrypt and WordPress sources; filtered on the recent feed window for RSS-only outlets. |
+| `sortBy` | string | no | newest | Newest first, oldest first, or best match. Best match needs a search query (on RSS feeds it ranks by keyword occurrences); otherwise newest is used. |
+| `includeContent` | boolean | no | true | Include full HTML and plain-text article bodies, word count and reading time. Turn off for a lighter dataset. Modes without a full body still return titles, summaries and metadata. |
 
-2 more optional fields on the Actor's Input tab.
+3 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
 ```json
 {
+  "source": "decrypt",
   "searchQuery": "bitcoin",
   "category": "news",
   "articleIds": [

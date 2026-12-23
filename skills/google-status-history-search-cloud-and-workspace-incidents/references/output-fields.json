@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-status-updates-history",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "begin",
+      "label": "Begin"
+    },
+    {
+      "field": "durationText",
+      "label": "Duration Text"
+    },
+    {
+      "field": "incidentType",
+      "label": "Incident Type"
+    },
+    {
+      "field": "statusImpact",
+      "label": "Status Impact"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "begin",
+    "durationText",
+    "incidentType",
+    "statusImpact"
+  ]
+}

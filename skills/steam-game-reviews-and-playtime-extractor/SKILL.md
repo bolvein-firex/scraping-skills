@@ -1,11 +1,11 @@
 ---
 name: steam-game-reviews-and-playtime-extractor
-description: "Pull Steam customer reviews for any game by URL or name, with thumbs up/down verdicts, reviewer playtime, helpfulness votes, and language filters. Output fields: gameTitle, rating, reviewText, authorName, authorPlaytimeForever and more, as JSON rows. Use it for requests like \"Steam game reviews scraper\", or a CSV/JSON export of public Steam data."
+description: "Export Steam game reviews by app ID, URL, or game name. Filter by language, review type, purchase type, exact dates, playtime, Steam Deck, and helpfulness. Includes reviewer profiles, votes, hardware, game metadata, and overall score summaries. Output fields: gameTitle, rating, reviewText, authorName, authorPlaytimeForever and more, as JSON rows. Use it for requests like \"Steam game reviews scraper\", or a CSV/JSON export of public Steam data."
 ---
 
 # Steam Game Reviews & Playtime Extractor
 
-Pull Steam customer reviews for any game by URL or name, with thumbs up/down verdicts, reviewer playtime, helpfulness votes, and language filters.
+Export Steam game reviews by app ID, URL, or game name. Filter by language, review type, purchase type, exact dates, playtime, Steam Deck, and helpfulness. Includes reviewer profiles, votes, hardware, game metadata, and overall score summaries.
 
 - Actor: https://apify.com/dataspryva/steam-game-reviews-and-playtime-extractor (ID `dataspryva~steam-game-reviews-and-playtime-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/steam-game-reviews-and-playtime-extractor/

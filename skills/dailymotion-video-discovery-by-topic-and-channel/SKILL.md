@@ -1,11 +1,11 @@
 ---
 name: dailymotion-video-discovery-by-topic-and-channel
-description: "Search Dailymotion by keyword, browse trending or topic videos, or pull a channel's uploads, with language, country, and duration filters, views, likes, tags, and owner details per video. Output fields: title, ownerUsername, views, likes, duration and more, as JSON rows. Use it for requests like \"Dailymotion video discovery\", or a CSV/JSON export of public Dailymotion data."
+description: "Search Dailymotion, TED Talks, Vimeo, YouTube, Internet Archive and PeerTube by keyword, topic, channel, speaker or playlist. Get views, likes, durations, dates, tags, speakers, languages, channel details and thumbnails. Output fields: source, title, ownerUsername, views, likes and more, as JSON rows. Use it for requests like \"Video discovery\", or a CSV/JSON export of public YouTube data."
 ---
 
-# Dailymotion Video Discovery by Topic & Channel
+# Video Discovery: Dailymotion, TED, Vimeo, YouTube & More
 
-Search Dailymotion by keyword, browse trending or topic videos, or pull a channel's uploads, with language, country, and duration filters, views, likes, tags, and owner details per video.
+Search Dailymotion, TED Talks, Vimeo, YouTube, Internet Archive and PeerTube by keyword, topic, channel, speaker or playlist. Get views, likes, durations, dates, tags, speakers, languages, channel details and thumbnails.
 
 - Actor: https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel (ID `dataspryva~dailymotion-video-discovery-by-topic-and-channel`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel/
@@ -17,8 +17,8 @@ Search Dailymotion by keyword, browse trending or topic videos, or pull a channe
 
 Use this skill when the user wants:
 
-- Dailymotion video discovery
-- a repeatable export of public Dailymotion data as CSV or JSON
+- Video discovery
+- a repeatable export of public YouTube data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 
@@ -26,6 +26,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `title`: Title
 - `ownerUsername`: Owner Username
 - `views`: Views
@@ -34,7 +35,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `publishedAt`: Published At
 - `videoUrl`: Video Url
 
-All 8 declared fields: `references/output-fields.json`.
+All 9 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

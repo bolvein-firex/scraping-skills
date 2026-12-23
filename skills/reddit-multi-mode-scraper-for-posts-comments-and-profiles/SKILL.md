@@ -1,11 +1,11 @@
 ---
 name: reddit-multi-mode-scraper-for-posts-comments-and-profiles
-description: "Pick one of five modes to pull subreddit posts, full comment threads, user profiles, keyword search results or curated community listings from Reddit, each with deep post/comment filters. No account or API key needed. Output fields: subreddit_prefixed, title, author, score, commentCount and more, as JSON rows. Use it for requests like \"Reddit posts and comments scraper\", \"subreddit export\", \"Reddit keyword search\", or a CSV/JSON export of public Reddit data."
+description: "Scrape Reddit subreddit posts, full comment trees, user profiles and keyword search without an account or API key. Live pages feed recent records, deep threads use an archive fallback, and a native MCP server exposes typed tools in Standby mode. Output fields: subreddit_prefixed, title, author, score, commentCount and more, as JSON rows. Use it for requests like \"Reddit posts and comments scraper\", \"subreddit export\", \"Reddit keyword search\", or a CSV/JSON export of public Reddit data."
 ---
 
 # Reddit Multi-Mode Scraper for Posts, Comments & Profiles
 
-Pick one of five modes to pull subreddit posts, full comment threads, user profiles, keyword search results or curated community listings from Reddit, each with deep post/comment filters. No account or API key needed.
+Scrape Reddit subreddit posts, full comment trees, user profiles and keyword search without an account or API key. Live pages feed recent records, deep threads use an archive fallback, and a native MCP server exposes typed tools in Standby mode.
 
 - Actor: https://apify.com/nimbryxo-studio/reddit-multi-mode-scraper-for-posts-comments (ID `nimbryxo-studio~reddit-multi-mode-scraper-for-posts-comments`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/reddit-multi-mode-scraper-for-posts-comments-and-profiles/

@@ -1,0 +1,9 @@
+{
+  "jobRole": "software-engineering",
+  "includeDescriptions": false,
+  "maxItems": 25,
+  "maxEmployers": 1,
+  "maxReviewsPerEmployer": 1,
+  "mode": "searchJobs",
+  "searchQuery": "head of growth"
+}

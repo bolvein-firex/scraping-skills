@@ -1,11 +1,11 @@
 ---
 name: youtube-search-results-and-entity-type-scraper
-description: "Search YouTube by keyword for videos, Shorts, channels, or playlists, with view counts, duration, and channel details, filterable by upload date, duration, sort order, and region. Output fields: title, channelName, viewCount, publishedAt, publishedTimeText and more, as JSON rows. Use it for requests like \"YouTube search results scraper\", or a CSV/JSON export of public YouTube data."
+description: "Search YouTube for videos, Shorts, channels, playlists, or movies. Get views, duration, channel data, plus optional exact views and likes, dates, categories, and tags when available. Filter by date, duration, features, market, and language. Output fields: title, channelName, viewCount, publishedAt, publishedTimeText and more, as JSON rows. Use it for requests like \"YouTube search results scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
 # YouTube Search Results & Entity Type Scraper
 
-Search YouTube by keyword for videos, Shorts, channels, or playlists, with view counts, duration, and channel details, filterable by upload date, duration, sort order, and region.
+Search YouTube for videos, Shorts, channels, playlists, or movies. Get views, duration, channel data, plus optional exact views and likes, dates, categories, and tags when available. Filter by date, duration, features, market, and language.
 
 - Actor: https://apify.com/vexaloom-labs/youtube-search-results-and-entity-type-scraper (ID `vexaloom-labs~youtube-search-results-and-entity-type-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-search-results-and-entity-type-scraper/

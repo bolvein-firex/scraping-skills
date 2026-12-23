@@ -1,11 +1,11 @@
 ---
 name: new-jersey-business-registry-lookup-and-name-checker
-description: "Look up New Jersey registered businesses by name, keyword or entity ID, and check whether a candidate business name is available for a new filing. Returns entity ID, entity type, city and incorporation date. Output fields: businessName, entityTypeAbbr, entityTypeFull, city, incorporatedDate and more, as JSON rows. Use it for requests like \"New Jersey business entity search\", \"business name availability check\", or a CSV/JSON export of public NJ business registry data."
+description: "Search New Jersey's free business registry by name, keyword, entity ID, principal, registered agent or previous name. Check name availability and list free document indexes, with entity type, city, dates and provenance. Output fields: businessName, entityTypeAbbr, entityTypeFull, city, incorporatedDate and more, as JSON rows. Use it for requests like \"New Jersey business entity search\", \"business name availability check\", or a CSV/JSON export of public NJ business registry data."
 ---
 
 # New Jersey Business Registry Lookup & Name Checker
 
-Look up New Jersey registered businesses by name, keyword or entity ID, and check whether a candidate business name is available for a new filing. Returns entity ID, entity type, city and incorporation date.
+Search New Jersey's free business registry by name, keyword, entity ID, principal, registered agent or previous name. Check name availability and list free document indexes, with entity type, city, dates and provenance.
 
 - Actor: https://apify.com/vexaloom-labs/new-jersey-business-registry-lookup-and-name (ID `vexaloom-labs~new-jersey-business-registry-lookup-and-name`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/new-jersey-business-registry-lookup-and-name-checker/

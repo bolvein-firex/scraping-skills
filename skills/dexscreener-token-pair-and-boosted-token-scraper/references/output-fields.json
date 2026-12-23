@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/dataspryva/dexscreener-token-pair-and-boosted-token-scraper",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.1.1",
   "shown": [
     {
       "field": "chainId",
@@ -40,12 +40,8 @@
       "label": "Market Cap"
     },
     {
-      "field": "info",
-      "label": "Info"
-    },
-    {
-      "field": "flags",
-      "label": "Flags"
+      "field": "source",
+      "label": "Source"
     },
     {
       "field": "pairUrl",
@@ -62,8 +58,15 @@
     "liquidity",
     "volume",
     "marketCap",
-    "info",
-    "flags",
-    "pairUrl"
+    "source",
+    "recordType",
+    "pairUrl",
+    "network",
+    "name",
+    "symbol",
+    "price",
+    "liquidityUsd",
+    "volume24h",
+    "sourceUrl"
   ]
 }

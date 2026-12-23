@@ -1,11 +1,11 @@
 ---
 name: startup-jobs-category-and-keyword-job-scraper
-description: "Collect startup job listings from startup.jobs by category and keyword, with title, company, work mode, salary, job type, listing text, tags, and the listing link. Output fields: title, company, location, salary, postedAt and more, as JSON rows. Use it for requests like \"startup.jobs category scraper\", or a CSV/JSON export of public startup.jobs data."
+description: "Scrape live startup.jobs listings by category, role, keyword, location, company, salary, experience and work mode. Get full descriptions, structured salaries, logos, tags and posted dates. No login or API key. Output fields: title, company, location, salary, postedAt and more, as JSON rows. Use it for requests like \"startup.jobs category scraper\", or a CSV/JSON export of public startup.jobs data."
 ---
 
 # startup.jobs Category & Keyword Job Scraper
 
-Collect startup job listings from startup.jobs by category and keyword, with title, company, work mode, salary, job type, listing text, tags, and the listing link.
+Scrape live startup.jobs listings by category, role, keyword, location, company, salary, experience and work mode. Get full descriptions, structured salaries, logos, tags and posted dates. No login or API key.
 
 - Actor: https://apify.com/vexaloom-labs/startup-jobs-category-and-keyword-job-scraper (ID `vexaloom-labs~startup-jobs-category-and-keyword-job-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/startup-jobs-category-and-keyword-job-scraper/

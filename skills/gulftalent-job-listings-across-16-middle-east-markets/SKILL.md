@@ -1,11 +1,11 @@
 ---
 name: gulftalent-job-listings-across-16-middle-east-markets
-description: "Search GulfTalent by keyword, category, industry, job type or nationality preference, or browse one employer's careers page, and get salary, description and preference details. Output fields: title, companyName, salaryMin, salaryMax, salaryCurrency and more, as JSON rows. Use it for requests like \"GulfTalent job listings across 16 middle east markets\", or a CSV/JSON export of public GulfTalent data."
+description: "Search live GulfTalent jobs in 38 markets by keyword, country, category, industry, seniority, type, nationality, remote, Easy Apply, exclusive or date; pull a company's full careers page; or export salary benchmarks with percentiles and allowances. Output fields: title, companyName, salaryMin, salaryMax, salaryCurrency and more, as JSON rows. Use it for requests like \"GulfTalent jobs\", or a CSV/JSON export of public GulfTalent data."
 ---
 
-# GulfTalent Job Listings Across 16 Middle East Markets
+# GulfTalent Jobs & Salary Benchmarks
 
-Search GulfTalent by keyword, category, industry, job type or nationality preference, or browse one employer's careers page, and get salary, description and preference details.
+Search live GulfTalent jobs in 38 markets by keyword, country, category, industry, seniority, type, nationality, remote, Easy Apply, exclusive or date; pull a company's full careers page; or export salary benchmarks with percentiles and allowances.
 
 - Actor: https://apify.com/vexaloom-labs/gulftalent-job-listings-across-16-middle-east (ID `vexaloom-labs~gulftalent-job-listings-across-16-middle-east`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- GulfTalent job listings across 16 middle east markets
+- GulfTalent jobs
 - a repeatable export of public GulfTalent data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

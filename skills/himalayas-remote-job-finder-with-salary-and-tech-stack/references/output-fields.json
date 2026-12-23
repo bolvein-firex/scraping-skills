@@ -1,11 +1,15 @@
 {
   "actor": "https://apify.com/vexaloom-labs/himalayas-remote-job-finder-with-salary-and-tech",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.1.2",
   "shown": [
     {
       "field": "title",
       "label": "Title"
+    },
+    {
+      "field": "source",
+      "label": "Source"
     },
     {
       "field": "company",
@@ -58,10 +62,19 @@
     {
       "field": "jobUrl",
       "label": "Job Url"
+    },
+    {
+      "field": "salaryRange",
+      "label": "Salary Range"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
     }
   ],
   "all": [
     "title",
+    "source",
     "company",
     "employmentType",
     "seniority",
@@ -74,6 +87,8 @@
     "location",
     "skills",
     "postedAt",
-    "jobUrl"
+    "jobUrl",
+    "salaryRange",
+    "postedDate"
   ]
 }

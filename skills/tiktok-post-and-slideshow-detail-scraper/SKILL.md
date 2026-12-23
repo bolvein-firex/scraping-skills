@@ -1,11 +1,11 @@
 ---
 name: tiktok-post-and-slideshow-detail-scraper
-description: "Fetch full metadata for any TikTok video or photo-carousel post by URL or ID: engagement stats, author snapshot, music details, hashtags, mentions, and signed media URLs. Output fields: postUrl, caption, playCount, likeCount, commentCount and more, as JSON rows. Use it for requests like \"TikTok post scraper\", or a CSV/JSON export of public TikTok data."
+description: "Scrape TikTok posts, profiles, and comment threads by URL or ID: engagement stats, author snapshot, music, slideshow images, hashtags, mentions, signed media, and replies. No cookies or proxy setup required. Output fields: postUrl, caption, playCount, likeCount, commentCount and more, as JSON rows. Use it for requests like \"TikTok post scraper\", or a CSV/JSON export of public TikTok data."
 ---
 
 # TikTok Post & Slideshow Detail Scraper
 
-Fetch full metadata for any TikTok video or photo-carousel post by URL or ID: engagement stats, author snapshot, music details, hashtags, mentions, and signed media URLs.
+Scrape TikTok posts, profiles, and comment threads by URL or ID: engagement stats, author snapshot, music, slideshow images, hashtags, mentions, signed media, and replies. No cookies or proxy setup required.
 
 - Actor: https://apify.com/nimbryxo-studio/tiktok-post-and-slideshow-detail-scraper (ID `nimbryxo-studio~tiktok-post-and-slideshow-detail-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-post-and-slideshow-detail-scraper/

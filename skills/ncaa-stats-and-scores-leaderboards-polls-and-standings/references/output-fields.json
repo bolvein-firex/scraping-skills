@@ -1,0 +1,191 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/ncaa-team-and-player-leaderboards-polls",
+  "source": "dataset-schema",
+  "build": "1.2.1",
+  "shown": [
+    {
+      "field": "optionType",
+      "label": "Option Type"
+    },
+    {
+      "field": "value",
+      "label": "Value"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "team",
+      "label": "Team"
+    },
+    {
+      "field": "playerName",
+      "label": "Player Name"
+    },
+    {
+      "field": "school",
+      "label": "School"
+    },
+    {
+      "field": "conference",
+      "label": "Conference"
+    },
+    {
+      "field": "statCategory",
+      "label": "Stat Category"
+    },
+    {
+      "field": "statValue",
+      "label": "Stat Value"
+    },
+    {
+      "field": "statLabel",
+      "label": "Stat Label"
+    },
+    {
+      "field": "season",
+      "label": "Season"
+    },
+    {
+      "field": "seasonLabel",
+      "label": "Season Label"
+    },
+    {
+      "field": "seasonYear",
+      "label": "Season Year"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    },
+    {
+      "field": "homeTeam",
+      "label": "Home Team"
+    },
+    {
+      "field": "awayTeam",
+      "label": "Away Team"
+    },
+    {
+      "field": "pollSlug",
+      "label": "Poll Slug"
+    },
+    {
+      "field": "requestedPoll",
+      "label": "Requested Poll"
+    },
+    {
+      "field": "usedPoll",
+      "label": "Used Poll"
+    },
+    {
+      "field": "fallbackUsed",
+      "label": "Fallback Used"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "champion",
+      "label": "Champion"
+    },
+    {
+      "field": "championshipId",
+      "label": "Championship Id"
+    },
+    {
+      "field": "championshipTitle",
+      "label": "Championship Title"
+    },
+    {
+      "field": "championshipYear",
+      "label": "Championship Year"
+    },
+    {
+      "field": "roundNumber",
+      "label": "Round Number"
+    },
+    {
+      "field": "roundTitle",
+      "label": "Round Title"
+    },
+    {
+      "field": "region",
+      "label": "Region"
+    },
+    {
+      "field": "homeSeed",
+      "label": "Home Seed"
+    },
+    {
+      "field": "awaySeed",
+      "label": "Away Seed"
+    },
+    {
+      "field": "bracketUrl",
+      "label": "Bracket Url"
+    },
+    {
+      "field": "gameId",
+      "label": "Game Id"
+    },
+    {
+      "field": "venue",
+      "label": "Venue"
+    },
+    {
+      "field": "hasBoxscore",
+      "label": "Has Boxscore"
+    },
+    {
+      "field": "hasPbp",
+      "label": "Has Pbp"
+    }
+  ],
+  "all": [
+    "recordType",
+    "optionType",
+    "value",
+    "title",
+    "rank",
+    "team",
+    "playerName",
+    "school",
+    "conference",
+    "statCategory",
+    "statValue",
+    "statLabel",
+    "season",
+    "seasonLabel",
+    "seasonYear",
+    "date",
+    "homeTeam",
+    "awayTeam",
+    "pollSlug",
+    "requestedPoll",
+    "usedPoll",
+    "fallbackUsed",
+    "year",
+    "champion",
+    "championshipId",
+    "championshipTitle",
+    "championshipYear",
+    "roundNumber",
+    "roundTitle",
+    "region",
+    "homeSeed",
+    "awaySeed",
+    "bracketUrl",
+    "sourceUrl",
+    "gameId",
+    "venue",
+    "hasBoxscore",
+    "hasPbp"
+  ]
+}

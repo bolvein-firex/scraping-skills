@@ -1,11 +1,11 @@
 ---
 name: netease-cloud-music-song-chart-and-playlist-scraper
-description: "Search NetEase Cloud Music songs, fetch song details by URL, pull an artist's top songs or album list, browse playlists by genre, or get any top-100 chart. Returns artist, album, duration, cover art, and popularity for each track. Output fields: name, artist, album, rankPosition, playlistName and more, as JSON rows. Use it for requests like \"NetEase Cloud Music song, chart scraper\", or a CSV/JSON export of public NetEase Cloud Music data."
+description: "Search NetEase Cloud Music or fetch songs, full lyrics, artists, albums, complete playlists, all 65 charts and comments. No login or proxy setup. Output fields: name, artist, album, rankPosition, playlistName and more, as JSON rows. Use it for requests like \"NetEase Cloud Music scraper\", or a CSV/JSON export of public NetEase Cloud Music data."
 ---
 
-# NetEase Cloud Music Song, Chart & Playlist Scraper
+# NetEase Cloud Music Scraper: Songs, Charts & Comments
 
-Search NetEase Cloud Music songs, fetch song details by URL, pull an artist's top songs or album list, browse playlists by genre, or get any top-100 chart. Returns artist, album, duration, cover art, and popularity for each track.
+Search NetEase Cloud Music or fetch songs, full lyrics, artists, albums, complete playlists, all 65 charts and comments. No login or proxy setup.
 
 - Actor: https://apify.com/dataspryva/netease-cloud-music-song-chart-and-playlist (ID `dataspryva~netease-cloud-music-song-chart-and-playlist`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/netease-cloud-music-song-chart-and-playlist-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- NetEase Cloud Music song, chart scraper
+- NetEase Cloud Music scraper
 - a repeatable export of public NetEase Cloud Music data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

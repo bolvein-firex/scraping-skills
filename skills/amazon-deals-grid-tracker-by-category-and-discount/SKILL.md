@@ -1,11 +1,11 @@
 ---
 name: amazon-deals-grid-tracker-by-category-and-discount
-description: "Pull Amazon's Today's Deals grid across 23 marketplaces, with deal price, list price, savings amount/percent, deal type, brand, and department for each product. Filter by category, brand, price range, and discount range. Output fields: asin, title, dealPrice, savingsPercent, averageRating and more, as JSON rows. Use it for requests like \"Amazon deals grid\", or a CSV/JSON export of public Amazon data."
+description: "Scrape Amazon's Today's Deals grid across 23 marketplaces by category, discount, price, collection and Prime status. Each deal includes local-currency pricing, rating and review histogram, deal window, badge, brand and category. Output fields: asin, title, dealPrice, savingsPercent, averageRating and more, as JSON rows. Use it for requests like \"Amazon deals grid\", or a CSV/JSON export of public Amazon data."
 ---
 
 # Amazon Deals Grid Tracker by Category & Discount
 
-Pull Amazon's Today's Deals grid across 23 marketplaces, with deal price, list price, savings amount/percent, deal type, brand, and department for each product. Filter by category, brand, price range, and discount range.
+Scrape Amazon's Today's Deals grid across 23 marketplaces by category, discount, price, collection and Prime status. Each deal includes local-currency pricing, rating and review histogram, deal window, badge, brand and category.
 
 - Actor: https://apify.com/dataspryva/amazon-deals-grid-tracker-by-category-and-discount (ID `dataspryva~amazon-deals-grid-tracker-by-category-and-discount`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-deals-grid-tracker-by-category-and-discount/

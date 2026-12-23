@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "championName",
       "label": "Champion Name"
@@ -53,6 +57,7 @@
     }
   ],
   "all": [
+    "source",
     "championName",
     "position",
     "tier",
@@ -74,6 +79,47 @@
     "period",
     "targetChampionName",
     "games",
-    "wins"
+    "wins",
+    "championId",
+    "championSlug",
+    "championTitle",
+    "tags",
+    "resourceType",
+    "attack",
+    "defense",
+    "magic",
+    "difficulty",
+    "imageUrl",
+    "language",
+    "heroId",
+    "name",
+    "internalName",
+    "primaryAttr",
+    "attackType",
+    "roles",
+    "legs",
+    "bracket",
+    "pickCount",
+    "winCount",
+    "banCount",
+    "heroName",
+    "opponentHeroName",
+    "opponentHeroId",
+    "losses",
+    "advantage",
+    "matchId",
+    "radiantWin",
+    "startTimeIso",
+    "durationMinutes",
+    "gameMode",
+    "lobbyType",
+    "avgRankTier",
+    "radiantScore",
+    "direScore",
+    "accountId",
+    "personaname",
+    "computedMmr",
+    "rankTierLabel",
+    "leaderboardRank"
   ]
 }

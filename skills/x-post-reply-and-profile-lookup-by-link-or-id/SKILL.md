@@ -1,11 +1,11 @@
 ---
 name: x-post-reply-and-profile-lookup-by-link-or-id
-description: "Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, engagement metrics and replies, or resolve a handle into that account's public profile. Output fields: text, author.username, createdAt, likeCount, viewCount and more, as JSON rows. Use it for requests like \"X post, reply\", or a CSV/JSON export of public X data."
+description: "Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, metrics, replies, quotes and retweeters, or merge repliers, quote authors and reposters into one deduplicated audience. Handles return public profile data. Output fields: text, author.username, createdAt, likeCount, viewCount and more, as JSON rows. Use it for requests like \"X post, reply\", or a CSV/JSON export of public X data."
 ---
 
-# X Post, Reply & Profile Lookup by Link or ID
+# X Post, Reply & Engaged Audience Lookup by Link or ID
 
-Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, engagement metrics and replies, or resolve a handle into that account's public profile.
+Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, metrics, replies, quotes and retweeters, or merge repliers, quote authors and reposters into one deduplicated audience. Handles return public profile data.
 
 - Actor: https://apify.com/vexaloom-labs/x-post-reply-and-profile-lookup-by-link-or-id (ID `vexaloom-labs~x-post-reply-and-profile-lookup-by-link-or-id`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/x-post-reply-and-profile-lookup-by-link-or-id/

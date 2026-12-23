@@ -1,11 +1,11 @@
 ---
 name: google-workspace-marketplace-app-review-extractor-by-app-id
-description: "Pull public reviews for a specific Google Workspace Marketplace app by its App ID, with reviewer name, star rating, review text, posting date and helpful-vote count, filterable by minimum rating and sort order. Output fields: appName, rating, reviewText, reviewDate, reviewerName and more, as JSON rows. Use it for requests like \"Google workspace marketplace app review scraper\", or a CSV/JSON export of public Google data."
+description: "Extract public Google Workspace Marketplace reviews for one or more apps by App ID or URL: star rating, review text, date, reviewer, helpful votes and developer replies, with language, rating, date and keyword filters plus correct pagination. Output fields: appName, rating, reviewText, reviewDate, reviewerName and more, as JSON rows. Use it for requests like \"Google workspace marketplace app review scraper\", or a CSV/JSON export of public Google data."
 ---
 
-# Google Workspace Marketplace App Review Extractor by App ID
+# Google Workspace Marketplace App Review Extractor
 
-Pull public reviews for a specific Google Workspace Marketplace app by its App ID, with reviewer name, star rating, review text, posting date and helpful-vote count, filterable by minimum rating and sort order.
+Extract public Google Workspace Marketplace reviews for one or more apps by App ID or URL: star rating, review text, date, reviewer, helpful votes and developer replies, with language, rating, date and keyword filters plus correct pagination.
 
 - Actor: https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor (ID `nimbryxo-studio~google-workspace-marketplace-app-review-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-workspace-marketplace-app-review-extractor-by-app-id/

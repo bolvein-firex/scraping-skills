@@ -1,0 +1,71 @@
+{
+  "actor": "https://apify.com/xyrelith-data/amazon-books-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.9",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "authors",
+      "label": "Authors"
+    },
+    {
+      "field": "isbn",
+      "label": "ISBN"
+    },
+    {
+      "field": "asin",
+      "label": "ASIN"
+    },
+    {
+      "field": "format",
+      "label": "Format"
+    },
+    {
+      "field": "condition",
+      "label": "Condition"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "sellerName",
+      "label": "Seller"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "title",
+    "authors",
+    "isbn",
+    "asin",
+    "format",
+    "condition",
+    "price",
+    "currency",
+    "rating",
+    "reviewCount",
+    "sellerName",
+    "sourceUrl"
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 name: youtube-video-comment-and-reply-thread-scraper
-description: "Get a YouTube video's comments with nested replies attached, author identity, like counts, and pinned/hearted/verified flags, filterable by keyword and minimum likes. Output fields: authorName, text, likeCount, replyCount, isHearted and more, as JSON rows. Use it for requests like \"YouTube video comment scraper\", or a CSV/JSON export of public YouTube data."
+description: "Scrape public YouTube comments and full reply threads as flat rows: author identity, rounded likes, pinned/hearted flags, honest approximate dates, thread position, and video statistics. Videos, Shorts, channels, playlists, search, top/newest, date and engagement filters. Output fields: authorName, text, likeCount, replyCount, isHearted and more, as JSON rows. Use it for requests like \"YouTube video comment scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
 # YouTube Video Comment & Reply Thread Scraper
 
-Get a YouTube video's comments with nested replies attached, author identity, like counts, and pinned/hearted/verified flags, filterable by keyword and minimum likes.
+Scrape public YouTube comments and full reply threads as flat rows: author identity, rounded likes, pinned/hearted flags, honest approximate dates, thread position, and video statistics. Videos, Shorts, channels, playlists, search, top/newest, date and engagement filters.
 
 - Actor: https://apify.com/nimbryxo-studio/youtube-video-comment-and-reply-thread-scraper (ID `nimbryxo-studio~youtube-video-comment-and-reply-thread-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-video-comment-and-reply-thread-scraper/

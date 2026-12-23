@@ -1,11 +1,11 @@
 ---
 name: himalayas-remote-job-finder-with-salary-and-tech-stack
-description: "Search Himalayas remote job listings by keyword or company and get salary range, employment type, tech stack and job page link for each role. Output fields: title, company, salaryMin, salaryMax, salaryPeriod and more, as JSON rows. Use it for requests like \"Himalayas remote job\", or a CSV/JSON export of public Himalayas data."
+description: "Search remote tech roles on Himalayas, Arc.dev, Remote OK, We Work Remotely, Remotive, Jobicy and Working Nomads. Filter by keyword, company, tech, country, seniority, type or salary for pay bands, annualised pay, skills, tags and apply links. Output fields: title, source, salaryMin, salaryMax, salaryPeriod and more, as JSON rows. Use it for requests like \"Himalayas, Arc.dev\", or a CSV/JSON export of public Himalayas data."
 ---
 
-# Himalayas Remote Job Finder with Salary & Tech Stack
+# Himalayas, Arc.dev & More Remote Tech Jobs with Salaries
 
-Search Himalayas remote job listings by keyword or company and get salary range, employment type, tech stack and job page link for each role.
+Search remote tech roles on Himalayas, Arc.dev, Remote OK, We Work Remotely, Remotive, Jobicy and Working Nomads. Filter by keyword, company, tech, country, seniority, type or salary for pay bands, annualised pay, skills, tags and apply links.
 
 - Actor: https://apify.com/vexaloom-labs/himalayas-remote-job-finder-with-salary-and-tech (ID `vexaloom-labs~himalayas-remote-job-finder-with-salary-and-tech`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Himalayas remote job
+- Himalayas, Arc.dev
 - a repeatable export of public Himalayas data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -30,6 +30,7 @@ Do not use it for private, login-protected or paywalled data.
 One JSON row per result. Columns from the Actor's dataset schema:
 
 - `title`: Title
+- `source`: Source
 - `company`: Company
 - `employmentType`: Employment Type
 - `seniority`: Seniority
@@ -43,6 +44,8 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `skills`: Skills
 - `postedAt`: Posted At
 - `jobUrl`: Job Url
+- `salaryRange`: Salary Range
+- `postedDate`: Posted Date
 
 ## Inputs
 

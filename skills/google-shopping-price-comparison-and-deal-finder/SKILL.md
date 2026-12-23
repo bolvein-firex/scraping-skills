@@ -1,11 +1,11 @@
 ---
 name: google-shopping-price-comparison-and-deal-finder
-description: "Search Google Shopping by keyword and collect product prices, discounts, merchant names, ratings, and delivery info across 48 countries for price monitoring and deal tracking. Output fields: title, price, merchant, rating, reviewCount and more, as JSON rows. Use it for requests like \"Google Shopping price comparison\", \"price monitoring\", \"deal tracking\", or a CSV/JSON export of public Google Shopping data."
+description: "Compare product prices across Google Shopping, PriceRunner, PriceSpy, Geizhals and Kakaku by keyword or product URL. Collect seller offers, shipping and totals, price ranges, specifications and price history. Output fields: source, title, price, rating, reviewCount and more, as JSON rows. Use it for requests like \"Google Shopping price comparison\", \"price monitoring\", \"deal tracking\", or a CSV/JSON export of public Google Shopping data."
 ---
 
-# Google Shopping Price Comparison & Deal Finder
+# Google Shopping & Multi-Source Price Comparison Scraper
 
-Search Google Shopping by keyword and collect product prices, discounts, merchant names, ratings, and delivery info across 48 countries for price monitoring and deal tracking.
+Compare product prices across Google Shopping, PriceRunner, PriceSpy, Geizhals and Kakaku by keyword or product URL. Collect seller offers, shipping and totals, price ranges, specifications and price history.
 
 - Actor: https://apify.com/vexaloom-labs/google-shopping-price-comparison-and-deal-finder (ID `vexaloom-labs~google-shopping-price-comparison-and-deal-finder`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-shopping-price-comparison-and-deal-finder/
@@ -28,6 +28,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `title`: Product
 - `price`: Price
 - `currency`: Currency
@@ -35,7 +36,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `rating`: Rating
 - `reviewCount`: Reviews
 
-All 46 declared fields: `references/output-fields.json`.
+All 54 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

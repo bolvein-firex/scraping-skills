@@ -1,11 +1,11 @@
 ---
 name: google-image-search-results-and-metadata-scraper
-description: "Run a Google Images search and get back full-resolution image URLs with dimensions, thumbnails, source page titles, and the web page each image came from. Output fields: engine, title, sourceDomain, imageUrl, imageWidth and more, as JSON rows. Use it for requests like \"Google image Search results scraper\", or a CSV/JSON export of public Google Search data."
+description: "Run Google Images searches and get labelled image rows: original or thumbnail URL, dimensions when stated, source page, stable image ID, filters, and honest engine/fallback provenance. Output fields: engine, title, sourceDomain, imageUrl, imageWidth and more, as JSON rows. Use it for requests like \"Google image Search results scraper\", or a CSV/JSON export of public Google Search data."
 ---
 
 # Google Image Search Results & Metadata Scraper
 
-Run a Google Images search and get back full-resolution image URLs with dimensions, thumbnails, source page titles, and the web page each image came from.
+Run Google Images searches and get labelled image rows: original or thumbnail URL, dimensions when stated, source page, stable image ID, filters, and honest engine/fallback provenance.
 
 - Actor: https://apify.com/nimbryxo-studio/google-image-search-results-and-metadata-scraper (ID `nimbryxo-studio~google-image-search-results-and-metadata-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-image-search-results-and-metadata-scraper/

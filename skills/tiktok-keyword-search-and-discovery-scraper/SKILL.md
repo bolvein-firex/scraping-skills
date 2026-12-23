@@ -1,11 +1,11 @@
 ---
 name: tiktok-keyword-search-and-discovery-scraper
-description: "Search TikTok by keyword or phrase and get matching videos with engagement stats, author profiles, music metadata, hashtags, and location tags, with optional discovery expansion for more results. Output fields: rank, caption, playCount, likeCount, commentCount and more, as JSON rows. Use it for requests like \"TikTok keyword search scraper\", or a CSV/JSON export of public TikTok data."
+description: "Search TikTok by keyword for videos, photo slideshows and hashtags. Get captions, engagement stats, creator profiles, sounds, hashtags and images, with optional related-search, hashtag and sound discovery. Output fields: rank, caption, playCount, likeCount, commentCount and more, as JSON rows. Use it for requests like \"TikTok keyword discovery — videos, photos, hashtags\", or a CSV/JSON export of public TikTok data."
 ---
 
-# TikTok Keyword Search & Discovery Scraper
+# TikTok Keyword Discovery — Videos, Photos, Hashtags & Creators
 
-Search TikTok by keyword or phrase and get matching videos with engagement stats, author profiles, music metadata, hashtags, and location tags, with optional discovery expansion for more results.
+Search TikTok by keyword for videos, photo slideshows and hashtags. Get captions, engagement stats, creator profiles, sounds, hashtags and images, with optional related-search, hashtag and sound discovery.
 
 - Actor: https://apify.com/vexaloom-labs/tiktok-keyword-search-and-discovery-scraper (ID `vexaloom-labs~tiktok-keyword-search-and-discovery-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-keyword-search-and-discovery-scraper/
@@ -17,7 +17,7 @@ Search TikTok by keyword or phrase and get matching videos with engagement stats
 
 Use this skill when the user wants:
 
-- TikTok keyword search scraper
+- TikTok keyword discovery — videos, photos, hashtags
 - a repeatable export of public TikTok data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

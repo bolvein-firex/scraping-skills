@@ -1,11 +1,11 @@
 ---
 name: snapchat-topic-spotlight-feed-and-content-tag-extractor
-description: "Reads a Snapchat topic's public Spotlight feed and returns each video with creator, engagement counts, AI-generated title/keywords, and related content-classification tags. Output fields: creatorUsername, viewCount, uploadedAt, snapUrl and more, as JSON rows. Use it for requests like \"Snapchat topic spotlight feed scraper\", or a CSV/JSON export of public Snapchat data."
+description: "Collect Snapchat Spotlight videos from topic and hashtag pages plus the anonymous feed — creator, views, likes, shares, AI title/keywords, hashtags and S2I content tags, with keyword topic discovery. Output fields: creatorUsername, viewCount, uploadedAt, snapUrl and more, as JSON rows. Use it for requests like \"Snapchat topic spotlight feed scraper\", or a CSV/JSON export of public Snapchat data."
 ---
 
 # Snapchat Topic Spotlight Feed & Content Tag Extractor
 
-Reads a Snapchat topic's public Spotlight feed and returns each video with creator, engagement counts, AI-generated title/keywords, and related content-classification tags.
+Collect Snapchat Spotlight videos from topic and hashtag pages plus the anonymous feed — creator, views, likes, shares, AI title/keywords, hashtags and S2I content tags, with keyword topic discovery.
 
 - Actor: https://apify.com/dataspryva/snapchat-topic-spotlight-feed-and-content-tag (ID `dataspryva~snapchat-topic-spotlight-feed-and-content-tag`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/snapchat-topic-spotlight-feed-and-content-tag-extractor/

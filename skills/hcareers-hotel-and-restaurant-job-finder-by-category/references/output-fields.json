@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/dataspryva/hcareers-hotel-and-restaurant-job-finder",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "employer",
+      "label": "Employer"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "employmentType",
+      "label": "Employment Type"
+    },
+    {
+      "field": "payRange",
+      "label": "Pay Range"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "employer",
+    "location",
+    "category",
+    "employmentType",
+    "payRange",
+    "jobUrl"
+  ]
+}

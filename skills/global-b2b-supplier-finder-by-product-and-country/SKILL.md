@@ -1,11 +1,11 @@
 ---
 name: global-b2b-supplier-finder-by-product-and-country
-description: "Search the Kompass B2B directory by company name, product keyword, or country, or fetch specific profiles, for firmographic detail: employees, revenue, certifications, products, and contact info. Output fields: companyName, country, city, email, phone and more, as JSON rows. Use it for requests like \"Global B2B supplier\", or a CSV/JSON export of public Global data."
+description: "Find B2B suppliers, manufacturers and wholesalers on Kompass, TradeKey, IQS Directory, TradeIndia, ExportersIndia and GLEIF by product, keyword or country, with contacts, MOQ, prices, certifications and company details. Output fields: source, companyName, phone, email, price and more, as JSON rows. Use it for requests like \"Global B2B supplier\", or a CSV/JSON export of public Global data."
 ---
 
-# Global B2B Supplier Finder by Product & Country
+# Global B2B Supplier Finder: Kompass, TradeKey & IQS
 
-Search the Kompass B2B directory by company name, product keyword, or country, or fetch specific profiles, for firmographic detail: employees, revenue, certifications, products, and contact info.
+Find B2B suppliers, manufacturers and wholesalers on Kompass, TradeKey, IQS Directory, TradeIndia, ExportersIndia and GLEIF by product, keyword or country, with contacts, MOQ, prices, certifications and company details.
 
 - Actor: https://apify.com/dataspryva/global-b2b-supplier-finder-by-product-and-country (ID `dataspryva~global-b2b-supplier-finder-by-product-and-country`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/global-b2b-supplier-finder-by-product-and-country/
@@ -29,14 +29,18 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `companyName`: Company Name
+- `title`: Title
 - `country`: Country
 - `city`: City
-- `companyTypes`: Company Types
-- `employees`: Employees
-- `email`: Email
 - `phone`: Phone
+- `email`: Email
+- `price`: Price
+- `productUrl`: Product Url
 - `companyUrl`: Company Url
+
+All 11 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

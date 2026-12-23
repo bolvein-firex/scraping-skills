@@ -1,11 +1,11 @@
 ---
 name: zillow-research-county-home-value-trend-scraper
-description: "Get US county-level home value trends with 6- and 12-month comparisons and year-over-year percent change, plus a state-by-state home value comparison, from Zillow's published research files. Filter by state and county. Output fields: countyName, stateCode, stateName, metro, latestValue and more, as JSON rows. Use it for requests like \"Zillow research county home value trend scraper\", or a CSV/JSON export of public Zillow data."
+description: "Track Zillow ZHVI home-value trends for 3,071 US counties and every state. Choose 10 housing cuts, compare true 1, 3, 6 and 12-month changes, rank markets, and see county-vs-state and state-vs-US benchmarks. No login, key or proxy. Output fields: countyName, stateCode, stateName, metro, latestValue and more, as JSON rows. Use it for requests like \"Zillow county home value trends — ZHVI 6\", or a CSV/JSON export of public Zillow data."
 ---
 
-# Zillow Research County Home Value Trend Scraper
+# Zillow County Home Value Trends — ZHVI 6 & 12-Month Change
 
-Get US county-level home value trends with 6- and 12-month comparisons and year-over-year percent change, plus a state-by-state home value comparison, from Zillow's published research files. Filter by state and county.
+Track Zillow ZHVI home-value trends for 3,071 US counties and every state. Choose 10 housing cuts, compare true 1, 3, 6 and 12-month changes, rank markets, and see county-vs-state and state-vs-US benchmarks. No login, key or proxy.
 
 - Actor: https://apify.com/dataspryva/zillow-research-county-home-value-trend-scraper (ID `dataspryva~zillow-research-county-home-value-trend-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Zillow research county home value trend scraper
+- Zillow county home value trends — ZHVI 6
 - a repeatable export of public Zillow data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

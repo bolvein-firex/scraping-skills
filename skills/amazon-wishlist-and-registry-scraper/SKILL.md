@@ -1,11 +1,11 @@
 ---
 name: amazon-wishlist-and-registry-scraper
-description: "Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs you supply. Get list metadata, item ASINs, prices, quantities needed/purchased, priority, and comments. Output fields: title, accessClassification, asin, price, rating and more, as JSON rows. Use it for requests like \"Amazon wishlist scraper\", or a CSV/JSON export of public Amazon data."
+description: "Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs or bare wishlist IDs. Get list metadata, event dates, item ASINs, prices, quantities needed/purchased, priority, ratings, and comments. Output fields: title, accessClassification, asin, price, rating and more, as JSON rows. Use it for requests like \"Amazon wishlist scraper\", or a CSV/JSON export of public Amazon data."
 ---
 
 # Amazon Wishlist & Registry Scraper
 
-Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs you supply. Get list metadata, item ASINs, prices, quantities needed/purchased, priority, and comments.
+Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs or bare wishlist IDs. Get list metadata, event dates, item ASINs, prices, quantities needed/purchased, priority, ratings, and comments.
 
 - Actor: https://apify.com/dataspryva/amazon-wishlist-and-registry-scraper (ID `dataspryva~amazon-wishlist-and-registry-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/amazon-wishlist-and-registry-scraper/

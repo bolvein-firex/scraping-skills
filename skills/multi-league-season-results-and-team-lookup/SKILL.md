@@ -1,11 +1,11 @@
 ---
 name: multi-league-season-results-and-team-lookup
-description: "Get final scores for a season across 10 major soccer, football, basketball, baseball, and hockey leagues, or look up every team's roster details for a league in one run. Output fields: homeTeam, awayTeam, homeScore, awayScore, matchDate and more, as JSON rows. Use it for requests like \"Multi-League season results\", or a CSV/JSON export of public Multi-League data."
+description: "Get season results with bookmaker odds across 30+ leagues on OddsPortal, plus results, rankings and athlete profiles from AFL, biathlon, badminton, cycling, skiing, athletics, horse racing, climbing, judo, aquatics, surfing, snooker, Formula 1 and ESPN leagues. Output fields: source, homeTeam, awayTeam, homeScore, awayScore and more, as JSON rows. Use it for requests like \"Multi-League sports results, rankings\", or a CSV/JSON export of public Multi-League data."
 ---
 
-# Multi-League Season Results & Team Lookup
+# Multi-League Sports Results, Rankings & Odds Lookup
 
-Get final scores for a season across 10 major soccer, football, basketball, baseball, and hockey leagues, or look up every team's roster details for a league in one run.
+Get season results with bookmaker odds across 30+ leagues on OddsPortal, plus results, rankings and athlete profiles from AFL, biathlon, badminton, cycling, skiing, athletics, horse racing, climbing, judo, aquatics, surfing, snooker, Formula 1 and ESPN leagues.
 
 - Actor: https://apify.com/dataspryva/multi-league-season-results-and-team-lookup (ID `dataspryva~multi-league-season-results-and-team-lookup`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Multi-League season results
+- Multi-League sports results, rankings
 - a repeatable export of public Multi-League data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `homeTeam`: Home Team
 - `awayTeam`: Away Team
 - `homeScore`: Home Score
@@ -40,7 +41,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `oddsAway`: Odds Away
 - `bookmakerCount`: Bookmaker Count
 
-All 25 declared fields: `references/output-fields.json`.
+All 35 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

@@ -1,11 +1,11 @@
 ---
 name: google-trends-interest-and-related-query-scraper
-description: "Get interest-over-time, interest-by-region, and related topics/queries for any keyword, location, time range and Google surface, with side-by-side comparison for up to five keywords. Output fields: searchTerms, title, geoName, averageInterest, growthPercent and more, as JSON rows. Use it for requests like \"Export Google Trends data\", \"Google Trends scraper\", \"related queries\", or a CSV/JSON export of public Google Trends data."
+description: "Scrape Google Trends interest over time, interest by region, related queries and Trending Now — any keyword, location, time range and Google surface, with 5-term comparison. Output fields: searchTerms, title, geoName, averageInterest, growthPercent and more, as JSON rows. Use it for requests like \"Export Google Trends data\", \"Google Trends scraper\", \"related queries\", or a CSV/JSON export of public Google Trends data."
 ---
 
 # Google Trends Interest & Related Query Scraper
 
-Get interest-over-time, interest-by-region, and related topics/queries for any keyword, location, time range and Google surface, with side-by-side comparison for up to five keywords.
+Scrape Google Trends interest over time, interest by region, related queries and Trending Now — any keyword, location, time range and Google surface, with 5-term comparison.
 
 - Actor: https://apify.com/vexaloom-labs/google-trends-interest-and-related-query-scraper (ID `vexaloom-labs~google-trends-interest-and-related-query-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-trends-interest-and-related-query-scraper/

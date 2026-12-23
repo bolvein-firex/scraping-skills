@@ -1,11 +1,11 @@
 ---
 name: google-fonts-library-metadata-extractor
-description: "Look up Google Fonts families by name, browse a category, or export the full library with weights, variable-font axes, language subsets, designers, popularity, and ready-to-use CSS embed URLs. Output fields: family, category, isVariable, weights, subsets and more, as JSON rows. Use it for requests like \"Google fonts library metadata scraper\", or a CSV/JSON export of public Google data."
+description: "Search, filter, and export the Google Fonts library: categories, weights, variable axes, subsets, designers, sparse popularity/trending, license/attribution, self-hosting woff2/TTF URLs with unicode ranges, and Material icon metadata. Output fields: family, category, isVariable, weights, subsets and more, as JSON rows. Use it for requests like \"Google fonts library metadata scraper\", or a CSV/JSON export of public Google data."
 ---
 
 # Google Fonts Library Metadata Extractor
 
-Look up Google Fonts families by name, browse a category, or export the full library with weights, variable-font axes, language subsets, designers, popularity, and ready-to-use CSS embed URLs.
+Search, filter, and export the Google Fonts library: categories, weights, variable axes, subsets, designers, sparse popularity/trending, license/attribution, self-hosting woff2/TTF URLs with unicode ranges, and Material icon metadata.
 
 - Actor: https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor (ID `nimbryxo-studio~google-fonts-library-metadata-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-fonts-library-metadata-extractor/

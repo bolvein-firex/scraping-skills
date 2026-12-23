@@ -1,11 +1,11 @@
 ---
 name: youtube-trending-feed-extractor-by-category-and-market
-description: "Get video lists for YouTube's Gaming, Music, News, Movies and Trending sections in any of 31 regional markets, with views, duration and channel details; rows from a fallback search are labeled. Output fields: sourceName, title, channelName, chartViewCount, viewCount and more, as JSON rows. Use it for requests like \"YouTube trending feed scraper\", or a CSV/JSON export of public YouTube data."
+description: "Scrape YouTube Charts and category hubs: 7 chart types across 68 markets plus global, Gaming trending/live, News sections, Sports, Learning and Courses, with exact views, likes, dates, tags and rank movement. Output fields: sourceName, title, channelName, chartViewCount, viewCount and more, as JSON rows. Use it for requests like \"YouTube trending feed scraper\", or a CSV/JSON export of public YouTube data."
 ---
 
 # YouTube Trending Feed Extractor by Category & Market
 
-Get video lists for YouTube's Gaming, Music, News, Movies and Trending sections in any of 31 regional markets, with views, duration and channel details; rows from a fallback search are labeled.
+Scrape YouTube Charts and category hubs: 7 chart types across 68 markets plus global, Gaming trending/live, News sections, Sports, Learning and Courses, with exact views, likes, dates, tags and rank movement.
 
 - Actor: https://apify.com/nimbryxo-studio/youtube-trending-feed-extractor-by-category (ID `nimbryxo-studio~youtube-trending-feed-extractor-by-category`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/youtube-trending-feed-extractor-by-category-and-market/

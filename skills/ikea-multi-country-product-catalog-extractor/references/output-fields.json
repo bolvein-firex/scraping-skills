@@ -1,0 +1,64 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/ikea-multi-country-product-catalog-extractor",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "productId",
+      "label": "Product Id"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "typeName",
+      "label": "Type Name"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "ratingCount",
+      "label": "Rating Count"
+    },
+    {
+      "field": "availability",
+      "label": "Availability"
+    },
+    {
+      "field": "stockStatus",
+      "label": "Stock Status"
+    },
+    {
+      "field": "categoryPath",
+      "label": "Category Path"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product Url"
+    }
+  ],
+  "all": [
+    "productId",
+    "name",
+    "typeName",
+    "price",
+    "rating",
+    "ratingCount",
+    "availability",
+    "stockStatus",
+    "categoryPath",
+    "country",
+    "productUrl"
+  ]
+}

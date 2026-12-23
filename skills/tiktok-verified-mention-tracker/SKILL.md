@@ -1,11 +1,11 @@
 ---
 name: tiktok-verified-mention-tracker
-description: "Find TikTok posts that tag a specific creator or brand handle, with each result checked against TikTok's own mention markup so you can tell a real @mention from a caption that merely contains the name. Output fields: targetUsername, postUrl, author.followerCount, playCount, likeCount and more, as JSON rows. Use it for requests like \"TikTok verified mention\", or a CSV/JSON export of public TikTok data."
+description: "Find public TikTok posts that tag or @mention a brand or creator account. Each post is labelled as a real tag, a typed @handle or a related result and tied to the account's ID, with date, view and sort filters. No login needed. Output fields: targetUsername, postUrl, author.followerCount, playCount, likeCount and more, as JSON rows. Use it for requests like \"TikTok verified mention\", or a CSV/JSON export of public TikTok data."
 ---
 
 # TikTok Verified Mention Tracker
 
-Find TikTok posts that tag a specific creator or brand handle, with each result checked against TikTok's own mention markup so you can tell a real @mention from a caption that merely contains the name.
+Find public TikTok posts that tag or @mention a brand or creator account. Each post is labelled as a real tag, a typed @handle or a related result and tied to the account's ID, with date, view and sort filters. No login needed.
 
 - Actor: https://apify.com/nimbryxo-studio/tiktok-profile-mention-scraper (ID `nimbryxo-studio~tiktok-profile-mention-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/tiktok-verified-mention-tracker/

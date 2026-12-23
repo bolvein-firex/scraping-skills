@@ -1,11 +1,11 @@
 ---
 name: airline-mileage-chart-redemption-rate-scraper
-description: "Compare published award redemption rates in miles and taxes between world regions across 13 frequent-flyer programs, including Aeroplan, British Airways Avios, LifeMiles, United, and Flying Blue. Output fields: issuer, issuerName, originRegion, destinationRegion, originZone and more, as JSON rows. Use it for requests like \"Airline mileage chart redemption rate scraper\", or a CSV/JSON export of public Airline data."
+description: "Read published award-chart rates from 7 loyalty programs' own PDF or HTML charts (Aeroplan, ANA, JAL, Miles & More, Qantas, KrisFlyer, Miles&Smiles), with provenance and explicit per-issuer status. No estimated taxes. Output fields: issuer, issuerName, originRegion, destinationRegion, originZone and more, as JSON rows. Use it for requests like \"Airline mileage chart redemption rate scraper\", or a CSV/JSON export of public Airline data."
 ---
 
 # Airline Mileage Chart Redemption Rate Scraper
 
-Compare published award redemption rates in miles and taxes between world regions across 13 frequent-flyer programs, including Aeroplan, British Airways Avios, LifeMiles, United, and Flying Blue.
+Read published award-chart rates from 7 loyalty programs' own PDF or HTML charts (Aeroplan, ANA, JAL, Miles & More, Qantas, KrisFlyer, Miles&Smiles), with provenance and explicit per-issuer status. No estimated taxes.
 
 - Actor: https://apify.com/nimbryxo-studio/airline-mileage-chart-redemption-rate-scraper (ID `nimbryxo-studio~airline-mileage-chart-redemption-rate-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/airline-mileage-chart-redemption-rate-scraper/

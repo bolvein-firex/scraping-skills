@@ -1,11 +1,11 @@
 ---
 name: crexi-commercial-property-listings-and-pricing-extractor
-description: "Collects active commercial real estate listings from Crexi across any US state and 14 property types, with asking price, square footage, location, and brokerage details. Output fields: name, transaction_type, property_type, price, net_operating_income and more, as JSON rows. Use it for requests like \"Crexi commercial property listings scraper\", or a CSV/JSON export of public Crexi data."
+description: "Search commercial property for sale, lease and auction on Crexi, office space on SquareFoot and OfficeSpace.com, and coworking offices on Coworker.com and Hubble. Get prices, cap rates, NOI, size, lease types, amenities, brokers, ratings and photos. Output fields: source, name, price, price_usd, displayMonthlyPrice and more, as JSON rows. Use it for requests like \"Crexi commercial real estate, office\", or a CSV/JSON export of public Crexi data."
 ---
 
-# Crexi Commercial Property Listings & Pricing Extractor
+# Crexi Commercial Real Estate, Office & Coworking Listings
 
-Collects active commercial real estate listings from Crexi across any US state and 14 property types, with asking price, square footage, location, and brokerage details.
+Search commercial property for sale, lease and auction on Crexi, office space on SquareFoot and OfficeSpace.com, and coworking offices on Coworker.com and Hubble. Get prices, cap rates, NOI, size, lease types, amenities, brokers, ratings and photos.
 
 - Actor: https://apify.com/dataspryva/crexi-commercial-property-listings-and-pricing (ID `dataspryva~crexi-commercial-property-listings-and-pricing`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/crexi-commercial-property-listings-and-pricing-extractor/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Crexi commercial property listings scraper
+- Crexi commercial real estate, office
 - a repeatable export of public Crexi data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,17 +29,18 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
-- `name`: Property Name
-- `transaction_type`: Kind
-- `property_type`: Type
-- `city`: City
-- `state`: State
-- `price`: Price
-- `cap_rate`: Cap Rate %
-- `net_operating_income`: NOI
-- `building_sqft`: Building SqFt
-- `broker_names`: Brokers
-- `property_url`: URL
+- `source`: source
+- `name`: name
+- `city`: city
+- `state`: state
+- `price`: price
+- `price_usd`: price_usd
+- `property_type`: property_type
+- `transaction_type`: transaction_type
+- `displayMonthlyPrice`: displayMonthlyPrice
+- `passPrice`: passPrice
+
+All 263 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

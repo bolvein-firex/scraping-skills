@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-translate-bulk",
+  "source": "dataset-schema",
+  "build": "1.0.10",
+  "shown": [
+    {
+      "field": "sourceText",
+      "label": "Source Text"
+    },
+    {
+      "field": "sourceLanguage",
+      "label": "Source Language"
+    },
+    {
+      "field": "targetLanguage",
+      "label": "Target Language"
+    },
+    {
+      "field": "translatedText",
+      "label": "Translated Text"
+    },
+    {
+      "field": "detectionConfidence",
+      "label": "Detection Confidence"
+    }
+  ],
+  "all": [
+    "sourceText",
+    "sourceLanguage",
+    "targetLanguage",
+    "translatedText",
+    "detectionConfidence",
+    "datasetId",
+    "itemIndex",
+    "sourceField",
+    "detectedLanguage",
+    "detectedLanguageName",
+    "confidence",
+    "isReliable",
+    "translations",
+    "detectedLanguages",
+    "translationScrapedAt",
+    "detectionScrapedAt"
+  ]
+}

@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.2.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "mode",
       "label": "Mode"
@@ -36,6 +40,14 @@
       "label": "Location"
     },
     {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
       "field": "placeId",
       "label": "Place Id"
     },
@@ -52,16 +64,64 @@
       "label": "Address Components"
     },
     {
+      "field": "postalCode",
+      "label": "Postal Code"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "countryCode",
+      "label": "Country Code"
+    },
+    {
+      "field": "placeName",
+      "label": "Place Name"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "stateAbbreviation",
+      "label": "State Abbreviation"
+    },
+    {
+      "field": "blockFips",
+      "label": "Block Fips"
+    },
+    {
+      "field": "tractFips",
+      "label": "Tract Fips"
+    },
+    {
+      "field": "countyFips",
+      "label": "County Fips"
+    },
+    {
+      "field": "countyName",
+      "label": "County Name"
+    },
+    {
+      "field": "stateFips",
+      "label": "State Fips"
+    },
+    {
+      "field": "stateCode",
+      "label": "State Code"
+    },
+    {
+      "field": "stateName",
+      "label": "State Name"
+    },
+    {
       "field": "categoryName",
       "label": "Category Name"
     },
     {
       "field": "timezone",
       "label": "Timezone"
-    },
-    {
-      "field": "countryCode",
-      "label": "Country Code"
     },
     {
       "field": "resultLevel",
@@ -78,6 +138,7 @@
   ],
   "all": [
     "recordType",
+    "source",
     "mode",
     "inputAddress",
     "inputLocation",
@@ -86,13 +147,27 @@
     "name",
     "formattedAddress",
     "location",
+    "latitude",
+    "longitude",
     "placeId",
     "featureId",
     "plusCode",
     "addressComponents",
+    "postalCode",
+    "country",
+    "countryCode",
+    "placeName",
+    "state",
+    "stateAbbreviation",
+    "blockFips",
+    "tractFips",
+    "countyFips",
+    "countyName",
+    "stateFips",
+    "stateCode",
+    "stateName",
     "categoryName",
     "timezone",
-    "countryCode",
     "resultLevel",
     "distanceMeters",
     "googleMapsUrl",
@@ -101,6 +176,51 @@
     "plusCodeGlobal",
     "plusCodeCompound",
     "categories",
-    "language"
+    "label",
+    "blockName",
+    "blockBbox",
+    "tractName",
+    "placeFips",
+    "countySubdivisionFips",
+    "countySubdivisionName",
+    "urbanAreaFips",
+    "urbanAreaName",
+    "csaFips",
+    "csaName",
+    "congressionalDistrictFips",
+    "congressionalDistrictName",
+    "stateLegislativeUpperFips",
+    "stateLegislativeUpperName",
+    "stateLegislativeLowerFips",
+    "stateLegislativeLowerName",
+    "tigerLineId",
+    "tigerLineSide",
+    "adminDistrict",
+    "adminWard",
+    "adminCounty",
+    "region",
+    "parish",
+    "parliamentaryConstituency",
+    "lsoa",
+    "msoa",
+    "outcode",
+    "incode",
+    "eastings",
+    "northings",
+    "quality",
+    "codes",
+    "elevation",
+    "featureCode",
+    "population",
+    "postcodes",
+    "admin1",
+    "admin2",
+    "admin3",
+    "admin4",
+    "language",
+    "url",
+    "score",
+    "extent",
+    "attributes"
   ]
 }

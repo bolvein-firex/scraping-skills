@@ -1,11 +1,11 @@
 ---
 name: google-maps-restaurant-menu-and-popular-dish-extractor
-description: "Extract a restaurant's menu items from its Google Maps place page - dish name, photo, Popular badge, menu section, and an external menu link when the business has one. Output fields: businessName, placeUrl, priceText, price, placeRating and more, as JSON rows. Use it for requests like \"Google Maps restaurant menu scraper\", or a CSV/JSON export of public Google Maps data."
+description: "Extract restaurant dishes, sections, descriptions, prices and place context from Google Maps and the restaurant's own menu page. Batch places or search by cuisine and city. Output fields: businessName, placeUrl, priceText, price, placeRating and more, as JSON rows. Use it for requests like \"Google Maps restaurant menu scraper\", or a CSV/JSON export of public Google Maps data."
 ---
 
-# Google Maps Restaurant Menu & Popular Dish Extractor
+# Google Maps Restaurant Menu & Price Scraper
 
-Extract a restaurant's menu items from its Google Maps place page - dish name, photo, Popular badge, menu section, and an external menu link when the business has one.
+Extract restaurant dishes, sections, descriptions, prices and place context from Google Maps and the restaurant's own menu page. Batch places or search by cuisine and city.
 
 - Actor: https://apify.com/dataspryva/google-maps-restaurant-menu-and-popular-dish (ID `dataspryva~google-maps-restaurant-menu-and-popular-dish`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-maps-restaurant-menu-and-popular-dish-extractor/

@@ -1,11 +1,11 @@
 ---
 name: zillow-for-sale-rent-and-sold-listing-extractor
-description: "Search Zillow by city, state or ZIP for active, rental or recently sold listings, with pricing, Zestimate, agent, school, tax and price history for each property. Output fields: address, price, soldPrice, beds, baths and more, as JSON rows. Use it for requests like \"Zillow for-sale, rental and sold listings\", \"Zillow scraper\", \"real estate comps\", or a CSV/JSON export of public Zillow data."
+description: "Search Zillow by city, ZIP, URL, ZPID or address for active, rental or sold listings. Filter by price, beds, baths, size, type, days and amenities; enrich homes and buildings with tax, MLS, open-house, floor-plan and school data. Output fields: address, price, soldPrice, beds, baths and more, as JSON rows. Use it for requests like \"Zillow for-sale, rental and sold listings\", \"Zillow scraper\", \"real estate comps\", or a CSV/JSON export of public Zillow data."
 ---
 
 # Zillow For-Sale, Rent & Sold Listing Extractor
 
-Search Zillow by city, state or ZIP for active, rental or recently sold listings, with pricing, Zestimate, agent, school, tax and price history for each property.
+Search Zillow by city, ZIP, URL, ZPID or address for active, rental or sold listings. Filter by price, beds, baths, size, type, days and amenities; enrich homes and buildings with tax, MLS, open-house, floor-plan and school data.
 
 - Actor: https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor (ID `nimbryxo-studio~zillow-for-sale-rent-and-sold-listing-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/zillow-for-sale-rent-and-sold-listing-extractor/
