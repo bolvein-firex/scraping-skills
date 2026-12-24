@@ -1,0 +1,86 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/seek-com-au-job-search-with-salary-and-work-type",
+  "source": "readme",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "id",
+      "label": "Id"
+    },
+    {
+      "field": "shareLink",
+      "label": "Share Link"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyLogo",
+      "label": "Company Logo"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "workTypeLabels",
+      "label": "Work Type Labels"
+    },
+    {
+      "field": "salary",
+      "label": "Salary"
+    },
+    {
+      "field": "salaryDetails",
+      "label": "Salary Details"
+    },
+    {
+      "field": "classifications",
+      "label": "Classifications"
+    },
+    {
+      "field": "contactMatches",
+      "label": "Contact Matches"
+    },
+    {
+      "field": "branding",
+      "label": "Branding"
+    },
+    {
+      "field": "companyProfile",
+      "label": "Company Profile"
+    },
+    {
+      "field": "tags",
+      "label": "Tags"
+    },
+    {
+      "field": "market",
+      "label": "Market"
+    },
+    {
+      "field": "detailFetched",
+      "label": "Detail Fetched"
+    }
+  ],
+  "all": [
+    "type",
+    "id",
+    "shareLink",
+    "title",
+    "companyLogo",
+    "location",
+    "workTypeLabels",
+    "salary",
+    "salaryDetails",
+    "classifications",
+    "contactMatches",
+    "branding",
+    "companyProfile",
+    "tags",
+    "market",
+    "detailFetched",
+    "scrapedAt"
+  ]
+}

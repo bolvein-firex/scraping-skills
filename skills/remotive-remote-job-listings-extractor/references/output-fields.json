@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/dataspryva/remotive-remote-job-listings-extractor",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "jobType",
+      "label": "Job Type"
+    },
+    {
+      "field": "salary",
+      "label": "Salary"
+    },
+    {
+      "field": "publicationDate",
+      "label": "Publication Date"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "source",
+    "companyName",
+    "category",
+    "location",
+    "jobType",
+    "salary",
+    "publicationDate",
+    "jobUrl"
+  ]
+}

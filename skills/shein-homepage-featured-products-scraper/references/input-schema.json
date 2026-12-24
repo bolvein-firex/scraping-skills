@@ -1,0 +1,121 @@
+{
+  "title": "Shein Homepage & Home Feed Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Feed",
+      "type": "string",
+      "description": "Which server-rendered SHEIN feed to collect. The home feed is richer (20 products with SKU, SPU, brand, rating, sold count) and is available for US, UK, AU, BR, CA, MX, PH, SG, MY, NZ and ZA; other markets fall back to their root homepage.",
+      "editor": "select",
+      "enum": [
+        "featured",
+        "homeFeed",
+        "all"
+      ],
+      "enumTitles": [
+        "Featured products (root homepage)",
+        "Home feed (richer, 20 products)",
+        "Both feeds"
+      ],
+      "default": "featured",
+      "prefill": "featured"
+    },
+    "countries": {
+      "title": "Storefronts",
+      "type": "array",
+      "description": "One or more SHEIN storefronts to read. Each storefront returns its own products, local currency and USD comparison prices.",
+      "editor": "select",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "US",
+          "UK",
+          "CA",
+          "AU",
+          "NZ",
+          "MX",
+          "BR",
+          "CL",
+          "CO",
+          "PE",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "NL",
+          "PT",
+          "AT",
+          "PL",
+          "SE",
+          "CH",
+          "IL",
+          "SA",
+          "JP",
+          "KR",
+          "TW",
+          "TH",
+          "VN",
+          "IN",
+          "PH",
+          "SG",
+          "MY",
+          "ZA"
+        ],
+        "enumTitles": [
+          "United States (USD)",
+          "United Kingdom (GBP)",
+          "Canada (CAD)",
+          "Australia (AUD)",
+          "New Zealand (NZD)",
+          "Mexico (MXN)",
+          "Brazil (BRL)",
+          "Chile (CLP)",
+          "Colombia (COP)",
+          "Peru (PEN)",
+          "Germany (EUR)",
+          "France (EUR)",
+          "Spain (EUR)",
+          "Italy (EUR)",
+          "Netherlands (EUR)",
+          "Portugal (EUR)",
+          "Austria (EUR)",
+          "Poland (PLN)",
+          "Sweden (SEK)",
+          "Switzerland (CHF)",
+          "Israel (ILS)",
+          "Saudi Arabia (SAR)",
+          "Japan (JPY)",
+          "South Korea (KRW)",
+          "Taiwan (TWD)",
+          "Thailand (THB)",
+          "Vietnam (VND)",
+          "India (USD)",
+          "Philippines (PHP)",
+          "Singapore (SGD)",
+          "Malaysia (MYR)",
+          "South Africa (ZAR)"
+        ]
+      },
+      "default": [
+        "US"
+      ],
+      "prefill": [
+        "US"
+      ]
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Hard cap on records across all selected storefronts. A root homepage carries 6-14 products and a home feed carries 20; the cap trims records after each storefront is read and stops requesting the remaining storefronts once it is reached.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100,
+      "prefill": 1
+    }
+  },
+  "required": []
+}

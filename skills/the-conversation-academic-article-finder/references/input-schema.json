@@ -1,0 +1,168 @@
+{
+  "title": "The Conversation Scraper Input",
+  "description": "Find The Conversation articles by keyword, topic, edition, article URL or publication date, and collect academic-written news metadata down to the full article text.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to scrape",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "latest",
+        "search",
+        "topic",
+        "urls",
+        "archive",
+        "articles",
+        "byTopic"
+      ],
+      "enumTitles": [
+        "Latest articles",
+        "Search by keyword",
+        "Browse a topic",
+        "Scrape article URLs",
+        "Archive by date",
+        "Legacy: search articles (mapped automatically)",
+        "Legacy: browse a topic (mapped automatically)"
+      ],
+      "default": "latest",
+      "prefill": "latest",
+      "description": "Latest reads the newest articles in an edition. Search queries the site. Topic browses one topic. Article URLs scrapes exact links. Archive walks the yearly archive for a date range.",
+      "sectionCaption": "What to scrape"
+    },
+    "searchQuery": {
+      "title": "Search keywords",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Keyword or phrase for Search by keyword mode, for example climate or public health. Required in that mode; also filters the title and excerpt in Topic mode.",
+      "sectionCaption": "Search and topic filters",
+      "sectionDescription": "Used by Search and Topic modes. Leave a field blank when its mode is not selected."
+    },
+    "topic": {
+      "title": "Topic",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Topic slug or full topic URL, for example climate-change-27, health, or https://theconversation.com/topics/politics-245. Generic words such as science and health are resolved by the site. Also narrows Search by keyword results to one topic.",
+      "example": "climate-change-27"
+    },
+    "urls": {
+      "title": "Article URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Exact The Conversation article links to scrape, for example https://theconversation.com/example-article-296812. Used by Scrape article URLs mode.",
+      "default": [],
+      "prefill": []
+    },
+    "edition": {
+      "title": "Edition",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "global",
+        "africa",
+        "au",
+        "br",
+        "ca",
+        "ca-fr",
+        "catalan",
+        "es",
+        "europe",
+        "fr",
+        "id",
+        "nz",
+        "uk",
+        "us",
+        "",
+        "canada",
+        "france",
+        "indonesia",
+        "newzealand",
+        "espanol"
+      ],
+      "enumTitles": [
+        "Global",
+        "Africa",
+        "Australia",
+        "Brasil",
+        "Canada",
+        "Canada (français)",
+        "Català",
+        "España",
+        "Europe",
+        "France",
+        "Indonesia",
+        "New Zealand",
+        "United Kingdom",
+        "United States",
+        "Global (legacy blank)",
+        "Canada (legacy)",
+        "France (legacy)",
+        "Indonesia (legacy)",
+        "New Zealand (legacy)",
+        "España (legacy)"
+      ],
+      "default": "global",
+      "prefill": "global",
+      "description": "Regional edition for Latest, Search and Archive. Topic pages are global.",
+      "sectionCaption": "Edition and section",
+      "sectionDescription": "Regional editions are commissioned separately. Global combines the latest articles from all of them."
+    },
+    "section": {
+      "title": "Section",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional section for Latest mode, for example health, politics, environment or technology. Leave blank for the edition's main feed.",
+      "example": "health"
+    },
+    "dateFrom": {
+      "title": "Published from",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Earliest publication date (inclusive), YYYY-MM-DD. Archive mode uses it to choose yearly sitemaps; other modes filter returned records.",
+      "sectionCaption": "Dates and detail",
+      "sectionDescription": "Archive defaults to the current year when no dates are set. Detail level controls whether each article page is fetched."
+    },
+    "dateTo": {
+      "title": "Published to",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "Latest publication date (inclusive), YYYY-MM-DD."
+    },
+    "detailLevel": {
+      "title": "Detail level",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "full",
+        "listing"
+      ],
+      "enumTitles": [
+        "Full article details (slower, richer)",
+        "Listing only (fast, fewer fields)"
+      ],
+      "default": "full",
+      "prefill": "listing",
+      "description": "Full fetches each article page and adds authors, roles, topics, section, DOI, word count, image caption and credit, update time and disclosure. Listing uses only the list page and returns title, URL, excerpt, byline/authors when present, published time when present and image fields when present; detail-only fields are omitted."
+    },
+    "includeArticleText": {
+      "title": "Include article text",
+      "type": "boolean",
+      "default": false,
+      "prefill": false,
+      "description": "Add the cleaned article body as articleText. Requires full detail and increases dataset size."
+    },
+    "maxItems": {
+      "title": "Max articles",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 10,
+      "prefill": 3,
+      "description": "Hard cap on emitted articles. Archive and URL modes can return larger sets."
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "title": "PSA Card Population Lookup Input",
+  "description": "Search PSA population reports, fetch a full set census, or look up specific spec numbers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to look up",
+      "type": "string",
+      "description": "Search cards by keyword, fetch a full set population report, or look up specific spec numbers.",
+      "editor": "select",
+      "sectionCaption": "Mode and lookup",
+      "enum": [
+        "searchCards",
+        "setPopulation",
+        "cardPopulation",
+        "searchBySet",
+        "recentGrades"
+      ],
+      "enumTitles": [
+        "Search cards by keyword",
+        "Full set population report",
+        "Specific spec numbers",
+        "Full set population report (legacy name)",
+        "Recently graded (no longer available)"
+      ],
+      "default": "searchCards",
+      "prefill": "searchCards"
+    },
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Player, card, set or year to search, for example \"1952 Topps Mickey Mantle\" or \"Charizard\".",
+      "editor": "textfield",
+      "default": "1952 Topps Mickey Mantle",
+      "prefill": "1952 Topps Mickey Mantle"
+    },
+    "setUrls": {
+      "title": "Population set URLs",
+      "type": "array",
+      "description": "PSA population set links, for example https://www.psacard.com/pop/baseball-cards/1952/topps/49722. Used by setPopulation and as the set context for cardPopulation.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Set and card lookup",
+      "default": [],
+      "prefill": []
+    },
+    "headingIds": {
+      "title": "Set heading IDs",
+      "type": "array",
+      "description": "Numeric PSA set IDs from a population URL's last path segment. Use when you already store set IDs.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "specNumbers": {
+      "title": "Spec numbers",
+      "type": "array",
+      "description": "PSA spec IDs to pick out of the supplied set (mode=cardPopulation). Also accepts comma-separated values.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "category": {
+      "title": "Collectible category",
+      "type": "string",
+      "description": "Limit search results and label records with the collectible category. Choose All to search every category.",
+      "editor": "select",
+      "sectionCaption": "Filters",
+      "enum": [
+        "all",
+        "baseball-cards",
+        "basketball-cards",
+        "football-cards",
+        "hockey-cards",
+        "soccer-cards",
+        "tcg-cards",
+        "non-sport-cards",
+        "golf-cards",
+        "boxing-wrestling-cards-mma",
+        "minor-league-cards",
+        "misc-cards",
+        "multi-sport-cards",
+        "packs",
+        "tickets",
+        "pins",
+        "baseball-coins",
+        "basketball-coins",
+        "football-coins",
+        "hockey-coins",
+        "multi-sport-coins",
+        "non-sport-coins"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Baseball Cards",
+        "Basketball Cards",
+        "Football Cards",
+        "Hockey Cards",
+        "Soccer Cards",
+        "TCG Cards",
+        "Non-Sport Cards",
+        "Golf Cards",
+        "Boxing / Wrestling Cards / MMA",
+        "Minor League Cards",
+        "Misc Cards",
+        "Multi-Sport Cards",
+        "Packs",
+        "Tickets",
+        "Pins",
+        "Baseball Coins",
+        "Basketball Coins",
+        "Football Coins",
+        "Hockey Coins",
+        "Multi-Sport Coins",
+        "Non-Sport Coins"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "subjectContains": {
+      "title": "Subject contains",
+      "type": "string",
+      "description": "Keep only cards whose player, character or subject contains this text.",
+      "editor": "textfield"
+    },
+    "varietyContains": {
+      "title": "Variety contains",
+      "type": "string",
+      "description": "Keep only cards whose variety, parallel or pedigree contains this text.",
+      "editor": "textfield"
+    },
+    "minTotal": {
+      "title": "Minimum total graded",
+      "type": "integer",
+      "description": "Keep cards with at least this many graded copies.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxTotal": {
+      "title": "Maximum total graded",
+      "type": "integer",
+      "description": "Keep cards with at most this many graded copies.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "minGrade10": {
+      "title": "Minimum PSA 10 population",
+      "type": "integer",
+      "description": "Keep cards with at least this many PSA 10 copies.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxGrade10": {
+      "title": "Maximum PSA 10 population",
+      "type": "integer",
+      "description": "Keep cards with at most this many PSA 10 copies.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "isPsaDna": {
+      "title": "PSA/DNA certified tab",
+      "type": "boolean",
+      "description": "Use the PSA/DNA certified population line instead of the standard card population.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSetTotal": {
+      "title": "Include set total",
+      "type": "boolean",
+      "description": "Emit one extra row with the set-wide grade census (mode=setPopulation).",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Stop after this many records.",
+      "editor": "number",
+      "sectionCaption": "Limits and pacing",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 20,
+      "prefill": 3
+    },
+    "maxSearchPages": {
+      "title": "Maximum search pages",
+      "type": "integer",
+      "description": "Maximum keyword-search pages to walk when matching sets need population enrichment.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 5,
+      "prefill": 5
+    },
+    "maxEnrichSets": {
+      "title": "Maximum sets to enrich",
+      "type": "integer",
+      "description": "Maximum matching sets to fetch when keyword results need population counts (mode=searchCards).",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10,
+      "prefill": 10
+    },
+    "maxSetPages": {
+      "title": "Maximum set pages for spec lookup",
+      "type": "integer",
+      "description": "Maximum 500-card pages to walk per set when resolving spec numbers.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20,
+      "prefill": 20
+    },
+    "requestDelaySecs": {
+      "title": "Delay between requests (seconds)",
+      "type": "number",
+      "description": "Pause between PSA requests to stay inside its rate limits.",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 0.8,
+      "prefill": 0.8
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

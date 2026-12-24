@@ -1,0 +1,12 @@
+{
+  "mode": "browseExplore",
+  "maxPages": 1,
+  "maxItems": 25,
+  "proxyConfiguration": {
+    "useApifyProxy": false
+  },
+  "location": "New York, NY",
+  "keyword": "coffee shop",
+  "maxResults": 50,
+  "limit": 50
+}

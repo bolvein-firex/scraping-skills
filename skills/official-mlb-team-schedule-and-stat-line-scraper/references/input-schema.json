@@ -1,0 +1,372 @@
+{
+  "title": "Official MLB Team, Schedule & Stat Line Scraper Input",
+  "description": "Fetch official MLB data from statsapi.mlb.com — teams, rosters, schedules, standings, stat lines, box scores, leaders, and reference data.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch. Nine modes cover teams, players/rosters, player stats, game logs, schedules, standings, box scores, leaders, and reference data.",
+      "editor": "select",
+      "enum": [
+        "getTeams",
+        "getPlayers",
+        "getPlayerStats",
+        "getGameLog",
+        "getSchedule",
+        "getStandings",
+        "getBoxscore",
+        "getLeaders",
+        "getReference"
+      ],
+      "enumTitles": [
+        "Teams",
+        "Players and rosters",
+        "Player stats (season, career, splits)",
+        "Player game-by-game log",
+        "Schedule and scores",
+        "Standings",
+        "Box score stat lines",
+        "League leaders",
+        "Reference data (venues, leagues, divisions, seasons)"
+      ],
+      "default": "getPlayerStats",
+      "prefill": "getPlayers"
+    },
+    "seasons": {
+      "title": "Seasons",
+      "type": "array",
+      "description": "Season years, e.g. 2024 or 2025. Leave empty for the current season. Stats cover 1876 onward; schedules cover 1901 onward. Multiple seasons can be fetched in one run (mode=getTeams, getPlayers, getPlayerStats, getSchedule, getStandings, getLeaders, getReference).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "teamIds": {
+      "title": "Teams",
+      "type": "array",
+      "description": "Filter by MLB team IDs (147 = Yankees), team names (Yankees), abbreviations (NYY), or team URLs (https://www.mlb.com/yankees). Leave empty for all teams. Used by teams, players, player stats, schedule, standings, box score, and leaders modes.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "playerIds": {
+      "title": "Player IDs",
+      "type": "array",
+      "description": "MLB player IDs, e.g. 660271 for Shohei Ohtani. Used by players, player stats, and game log modes. Use Search query to find a player ID by name.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "gamePks": {
+      "title": "Game IDs",
+      "type": "array",
+      "description": "MLB game IDs (gamePk), e.g. 822974. Used by mode=getBoxscore. Leave empty to derive games from seasons, dates, or teams.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "startDate": {
+      "title": "Start date",
+      "type": "string",
+      "description": "Start date in YYYY-MM-DD format. Used by schedule, box score, and player stats (statType=byDateRange). A single date can be set in either date field.",
+      "editor": "textfield"
+    },
+    "endDate": {
+      "title": "End date",
+      "type": "string",
+      "description": "End date in YYYY-MM-DD format. Used by schedule, box score, and player stats (statType=byDateRange).",
+      "editor": "textfield"
+    },
+    "statGroup": {
+      "title": "Stat group",
+      "type": "string",
+      "description": "Which stat category to return for players, player stats, game logs, box scores, and leaders.",
+      "editor": "select",
+      "enum": [
+        "hitting",
+        "pitching",
+        "fielding"
+      ],
+      "enumTitles": [
+        "Hitting",
+        "Pitching",
+        "Fielding"
+      ],
+      "default": "hitting",
+      "prefill": "hitting"
+    },
+    "statType": {
+      "title": "Stat type",
+      "type": "string",
+      "description": "Scope for mode=getPlayerStats. Season, career, and date-range stats work for the whole player pool; season-by-season, month, day-of-week, and home/away splits require playerIds or teamIds.",
+      "editor": "select",
+      "enum": [
+        "season",
+        "career",
+        "yearByYear",
+        "byMonth",
+        "byDayOfWeek",
+        "homeAndAway",
+        "byDateRange"
+      ],
+      "enumTitles": [
+        "Season totals",
+        "Career totals",
+        "Season by season",
+        "By month",
+        "By day of week",
+        "Home and away",
+        "Date range"
+      ],
+      "default": "season",
+      "prefill": "season"
+    },
+    "rosterType": {
+      "title": "Roster type",
+      "type": "string",
+      "description": "Which roster to return for mode=getPlayers when teamIds is set.",
+      "editor": "select",
+      "enum": [
+        "active",
+        "40Man",
+        "fullSeason",
+        "depthChart",
+        "coach"
+      ],
+      "enumTitles": [
+        "Active roster",
+        "40-man roster",
+        "Full-season roster",
+        "Depth chart",
+        "Coaching staff"
+      ],
+      "default": "active",
+      "prefill": "active"
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Find players by name for mode=getPlayers, e.g. Ohtani or Aaron Judge. Returns up to 50 matching players.",
+      "editor": "textfield"
+    },
+    "leagueId": {
+      "title": "League",
+      "type": "string",
+      "description": "Filter standings and leaders to the American League, National League, or both.",
+      "editor": "select",
+      "enum": [
+        "both",
+        "AL",
+        "NL"
+      ],
+      "enumTitles": [
+        "Both leagues",
+        "American League",
+        "National League"
+      ],
+      "default": "both",
+      "prefill": "both"
+    },
+    "gameType": {
+      "title": "Game type",
+      "type": "string",
+      "description": "Filter games and stats by game type. Regular season is R; other codes include spring training (S), wild card (F), division series (D), league championship (L), World Series (W), and All-Star (A).",
+      "editor": "select",
+      "enum": [
+        "S",
+        "R",
+        "F",
+        "D",
+        "L",
+        "W",
+        "C",
+        "P",
+        "A",
+        "I",
+        "E"
+      ],
+      "enumTitles": [
+        "Spring Training",
+        "Regular Season",
+        "Wild Card",
+        "Division Series",
+        "League Championship Series",
+        "World Series",
+        "Championship",
+        "Postseason",
+        "All-Star Game",
+        "Intrasquad",
+        "Exhibition"
+      ],
+      "default": "R",
+      "prefill": "R"
+    },
+    "leaderCategory": {
+      "title": "Leader category",
+      "type": "string",
+      "description": "Stat category for mode=getLeaders. Choose a category that belongs to the selected stat group, e.g. homeRuns, battingAverage, or runsBattedIn for hitting; earnedRunAverage, strikeouts, or saves for pitching; fieldingPercentage or errors for fielding.",
+      "editor": "select",
+      "enum": [
+        "homeRuns",
+        "battingAverage",
+        "runsBattedIn",
+        "hits",
+        "runs",
+        "stolenBases",
+        "doubles",
+        "triples",
+        "walks",
+        "onBasePlusSlugging",
+        "strikeouts",
+        "hitByPitch",
+        "caughtStealing",
+        "intentionalWalks",
+        "totalBases",
+        "plateAppearances",
+        "gamesPlayed",
+        "atBats",
+        "sacrificeFlies",
+        "groundIntoDoublePlay",
+        "earnedRunAverage",
+        "wins",
+        "saves",
+        "whip",
+        "inningsPitched",
+        "losses",
+        "gamesStarted",
+        "completeGames",
+        "shutouts",
+        "holds",
+        "blownSaves",
+        "walksPer9Inn",
+        "strikeoutsPer9Inn",
+        "hitsPer9Inn",
+        "winPercentage",
+        "strikeoutWalkRatio",
+        "battersFaced",
+        "numberOfPitches",
+        "wildPitches",
+        "balks",
+        "fieldingPercentage",
+        "errors",
+        "assists",
+        "putOuts",
+        "chances",
+        "doublePlays",
+        "rangeFactorPerGame",
+        "innings"
+      ],
+      "enumTitles": [
+        "Home runs",
+        "Batting average",
+        "Runs batted in",
+        "Hits",
+        "Runs",
+        "Stolen bases",
+        "Doubles",
+        "Triples",
+        "Walks",
+        "On-base plus slugging",
+        "Strikeouts",
+        "Hit by pitch",
+        "Caught stealing",
+        "Intentional walks",
+        "Total bases",
+        "Plate appearances",
+        "Games played",
+        "At bats",
+        "Sacrifice flies",
+        "Grounded into double play",
+        "Earned run average",
+        "Wins",
+        "Saves",
+        "WHIP",
+        "Innings pitched",
+        "Losses",
+        "Games started",
+        "Complete games",
+        "Shutouts",
+        "Holds",
+        "Blown saves",
+        "Walks per 9 innings",
+        "Strikeouts per 9 innings",
+        "Hits per 9 innings",
+        "Win percentage",
+        "Strikeout-to-walk ratio",
+        "Batters faced",
+        "Number of pitches",
+        "Wild pitches",
+        "Balks",
+        "Fielding percentage",
+        "Errors",
+        "Assists",
+        "Putouts",
+        "Chances",
+        "Double plays",
+        "Range factor per game",
+        "Innings"
+      ],
+      "default": "homeRuns",
+      "prefill": "homeRuns"
+    },
+    "referenceType": {
+      "title": "Reference data",
+      "type": "string",
+      "description": "Which reference dataset to return for mode=getReference.",
+      "editor": "select",
+      "enum": [
+        "venues",
+        "leagues",
+        "divisions",
+        "seasons"
+      ],
+      "enumTitles": [
+        "Ballparks and venues",
+        "Leagues",
+        "Divisions",
+        "Season calendar"
+      ],
+      "default": "venues",
+      "prefill": "venues"
+    },
+    "includeStats": {
+      "title": "Include season stats",
+      "type": "boolean",
+      "description": "For mode=getPlayers, attach each player's season stats for the selected stat group.",
+      "default": false,
+      "prefill": false
+    },
+    "includeTeamTotals": {
+      "title": "Include team totals and line score",
+      "type": "boolean",
+      "description": "For mode=getBoxscore, add one team-total record per side per game, including the inning-by-inning line score.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Hard cap on the number of records returned (1–10,000).",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 50,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

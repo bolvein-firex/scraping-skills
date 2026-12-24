@@ -1,11 +1,11 @@
 ---
 name: op-gg-league-of-legends-tier-list-and-win-rate-tracker
-description: "Reads OP.GG League of Legends tier lists and champion stats by region, rank, queue, lane, and patch — with counters, win/pick/ban rates, KDA, CS, and gold. Output fields: source, championName, tier, tierNumber, tierRank and more, as JSON rows. Use it for requests like \"OP.GG league of legends tier list\", or a CSV/JSON export of public OP.GG data."
+description: "Read OP.GG League of Legends tier lists, champion stats and counters by region, rank, lane and patch, plus Riot Data Dragon champion profiles and OpenDota Dota 2 hero stats, matches and player ranks. Output fields: source, championName, tier, tierNumber, tierRank and more, as JSON rows. Use it for requests like \"OP.GG LoL tier list, riot champions\", or a CSV/JSON export of public OP.GG data."
 ---
 
-# OP.GG League of Legends Tier List & Win Rate Tracker
+# OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats
 
-Reads OP.GG League of Legends tier lists and champion stats by region, rank, queue, lane, and patch — with counters, win/pick/ban rates, KDA, CS, and gold.
+Read OP.GG League of Legends tier lists, champion stats and counters by region, rank, lane and patch, plus Riot Data Dragon champion profiles and OpenDota Dota 2 hero stats, matches and player ranks.
 
 - Actor: https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate (ID `dataspryva~op-gg-league-of-legends-tier-list-and-win-rate`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- OP.GG league of legends tier list
+- OP.GG LoL tier list, riot champions
 - a repeatable export of public OP.GG data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

@@ -1,0 +1,65 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/skiplagged-route-fare-and-booking-provider-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "originAirport",
+      "label": "Origin Airport"
+    },
+    {
+      "field": "destinationAirport",
+      "label": "Destination Airport"
+    },
+    {
+      "field": "departureTime",
+      "label": "Departure Time"
+    },
+    {
+      "field": "arrivalTime",
+      "label": "Arrival Time"
+    },
+    {
+      "field": "airlines",
+      "label": "Airlines"
+    },
+    {
+      "field": "stops",
+      "label": "Stops"
+    },
+    {
+      "field": "hiddenCity",
+      "label": "Hidden City"
+    },
+    {
+      "field": "virtualInterline",
+      "label": "Virtual Interline"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "minRoundTripPrice",
+      "label": "Min Round Trip Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    }
+  ],
+  "all": [
+    "originAirport",
+    "destinationAirport",
+    "departureTime",
+    "arrivalTime",
+    "airlines",
+    "stops",
+    "hiddenCity",
+    "virtualInterline",
+    "price",
+    "minRoundTripPrice",
+    "currency",
+    "sourceUrl"
+  ]
+}

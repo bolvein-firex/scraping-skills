@@ -1,0 +1,355 @@
+{
+  "title": "Skiplagged Route Fare & Booking Provider Finder Input",
+  "description": "Search Skiplagged for flight fares by route, batch of routes, pasted search URLs, or a flexible-date price calendar. Returns prices, airlines, flight numbers, layovers, hidden-city flags and booking providers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch. `search` uses one origin/destination, `byRoutes` reads the routes array, `byUrls` parses pasted Skiplagged URLs, and `calendar` returns a flexible-date price calendar for one route.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byRoutes",
+        "byUrls",
+        "calendar"
+      ],
+      "enumTitles": [
+        "Search one route",
+        "Search multiple routes",
+        "Search from pasted Skiplagged URLs",
+        "Flexible-date price calendar"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "origin": {
+      "title": "Origin",
+      "type": "string",
+      "description": "Origin airport/metro code (`JFK`, `NYC`), Skiplagged city slug (`new-york`, `tokyo`, `dubai-emirate`) or city name (`New York`). Mode=search and mode=calendar.",
+      "editor": "textfield",
+      "default": "NYC",
+      "prefill": "NYC",
+      "sectionCaption": "Route",
+      "sectionDescription": "The route searched in mode=search and mode=calendar. Airport codes, metro codes, city names and Skiplagged slugs are accepted."
+    },
+    "destination": {
+      "title": "Destination",
+      "type": "string",
+      "description": "Destination airport/metro code (`LHR`, `LON`), Skiplagged city slug (`tokyo`, `dubai-emirate`) or city name (`London`).",
+      "editor": "textfield",
+      "default": "LON",
+      "prefill": "LON"
+    },
+    "departDate": {
+      "title": "Departure date",
+      "type": "string",
+      "description": "Departure date as `YYYY-MM-DD`. Leave blank to use six weeks from today. Past dates advance to a future month, and a past round-trip gap is preserved.",
+      "editor": "textfield"
+    },
+    "returnDate": {
+      "title": "Return date",
+      "type": "string",
+      "description": "Return date as `YYYY-MM-DD` for a round-trip search. Leave blank for one-way.",
+      "editor": "textfield"
+    },
+    "originAirports": {
+      "title": "Origin airports",
+      "type": "array",
+      "description": "Optional exact airports to search instead of `origin`, e.g. `[\"JFK\", \"EWR\"]`. When set, these override the single origin value (mode=search, byRoutes).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Airport coverage",
+      "sectionDescription": "Optional multi-airport and nearby-airport options. Metro codes already cover every airport in the city; these options let you choose specific airports or extend the search area."
+    },
+    "destinationAirports": {
+      "title": "Destination airports",
+      "type": "array",
+      "description": "Optional exact airports to search instead of `destination`, e.g. `[\"LHR\", \"LGW\"]`. When set, these override the single destination value (mode=search, byRoutes).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "includeNearbyAirports": {
+      "title": "Include nearby airports",
+      "type": "boolean",
+      "description": "Also search airports near the origin and destination (e.g. HPN and ISP around New York). Ignored when an airport list is set (mode=search, byRoutes, byUrls).",
+      "default": false,
+      "prefill": false
+    },
+    "expandAirports": {
+      "title": "Expand metro routes for more rows",
+      "type": "boolean",
+      "description": "Skiplagged returns at most about 300 itineraries per leg. When on, the actor also searches each airport of the smaller side of a metro route (e.g. JFK, EWR and LGA for NYC) and merges the unique results. Costs a few extra requests (mode=search, byRoutes, byUrls).",
+      "default": false,
+      "prefill": false
+    },
+    "routes": {
+      "title": "Routes (mode=byRoutes)",
+      "type": "array",
+      "description": "Batch of routes, one object per route: `{\"origin\":\"NYC\",\"destination\":\"LON\",\"departDate\":\"2026-09-01\",\"returnDate\":\"2026-09-08\"}`. `returnDate`, `originAirports` and `destinationAirports` are optional.",
+      "editor": "json",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Batch inputs",
+      "sectionDescription": "Inputs used by mode=byRoutes and mode=byUrls."
+    },
+    "startUrls": {
+      "title": "Skiplagged URLs (mode=byUrls)",
+      "type": "array",
+      "description": "Skiplagged flight-search URLs, e.g. `https://skiplagged.com/flights/NYC/LON/2026-09-01/2026-09-08`, `https://skiplagged.com/flights/LON/dubai-emirate/2026-09-17` or `https://skiplagged.com/flights/NYC/tokyo/2026-09-17`. Airport codes and multi-word or single-word city slugs are accepted.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "tripType": {
+      "title": "Trip type",
+      "type": "string",
+      "description": "One-way, round-trip, or auto-detect from whether a return date is present.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "one-way",
+        "round-trip"
+      ],
+      "enumTitles": [
+        "Auto-detect from dates",
+        "One-way only",
+        "Round-trip only"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "sectionCaption": "Trip and passengers",
+      "sectionDescription": "Cabin and passenger mix are sent to Skiplagged, and the returned itinerary reports the passenger counts and fare class it actually priced."
+    },
+    "cabinClass": {
+      "title": "Cabin class",
+      "type": "string",
+      "description": "Requested cabin. `premium-economy` is sent as Skiplagged's `premium` fare class. The real fare class returned by Skiplagged is always included on each record as `fareClass`.",
+      "editor": "select",
+      "enum": [
+        "economy",
+        "premium-economy",
+        "business",
+        "first"
+      ],
+      "enumTitles": [
+        "Economy",
+        "Premium economy",
+        "Business",
+        "First"
+      ],
+      "default": "economy",
+      "prefill": "economy"
+    },
+    "adults": {
+      "title": "Adults",
+      "type": "integer",
+      "description": "Number of adult passengers (12+). Prices on each record are the total for the requested passenger mix.",
+      "minimum": 1,
+      "maximum": 9,
+      "default": 1,
+      "prefill": 1
+    },
+    "children": {
+      "title": "Children",
+      "type": "integer",
+      "description": "Number of child passengers (2-11).",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "prefill": 0
+    },
+    "infantsLap": {
+      "title": "Infants (on lap)",
+      "type": "integer",
+      "description": "Number of lap infants (under 2, no seat).",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "prefill": 0
+    },
+    "infantsSeat": {
+      "title": "Infants (own seat)",
+      "type": "integer",
+      "description": "Number of infants (under 2) with their own seat.",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 0,
+      "prefill": 0
+    },
+    "directOnly": {
+      "title": "Direct flights only",
+      "type": "boolean",
+      "description": "Only emit nonstop itineraries to the deplaning airport.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Filters",
+      "sectionDescription": "Optional filters applied after the search response. Leave them unset or false to keep every itinerary."
+    },
+    "maxStops": {
+      "title": "Max stops",
+      "type": "integer",
+      "description": "Drop itineraries with more stops than this before the deplaning airport. 0 means nonstop.",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 3,
+      "prefill": 3
+    },
+    "minPrice": {
+      "title": "Min price (USD)",
+      "type": "integer",
+      "description": "Drop itineraries cheaper than this total price in whole USD.",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "maxPrice": {
+      "title": "Max price (USD)",
+      "type": "integer",
+      "description": "Drop itineraries pricier than this total price in whole USD.",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "airlines": {
+      "title": "Include airlines",
+      "type": "array",
+      "description": "Only emit itineraries that include at least one of these 2-letter IATA airline codes, e.g. `AA`, `BA`, `DL`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "excludeAirlines": {
+      "title": "Exclude airlines",
+      "type": "array",
+      "description": "Drop itineraries that include any of these 2-letter IATA airline codes.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "hiddenCity": {
+      "title": "Hidden-city itineraries",
+      "type": "string",
+      "description": "Include all itineraries, keep only hidden-city fares, or drop hidden-city fares. Hidden-city itineraries end at a different ticketed airport than your destination; check airline baggage and missed-leg rules before booking.",
+      "editor": "select",
+      "enum": [
+        "include",
+        "only",
+        "exclude"
+      ],
+      "enumTitles": [
+        "Include all itineraries",
+        "Only hidden-city itineraries",
+        "Exclude hidden-city itineraries"
+      ],
+      "default": "include",
+      "prefill": "include"
+    },
+    "departAfter": {
+      "title": "Depart after (HH:MM)",
+      "type": "string",
+      "description": "Keep itineraries whose first departure is at or after this local time, e.g. `08:00`.",
+      "editor": "textfield"
+    },
+    "departBefore": {
+      "title": "Depart before (HH:MM)",
+      "type": "string",
+      "description": "Keep itineraries whose first departure is at or before this local time, e.g. `22:00`.",
+      "editor": "textfield"
+    },
+    "arriveAfter": {
+      "title": "Arrive after (HH:MM)",
+      "type": "string",
+      "description": "Keep itineraries whose deplaning arrival is at or after this local time.",
+      "editor": "textfield"
+    },
+    "arriveBefore": {
+      "title": "Arrive before (HH:MM)",
+      "type": "string",
+      "description": "Keep itineraries whose deplaning arrival is at or before this local time.",
+      "editor": "textfield"
+    },
+    "maxDurationMinutes": {
+      "title": "Max duration (minutes)",
+      "type": "integer",
+      "description": "Drop itineraries longer than this many minutes to the deplaning airport, e.g. `600` for 10 hours.",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    "maxLayoverMinutes": {
+      "title": "Max layover (minutes)",
+      "type": "integer",
+      "description": "Drop itineraries with any layover longer than this many minutes.",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order of emitted records within each route.",
+      "editor": "select",
+      "enum": [
+        "price",
+        "duration",
+        "departureTime",
+        "stops"
+      ],
+      "enumTitles": [
+        "Price",
+        "Duration",
+        "Departure time",
+        "Stops"
+      ],
+      "default": "price",
+      "prefill": "price",
+      "sectionCaption": "Output",
+      "sectionDescription": "Record ordering and the run-wide result cap."
+    },
+    "sortOrder": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Ascending (cheapest/shortest/earliest/fewest first) or descending.",
+      "editor": "select",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "enumTitles": [
+        "Ascending",
+        "Descending"
+      ],
+      "default": "asc",
+      "prefill": "asc"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records for the whole run, across all routes.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 3
+    },
+    "calendarStartDate": {
+      "title": "Calendar start date (mode=calendar)",
+      "type": "string",
+      "description": "First date to include in the flexible-date calendar as `YYYY-MM-DD`. Leave blank to start from the earliest returned day.",
+      "editor": "textfield",
+      "sectionCaption": "Calendar",
+      "sectionDescription": "Options for mode=calendar. The calendar always covers the next 61 days returned by Skiplagged."
+    },
+    "calendarDays": {
+      "title": "Calendar days (mode=calendar)",
+      "type": "integer",
+      "description": "How many days of the calendar to return, counting from the start date. For round-trip calendars this applies per calendar type (departure and return), so up to twice as many rows can be returned.",
+      "minimum": 1,
+      "maximum": 61,
+      "default": 30,
+      "prefill": 7
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

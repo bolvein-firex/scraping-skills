@@ -1,0 +1,97 @@
+{
+  "actor": "https://apify.com/dataspryva/property-finder-mena-listings-and-agent-contact",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "purpose",
+      "label": "Purpose"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Currency"
+    },
+    {
+      "field": "propertyType",
+      "label": "Type"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Beds"
+    },
+    {
+      "field": "bathrooms",
+      "label": "Baths"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "community",
+      "label": "Community"
+    },
+    {
+      "field": "brokerName",
+      "label": "Brokerage"
+    },
+    {
+      "field": "brokerPhone",
+      "label": "Broker phone"
+    },
+    {
+      "field": "isVerified",
+      "label": "Verified"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "title",
+    "purpose",
+    "price",
+    "priceCurrency",
+    "propertyType",
+    "bedrooms",
+    "bathrooms",
+    "city",
+    "community",
+    "brokerName",
+    "brokerPhone",
+    "isVerified",
+    "url",
+    "priceDuration",
+    "pricePerArea",
+    "pricePerAreaUnit",
+    "offeringType",
+    "size",
+    "sizeUnit",
+    "furnished",
+    "completionStatus",
+    "subCommunity",
+    "tower",
+    "agentName",
+    "agentRating",
+    "brokerEmail",
+    "brokerWhatsapp",
+    "permitNumber",
+    "permitValidationUrl",
+    "floorPlanCount",
+    "imagesCount",
+    "listedDate",
+    "recordType",
+    "agentProfileUrl",
+    "contactPhone",
+    "contactWhatsapp"
+  ]
+}

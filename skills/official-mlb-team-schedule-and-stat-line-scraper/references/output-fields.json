@@ -1,0 +1,65 @@
+{
+  "actor": "https://apify.com/dataspryva/official-mlb-team-schedule-and-stat-line-scraper",
+  "source": "dataset-schema",
+  "build": "1.2.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "playerName",
+      "label": "Player Name"
+    },
+    {
+      "field": "teamName",
+      "label": "Team Name"
+    },
+    {
+      "field": "gamePk",
+      "label": "Game Pk"
+    },
+    {
+      "field": "officialDate",
+      "label": "Official Date"
+    },
+    {
+      "field": "mode",
+      "label": "Mode"
+    },
+    {
+      "field": "war",
+      "label": "War"
+    },
+    {
+      "field": "xBA",
+      "label": "X BA"
+    },
+    {
+      "field": "xwOBA",
+      "label": "Xw OBA"
+    },
+    {
+      "field": "homeRuns",
+      "label": "Home Runs"
+    },
+    {
+      "field": "era",
+      "label": "Era"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "playerName",
+    "teamName",
+    "gamePk",
+    "officialDate",
+    "mode",
+    "war",
+    "xBA",
+    "xwOBA",
+    "homeRuns",
+    "era"
+  ]
+}

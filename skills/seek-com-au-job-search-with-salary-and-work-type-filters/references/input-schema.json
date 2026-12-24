@@ -1,0 +1,394 @@
+{
+  "title": "Seek.com.au & Seek.co.nz Jobs Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchUrls": {
+      "title": "Search or job URLs",
+      "type": "array",
+      "description": "Paste SEEK search URLs, category pages, company pages or direct job links. AU and NZ links can be mixed. Leave empty to search by keywords/filters below.",
+      "editor": "stringList",
+      "sectionCaption": "Search",
+      "sectionDescription": "Search by URL, by keyword, or browse with the filters below. A keyword search runs when searchTerms is filled; a URL search runs for every URL listed here.",
+      "default": [],
+      "prefill": [
+        "https://au.seek.com/software-engineer-jobs/in-All-Melbourne-VIC"
+      ]
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "One search per keyword phrase, e.g. \"python developer\", \"registered nurse\". Results from all phrases are merged and de-duplicated.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "City, suburb or region, e.g. \"Sydney\", \"Geelong\", \"Auckland\". Use with the state and radius below to narrow a keyword search.",
+      "editor": "textfield"
+    },
+    "state": {
+      "title": "State / territory",
+      "type": "string",
+      "description": "Australian state or territory. State abbreviations from old tasks are mapped automatically. For VIC and WA, SEEK resolves a state-only search to Melbourne/Perth; add a regional city under Location for regional jobs.",
+      "editor": "select",
+      "enum": [
+        "",
+        "New South Wales",
+        "Victoria",
+        "Queensland",
+        "Western Australia",
+        "South Australia",
+        "Tasmania",
+        "Australian Capital Territory",
+        "Northern Territory",
+        "NSW",
+        "VIC",
+        "QLD",
+        "WA",
+        "SA",
+        "TAS",
+        "ACT",
+        "NT"
+      ],
+      "enumTitles": [
+        "Any state",
+        "New South Wales (NSW)",
+        "Victoria (VIC)",
+        "Queensland (QLD)",
+        "Western Australia (WA)",
+        "South Australia (SA)",
+        "Tasmania (TAS)",
+        "Australian Capital Territory (ACT)",
+        "Northern Territory (NT)",
+        "NSW (legacy short form)",
+        "VIC (legacy short form)",
+        "QLD (legacy short form)",
+        "WA (legacy short form)",
+        "SA (legacy short form)",
+        "TAS (legacy short form)",
+        "ACT (legacy short form)",
+        "NT (legacy short form)"
+      ],
+      "default": ""
+    },
+    "postCode": {
+      "title": "Postcode",
+      "type": "string",
+      "description": "Australian 4-digit postcode. Used as the search location when no city is supplied.",
+      "editor": "textfield"
+    },
+    "radius": {
+      "title": "Radius (km)",
+      "type": "integer",
+      "description": "Radius around the location or postcode. Requires Location or Postcode to have an effect.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "country": {
+      "title": "Market",
+      "type": "string",
+      "description": "Australia (seek.com.au) or New Zealand (seek.co.nz). NZ keyword searches use SEEK's New Zealand market automatically.",
+      "editor": "select",
+      "enum": [
+        "AU",
+        "NZ"
+      ],
+      "enumTitles": [
+        "Australia",
+        "New Zealand"
+      ],
+      "default": "AU",
+      "prefill": "AU"
+    },
+    "workTypes": {
+      "title": "Work types",
+      "type": "array",
+      "description": "Keep only these employment types. Applied on SEEK's side, so pages fill with matching jobs.",
+      "editor": "select",
+      "sectionCaption": "Filters",
+      "sectionDescription": "All filters are applied on SEEK's side where the search API supports them, and re-checked on every record so results stay honest.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Full time",
+          "Part time",
+          "Contract/Temp",
+          "Casual/Vacation",
+          "Full Time",
+          "Part Time"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "workArrangements": {
+      "title": "Work arrangements",
+      "type": "array",
+      "description": "Keep only on-site, hybrid or remote jobs.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "On-site",
+          "Hybrid",
+          "Remote"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "dateRange": {
+      "title": "Date posted",
+      "type": "string",
+      "description": "Only jobs posted within this window. SEEK's own date filter, re-checked per record.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "3",
+        "7",
+        "14",
+        "30",
+        "31"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last 24 hours",
+        "Last 3 days",
+        "Last 7 days",
+        "Last 14 days",
+        "Last 30 days",
+        "Last 31 days"
+      ],
+      "default": "any"
+    },
+    "salaryType": {
+      "title": "Salary basis",
+      "type": "string",
+      "description": "Annual or hourly. Old values (AnnualPackage, YearlyPackage, HourlyRate, MonthlyPackage) are mapped automatically. When set, jobs without a parsed salary of that basis are skipped.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "annual",
+        "hourly",
+        "AnnualPackage",
+        "YearlyPackage",
+        "MonthlyPackage",
+        "HourlyRate"
+      ],
+      "enumTitles": [
+        "Any / no salary filter",
+        "Annual salary",
+        "Hourly rate",
+        "AnnualPackage (legacy value)",
+        "YearlyPackage (legacy value)",
+        "MonthlyPackage (legacy, treated as annual)",
+        "HourlyRate (legacy value)"
+      ],
+      "default": "any"
+    },
+    "salaryMin": {
+      "title": "Salary minimum",
+      "type": "integer",
+      "description": "Minimum salary in the market's currency. SEEK's salary filter plus a local check on the parsed salary label. Jobs with no disclosed salary are kept unless a Salary basis is selected.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "salaryMax": {
+      "title": "Salary maximum",
+      "type": "integer",
+      "description": "Maximum salary in the market's currency. SEEK's salary filter plus a local check on the parsed salary label.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string",
+      "description": "SEEK's top-level job family. Leave empty for all families.",
+      "editor": "select",
+      "enum": [
+        "",
+        "1200",
+        "6251",
+        "6304",
+        "1203",
+        "7019",
+        "1204",
+        "6163",
+        "1206",
+        "6076",
+        "6263",
+        "6123",
+        "1209",
+        "6205",
+        "1210",
+        "1211",
+        "1212",
+        "6317",
+        "6281",
+        "1214",
+        "1216",
+        "6092",
+        "6008",
+        "6058",
+        "1220",
+        "6043",
+        "6362",
+        "1223",
+        "6246",
+        "1225"
+      ],
+      "enumTitles": [
+        "Any classification",
+        "Accounting",
+        "Administration & Office Support",
+        "Advertising, Arts & Media",
+        "Banking & Financial Services",
+        "CEO & General Management",
+        "Call Centre & Customer Service",
+        "Community Services & Development",
+        "Construction",
+        "Consulting & Strategy",
+        "Design & Architecture",
+        "Education & Training",
+        "Engineering",
+        "Farming, Animals & Conservation",
+        "Government & Defence",
+        "Healthcare & Medical",
+        "Hospitality & Tourism",
+        "Human Resources & Recruitment",
+        "Information & Communication Technology",
+        "Insurance & Superannuation",
+        "Legal",
+        "Manufacturing, Transport & Logistics",
+        "Marketing & Communications",
+        "Mining, Resources & Energy",
+        "Real Estate & Property",
+        "Retail & Consumer Products",
+        "Sales",
+        "Science & Technology",
+        "Sport & Recreation",
+        "Trades & Services"
+      ],
+      "default": ""
+    },
+    "subclassifications": {
+      "title": "Subclassifications",
+      "type": "array",
+      "description": "One or more SEEK subclassification IDs or exact names, e.g. \"6290\" or \"Engineering - Software\". Each selection runs its own SEEK search so multiple values are all covered.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "companyName": {
+      "title": "Company name",
+      "type": "string",
+      "description": "Only jobs from this employer or recruiter, e.g. \"Dental Boutique\".",
+      "editor": "textfield"
+    },
+    "includeOneInTitle": {
+      "title": "Title must include one of",
+      "type": "array",
+      "description": "Local filter: keep jobs whose title contains at least one of these phrases (case-insensitive).",
+      "editor": "stringList",
+      "sectionCaption": "Post-filters",
+      "sectionDescription": "These run after records are collected. Contact filters switch on job-detail fetching automatically.",
+      "default": [],
+      "prefill": []
+    },
+    "includeKeywords": {
+      "title": "Include keywords",
+      "type": "array",
+      "description": "Local filter: keep jobs whose title, company, teaser, bullets, description, classification, work type or salary contains at least one phrase.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "description": "Local filter: drop jobs whose text contains any of these phrases.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "requireEmail": {
+      "title": "Require an email address",
+      "type": "boolean",
+      "description": "Keep only jobs with an email in SEEK's structured contact data or the description. Turns on detail fetching.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "requirePhone": {
+      "title": "Require a phone number",
+      "type": "boolean",
+      "description": "Keep only jobs with a phone number in SEEK's structured contact data or the description. Turns on detail fetching.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "requireEmailPhone": {
+      "title": "Require both email and phone",
+      "type": "boolean",
+      "description": "Keep only jobs that expose both an email address and a phone number. Turns on detail fetching.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "SEEK's result order.",
+      "editor": "select",
+      "enum": [
+        "KeywordRelevance",
+        "ListedDate"
+      ],
+      "enumTitles": [
+        "Keyword relevance",
+        "Newest first"
+      ],
+      "default": "KeywordRelevance"
+    },
+    "maxItems": {
+      "title": "Maximum jobs",
+      "type": "integer",
+      "description": "Total rows across all search terms and URLs. SEEK caps each individual query at 550 results; add more search terms to collect beyond that.",
+      "editor": "number",
+      "sectionCaption": "Output",
+      "sectionDescription": "Each row is one job. Fields SEEK does not provide are omitted rather than sent as empty values.",
+      "default": 50,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "scrapeJobDetails": {
+      "title": "Fetch full job details",
+      "type": "boolean",
+      "description": "Fetch each job's full description, contact data, company profile, applicant count and expiry via SEEK's detail API. Off = listing-card fields only (title, company, salary label, location, work type).",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": false
+    },
+    "maxConcurrency": {
+      "title": "Parallel detail requests",
+      "type": "integer",
+      "description": "How many job-detail requests run at once. Higher is faster; lower is gentler on SEEK.",
+      "editor": "number",
+      "default": 4,
+      "prefill": 2,
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "required": []
+}

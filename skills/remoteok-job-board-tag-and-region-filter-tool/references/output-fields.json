@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/dataspryva/remoteok-job-board-tag-and-region-filter-tool",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "tags",
+      "label": "Tags"
+    },
+    {
+      "field": "postedAt",
+      "label": "Posted At"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "position",
+    "company",
+    "location",
+    "salaryMin",
+    "salaryMax",
+    "tags",
+    "postedAt",
+    "url"
+  ]
+}

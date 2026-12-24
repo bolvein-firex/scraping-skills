@@ -1,0 +1,353 @@
+{
+  "title": "Traveloka Hotel & Explore Scraper Input",
+  "description": "Scrape Traveloka accommodation listings by city, paginated listing pages, and Traveloka Xperience travel-guide articles.",
+  "type": "object",
+  "additionalProperties": true,
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "browseByCity",
+        "browseExplore",
+        "byUrl"
+      ],
+      "enumTitles": [
+        "Search hotels and articles",
+        "Browse hotels in a city",
+        "Browse travel articles",
+        "Fetch pages from URLs"
+      ],
+      "default": "search",
+      "prefill": "browseExplore"
+    },
+    "searchQuery": {
+      "title": "Search query (mode=search)",
+      "type": "string",
+      "description": "City, area, or travel keyword (mode=search), e.g. `yogyakarta`, `bali`, `hotel bali`, `train`. City/area queries return accommodation listings; other keywords match Traveloka Xperience article titles and summaries.",
+      "editor": "textfield",
+      "default": "yogyakarta",
+      "prefill": "yogyakarta"
+    },
+    "citySlug": {
+      "title": "City / area (mode=browseByCity)",
+      "type": "string",
+      "description": "Traveloka accommodation listing page to scrape (mode=browseByCity). All pages are paginated automatically up to `maxPages`.",
+      "editor": "select",
+      "enum": [
+        "guest-house-yogyakarta",
+        "guest-house-bali",
+        "guest-house-bandung",
+        "guest-house-surabaya",
+        "guest-house-malang",
+        "guest-house-semarang",
+        "guest-house-labuan-bajo",
+        "guest-house-bogor",
+        "guest-house-tangerang",
+        "guest-house-bekasi",
+        "guest-house-medan",
+        "guest-house-makassar",
+        "guest-house-palembang",
+        "guest-house-kuta",
+        "guest-house-canggu",
+        "guest-house-legian",
+        "guest-house-nusa-dua",
+        "hostel-yogyakarta",
+        "hostel-bali",
+        "hostel-bogor",
+        "hostel-bandung"
+      ],
+      "enumTitles": [
+        "Guest houses in Yogyakarta",
+        "Guest houses in Bali",
+        "Guest houses in Bandung",
+        "Guest houses in Surabaya",
+        "Guest houses in Malang",
+        "Guest houses in Semarang",
+        "Guest houses in Labuan Bajo",
+        "Guest houses in Bogor",
+        "Guest houses in Tangerang",
+        "Guest houses in Bekasi",
+        "Guest houses in Medan",
+        "Guest houses in Makassar",
+        "Guest houses in Palembang",
+        "Guest houses in Kuta (Bali)",
+        "Guest houses in Canggu (Bali)",
+        "Guest houses in Legian (Bali)",
+        "Guest houses in Nusa Dua (Bali)",
+        "Hostels in Yogyakarta",
+        "Hostels in Bali",
+        "Hostels in Bogor",
+        "Hostels in Bandung"
+      ]
+    },
+    "startUrls": {
+      "title": "Page URLs (mode=byUrl)",
+      "type": "array",
+      "description": "Traveloka URLs to scrape (mode=byUrl): accommodation listing pages, explore category pages, or explore article pages. Listing pages are paginated automatically.",
+      "editor": "requestListSources",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "title": "Page URL",
+            "description": "A full Traveloka accommodation, explore category or article URL.",
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "prefill": []
+    },
+    "locale": {
+      "title": "Locale / currency",
+      "type": "string",
+      "description": "Traveloka store locale. The locale also sets the price currency shown on listing pages (e.g. `en-sg` → SGD).",
+      "editor": "select",
+      "enum": [
+        "en-id",
+        "id-id",
+        "en-sg",
+        "en-my",
+        "th-th",
+        "en-ph"
+      ],
+      "enumTitles": [
+        "English (Indonesia) — IDR",
+        "Bahasa Indonesia — IDR",
+        "English (Singapore) — SGD",
+        "English (Malaysia) — MYR",
+        "Thai (Thailand) — THB",
+        "English (Philippines) — PHP"
+      ],
+      "default": "en-id",
+      "prefill": "en-id"
+    },
+    "exploreCategory": {
+      "title": "Article category (mode=browseExplore)",
+      "type": "string",
+      "description": "Traveloka Explore category to page through (mode=browseExplore).",
+      "editor": "select",
+      "enum": [
+        "activities",
+        "tips"
+      ],
+      "enumTitles": [
+        "Activities & experiences",
+        "Travel tips & guides"
+      ],
+      "default": "activities",
+      "prefill": "activities"
+    },
+    "exploreSubcategory": {
+      "title": "Article sub-category (mode=browseExplore)",
+      "type": "string",
+      "description": "Optional Activities sub-category filter (mode=browseExplore with `exploreCategory=activities`).",
+      "editor": "select",
+      "enum": [
+        "",
+        "art-design",
+        "culture-history",
+        "events-festivals",
+        "family-friendly",
+        "nature-wildlife",
+        "shopping",
+        "xp-new-normal",
+        "xp-news-events",
+        "xp-online-experience",
+        "xp-promo",
+        "xp-travel"
+      ],
+      "enumTitles": [
+        "All sub-categories",
+        "Art & Design",
+        "History & Culture",
+        "Events & Festivals",
+        "Family-friendly",
+        "Nature",
+        "Shopping",
+        "New Normal Activity",
+        "Xperience Events & News",
+        "Online Xperience",
+        "Xperience Promo",
+        "Attractions"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "minRating": {
+      "title": "Min user rating",
+      "type": "integer",
+      "description": "Only hotels with a guest score of at least this (Traveloka uses a 0–10 scale).",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "minStarRating": {
+      "title": "Min star rating",
+      "type": "integer",
+      "description": "Only hotels with at least this many stars.",
+      "minimum": 1,
+      "maximum": 7
+    },
+    "minReviewCount": {
+      "title": "Min review count",
+      "type": "integer",
+      "description": "Only hotels with at least this many guest reviews.",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "minPrice": {
+      "title": "Min price",
+      "type": "integer",
+      "description": "Only hotels whose listed starting price is at least this amount, in the locale's currency (see `locale`).",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "maxPrice": {
+      "title": "Max price",
+      "type": "integer",
+      "description": "Only hotels whose listed starting price is at most this amount, in the locale's currency (see `locale`).",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "containsKeyword": {
+      "title": "Contains keyword",
+      "type": "string",
+      "description": "Only emit hotels whose name contains this text (case-insensitive).",
+      "editor": "textfield"
+    },
+    "sortBy": {
+      "title": "Sort results",
+      "type": "string",
+      "description": "Applied to the fetched hotel records before the output cap. `relevance` keeps Traveloka's own popularity order.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "ratingDesc",
+        "mostReviewed",
+        "starDesc",
+        "priceAsc",
+        "priceDesc"
+      ],
+      "enumTitles": [
+        "Relevance (Traveloka order)",
+        "Best guest score first",
+        "Most reviewed first",
+        "Highest star rating first",
+        "Lowest price first",
+        "Highest price first"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "includeArticles": {
+      "title": "Include all explored articles",
+      "type": "boolean",
+      "description": "In search mode, also emit every article from the fetched Explore pages, not only keyword matches.",
+      "default": false,
+      "prefill": false
+    },
+    "includeArticleDetails": {
+      "title": "Fetch article details",
+      "type": "boolean",
+      "description": "Also open each article page to add the full body text, section headings and images, plus description, table of contents and related articles. Adds one request per article.",
+      "default": false,
+      "prefill": false
+    },
+    "includeHotelDetails": {
+      "title": "Fetch hotel details",
+      "type": "boolean",
+      "description": "Also fetch each hotel's cookieless detail data to add address, coordinates, facilities, check-in/out, policies and up to 20 reviews. Adds one request per hotel.",
+      "default": false,
+      "prefill": false
+    },
+    "maxPages": {
+      "title": "Max listing pages",
+      "type": "integer",
+      "description": "Maximum listing/category pages to fetch per source. `0` means all pages until `maxItems` or the source is exhausted.",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 0,
+      "prefill": 1
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 3
+    },
+    "query": {
+      "title": "Legacy query",
+      "type": "string",
+      "description": "Deprecated alias for `searchQuery`.",
+      "editor": "hidden"
+    },
+    "keyword": {
+      "title": "Legacy keyword",
+      "type": "string",
+      "description": "Deprecated alias for `searchQuery`.",
+      "editor": "hidden"
+    },
+    "q": {
+      "title": "Legacy q",
+      "type": "string",
+      "description": "Deprecated alias for `searchQuery`.",
+      "editor": "hidden"
+    },
+    "location": {
+      "title": "Legacy location",
+      "type": "string",
+      "description": "Deprecated alias for `searchQuery`.",
+      "editor": "hidden"
+    },
+    "city": {
+      "title": "Legacy city",
+      "type": "string",
+      "description": "Deprecated alias for `citySlug`.",
+      "editor": "hidden"
+    },
+    "maxResults": {
+      "title": "Legacy max results",
+      "type": "integer",
+      "description": "Deprecated alias for `maxItems`.",
+      "editor": "hidden"
+    },
+    "limit": {
+      "title": "Legacy limit",
+      "type": "integer",
+      "description": "Deprecated alias for `maxItems`.",
+      "editor": "hidden"
+    },
+    "sort": {
+      "title": "Legacy sort",
+      "type": "string",
+      "description": "Deprecated alias for `sortBy`.",
+      "editor": "hidden"
+    },
+    "url": {
+      "title": "Legacy URL",
+      "type": "string",
+      "description": "Deprecated single-URL alias for `startUrls`.",
+      "editor": "hidden"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional Apify proxy. Only used after a direct request is blocked (403/429). Leave empty for the zero-cost default.",
+      "editor": "proxy",
+      "prefill": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

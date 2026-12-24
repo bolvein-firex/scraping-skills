@@ -1,0 +1,9 @@
+{
+  "searchUrls": [
+    "https://au.seek.com/software-engineer-jobs/in-All-Melbourne-VIC"
+  ],
+  "maxItems": 25,
+  "scrapeJobDetails": false,
+  "maxConcurrency": 2,
+  "location": "New York, NY"
+}

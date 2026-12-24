@@ -1,0 +1,64 @@
+{
+  "actor": "https://apify.com/dataspryva/thumbtack-pro-vetting-and-hire-signal-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "businessName",
+      "label": "Business Name"
+    },
+    {
+      "field": "serviceCategory",
+      "label": "Service Category"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "hireCount",
+      "label": "Hire Count"
+    },
+    {
+      "field": "responseTimeHours",
+      "label": "Response Time Hours"
+    },
+    {
+      "field": "topPro",
+      "label": "Top Pro"
+    },
+    {
+      "field": "isBackgroundChecked",
+      "label": "Is Background Checked"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile Url"
+    }
+  ],
+  "all": [
+    "businessName",
+    "serviceCategory",
+    "rating",
+    "reviewCount",
+    "hireCount",
+    "responseTimeHours",
+    "topPro",
+    "isBackgroundChecked",
+    "city",
+    "state",
+    "profileUrl"
+  ]
+}

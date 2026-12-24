@@ -1,0 +1,34 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/the-conversation-academic-article-finder",
+  "source": "dataset-schema",
+  "build": "2.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "authors",
+      "label": "Authors"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published At"
+    },
+    {
+      "field": "section",
+      "label": "Section"
+    },
+    {
+      "field": "articleUrl",
+      "label": "Article Url"
+    }
+  ],
+  "all": [
+    "title",
+    "authors",
+    "publishedAt",
+    "section",
+    "articleUrl"
+  ]
+}

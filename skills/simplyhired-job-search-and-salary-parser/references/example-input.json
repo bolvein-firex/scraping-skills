@@ -1,0 +1,8 @@
+{
+  "searchQueries": [
+    "software engineer"
+  ],
+  "location": "New York",
+  "maxItems": 25,
+  "mode": "search"
+}

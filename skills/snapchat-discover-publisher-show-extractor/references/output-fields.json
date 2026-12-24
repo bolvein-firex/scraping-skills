@@ -1,0 +1,67 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/snapchat-discover-publisher-show-extractor",
+  "source": "readme",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "thumbnailUrl",
+      "label": "Thumbnail Url"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published At"
+    },
+    {
+      "field": "videoTrackUrl",
+      "label": "Video Track Url"
+    },
+    {
+      "field": "creator",
+      "label": "Creator"
+    },
+    {
+      "field": "previewSnap",
+      "label": "Preview Snap"
+    },
+    {
+      "field": "totalSnaps",
+      "label": "Total Snaps"
+    },
+    {
+      "field": "websiteUrl",
+      "label": "Website Url"
+    },
+    {
+      "field": "declaredEpisodeCount",
+      "label": "Declared Episode Count"
+    },
+    {
+      "field": "latestEpisodes",
+      "label": "Latest Episodes"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "message",
+      "label": "Message"
+    }
+  ],
+  "all": [
+    "thumbnailUrl",
+    "publishedAt",
+    "videoTrackUrl",
+    "creator",
+    "previewSnap",
+    "totalSnaps",
+    "websiteUrl",
+    "declaredEpisodeCount",
+    "latestEpisodes",
+    "recordType",
+    "status",
+    "message",
+    "sourceUrl",
+    "scrapedAt"
+  ]
+}

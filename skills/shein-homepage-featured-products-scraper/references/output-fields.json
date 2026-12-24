@@ -1,0 +1,132 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "productId",
+      "label": "Product Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "countryCode",
+      "label": "Country Code"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "mainImage",
+      "label": "Main Image"
+    },
+    {
+      "field": "images",
+      "label": "Images"
+    },
+    {
+      "field": "salePrice",
+      "label": "Sale Price"
+    },
+    {
+      "field": "salePriceText",
+      "label": "Sale Price Text"
+    },
+    {
+      "field": "retailPrice",
+      "label": "Retail Price"
+    },
+    {
+      "field": "retailPriceText",
+      "label": "Retail Price Text"
+    },
+    {
+      "field": "priceUsd",
+      "label": "Price Usd"
+    },
+    {
+      "field": "retailPriceUsd",
+      "label": "Retail Price Usd"
+    },
+    {
+      "field": "discountPercentage",
+      "label": "Discount Percentage"
+    },
+    {
+      "field": "catId",
+      "label": "Cat Id"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "productSku",
+      "label": "Product Sku"
+    },
+    {
+      "field": "spu",
+      "label": "Spu"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "soldCount",
+      "label": "Sold Count"
+    },
+    {
+      "field": "salesLabel",
+      "label": "Sales Label"
+    },
+    {
+      "field": "isOnSale",
+      "label": "Is On Sale"
+    },
+    {
+      "field": "badges",
+      "label": "Badges"
+    }
+  ],
+  "all": [
+    "productId",
+    "title",
+    "url",
+    "countryCode",
+    "currency",
+    "mainImage",
+    "images",
+    "salePrice",
+    "salePriceText",
+    "retailPrice",
+    "retailPriceText",
+    "priceUsd",
+    "retailPriceUsd",
+    "discountPercentage",
+    "catId",
+    "brand",
+    "productSku",
+    "spu",
+    "rating",
+    "reviewCount",
+    "soldCount",
+    "salesLabel",
+    "isOnSale",
+    "badges",
+    "recordType",
+    "position",
+    "scrapedAt"
+  ]
+}

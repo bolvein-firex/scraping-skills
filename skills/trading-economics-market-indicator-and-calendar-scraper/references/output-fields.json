@@ -1,0 +1,76 @@
+{
+  "actor": "https://apify.com/dataspryva/trading-economics-market-indicator-and-calendar",
+  "source": "dataset-schema",
+  "build": "1.2.2",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "indicatorName",
+      "label": "Indicator Name"
+    },
+    {
+      "field": "metalName",
+      "label": "Metal Name"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "last",
+      "label": "Last"
+    },
+    {
+      "field": "priceValue",
+      "label": "Price Value"
+    },
+    {
+      "field": "value",
+      "label": "Value"
+    },
+    {
+      "field": "changePercent",
+      "label": "Change Percent"
+    },
+    {
+      "field": "unit",
+      "label": "Unit"
+    },
+    {
+      "field": "referenceDate",
+      "label": "Reference Date"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "name",
+    "indicatorName",
+    "metalName",
+    "country",
+    "category",
+    "last",
+    "priceValue",
+    "value",
+    "changePercent",
+    "unit",
+    "referenceDate",
+    "date",
+    "sourceUrl"
+  ]
+}

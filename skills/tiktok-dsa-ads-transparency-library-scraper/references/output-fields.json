@@ -1,0 +1,84 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/tiktok-dsa-ads-transparency-library-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "adId",
+      "label": "Ad ID"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "advertiserName",
+      "label": "Advertiser"
+    },
+    {
+      "field": "adTitle",
+      "label": "Ad caption/title"
+    },
+    {
+      "field": "adType",
+      "label": "Ad type"
+    },
+    {
+      "field": "adImpressions",
+      "label": "Unique users seen"
+    },
+    {
+      "field": "adStartDate",
+      "label": "First shown"
+    },
+    {
+      "field": "adEndDate",
+      "label": "Last shown"
+    },
+    {
+      "field": "ctr",
+      "label": "CTR"
+    },
+    {
+      "field": "likeCount",
+      "label": "Likes"
+    },
+    {
+      "field": "adUrl",
+      "label": "Ad URL"
+    }
+  ],
+  "all": [
+    "adId",
+    "source",
+    "advertiserName",
+    "adTitle",
+    "adType",
+    "adImpressions",
+    "adStartDate",
+    "adEndDate",
+    "ctr",
+    "likeCount",
+    "adUrl",
+    "recordType",
+    "adFormat",
+    "daysActive",
+    "adImpressionsMin",
+    "adImpressionsMax",
+    "auditStatusLabel",
+    "ctaText",
+    "advertisingObjective",
+    "landingPageUrl",
+    "advertiserBusinessName",
+    "advertiserCountry",
+    "advertiserSponsor",
+    "targetAudienceSize",
+    "targetingCountries",
+    "costTier",
+    "industryName",
+    "objectiveName",
+    "observedCountry",
+    "observedPeriod",
+    "adVideoUrl"
+  ]
+}

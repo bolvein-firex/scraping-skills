@@ -45,22 +45,22 @@ One JSON row per result. Columns from the Actor's dataset schema:
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | What to collect from Bol.com. |
-| `searchQueries` | array | no | ["laptop"] | One or more keywords to search for (mode=search). |
-| `productUrls` | array | no | [] | Bol.com product links, EAN-8/EAN-13 barcodes, or numeric product IDs (mode=productDetails). |
-| `categoryUrls` | array | no | [] | Bol.com listing links or numeric category IDs (mode=categoryBrowse). |
-| `marketplace` | string | no | nl | Which Bol.com shop to use for keyword searches and numeric category IDs. |
-| `language` | string | no | nl | Shop language for keyword searches and numeric category IDs. |
-| `sortBy` | string | no | RELEVANCE | Result ordering for search and browsing. Price sorts use the emitted numeric price; RATING_ASC follows Bol's rating score, not the visible average. |
-| `minPrice` | integer | no |  | Only keep products at or above this price. |
-| `maxPrice` | integer | no |  | Only keep products at or below this price. |
-| `minRating` | number | no |  | Only keep products rated at or above this value (0-5). |
+| `mode` | string | yes | search | What to collect. Legacy Coolblue modes searchProducts, browseCategory and getProductDetails are accepted and mapped to search, categoryBrowse and productDetails. |
+| `source` | string | no | auto | Which storefront to collect from. Auto detects Coolblue legacy inputs and pasted product/category URLs; otherwise uses Bol.com. |
+| `searchQueries` | array | no | ["laptop"] | One or more keywords to search for (mode=search, or legacy searchProducts). |
+| `productUrls` | array | no | [] | Product links, EAN-8/EAN-13 barcodes, numeric product IDs (Bol.com, Coolblue, Alternate) or ASINs (Amazon.nl) for mode=productDetails. |
+| `categoryUrls` | array | no | [] | Bol.com/Coolblue/Alternate listing links or numeric Bol.com category IDs, or Amazon.nl search/category URLs, for mode=categoryBrowse (or legacy browseCategory). |
+| `marketplace` | string | no | nl | Storefront market: Netherlands (nl) or Belgium (be) for Bol.com, Coolblue, Alternate and Amazon (Amazon.nl / Amazon.com.be). |
+| `language` | string | no | nl | Shop language for Bol.com and Coolblue product searches: nl or fr (Coolblue uses French on the Belgian site). |
+| `sortBy` | string | no | RELEVANCE | Result ordering. Price sorts use the emitted numeric price; sites map the remaining values to their own ranking sorts. |
+| `minPrice` | integer | no |  | Only keep products at or above this price in EUR. |
+| `maxPrice` | integer | no |  | Only keep products at or below this price in EUR. |
+| `minRating` | number | no |  | Only keep products rated at or above this value on a 0-5 scale (Coolblue 0-10 ratings are converted for comparison). |
 | `condition` | string | no | any | Only keep products with this offer condition. |
 | `inStockOnly` | boolean | no | false | Only keep products that are currently in stock. |
-| `includeSponsored` | boolean | no | true | Keep sponsored (advertised) products in search and browse results. |
-| `includeDetails` | boolean | no | false | Visit each product page to add EAN, full description, specifications, all images, rating distribution, and recent reviews. Slower, but more complete. |
+| `includeSponsored` | boolean | no | true | Keep sponsored (advertised) products where the source marks them (Bol.com and Amazon.nl). |
 
-3 more optional fields on the Actor's Input tab.
+4 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

@@ -1,0 +1,86 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "starRating",
+      "label": "Star Rating"
+    },
+    {
+      "field": "userRating",
+      "label": "User Rating"
+    },
+    {
+      "field": "numReviews",
+      "label": "Num Reviews"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Price Currency"
+    },
+    {
+      "field": "urgencyMessage",
+      "label": "Urgency Message"
+    },
+    {
+      "field": "checkInTime",
+      "label": "Check In Time"
+    },
+    {
+      "field": "checkOutTime",
+      "label": "Check Out Time"
+    },
+    {
+      "field": "mainImageUrl",
+      "label": "Main Image Url"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image Url"
+    },
+    {
+      "field": "articleId",
+      "label": "Article Id"
+    }
+  ],
+  "all": [
+    "recordType",
+    "name",
+    "title",
+    "location",
+    "city",
+    "starRating",
+    "userRating",
+    "numReviews",
+    "price",
+    "priceCurrency",
+    "urgencyMessage",
+    "checkInTime",
+    "checkOutTime",
+    "mainImageUrl",
+    "imageUrl",
+    "sourceUrl",
+    "articleId"
+  ]
+}

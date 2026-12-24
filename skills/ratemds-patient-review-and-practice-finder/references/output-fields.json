@@ -1,0 +1,71 @@
+{
+  "actor": "https://apify.com/dataspryva/ratemds-patient-review-and-practice-finder",
+  "source": "dataset-schema",
+  "build": "2.1.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "entityId",
+      "label": "Entity Id"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "providerName",
+      "label": "Provider Name"
+    },
+    {
+      "field": "practiceName",
+      "label": "Practice Name"
+    },
+    {
+      "field": "specialty",
+      "label": "Specialty"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile Url"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "entityId",
+    "name",
+    "providerName",
+    "practiceName",
+    "specialty",
+    "city",
+    "state",
+    "rating",
+    "reviewCount",
+    "url",
+    "profileUrl",
+    "sourceUrl"
+  ]
+}

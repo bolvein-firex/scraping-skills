@@ -1,0 +1,91 @@
+{
+  "actor": "https://apify.com/dataspryva/psa-card-grade-population-lookup",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "specId",
+      "label": "Spec Id"
+    },
+    {
+      "field": "subject",
+      "label": "Subject"
+    },
+    {
+      "field": "cardNumber",
+      "label": "Card Number"
+    },
+    {
+      "field": "variety",
+      "label": "Variety"
+    },
+    {
+      "field": "setName",
+      "label": "Set Name"
+    },
+    {
+      "field": "setYear",
+      "label": "Set Year"
+    },
+    {
+      "field": "grade10Count",
+      "label": "Grade10 Count"
+    },
+    {
+      "field": "grade9Count",
+      "label": "Grade9 Count"
+    },
+    {
+      "field": "totalGraded",
+      "label": "Total Graded"
+    },
+    {
+      "field": "gemRate",
+      "label": "Gem Rate"
+    },
+    {
+      "field": "popUrl",
+      "label": "Pop Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "specId",
+    "subject",
+    "cardNumber",
+    "variety",
+    "setName",
+    "setYear",
+    "grade10Count",
+    "grade9Count",
+    "totalGraded",
+    "gemRate",
+    "popUrl",
+    "error",
+    "coinId",
+    "populationId",
+    "displayName",
+    "year",
+    "denomination",
+    "mintMark",
+    "designation",
+    "seriesName",
+    "categoryName",
+    "sourceUrl",
+    "title",
+    "issueNumber",
+    "issueDate",
+    "numericYear",
+    "noteId",
+    "noteNumberDisplay",
+    "noteType",
+    "country",
+    "series",
+    "source",
+    "seriesId",
+    "categoryId",
+    "subcategoryName",
+    "seoName",
+    "populationCount"
+  ]
+}

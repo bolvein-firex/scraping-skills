@@ -1,0 +1,64 @@
+{
+  "actor": "https://apify.com/dataspryva/simplyhired-job-search-and-salary-parser",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "salary",
+      "label": "Salary"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "employmentType",
+      "label": "Employment Type"
+    },
+    {
+      "field": "remoteType",
+      "label": "Remote Type"
+    },
+    {
+      "field": "datePosted",
+      "label": "Date Posted"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "company",
+    "location",
+    "salary",
+    "salaryMin",
+    "salaryMax",
+    "salaryCurrency",
+    "employmentType",
+    "remoteType",
+    "datePosted",
+    "jobUrl"
+  ]
+}
