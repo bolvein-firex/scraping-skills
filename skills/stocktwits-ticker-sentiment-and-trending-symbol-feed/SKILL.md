@@ -1,11 +1,11 @@
 ---
 name: stocktwits-ticker-sentiment-and-trending-symbol-feed
-description: "Scrape StockTwits ticker messages, trader posts, aggregate sentiment and its daily history, trending tickers with prices and fundamentals, quotes, price bars, and search. No login or API key. Output fields: symbol, title, sentimentScore, priceLast, pricePercentChange and more, as JSON rows. Use it for requests like \"StockTwits ticker sentiment\", or a CSV/JSON export of public StockTwits data."
+description: "Scrape StockTwits messages, sentiment history and trending symbols, plus Xueqiu, East Money, 10jqka, Finviz and Yahoo Finance hot lists, quotes, K-lines, discussions and news. No login. Output fields: symbol, title, sentimentScore, priceLast, pricePercentChange and more, as JSON rows. Use it for requests like \"StockTwits & xueqiu stock sentiment and trending tickers\", or a CSV/JSON export of public StockTwits data."
 ---
 
-# StockTwits Ticker Sentiment & Trending Symbol Feed
+# StockTwits & Xueqiu Stock Sentiment and Trending Tickers
 
-Scrape StockTwits ticker messages, trader posts, aggregate sentiment and its daily history, trending tickers with prices and fundamentals, quotes, price bars, and search. No login or API key.
+Scrape StockTwits messages, sentiment history and trending symbols, plus Xueqiu, East Money, 10jqka, Finviz and Yahoo Finance hot lists, quotes, K-lines, discussions and news. No login.
 
 - Actor: https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol (ID `dataspryva~stocktwits-ticker-sentiment-and-trending-symbol`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/stocktwits-ticker-sentiment-and-trending-symbol-feed/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- StockTwits ticker sentiment
+- StockTwits & xueqiu stock sentiment and trending tickers
 - a repeatable export of public StockTwits data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

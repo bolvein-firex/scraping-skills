@@ -1,0 +1,117 @@
+{
+  "title": "Zlaté stránky Business Directory Scraper Input",
+  "description": "Search Zlaté stránky (zlatestranky.sk) by keyword, browse curated business categories, or fetch business detail pages directly by URL.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byCategory",
+        "byUrl"
+      ],
+      "enumTitles": [
+        "Search by keyword",
+        "Browse by category",
+        "Fetch business detail pages by URL"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQuery": {
+      "title": "Search query (mode=search)",
+      "type": "string",
+      "description": "Free-text keyword, e.g. business name, trade, or service (\"reštaurácia\", \"kaderníctvo\", \"advokáti\").",
+      "editor": "textfield",
+      "default": "reštaurácia",
+      "prefill": "reštaurácia"
+    },
+    "searchQueries": {
+      "title": "Search queries (multi-query, mode=search)",
+      "type": "array",
+      "description": "Run several keyword searches in one run (e.g. [\"reštaurácia\", \"kaderníctvo\"]). Results are de-duplicated and share the `maxItems` cap. Leave empty to use `searchQuery`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "category": {
+      "title": "Category (mode=byCategory)",
+      "type": "string",
+      "description": "A Zlaté stránky category/trade search term. Type any term you find while browsing the site's category index at zlatestranky.sk/rubriky-az/, or copy one of the 51 curated examples below into the field.\n\nCurated examples:\n`reštaurácie` (Restaurants), `advokáti` (Lawyers), `lekári` (Doctors), `lekárne` (Pharmacies), `realitné kancelárie` (Real estate agencies), `kaderníctvo` (Hairdressers), `elektroinštalácie` (Electrical installations), `automobily - servisy` (Car repair shops), `nábytok` (Furniture), `cestovné kancelárie a agentúry` (Travel agencies), `upratovacie služby` (Cleaning services), `gastronomické služby` (Catering services), `ubytovne` (Hostels/lodging), `automobily - náhradné dielce` (Car parts), `maliari interiérov` (Interior painters), `geodézia` (Surveying), `architekti` (Architects), `e-shopy` (Online shops), `inštalatéri` (Plumbers), `taxislužba` (Taxi service), `ekonomické poradenstvo` (Economic consulting), `inžinierska činnosť` (Engineering services), `veterinári` (Veterinarians), `autobazáre` (Used car dealers), `zabezpečovacie zariadenia a systémy` (Security systems), `automobily - príslušenstvo a doplnky` (Car accessories), `automobily - požičovne` (Car rentals), `autobusová doprava` (Bus transport), `kamenárstvo` (Stonemasonry), `banky` (Banks), `elektrikári` (Electricians), `ubytovanie v súkromí` (Private accommodation), `interiéry` (Interior design), `jazykové školy` (Language schools), `darčekové predmety` (Gift shops), `informačné systémy` (IT/information systems), `papiernictvá` (Stationery stores), `internet - pripojenie` (Internet providers), `deratizácia` (Pest control), `manikúra` (Manicure), `pedikúra` (Pedicure), `kanalizácia` (Sewerage services), `zariadenia pre seniorov` (Senior care facilities), `audítori` (Auditors), `elektrické spotrebiče` (Electrical appliances), `kancelárie - prenájom` (Office rental), `herne a kasína` (Gaming halls & casinos), `daňové poradenstvo` (Tax consulting), `gastronómia` (Gastronomy), `jedálne` (Canteens), `hasiči` (Fire safety services), `bicykle` (Bicycles), `kúpaliská, plavárne` (Swimming pools)",
+      "editor": "textfield",
+      "default": "reštaurácie",
+      "prefill": "reštaurácie"
+    },
+    "city": {
+      "title": "City / town",
+      "type": "string",
+      "description": "Restrict results to a Slovak city or town, matching zlatestranky.sk's own city-scoped URLs. Works with any mode. Leave empty for nationwide results. Any valid Slovak town name is accepted; common examples: `Bratislava`, `Košice`, `Prešov`, `Žilina`, `Banská Bystrica`, `Nitra`, `Trnava`, `Trenčín`, `Martin`, `Poprad`, `Prievidza`, `Zvolen`, `Považská Bystrica`, `Michalovce`, `Spišská Nová Ves`, `Komárno`, `Levice`, `Humenné`, `Bardejov`, `Liptovský Mikuláš`, `Ružomberok`, `Piešťany`, `Topoľčany`, `Lučenec`, `Čadca`, `Dunajská Streda`, `Rimavská Sobota`, `Vranov nad Topľou`, `Šaľa`, `Pezinok`, `Nové Zámky`, `Trebišov`.",
+      "editor": "textfield"
+    },
+    "cities": {
+      "title": "Cities / towns (multi-city)",
+      "type": "array",
+      "description": "Restrict results to several Slovak cities/towns in one run (e.g. [\"Bratislava\", \"Košice\"]). Leave empty to use `city`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "urls": {
+      "title": "Business detail URLs (mode=byUrl)",
+      "type": "array",
+      "description": "Full zlatestranky.sk detail-page URLs, e.g. `https://www.zlatestranky.sk/firmy/Bratislava/H681768/Luigi+No.+1,+s.r.o./`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "keyword": {
+      "title": "Keyword filter",
+      "type": "string",
+      "description": "Only keep results whose name, description, categories, or services contain this text (case- and diacritics-insensitive).",
+      "editor": "textfield"
+    },
+    "minRating": {
+      "title": "Minimum rating (0-5)",
+      "type": "number",
+      "description": "Drop businesses with a review rating below this value.",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "openNowOnly": {
+      "title": "Open now only",
+      "type": "boolean",
+      "description": "Only emit businesses currently marked as open on zlatestranky.sk.",
+      "default": false,
+      "prefill": false
+    },
+    "fetchDetails": {
+      "title": "Fetch full detail page per business",
+      "type": "boolean",
+      "description": "For search/byCategory modes: visit each business's detail page to also collect review count, full per-day opening hours, services offered, accepted payment methods, related keywords, and gallery photos. Slower (1 extra request per business).",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 30,
+      "prefill": 30
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional proxy settings. Leave empty to use no proxy — zlatestranky.sk is publicly accessible without one. The actor automatically escalates to the free AUTO datacenter proxy group if it hits a 403/429.",
+      "editor": "proxy"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

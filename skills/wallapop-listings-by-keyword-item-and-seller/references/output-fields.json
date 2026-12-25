@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/dataspryva/wallapop-listings-by-keyword-item-and-seller",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "condition",
+      "label": "Condition"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "seller",
+      "label": "Seller"
+    },
+    {
+      "field": "views",
+      "label": "Views"
+    },
+    {
+      "field": "itemUrl",
+      "label": "Item Url"
+    }
+  ],
+  "all": [
+    "title",
+    "price",
+    "currency",
+    "condition",
+    "city",
+    "country",
+    "seller",
+    "views",
+    "itemUrl"
+  ]
+}

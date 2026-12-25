@@ -1,0 +1,105 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/zillow-upcoming-open-house-finder-by-city-or-zip",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "startDateTime",
+      "label": "Start"
+    },
+    {
+      "field": "endDateTime",
+      "label": "End"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "zipCode",
+      "label": "ZIP"
+    },
+    {
+      "field": "price",
+      "label": "Price $"
+    },
+    {
+      "field": "beds",
+      "label": "Beds"
+    },
+    {
+      "field": "baths",
+      "label": "Baths"
+    },
+    {
+      "field": "sqft",
+      "label": "Sq Ft"
+    },
+    {
+      "field": "homeType",
+      "label": "Type"
+    },
+    {
+      "field": "agentName",
+      "label": "Agent"
+    },
+    {
+      "field": "openHouseType",
+      "label": "Showing type"
+    }
+  ],
+  "all": [
+    "startDateTime",
+    "endDateTime",
+    "address",
+    "city",
+    "state",
+    "zipCode",
+    "price",
+    "beds",
+    "baths",
+    "sqft",
+    "homeType",
+    "agentName",
+    "openHouseType",
+    "sourceUrl",
+    "scrapedAt",
+    "recordType",
+    "zpid",
+    "latitude",
+    "longitude",
+    "zestimate",
+    "lotAreaValue",
+    "lotAreaUnit",
+    "yearBuilt",
+    "status",
+    "statusText",
+    "daysOnZillow",
+    "taxAssessedValue",
+    "hoaFee",
+    "pricePerSqft",
+    "brokerName",
+    "brokerPhone",
+    "agentPhone",
+    "agentEmail",
+    "mlsId",
+    "mlsSource",
+    "description",
+    "photos",
+    "photoCount",
+    "openHouseDescription",
+    "eventDate",
+    "openHouseStatus",
+    "nextOpenHouse",
+    "detailStatus",
+    "dataSource"
+  ]
+}

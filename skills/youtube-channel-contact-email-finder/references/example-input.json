@@ -1,0 +1,12 @@
+{
+  "channels": [
+    "@mkbhd",
+    "@LinusTechTips"
+  ],
+  "maxChannels": 2,
+  "searchQueries": [
+    "gaming setup",
+    "mechanical keyboard"
+  ],
+  "mode": "channels"
+}

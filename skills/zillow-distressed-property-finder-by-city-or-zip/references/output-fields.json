@@ -1,0 +1,100 @@
+{
+  "actor": "https://apify.com/dataspryva/zillow-distressed-property-finder-by-city-or-zip",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "url",
+      "label": "URL"
+    },
+    {
+      "field": "distressType",
+      "label": "Type"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "price",
+      "label": "Price $"
+    },
+    {
+      "field": "beds",
+      "label": "Beds"
+    },
+    {
+      "field": "baths",
+      "label": "Baths"
+    },
+    {
+      "field": "taxAssessedValue",
+      "label": "Tax Assessed Value"
+    }
+  ],
+  "all": [
+    "url",
+    "distressType",
+    "address",
+    "city",
+    "state",
+    "price",
+    "beds",
+    "baths",
+    "taxAssessedValue",
+    "scrapedAt",
+    "zpid",
+    "homeStatus",
+    "zipCode",
+    "zestimate",
+    "rentZestimate",
+    "sqft",
+    "lotAreaValue",
+    "lotAreaUnit",
+    "propertyType",
+    "yearBuilt",
+    "latitude",
+    "longitude",
+    "daysOnZillow",
+    "statusText",
+    "isForeclosure",
+    "isBankOwned",
+    "isPreForeclosure",
+    "isAuction",
+    "isComingSoon",
+    "listingAgentName",
+    "listingAgentPhone",
+    "brokerName",
+    "mlsName",
+    "mlsId",
+    "photos",
+    "photoCount",
+    "description",
+    "listedDate",
+    "monthlyHoaFee",
+    "pricePerSquareFoot",
+    "postingUrl",
+    "lastSoldPrice",
+    "lastSoldDate",
+    "comingSoonDate",
+    "auctionDate",
+    "auctionDateTime",
+    "startingBid",
+    "principalLoanAmount",
+    "occupancyStatus",
+    "lender",
+    "servicer",
+    "foreclosureAttorney",
+    "foreclosureAttorneyPhone",
+    "buyerPremiumAvailable",
+    "auctionEventTitle"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "locations": [
+    "Austin, TX"
+  ],
+  "distressTypes": [
+    "foreclosure"
+  ],
+  "includeDetails": false,
+  "maxItems": 25
+}

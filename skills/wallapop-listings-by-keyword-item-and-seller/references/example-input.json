@@ -1,0 +1,7 @@
+{
+  "includeSellerDetails": false,
+  "includeReviews": false,
+  "maxReviews": 25,
+  "maxItems": 1,
+  "mode": "search"
+}

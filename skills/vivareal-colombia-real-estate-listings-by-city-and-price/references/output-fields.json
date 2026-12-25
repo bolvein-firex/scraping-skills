@@ -1,0 +1,74 @@
+{
+  "actor": "https://apify.com/dataspryva/vivareal-colombia-real-estate-listings-by-city",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "condoFee",
+      "label": "Condo Fee"
+    },
+    {
+      "field": "area",
+      "label": "Area"
+    },
+    {
+      "field": "totalArea",
+      "label": "Total Area"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Bedrooms"
+    },
+    {
+      "field": "bathrooms",
+      "label": "Bathrooms"
+    },
+    {
+      "field": "parkingSpaces",
+      "label": "Parking Spaces"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "neighborhood",
+      "label": "Neighborhood"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "listingUrl",
+      "label": "Listing Url"
+    }
+  ],
+  "all": [
+    "title",
+    "price",
+    "currency",
+    "condoFee",
+    "area",
+    "totalArea",
+    "bedrooms",
+    "bathrooms",
+    "parkingSpaces",
+    "city",
+    "neighborhood",
+    "propertyType",
+    "listingUrl"
+  ]
+}

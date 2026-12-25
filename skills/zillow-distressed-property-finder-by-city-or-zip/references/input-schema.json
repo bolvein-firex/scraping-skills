@@ -1,0 +1,194 @@
+{
+  "title": "Zillow Foreclosure Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "US locations to search, one per line: a city (\"Austin, TX\"), ZIP code (\"78701\"), neighborhood (\"Hyde Park, Austin, TX\") or county (\"Travis County, TX\").",
+      "editor": "stringList",
+      "prefill": [
+        "Austin, TX"
+      ]
+    },
+    "startUrls": {
+      "title": "Zillow search URLs",
+      "type": "array",
+      "description": "Zillow search pages to scrape instead of (or in addition to) locations. The distress filter is layered on top of whatever the URL already filters.",
+      "editor": "requestListSources"
+    },
+    "distressTypes": {
+      "title": "Distress types",
+      "type": "array",
+      "description": "Which distressed listing categories to return. Leave empty for all four.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "foreclosure",
+          "preForeclosure",
+          "preMarketForeclosure",
+          "auction",
+          "bankOwned"
+        ],
+        "enumTitles": [
+          "Foreclosures for sale (incl. bank-owned)",
+          "Pre-foreclosures (pre-market)",
+          "Foreclosed, not yet listed (pre-market REO)",
+          "Foreclosure auctions",
+          "Bank-owned (REO) only"
+        ]
+      },
+      "prefill": [
+        "foreclosure"
+      ]
+    },
+    "priceMin": {
+      "title": "Minimum price ($)",
+      "type": "integer",
+      "description": "Lower bound on the listing price. Leave blank for no minimum.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "priceMax": {
+      "title": "Maximum price ($)",
+      "type": "integer",
+      "description": "Upper bound on the listing price. Leave blank for no maximum.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "bedsMin": {
+      "title": "Minimum bedrooms",
+      "type": "number",
+      "description": "Only include properties with at least this many bedrooms. Leave blank for no minimum.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "bathsMin": {
+      "title": "Minimum bathrooms",
+      "type": "number",
+      "description": "Only include properties with at least this many bathrooms (decimals allowed, e.g. 1.5). Leave blank for no minimum.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "homeTypes": {
+      "title": "Home types",
+      "type": "array",
+      "description": "Limit results to specific property types. Leave empty for all types.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "singleFamily",
+          "condo",
+          "townhouse",
+          "multiFamily",
+          "apartment",
+          "manufactured",
+          "lotLand"
+        ],
+        "enumTitles": [
+          "Houses",
+          "Condos",
+          "Townhouses",
+          "Multi-family",
+          "Apartments",
+          "Manufactured homes",
+          "Lots / land"
+        ]
+      }
+    },
+    "daysOnZillow": {
+      "title": "Days on Zillow",
+      "type": "string",
+      "description": "Only include listings that have been on Zillow within this window.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "7",
+        "14",
+        "30",
+        "90",
+        "6m",
+        "12m",
+        "24m",
+        "36m"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last 24 hours",
+        "Last 7 days",
+        "Last 14 days",
+        "Last 30 days",
+        "Last 90 days",
+        "Last 6 months",
+        "Last 12 months",
+        "Last 24 months",
+        "Last 36 months"
+      ],
+      "default": "any"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order in which Zillow returns the listings.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "newest",
+        "priceDesc",
+        "priceAsc",
+        "beds",
+        "baths",
+        "size",
+        "lot",
+        "zestimateDesc",
+        "zestimateAsc"
+      ],
+      "enumTitles": [
+        "Relevance (Zillow's default)",
+        "Newest",
+        "Price: high to low",
+        "Price: low to high",
+        "Bedrooms",
+        "Bathrooms",
+        "Square feet",
+        "Lot size",
+        "Zestimate: high to low",
+        "Zestimate: low to high"
+      ],
+      "default": "relevance"
+    },
+    "includeDetails": {
+      "title": "Include full property details",
+      "type": "boolean",
+      "description": "Open each listing's detail page for the listing agent, photos, description, year built and distress flags. Adds one request per listing; rows still return without it.",
+      "default": true,
+      "prefill": false
+    },
+    "includeAuctionDetails": {
+      "title": "Include auction details (auction.com)",
+      "type": "boolean",
+      "description": "For auction listings whose page links to auction.com, also read that public page for the auction date/time, occupancy, starting bid and lender/attorney details. Adds one request per linked auction and requires \"Include full property details\".",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum number of listings to return across all locations and URLs (1–5000).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 3
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,62 @@
+{
+  "actor": "https://apify.com/dataspryva/yelp-business-profile-hours-and-menu-extractor",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "aggregatedRating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "priceRange",
+      "label": "Price"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "claimStatus",
+      "label": "Claim Status"
+    },
+    {
+      "field": "menu",
+      "label": "Menu"
+    }
+  ],
+  "all": [
+    "name",
+    "type",
+    "aggregatedRating",
+    "reviewCount",
+    "priceRange",
+    "phone",
+    "claimStatus",
+    "menu",
+    "directUrl",
+    "businessId",
+    "encId",
+    "alias",
+    "description",
+    "categories",
+    "cuisine",
+    "website",
+    "images",
+    "address",
+    "coordinates",
+    "hours",
+    "ownerReplies",
+    "reviews",
+    "searchRank",
+    "sponsored",
+    "scrapedAt"
+  ]
+}

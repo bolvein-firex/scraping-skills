@@ -1,0 +1,77 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/youtube-channel-contact-email-finder",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "channelId",
+      "label": "Channel ID"
+    },
+    {
+      "field": "handle",
+      "label": "Handle"
+    },
+    {
+      "field": "name",
+      "label": "Channel name"
+    },
+    {
+      "field": "url",
+      "label": "Channel URL"
+    },
+    {
+      "field": "subscriberCount",
+      "label": "Subscribers"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "primaryEmail",
+      "label": "Primary email"
+    },
+    {
+      "field": "emailSource",
+      "label": "Email source"
+    },
+    {
+      "field": "emails",
+      "label": "All emails"
+    },
+    {
+      "field": "hasHiddenEmail",
+      "label": "Hidden email gate"
+    },
+    {
+      "field": "websiteCandidate",
+      "label": "Website"
+    },
+    {
+      "field": "links",
+      "label": "Links"
+    },
+    {
+      "field": "socials",
+      "label": "Socials"
+    }
+  ],
+  "all": [
+    "channelId",
+    "handle",
+    "name",
+    "url",
+    "subscriberCount",
+    "country",
+    "primaryEmail",
+    "emailSource",
+    "emails",
+    "hasHiddenEmail",
+    "websiteCandidate",
+    "links",
+    "socials",
+    "sourceUrl",
+    "scrapedAt",
+    "recordType"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "usernames": [
+    "torvalds"
+  ],
+  "targetNetworks": [
+    "GitHub"
+  ],
+  "maxUsernames": 1,
+  "maxConcurrency": 1,
+  "requestTimeoutSecs": 15,
+  "sourceProfile": {
+    "platform": "github",
+    "handle": "torvalds"
+  },
+  "mode": "broadSearch"
+}

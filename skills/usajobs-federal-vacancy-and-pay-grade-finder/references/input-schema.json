@@ -1,0 +1,308 @@
+{
+  "title": "USAJOBS Federal Vacancy & Pay Grade Finder Input",
+  "description": "Search live USAJOBS federal postings by keyword, location, agency, pay grade, schedule, clearance and hiring path, or read the full details of specific job links. No API key or login is required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search federal vacancies, or read full details for job links you already have.",
+      "editor": "select",
+      "enum": [
+        "searchJobs",
+        "jobDetails"
+      ],
+      "enumTitles": [
+        "Search federal job postings",
+        "Get details for specific job links"
+      ],
+      "default": "searchJobs",
+      "prefill": "searchJobs"
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Job title, skill or keyword to search for (for example \"software engineer\" or \"data analyst\").",
+      "editor": "textfield",
+      "prefill": "software engineer"
+    },
+    "locationName": {
+      "title": "Location",
+      "type": "string",
+      "description": "City, state or country to search in, for example \"Washington, DC\" or \"Germany\".",
+      "editor": "textfield"
+    },
+    "department": {
+      "title": "Department",
+      "type": "string",
+      "description": "Parent federal department name, acronym or code, for example \"Department of Defense\", \"DOD\" or \"DD\". Comma-separate several values.",
+      "editor": "textfield"
+    },
+    "agency": {
+      "title": "Agency / Organization",
+      "type": "string",
+      "description": "Agency or department name, acronym or code, for example \"NASA\", \"Department of the Navy\" or \"NV27\". Comma-separate several values.",
+      "editor": "textfield"
+    },
+    "jobCategoryCode": {
+      "title": "Occupational Series Codes",
+      "type": "string",
+      "description": "Four-digit federal occupational series codes, comma-separated (for example \"2210\" for IT or \"0343\" for management analysis).",
+      "editor": "textfield"
+    },
+    "gradeMin": {
+      "title": "Minimum Pay Grade",
+      "type": "integer",
+      "description": "Lowest GS-equivalent grade to include (1-15).",
+      "minimum": 1,
+      "maximum": 15
+    },
+    "gradeMax": {
+      "title": "Maximum Pay Grade",
+      "type": "integer",
+      "description": "Highest GS-equivalent grade to include (1-15).",
+      "minimum": 1,
+      "maximum": 15
+    },
+    "schedule": {
+      "title": "Work Schedule",
+      "type": "string",
+      "description": "Filter by the posting's work schedule.",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "enumTitles": [
+        "Any schedule",
+        "Full-time",
+        "Part-time",
+        "Shift work",
+        "Intermittent",
+        "Job sharing",
+        "Multiple schedules"
+      ],
+      "default": ""
+    },
+    "hiringPath": {
+      "title": "Who May Apply",
+      "type": "string",
+      "description": "Filter by the audience the posting is open to.",
+      "editor": "select",
+      "enum": [
+        "",
+        "public",
+        "fed-competitive",
+        "fed-excepted",
+        "fed-internal-search",
+        "fed-transition",
+        "land",
+        "vet",
+        "mspouse",
+        "nguard",
+        "student",
+        "graduates",
+        "ses",
+        "disability",
+        "overseas",
+        "native",
+        "peace",
+        "special-authorities"
+      ],
+      "enumTitles": [
+        "Any hiring path",
+        "Open to the public",
+        "Competitive service",
+        "Excepted service",
+        "Internal to an agency",
+        "Career transition (CTAP, ICTAP, RPL)",
+        "Land and base management",
+        "Veterans",
+        "Military spouses",
+        "National Guard and reserves",
+        "Students",
+        "Recent graduates",
+        "Senior Executive Service",
+        "Individuals with disabilities",
+        "Family of overseas employees",
+        "Native Americans",
+        "Peace Corps & AmeriCorps Vista",
+        "Special authorities"
+      ],
+      "default": ""
+    },
+    "securityClearance": {
+      "title": "Security Clearance",
+      "type": "string",
+      "description": "Filter by the clearance level a posting requires.",
+      "editor": "select",
+      "enum": [
+        "",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "enumTitles": [
+        "Any clearance",
+        "Not Required",
+        "Confidential",
+        "Secret",
+        "Top secret",
+        "Sensitive Compartmented Information",
+        "Q Access Authorization",
+        "L Access Authorization",
+        "Other"
+      ],
+      "default": ""
+    },
+    "jobType": {
+      "title": "Appointment Type",
+      "type": "string",
+      "description": "Filter by appointment or job type.",
+      "editor": "select",
+      "enum": [
+        "",
+        "15317",
+        "15318",
+        "15319",
+        "15320",
+        "15321",
+        "15322",
+        "15323",
+        "15326",
+        "15327",
+        "15328",
+        "15522"
+      ],
+      "enumTitles": [
+        "Any appointment type",
+        "Permanent",
+        "Temporary",
+        "Term",
+        "Detail",
+        "Temporary promotion",
+        "Seasonal",
+        "Summer",
+        "Recent graduates",
+        "Multiple",
+        "Internships",
+        "Intermittent"
+      ],
+      "default": ""
+    },
+    "travelPercentage": {
+      "title": "Travel Required",
+      "type": "string",
+      "description": "Filter by how much travel the posting requires.",
+      "editor": "select",
+      "enum": [
+        "",
+        "0",
+        "1",
+        "2",
+        "5",
+        "7",
+        "8"
+      ],
+      "enumTitles": [
+        "Any travel",
+        "Not required",
+        "Occasional travel",
+        "25% or less",
+        "50% or less",
+        "75% or less",
+        "76% or greater"
+      ],
+      "default": ""
+    },
+    "workSite": {
+      "title": "Work Site",
+      "type": "string",
+      "description": "Filter for remote jobs, exclude remote jobs, or find telework-eligible jobs.",
+      "editor": "select",
+      "enum": [
+        "",
+        "remote",
+        "excludeRemote",
+        "telework"
+      ],
+      "enumTitles": [
+        "Any work site",
+        "Remote jobs only",
+        "Exclude remote jobs",
+        "Offers telework"
+      ],
+      "default": ""
+    },
+    "relocationAssistance": {
+      "title": "Relocation Assistance Only",
+      "type": "boolean",
+      "description": "Only return postings that reimburse relocation expenses.",
+      "default": false
+    },
+    "minSalary": {
+      "title": "Minimum Salary (USD)",
+      "type": "integer",
+      "description": "Only return postings whose advertised starting salary is at least this amount.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "sortBy": {
+      "title": "Sort Results",
+      "type": "string",
+      "description": "Order of returned postings.",
+      "editor": "select",
+      "enum": [
+        "",
+        "recentlyPosted",
+        "closingSoon",
+        "highestSalary",
+        "lowestSalary"
+      ],
+      "enumTitles": [
+        "Relevance (default)",
+        "Recently posted",
+        "Closing soon",
+        "Highest salary",
+        "Lowest salary"
+      ],
+      "default": ""
+    },
+    "includeDetails": {
+      "title": "Include Full Job Details",
+      "type": "boolean",
+      "description": "Fetch each posting's full announcement for duties, qualifications, education, salary range, remote/telework status and clearance. Turn off for a faster, lighter run.",
+      "default": true,
+      "prefill": false
+    },
+    "jobUrls": {
+      "title": "Job Links or IDs (Job Details mode)",
+      "type": "array",
+      "description": "In Job Details mode, paste USAJOBS job links (https://www.usajobs.gov/job/123456789) or bare control numbers.",
+      "editor": "stringList"
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of postings to return.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 2
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

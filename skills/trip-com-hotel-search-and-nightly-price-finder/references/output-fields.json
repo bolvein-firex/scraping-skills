@@ -1,0 +1,44 @@
+{
+  "actor": "https://apify.com/dataspryva/trip-com-hotel-search-and-nightly-price-finder",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "starRating",
+      "label": "Star Rating"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "pricePerNight",
+      "label": "Price Per Night"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "name",
+    "address",
+    "starRating",
+    "rating",
+    "pricePerNight",
+    "currency",
+    "url"
+  ]
+}

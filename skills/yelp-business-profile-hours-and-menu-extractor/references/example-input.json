@@ -1,0 +1,9 @@
+{
+  "mode": "direct",
+  "startUrls": [
+    "https://www.yelp.com/biz/prince-street-pizza-new-york-2"
+  ],
+  "maxItems": 25,
+  "maxReviewsPerBusiness": 3,
+  "maxPhotos": 20
+}

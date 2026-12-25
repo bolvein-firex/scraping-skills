@@ -1,0 +1,622 @@
+{
+  "title": "Retail Store Locator & Walmart Marketplace Seller Scraper Input",
+  "description": "Choose a retailer, a mode and filters to collect physical store locations from Walmart, Ross, Grocery Outlet, Coop Sverige, Wegmans, Target or IKEA, or Walmart marketplace seller profiles, reviews and catalogs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Source",
+      "type": "string",
+      "description": "Which store network to read. `auto` detects the site from pasted store, seller or page URLs. Leave `walmart` for the classic Walmart store and marketplace modes.",
+      "editor": "select",
+      "sectionCaption": "Source and mode",
+      "enum": [
+        "auto",
+        "walmart",
+        "ross",
+        "groceryoutlet",
+        "coop",
+        "wegmans",
+        "target",
+        "ikea"
+      ],
+      "enumTitles": [
+        "Auto-detect from pasted URLs",
+        "Walmart (stores and marketplace sellers)",
+        "Ross Dress for Less",
+        "Grocery Outlet",
+        "Coop Sverige (Sweden)",
+        "Wegmans",
+        "Target",
+        "IKEA (global markets)"
+      ],
+      "default": "walmart",
+      "prefill": "walmart"
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Unified modes: `stores` (IDs/URLs), `storeDirectory` (browse/nearby/filters), Walmart `sellers`/`sellerReviews`, and website `siteSearch`/`sitePages`. Legacy mode names (`search`, `browseByState`, `browseByCategory`, `byStoreIds`, `browsePages`, `byUrl`) remain accepted and are mapped in code.",
+      "editor": "select",
+      "enum": [
+        "stores",
+        "storeDirectory",
+        "sellers",
+        "sellerReviews",
+        "siteSearch",
+        "sitePages",
+        "search",
+        "browseByState",
+        "browseByCategory",
+        "byStoreIds",
+        "browsePages",
+        "byUrl"
+      ],
+      "enumTitles": [
+        "Look up specific stores by ID or URL",
+        "Store directory, nearby search and filters",
+        "Marketplace seller profiles (Walmart)",
+        "Marketplace seller reviews (Walmart)",
+        "Website content search",
+        "Website pages by URL or browse",
+        "Legacy: keyword or location search",
+        "Legacy: browse stores by state (Ross)",
+        "Legacy: browse stores by feature (Ross)",
+        "Legacy: look up store IDs (Coop)",
+        "Legacy: browse all pages (Grocery Outlet)",
+        "Legacy: fetch a website page by URL"
+      ],
+      "default": "stores",
+      "prefill": "stores"
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Depends on the source and mode: an address/city/ZIP for Ross or Target nearby store searches, a keyword for Coop store search or Wegmans/IKEA store directory, a Walmart directory keyword, or a website content query in `siteSearch` mode. (mode=storeDirectory, siteSearch)",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "storeIds": {
+      "title": "Store IDs or store URLs",
+      "type": "array",
+      "description": "Store IDs or store page URLs. Used in `stores` mode by Walmart, Coop, Wegmans, Target and IKEA, and as a store lookup filter for Grocery Outlet.",
+      "editor": "stringList",
+      "sectionCaption": "Store lookup",
+      "default": [],
+      "prefill": [
+        "5260"
+      ]
+    },
+    "urls": {
+      "title": "Page URLs",
+      "type": "array",
+      "description": "Website page URLs to fetch directly in `sitePages` mode (Ross, Grocery Outlet). Leave empty with source=groceryoutlet to browse all published pages or posts.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "states": {
+      "title": "States",
+      "type": "array",
+      "description": "US state codes or names, e.g. `AR` or `Arkansas`. Walmart walks these states' store directory; Ross and Target browse these states; all US store sources keep only matching stores. (mode=storeDirectory)",
+      "editor": "stringList",
+      "sectionCaption": "Store directory and filters",
+      "default": [],
+      "prefill": []
+    },
+    "cities": {
+      "title": "Cities",
+      "type": "array",
+      "description": "City names, with or without a state, e.g. `Bentonville, AR` or `Rogers`. Used by Walmart's directory lookup and as a location/keyword filter across sources. (mode=storeDirectory)",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "zipCodes": {
+      "title": "ZIP codes",
+      "type": "array",
+      "description": "US ZIP codes. Walmart resolves them to its directory cities; Ross and Target search near each ZIP; other store sources filter by postal code. (mode=storeDirectory)",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "postalCodePrefix": {
+      "title": "Postal code starts with",
+      "type": "string",
+      "description": "Keep stores whose postal code starts with this prefix, e.g. `111` for central Stockholm (Coop) or `14` for western New York (Wegmans). (mode=storeDirectory)",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "market": {
+      "title": "IKEA market",
+      "type": "string",
+      "description": "Country market for source=ikea (52 verified markets with live store metadata), e.g. `us`, `gb`, `de`, `se`, `jp`, `cn`. (mode=storeDirectory, stores)",
+      "editor": "select",
+      "enum": [
+        "ae",
+        "at",
+        "au",
+        "be",
+        "bh",
+        "ca",
+        "ch",
+        "cl",
+        "cn",
+        "co",
+        "cz",
+        "de",
+        "dk",
+        "ee",
+        "eg",
+        "es",
+        "fi",
+        "fr",
+        "gb",
+        "hr",
+        "hu",
+        "ie",
+        "il",
+        "in",
+        "it",
+        "jo",
+        "jp",
+        "kr",
+        "kw",
+        "lt",
+        "lv",
+        "ma",
+        "mx",
+        "my",
+        "nl",
+        "no",
+        "nz",
+        "om",
+        "ph",
+        "pl",
+        "pt",
+        "qa",
+        "ro",
+        "rs",
+        "sa",
+        "se",
+        "sg",
+        "si",
+        "sk",
+        "th",
+        "ua",
+        "us"
+      ],
+      "enumTitles": [
+        "United Arab Emirates",
+        "Austria",
+        "Australia",
+        "Belgium",
+        "Bahrain",
+        "Canada",
+        "Switzerland",
+        "Chile",
+        "China",
+        "Colombia",
+        "Czechia",
+        "Germany",
+        "Denmark",
+        "Estonia",
+        "Egypt",
+        "Spain",
+        "Finland",
+        "France",
+        "United Kingdom",
+        "Croatia",
+        "Hungary",
+        "Ireland",
+        "Israel",
+        "India",
+        "Italy",
+        "Jordan",
+        "Japan",
+        "South Korea",
+        "Kuwait",
+        "Lithuania",
+        "Latvia",
+        "Morocco",
+        "Mexico",
+        "Malaysia",
+        "Netherlands",
+        "Norway",
+        "New Zealand",
+        "Oman",
+        "Philippines",
+        "Poland",
+        "Portugal",
+        "Qatar",
+        "Romania",
+        "Serbia",
+        "Saudi Arabia",
+        "Sweden",
+        "Singapore",
+        "Slovenia",
+        "Slovakia",
+        "Thailand",
+        "Ukraine",
+        "United States"
+      ],
+      "default": "us",
+      "prefill": "us"
+    },
+    "storeFormat": {
+      "title": "Store format",
+      "type": "string",
+      "description": "Only keep Walmart stores of this format; other sources keep records whose storeFormat matches when known. (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "any",
+        "supercenter",
+        "neighborhoodMarket",
+        "walmart"
+      ],
+      "enumTitles": [
+        "Any format",
+        "Supercenter",
+        "Neighborhood Market",
+        "Walmart store"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "requiredService": {
+      "title": "Required service",
+      "type": "string",
+      "description": "Only keep Walmart stores that offer this service or capability; other sources match records when the field exists. (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "any",
+        "pharmacy",
+        "autoCare",
+        "photoCenter",
+        "gardenCenter",
+        "fuelStation",
+        "visionCenter",
+        "deli",
+        "bakery",
+        "wireless",
+        "financialServices",
+        "immunizations",
+        "pickup",
+        "curbside",
+        "delivery"
+      ],
+      "enumTitles": [
+        "Any service",
+        "Pharmacy",
+        "Auto Care Center",
+        "Photo Center",
+        "Garden Center",
+        "Fuel station",
+        "Vision Center",
+        "Deli",
+        "Bakery",
+        "Wireless services",
+        "Financial services",
+        "Immunizations",
+        "In-store or curbside pickup",
+        "Curbside pickup",
+        "Delivery"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "storeFeature": {
+      "title": "Store feature",
+      "type": "string",
+      "description": "Ross store feature: all stores, stores with Amazon pickup lockers, or stores in a shopping center. (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "any",
+        "amazonLocker",
+        "shoppingCenter"
+      ],
+      "enumTitles": [
+        "Any feature",
+        "Stores with Amazon pickup lockers",
+        "Stores in a shopping center"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "amazonLockerOnly": {
+      "title": "Amazon locker stores only",
+      "type": "boolean",
+      "description": "Only keep stores that offer Amazon pickup lockers (Ross). (mode=storeDirectory)",
+      "default": false,
+      "prefill": false
+    },
+    "concept": {
+      "title": "Coop store concept",
+      "type": "string",
+      "description": "Filter Coop Sverige stores by banner (Coop, Stora Coop, X:tra, Coop Forum, Coop Prisvärt, Coop Kök & Café, Coop Mini). (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "any",
+        "coop",
+        "storaCoop",
+        "coopForum",
+        "coopPrisvart",
+        "xtra",
+        "coopKokCafe",
+        "coopMini"
+      ],
+      "enumTitles": [
+        "Any concept",
+        "Coop",
+        "Stora Coop",
+        "Coop Forum",
+        "Coop Prisvärt",
+        "X:tra",
+        "Coop Kök & Café",
+        "Coop Mini"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "hasService": {
+      "title": "Coop service filter",
+      "type": "string",
+      "description": "Only keep Coop stores offering this in-store service (forces the Coop store detail fetch). (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "",
+        "ATG-ombud",
+        "Apoteksombud",
+        "Bageri",
+        "Bring",
+        "Budbee",
+        "Catering",
+        "Coop Snabbkassa",
+        "DHL paket",
+        "Fotoautomat",
+        "Frimärksombud",
+        "Hämta – beställ och hämta i butiken",
+        "Instabox",
+        "Kontantkort, mobil",
+        "Kök & Café",
+        "Lokaltrafikkort",
+        "Manuell delikatessdisk",
+        "Manuell fiskdisk",
+        "Posten Brev & paket",
+        "Salladsbar",
+        "Scan & Pay",
+        "Schenker Privpak paket",
+        "ShopExpress",
+        "Svenska spel - online",
+        "Systembolagsombud",
+        "Utbetalningskort/Värdeavi"
+      ],
+      "enumTitles": [
+        "(any service)",
+        "ATG betting agent",
+        "Pharmacy agent",
+        "Bakery",
+        "Bring parcel service",
+        "Budbee parcel service",
+        "Catering",
+        "Coop self-checkout",
+        "DHL parcels",
+        "Photo printing kiosk",
+        "Stamp agent",
+        "Click & collect",
+        "Instabox parcel locker",
+        "Mobile top-up cards",
+        "Coop Kök & Café",
+        "Local transit cards",
+        "Deli counter (staffed)",
+        "Fish counter (staffed)",
+        "Posten letters & parcels",
+        "Salad bar",
+        "Scan & Pay",
+        "Schenker Privpak parcels",
+        "ShopExpress",
+        "Svenska Spel betting (online)",
+        "Systembolaget (alcohol) agent",
+        "Payout cards / vouchers"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "staffing": {
+      "title": "Coop staffing type",
+      "type": "string",
+      "description": "Only keep Coop stores with this staffing model (forces the Coop store detail fetch). (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "",
+        "ALWAYS_MANNED",
+        "PARTLY_UNMANNED",
+        "ALWAYS_UNMANNED"
+      ],
+      "enumTitles": [
+        "(any staffing)",
+        "Always staffed",
+        "Partly self-checkout",
+        "Always unstaffed (self-checkout only)"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "open24HoursOnly": {
+      "title": "24-hour stores only",
+      "type": "boolean",
+      "description": "Only keep stores open 24 hours. Works across stores that publish opening hours (Walmart, Coop and derived 24-hour schedules). (mode=storeDirectory)",
+      "default": false,
+      "prefill": false
+    },
+    "containsKeyword": {
+      "title": "Contains keyword",
+      "type": "string",
+      "description": "Keep only records whose name, city, address, shopping center or page text contains this text (case-insensitive). Works in every mode and source.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "searchRadiusMiles": {
+      "title": "Search radius (miles)",
+      "type": "integer",
+      "description": "Maximum distance from the search location for Ross and Target nearby searches. (mode=storeDirectory)",
+      "minimum": 5,
+      "maximum": 250,
+      "default": 100,
+      "prefill": 100
+    },
+    "nearLatitude": {
+      "title": "Near latitude",
+      "type": "number",
+      "description": "Center latitude for a geo radius search. Must be set together with `nearLongitude`; applies to Coop, Ross, Wegmans, Target and IKEA stores. (mode=storeDirectory)",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "nearLongitude": {
+      "title": "Near longitude",
+      "type": "number",
+      "description": "Center longitude for a geo radius search. Must be set together with `nearLatitude`. (mode=storeDirectory)",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "radiusKm": {
+      "title": "Radius (km)",
+      "type": "number",
+      "description": "Maximum distance from `nearLatitude`/`nearLongitude` when both are set. (mode=storeDirectory)",
+      "minimum": 0.1,
+      "maximum": 1000,
+      "default": 10,
+      "prefill": 10
+    },
+    "sortBy": {
+      "title": "Sort stores by",
+      "type": "string",
+      "description": "Order emitted store records: distance from the search point, name, city or state. (mode=storeDirectory)",
+      "editor": "select",
+      "enum": [
+        "distance",
+        "name",
+        "city",
+        "state"
+      ],
+      "enumTitles": [
+        "Distance",
+        "Store name",
+        "City",
+        "State"
+      ],
+      "default": "distance",
+      "prefill": "distance"
+    },
+    "includeNearbyStores": {
+      "title": "Include nearby stores",
+      "type": "boolean",
+      "description": "Add the nearby Walmart stores shown on each store page with their distance. (mode=stores, source=walmart)",
+      "sectionCaption": "Detail options",
+      "default": true,
+      "prefill": false
+    },
+    "includeDepartments": {
+      "title": "Include departments and services",
+      "type": "boolean",
+      "description": "Add every in-store department with its own phone number and hours (Walmart). (mode=stores, storeDirectory, source=walmart)",
+      "default": true,
+      "prefill": true
+    },
+    "includeFuelPrices": {
+      "title": "Include fuel prices",
+      "type": "boolean",
+      "description": "Add current fuel prices when a Walmart store has a fuel station. (mode=stores, source=walmart)",
+      "default": true,
+      "prefill": true
+    },
+    "includeDetails": {
+      "title": "Include full Coop details",
+      "type": "boolean",
+      "description": "Fetch Coop services, full weekly/holiday/department opening hours, weekly-offer flyers, staffing type, owner and closure status per store. Always on for Coop `stores` mode. (mode=storeDirectory, source=coop)",
+      "default": false,
+      "prefill": false
+    },
+    "sellerIds": {
+      "title": "Seller IDs, seller URLs or product URLs",
+      "type": "array",
+      "description": "Walmart catalog seller IDs, seller page URLs or marketplace product URLs whose seller is discovered automatically. (mode=sellers, sellerReviews)",
+      "editor": "stringList",
+      "sectionCaption": "Sellers",
+      "default": [],
+      "prefill": []
+    },
+    "catalogMode": {
+      "title": "Seller catalog",
+      "type": "string",
+      "description": "How much of each Walmart seller's catalog to include: none, the storefront's featured products, or the full paged catalog. (mode=sellers)",
+      "editor": "select",
+      "enum": [
+        "none",
+        "featured",
+        "full"
+      ],
+      "enumTitles": [
+        "No catalog",
+        "Featured products only",
+        "Full catalog (paged)"
+      ],
+      "default": "none",
+      "prefill": "none"
+    },
+    "maxCatalogItems": {
+      "title": "Maximum catalog items per seller",
+      "type": "integer",
+      "description": "Cap on products saved for each seller. Full catalogs are read 40 items per page. (mode=sellers)",
+      "default": 40,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "sellerReviewSort": {
+      "title": "Seller review order",
+      "type": "string",
+      "description": "Order of Walmart seller reviews. (mode=sellerReviews)",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "oldest",
+        "ratingHigh",
+        "ratingLow"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Oldest first",
+        "Highest rating first",
+        "Lowest rating first"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "maxReviews": {
+      "title": "Maximum reviews per seller",
+      "type": "integer",
+      "description": "Cap on seller reviews saved for each seller. (mode=sellerReviews)",
+      "default": 50,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Hard cap on the number of records in the run.",
+      "sectionCaption": "Output limits",
+      "default": 50,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

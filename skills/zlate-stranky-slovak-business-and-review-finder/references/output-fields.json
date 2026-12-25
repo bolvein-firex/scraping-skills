@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/dataspryva/zlat-str-nky-slovak-business-and-review-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "categories",
+      "label": "Categories"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "fullAddress",
+      "label": "Full Address"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    }
+  ],
+  "all": [
+    "name",
+    "categories",
+    "city",
+    "fullAddress",
+    "phone",
+    "rating",
+    "reviewCount",
+    "sourceUrl"
+  ]
+}

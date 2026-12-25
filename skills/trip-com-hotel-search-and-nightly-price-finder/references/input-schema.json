@@ -1,0 +1,247 @@
+{
+  "title": "Trip.com Hotels Scraper Input",
+  "description": "Search Trip.com hotels for a city and stay dates, or fetch full details and nightly prices for specific hotel IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose 'Search hotels' to browse a city, or 'Hotel details by ID' to fetch specific properties.",
+      "editor": "select",
+      "enum": [
+        "searchHotels",
+        "hotelDetail"
+      ],
+      "enumTitles": [
+        "Search hotels by city and dates",
+        "Hotel details by ID or URL"
+      ],
+      "default": "searchHotels",
+      "prefill": "searchHotels",
+      "sectionCaption": "What to scrape"
+    },
+    "cityName": {
+      "title": "City",
+      "type": "string",
+      "description": "City to search, e.g. London, Paris, Tokyo, Bangkok, Dubai. Country names also work: 'Paris, France'.",
+      "editor": "textfield",
+      "default": "London",
+      "prefill": "London"
+    },
+    "cityId": {
+      "title": "Trip.com City ID (optional)",
+      "type": "integer",
+      "description": "Exact Trip.com geo code, if you already know it (London = 338). Overrides the city name.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 99999999
+    },
+    "checkIn": {
+      "title": "Check-in Date",
+      "type": "string",
+      "description": "YYYY-MM-DD. Leave blank for tomorrow.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "checkOut": {
+      "title": "Check-out Date",
+      "type": "string",
+      "description": "YYYY-MM-DD. Leave blank for the night after check-in.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "adults": {
+      "title": "Adults",
+      "type": "integer",
+      "description": "Number of adults per room (1-8).",
+      "editor": "number",
+      "default": 2,
+      "prefill": 2,
+      "minimum": 1,
+      "maximum": 8,
+      "sectionCaption": "Guests and stay"
+    },
+    "rooms": {
+      "title": "Rooms",
+      "type": "integer",
+      "description": "Number of rooms (1-5).",
+      "editor": "number",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "minStars": {
+      "title": "Minimum Star Rating",
+      "type": "integer",
+      "description": "Lowest official star class to include (1-5).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "sectionCaption": "Hotel filters"
+    },
+    "maxStars": {
+      "title": "Maximum Star Rating",
+      "type": "integer",
+      "description": "Highest official star class to include (1-5).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "minRating": {
+      "title": "Minimum Guest Score",
+      "type": "number",
+      "description": "Trip.com guest score on a 0-10 scale, e.g. 8 for 'Very good'.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "maxPrice": {
+      "title": "Maximum Nightly Price",
+      "type": "number",
+      "description": "Highest nightly room price in the selected currency, before taxes.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "breakfastIncluded": {
+      "title": "Breakfast Included Only",
+      "type": "boolean",
+      "description": "Only return rooms whose rate includes breakfast.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "freeCancellation": {
+      "title": "Free Cancellation Only",
+      "type": "boolean",
+      "description": "Only return rooms with a free-cancellation policy.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "payAtHotel": {
+      "title": "Pay at Hotel Only",
+      "type": "boolean",
+      "description": "Only return rooms that can be paid for at the property.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "sortBy": {
+      "title": "Sort Results By",
+      "type": "string",
+      "description": "Order of the returned hotels. Price and rating sorts scan extra result slices before trimming.",
+      "editor": "select",
+      "enum": [
+        "recommended",
+        "priceLow",
+        "priceHigh",
+        "rating",
+        "stars"
+      ],
+      "enumTitles": [
+        "Trip.com recommendation",
+        "Price: low to high",
+        "Price: high to low",
+        "Guest score: best first",
+        "Star class: highest first"
+      ],
+      "default": "recommended",
+      "prefill": "recommended"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "description": "Currency for all price fields.",
+      "editor": "select",
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY",
+        "AUD",
+        "CAD",
+        "CNY",
+        "HKD",
+        "SGD",
+        "THB",
+        "KRW",
+        "INR",
+        "AED",
+        "CHF",
+        "MYR",
+        "TWD"
+      ],
+      "enumTitles": [
+        "US Dollar",
+        "Euro",
+        "British Pound",
+        "Japanese Yen",
+        "Australian Dollar",
+        "Canadian Dollar",
+        "Chinese Yuan",
+        "Hong Kong Dollar",
+        "Singapore Dollar",
+        "Thai Baht",
+        "South Korean Won",
+        "Indian Rupee",
+        "UAE Dirham",
+        "Swiss Franc",
+        "Malaysian Ringgit",
+        "New Taiwan Dollar"
+      ],
+      "default": "USD",
+      "prefill": "USD"
+    },
+    "includeDetails": {
+      "title": "Enrich Search Results with Hotel Details",
+      "type": "boolean",
+      "description": "Fetch each hotel's detail page for its full address, facilities, description, phone and check-in times. Adds one request per hotel.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Output size and detail"
+    },
+    "maxItems": {
+      "title": "Maximum Hotels",
+      "type": "integer",
+      "description": "Maximum records to return (1-200).",
+      "editor": "number",
+      "default": 20,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "hotelId": {
+      "title": "Hotel ID or URL (detail mode)",
+      "type": "string",
+      "description": "One Trip.com hotel ID or detail URL, e.g. 731904. Used when mode is 'Hotel details by ID'.",
+      "editor": "textfield",
+      "sectionCaption": "Hotel details mode"
+    },
+    "hotelIds": {
+      "title": "Hotel IDs or URLs (batch detail mode)",
+      "type": "array",
+      "description": "Multiple Trip.com hotel IDs or detail URLs. Combined with 'hotelId' when both are provided.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional. Leave unchanged for a direct connection; the actor uses Apify Proxy automatically if Trip.com blocks the datacenter IP.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      },
+      "prefill": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": []
+}

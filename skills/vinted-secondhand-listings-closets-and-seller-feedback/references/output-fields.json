@@ -1,0 +1,75 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/vinted-secondhand-listings-closets-and-seller",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "brandTitle",
+      "label": "Brand Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "priceAmount",
+      "label": "Price Amount"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Price Currency"
+    },
+    {
+      "field": "sellerLogin",
+      "label": "Seller Login"
+    },
+    {
+      "field": "sellerUsername",
+      "label": "Seller Username"
+    },
+    {
+      "field": "itemUrl",
+      "label": "Item Url"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product Url"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "source",
+    "title",
+    "name",
+    "brand",
+    "brandTitle",
+    "price",
+    "priceAmount",
+    "priceCurrency",
+    "sellerLogin",
+    "sellerUsername",
+    "itemUrl",
+    "productUrl",
+    "url"
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "title": "Twitch Scraper Input",
+  "description": "Search Twitch, fetch top live streams, browse categories and category VODs, or look up channels, videos, and clips by ID or URL. No Twitch login is required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch.",
+      "editor": "select",
+      "sectionCaption": "Mode & Query",
+      "enum": [
+        "topStreams",
+        "topGames",
+        "search",
+        "byChannel",
+        "byCategory",
+        "byCategoryVideos",
+        "topClips",
+        "byVideo",
+        "byClip",
+        "byUrl"
+      ],
+      "enumTitles": [
+        "Top live streams",
+        "Top games / categories",
+        "Search Twitch (channels / categories / videos)",
+        "Channel info + recent VODs + clips + schedule",
+        "Browse a category (live streams)",
+        "Browse a category (VODs)",
+        "Top clips for a category",
+        "Lookup VODs by video ID",
+        "Lookup clips by slug",
+        "Resolve Twitch URLs"
+      ],
+      "default": "topStreams",
+      "prefill": "topStreams"
+    },
+    "searchQuery": {
+      "title": "Search query (mode=search)",
+      "type": "string",
+      "description": "Free-text query for `mode=search` — matches channels, categories, and videos.",
+      "editor": "textfield",
+      "default": "lirik",
+      "prefill": "lirik"
+    },
+    "searchType": {
+      "title": "Search result type (mode=search)",
+      "type": "string",
+      "description": "Restrict search results to one index. `all` returns channels, categories, and videos.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "channel",
+        "game",
+        "video"
+      ],
+      "enumTitles": [
+        "All result types",
+        "Channels only",
+        "Categories only",
+        "Videos only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "channelName": {
+      "title": "Channel login (mode=byChannel)",
+      "type": "string",
+      "description": "Twitch channel login or channel URL, e.g. `lirik` or `https://www.twitch.tv/lirik`.",
+      "editor": "textfield"
+    },
+    "channelNames": {
+      "title": "Channel logins or URLs (mode=byChannel)",
+      "type": "array",
+      "description": "Batch channel logins or channel URLs. Duplicates and the single `channelName` are merged.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "categorySlug": {
+      "title": "Category slug, name, or URL (mode=byCategory, byCategoryVideos, topClips)",
+      "type": "string",
+      "description": "Category slug (`just-chatting`), exact name (`Just Chatting`), or directory URL.",
+      "editor": "textfield"
+    },
+    "videoId": {
+      "title": "Video ID (mode=byVideo)",
+      "type": "string",
+      "description": "Twitch VOD ID or VOD URL, e.g. `2766365638`.",
+      "editor": "textfield"
+    },
+    "videoIds": {
+      "title": "Video IDs or URLs (mode=byVideo)",
+      "type": "array",
+      "description": "Batch VOD IDs or VOD URLs. Duplicates and the single `videoId` are merged.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "clipSlug": {
+      "title": "Clip slug (mode=byClip)",
+      "type": "string",
+      "description": "Twitch clip slug or clip URL, e.g. `AcceptablePleasantAuberginePanicVis-EVdxDQ1vsQAQZpBS`.",
+      "editor": "textfield"
+    },
+    "clipSlugs": {
+      "title": "Clip slugs or URLs (mode=byClip)",
+      "type": "array",
+      "description": "Batch clip slugs or clip URLs. Duplicates and the single `clipSlug` are merged.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "twitchUrls": {
+      "title": "Twitch URLs (mode=byUrl)",
+      "type": "array",
+      "description": "Channel, VOD, clip, or category URLs. Category and channel `/videos` and `/clips` tabs are supported.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "language": {
+      "title": "Broadcast language",
+      "type": "string",
+      "description": "Filter live streams, VODs, and clips to one broadcast language. Leave on `(any)` for no filter.",
+      "editor": "select",
+      "sectionCaption": "Filters & Sorting",
+      "enum": [
+        "",
+        "EN",
+        "ES",
+        "DE",
+        "FR",
+        "PT",
+        "RU",
+        "JA",
+        "KO",
+        "ZH",
+        "IT",
+        "TR",
+        "PL",
+        "AR",
+        "TH",
+        "ID",
+        "VI",
+        "NL",
+        "SV",
+        "FI",
+        "DA",
+        "NO",
+        "CS",
+        "HU",
+        "EL",
+        "RO",
+        "BG",
+        "UK",
+        "HE",
+        "MS",
+        "TL",
+        "ASL",
+        "OTHER"
+      ],
+      "enumTitles": [
+        "(any)",
+        "English (EN)",
+        "Spanish (ES)",
+        "German (DE)",
+        "French (FR)",
+        "Portuguese (PT)",
+        "Russian (RU)",
+        "Japanese (JA)",
+        "Korean (KO)",
+        "Chinese (ZH)",
+        "Italian (IT)",
+        "Turkish (TR)",
+        "Polish (PL)",
+        "Arabic (AR)",
+        "Thai (TH)",
+        "Indonesian (ID)",
+        "Vietnamese (VI)",
+        "Dutch (NL)",
+        "Swedish (SV)",
+        "Finnish (FI)",
+        "Danish (DA)",
+        "Norwegian (NO)",
+        "Czech (CS)",
+        "Hungarian (HU)",
+        "Greek (EL)",
+        "Romanian (RO)",
+        "Bulgarian (BG)",
+        "Ukrainian (UK)",
+        "Hebrew (HE)",
+        "Malay (MS)",
+        "Tagalog (TL)",
+        "American Sign Language (ASL)",
+        "Other"
+      ],
+      "default": "EN",
+      "prefill": "EN"
+    },
+    "streamSort": {
+      "title": "Live stream order",
+      "type": "string",
+      "description": "Sort live streams by viewers (high to low or low to high), recently started, or recommended.",
+      "editor": "select",
+      "enum": [
+        "VIEWER_COUNT",
+        "VIEWER_COUNT_ASC",
+        "RECENT",
+        "RELEVANCE"
+      ],
+      "enumTitles": [
+        "Most viewers first",
+        "Fewest viewers first",
+        "Recently started first",
+        "Recommended"
+      ],
+      "default": "VIEWER_COUNT",
+      "prefill": "VIEWER_COUNT"
+    },
+    "streamTags": {
+      "title": "Stream tags",
+      "type": "array",
+      "description": "Only live streams carrying all of these freeform tags, e.g. `English`, `DropsEnabled`, `NoBackseating`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "streamType": {
+      "title": "VOD type",
+      "type": "string",
+      "description": "Restrict channel or category VODs to one broadcast type. Leave blank for all types.",
+      "editor": "select",
+      "enum": [
+        "",
+        "ARCHIVE",
+        "HIGHLIGHT",
+        "UPLOAD",
+        "PAST_PREMIERE",
+        "PREMIERE_UPLOAD"
+      ],
+      "enumTitles": [
+        "(any)",
+        "Archive (past broadcast)",
+        "Highlight",
+        "Upload",
+        "Past Premiere",
+        "Premiere Upload"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "videoSort": {
+      "title": "VOD order",
+      "type": "string",
+      "description": "Sort channel or category VODs by publish time or view count.",
+      "editor": "select",
+      "enum": [
+        "TIME",
+        "VIEWS"
+      ],
+      "enumTitles": [
+        "Newest first (TIME)",
+        "Most viewed first (VIEWS)"
+      ],
+      "default": "TIME",
+      "prefill": "TIME"
+    },
+    "clipPeriod": {
+      "title": "Clip time window",
+      "type": "string",
+      "description": "Time window over which clips were created.",
+      "editor": "select",
+      "enum": [
+        "LAST_DAY",
+        "LAST_WEEK",
+        "LAST_MONTH",
+        "ALL_TIME"
+      ],
+      "enumTitles": [
+        "Last 24 hours",
+        "Last 7 days",
+        "Last 30 days",
+        "All time"
+      ],
+      "default": "LAST_WEEK",
+      "prefill": "LAST_WEEK"
+    },
+    "clipSort": {
+      "title": "Clip order",
+      "type": "string",
+      "description": "Sort clips by views or trending score.",
+      "editor": "select",
+      "enum": [
+        "VIEWS_DESC",
+        "TRENDING"
+      ],
+      "enumTitles": [
+        "Most viewed first",
+        "Trending"
+      ],
+      "default": "VIEWS_DESC",
+      "prefill": "VIEWS_DESC"
+    },
+    "includeChannelClips": {
+      "title": "Include clips (mode=byChannel)",
+      "type": "boolean",
+      "description": "Also fetch and emit top clips for each channel.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Channel Enrichment"
+    },
+    "includeChannelVideos": {
+      "title": "Include VODs (mode=byChannel)",
+      "type": "boolean",
+      "description": "Also fetch and emit recent VODs for each channel.",
+      "default": true,
+      "prefill": true
+    },
+    "minViewersCount": {
+      "title": "Minimum concurrent viewers",
+      "type": "integer",
+      "description": "Drop live streams (and categories) below this viewer count.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "minViewCount": {
+      "title": "Minimum total views",
+      "type": "integer",
+      "description": "Drop VODs and clips below this total view count.",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "minFollowersCount": {
+      "title": "Minimum followers",
+      "type": "integer",
+      "description": "Drop channels and live streams below this follower count. VODs and clips are unaffected.",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "maxFollowersCount": {
+      "title": "Maximum followers",
+      "type": "integer",
+      "description": "Drop channels and live streams above this follower count. Useful for finding smaller creators.",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "onlyLive": {
+      "title": "Only live channels",
+      "type": "boolean",
+      "description": "Drop channel profile records for channels that are not live right now. Their VODs and clips are still returned.",
+      "default": false,
+      "prefill": false
+    },
+    "containsKeyword": {
+      "title": "Title contains keyword",
+      "type": "string",
+      "description": "Case-insensitive substring filter on stream, VOD, and clip titles.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records. Twitch source caps still apply (e.g. about 1,000 clips per category).",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3,
+      "sectionCaption": "Limits"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

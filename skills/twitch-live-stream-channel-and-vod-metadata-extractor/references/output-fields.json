@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/twitch-live-stream-channel-and-vod-metadata",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "channelName",
+      "label": "Channel Name"
+    },
+    {
+      "field": "displayName",
+      "label": "Display Name"
+    },
+    {
+      "field": "viewersCount",
+      "label": "Viewers Count"
+    },
+    {
+      "field": "viewCount",
+      "label": "View Count"
+    },
+    {
+      "field": "gameName",
+      "label": "Game Name"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "channelName",
+    "displayName",
+    "viewersCount",
+    "viewCount",
+    "gameName",
+    "url"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/dataspryva/usajobs-federal-vacancy-and-pay-grade-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "positionTitle",
+      "label": "Position Title"
+    },
+    {
+      "field": "organizationName",
+      "label": "Organization Name"
+    },
+    {
+      "field": "payScale",
+      "label": "Pay Scale"
+    },
+    {
+      "field": "payGradeMin",
+      "label": "Pay Grade Min"
+    },
+    {
+      "field": "payGradeMax",
+      "label": "Pay Grade Max"
+    },
+    {
+      "field": "locationName",
+      "label": "Location Name"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "applicationCloseDate",
+      "label": "Application Close Date"
+    }
+  ],
+  "all": [
+    "positionTitle",
+    "organizationName",
+    "payScale",
+    "payGradeMin",
+    "payGradeMax",
+    "locationName",
+    "salaryMin",
+    "salaryMax",
+    "applicationCloseDate",
+    "sourceUrl"
+  ]
+}

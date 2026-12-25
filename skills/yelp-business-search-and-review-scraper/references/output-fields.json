@@ -1,0 +1,85 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "categories",
+      "label": "Categories"
+    },
+    {
+      "field": "url",
+      "label": "Yelp URL"
+    },
+    {
+      "field": "searchRank",
+      "label": "Search rank"
+    },
+    {
+      "field": "sponsored",
+      "label": "Sponsored"
+    }
+  ],
+  "all": [
+    "name",
+    "rating",
+    "reviewCount",
+    "price",
+    "phone",
+    "city",
+    "state",
+    "categories",
+    "url",
+    "searchRank",
+    "sponsored",
+    "recordType",
+    "businessId",
+    "encId",
+    "alias",
+    "address",
+    "zip",
+    "country",
+    "lat",
+    "lng",
+    "reviewsTotal",
+    "website",
+    "hours",
+    "photos",
+    "isClosed",
+    "isClaimed",
+    "description",
+    "reviews",
+    "searchQuery",
+    "searchLocation",
+    "sourceUrl",
+    "scrapedAt"
+  ]
+}

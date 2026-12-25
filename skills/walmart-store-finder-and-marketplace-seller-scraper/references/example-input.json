@@ -1,0 +1,11 @@
+{
+  "storeIds": [
+    "5260"
+  ],
+  "includeNearbyStores": false,
+  "maxCatalogItems": 0,
+  "maxReviews": 25,
+  "maxItems": 1,
+  "mode": "stores",
+  "searchQuery": "head of growth"
+}

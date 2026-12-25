@@ -1,0 +1,8 @@
+{
+  "source": "vinted",
+  "searchText": "adidas",
+  "includeSellerProfile": false,
+  "includeSellerListings": false,
+  "maxItems": 25,
+  "mode": "search"
+}

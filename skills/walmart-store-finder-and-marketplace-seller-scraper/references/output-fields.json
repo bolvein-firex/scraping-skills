@@ -1,0 +1,72 @@
+{
+  "actor": "https://apify.com/xyrelith-data/walmart-stores-sellers-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "storeId",
+      "label": "Store Id"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "storeName",
+      "label": "Store Name"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "postalCode",
+      "label": "Postal Code"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "storeUrl",
+      "label": "Store Url"
+    }
+  ],
+  "all": [
+    "source",
+    "storeId",
+    "name",
+    "storeName",
+    "city",
+    "state",
+    "postalCode",
+    "phone",
+    "storeUrl",
+    "sourceUrl",
+    "catalogSellerId",
+    "sellerDisplayName",
+    "sellerType",
+    "averageRating",
+    "totalReviewCount",
+    "catalogItemCount",
+    "sellerUrl",
+    "sellerName",
+    "rating",
+    "title",
+    "date",
+    "author",
+    "itemName",
+    "recordType",
+    "link",
+    "slug",
+    "scrapedAt"
+  ]
+}

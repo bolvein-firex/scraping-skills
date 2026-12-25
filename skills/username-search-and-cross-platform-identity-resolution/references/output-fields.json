@@ -1,0 +1,30 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/username-search-and-cross-platform-identity",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "foundCount",
+      "label": "Found Count"
+    },
+    {
+      "field": "verifiedCount",
+      "label": "Verified Count"
+    },
+    {
+      "field": "checkedCount",
+      "label": "Checked Count"
+    }
+  ],
+  "all": [
+    "username",
+    "foundCount",
+    "verifiedCount",
+    "checkedCount",
+    "searchMode"
+  ]
+}

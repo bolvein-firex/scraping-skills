@@ -1,0 +1,65 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder",
+  "source": "dataset-schema",
+  "build": "2.0.3",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "ranking",
+      "label": "Ranking"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    }
+  ],
+  "all": [
+    "recordType",
+    "name",
+    "title",
+    "type",
+    "rating",
+    "reviewCount",
+    "ranking",
+    "address",
+    "author",
+    "date",
+    "sourceUrl",
+    "id",
+    "priceRange",
+    "cuisine",
+    "phone",
+    "email",
+    "amenities",
+    "photos",
+    "url",
+    "placeId",
+    "tripType",
+    "language",
+    "authorLocation",
+    "helpfulVotes"
+  ]
+}

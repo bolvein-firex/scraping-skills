@@ -1,0 +1,69 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/yahoo-auctions-japan-keyword-and-category-price",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "itemId",
+      "label": "Item Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "currentPrice",
+      "label": "Current Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "buyItNowPrice",
+      "label": "Buy It Now Price"
+    },
+    {
+      "field": "bids",
+      "label": "Bids"
+    },
+    {
+      "field": "watchCount",
+      "label": "Watch Count"
+    },
+    {
+      "field": "condition",
+      "label": "Condition"
+    },
+    {
+      "field": "endDate",
+      "label": "End Date"
+    },
+    {
+      "field": "seller",
+      "label": "Seller"
+    },
+    {
+      "field": "prefecture",
+      "label": "Prefecture"
+    },
+    {
+      "field": "itemUrl",
+      "label": "Item Url"
+    }
+  ],
+  "all": [
+    "itemId",
+    "title",
+    "currentPrice",
+    "currency",
+    "buyItNowPrice",
+    "bids",
+    "watchCount",
+    "condition",
+    "endDate",
+    "seller",
+    "prefecture",
+    "itemUrl"
+  ]
+}

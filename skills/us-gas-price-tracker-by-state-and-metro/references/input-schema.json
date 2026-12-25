@@ -1,0 +1,174 @@
+{
+  "title": "US Gas Price Tracker Input",
+  "description": "Daily US fuel prices from the public AAA Fuel Gauge (gasprices.aaa.com). Choose the national average, all state averages, or metro/county averages, then filter and page through the results.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to scrape",
+      "type": "string",
+      "description": "National average = one US record. State averages = 50 states + DC. Metro/county averages = every metro area AAA lists on the pages of the states you choose.",
+      "editor": "select",
+      "enum": [
+        "national",
+        "state",
+        "metro"
+      ],
+      "enumTitles": [
+        "National average (1 record)",
+        "State averages (50 states + DC)",
+        "Metro/county averages (per state)"
+      ],
+      "default": "state",
+      "prefill": "state",
+      "sectionCaption": "What to scrape",
+      "sectionDescription": "One run can return the national figure, the state table, or metro rows for selected states."
+    },
+    "states": {
+      "title": "States",
+      "type": "array",
+      "description": "Two-letter codes (NY, CA, TX) or state names (New York). Leave empty for all 50 states + DC. In metro mode this decides which state pages are read.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Filters",
+      "sectionDescription": "All filters are optional. Leave a filter empty to keep every record."
+    },
+    "fuelTypes": {
+      "title": "Fuel grades in each record",
+      "type": "array",
+      "description": "Which grades to keep in each record. E85 is published only for the national average, so a state/metro record has no E85 field.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "regular",
+          "midGrade",
+          "premium",
+          "diesel",
+          "e85"
+        ],
+        "enumTitles": [
+          "Regular",
+          "Mid-grade",
+          "Premium",
+          "Diesel",
+          "E85 (national only)"
+        ]
+      },
+      "default": [
+        "regular",
+        "midGrade",
+        "premium",
+        "diesel",
+        "e85"
+      ],
+      "prefill": [
+        "regular",
+        "midGrade",
+        "premium",
+        "diesel",
+        "e85"
+      ]
+    },
+    "minPrice": {
+      "title": "Minimum price (USD per gallon)",
+      "type": "number",
+      "description": "Drop records whose primary fuel is cheaper than this. Records without that grade are kept, because the source has no price to compare.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "maxPrice": {
+      "title": "Maximum price (USD per gallon)",
+      "type": "number",
+      "description": "Drop records whose primary fuel is more expensive than this. Records without that grade are kept, because the source has no price to compare.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "primaryFuelType": {
+      "title": "Fuel grade used by price filters and sorting",
+      "type": "string",
+      "description": "The grade that minPrice, maxPrice, sortBy, and the derived change fields use. E85 is available on the national average only.",
+      "editor": "select",
+      "enum": [
+        "regular",
+        "midGrade",
+        "premium",
+        "diesel",
+        "e85"
+      ],
+      "enumTitles": [
+        "Regular",
+        "Mid-grade",
+        "Premium",
+        "Diesel",
+        "E85 (national only)"
+      ],
+      "default": "regular",
+      "prefill": "regular"
+    },
+    "metroNameFilter": {
+      "title": "Metro name contains",
+      "type": "array",
+      "description": "Case-insensitive substrings, e.g. New York or Los Angeles. Only used in metro mode; leave empty for every metro.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "includeHistory": {
+      "title": "Include price history",
+      "type": "boolean",
+      "description": "Add yesterday, week-ago, month-ago, and year-ago averages. In state mode this reads each selected state's page, so it takes one politely spaced request per state; in metro and national modes the history is already on the fetched page.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Output & pagination",
+      "sectionDescription": "Control ordering, record history, and how many records a run returns."
+    },
+    "includeChangeMetrics": {
+      "title": "Include derived change fields",
+      "type": "boolean",
+      "description": "When history is available, add changeFromYesterday, changeFromWeekAgo, changeFromMonthAgo, and changeFromYearAgo in cents for the primary fuel.",
+      "default": true,
+      "prefill": true
+    },
+    "sortBy": {
+      "title": "Sort records by",
+      "type": "string",
+      "description": "How the matching records are ordered before pagination. Price sorts put records without the primary fuel at the end.",
+      "editor": "select",
+      "enum": [
+        "state_asc",
+        "price_asc",
+        "price_desc"
+      ],
+      "enumTitles": [
+        "State name, A-Z",
+        "Primary fuel price, cheapest first",
+        "Primary fuel price, most expensive first"
+      ],
+      "default": "state_asc",
+      "prefill": "state_asc"
+    },
+    "maxItems": {
+      "title": "Records per page",
+      "type": "integer",
+      "description": "The page size: the maximum number of records this run returns. Use startIndex to read the next page.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 500,
+      "prefill": 500
+    },
+    "startIndex": {
+      "title": "Pagination start index",
+      "type": "integer",
+      "description": "How many matching records to skip before this page. 0 starts at the beginning; combine with maxItems to page through a large result set.",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 0,
+      "prefill": 0
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "YouTube Email Scraper Input",
+  "description": "Find publicly listed contact emails for YouTube channels and creators.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose whether to scrape the channels you provide or discover channels from search queries.",
+      "editor": "select",
+      "enum": [
+        "channels",
+        "search"
+      ],
+      "enumTitles": [
+        "Paste channels",
+        "Search YouTube"
+      ],
+      "default": "channels",
+      "prefill": "channels"
+    },
+    "channels": {
+      "title": "Channels",
+      "type": "array",
+      "description": "YouTube channel URLs, @handles, UC... channel IDs, or video URLs (mode=channels). Video URLs resolve to their channel.",
+      "editor": "stringList",
+      "prefill": [
+        "@mkbhd",
+        "@LinusTechTips"
+      ]
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Keywords used to discover channels through YouTube search (mode=search). Each query returns up to about 20 channels; duplicates and maxChannels are applied across queries.",
+      "editor": "stringList"
+    },
+    "maxChannels": {
+      "title": "Max channels",
+      "type": "integer",
+      "description": "Maximum number of unique channels processed per run, across both modes.",
+      "default": 100,
+      "prefill": 2,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "includeWebsite": {
+      "title": "Scan linked websites and link hubs",
+      "type": "boolean",
+      "description": "Visit up to two linked websites (home, contact/about pages and common paths) and one link-in-bio hub per channel.",
+      "default": true,
+      "prefill": true
+    },
+    "includeVideoDescriptions": {
+      "title": "Scan recent video descriptions",
+      "type": "boolean",
+      "description": "Read the descriptions of the latest five videos on each channel.",
+      "default": true,
+      "prefill": true
+    },
+    "onlyWithEmail": {
+      "title": "Only channels with a public email",
+      "type": "boolean",
+      "description": "When enabled, channels with no public email are left out of the dataset. Error records are still reported.",
+      "default": false,
+      "prefill": false
+    },
+    "emailDomains": {
+      "title": "Email domain allowlist",
+      "type": "array",
+      "description": "Optional list of domains to keep, for example brand.com or gmail.com. Leave empty to keep every discovered email.",
+      "editor": "stringList"
+    },
+    "maxEmailsPerChannel": {
+      "title": "Max emails per channel",
+      "type": "integer",
+      "description": "Upper bound on the emails returned for each channel. The highest-value public contact is chosen as primaryEmail.",
+      "default": 5,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional. The actor works without a proxy; set this only when your runs need a specific Apify Proxy connection.",
+      "editor": "proxy"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

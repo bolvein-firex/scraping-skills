@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/dataspryva/us-gas-price-tracker-by-state-and-metro",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "scope",
+      "label": "Scope"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "metro",
+      "label": "Metro"
+    },
+    {
+      "field": "regular",
+      "label": "Regular"
+    },
+    {
+      "field": "midGrade",
+      "label": "Mid Grade"
+    },
+    {
+      "field": "premium",
+      "label": "Premium"
+    },
+    {
+      "field": "diesel",
+      "label": "Diesel"
+    },
+    {
+      "field": "e85",
+      "label": "E85"
+    },
+    {
+      "field": "priceDate",
+      "label": "Price Date"
+    }
+  ],
+  "all": [
+    "scope",
+    "state",
+    "metro",
+    "regular",
+    "midGrade",
+    "premium",
+    "diesel",
+    "e85",
+    "priceDate",
+    "scrapedAt"
+  ]
+}

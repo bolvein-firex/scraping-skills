@@ -1,0 +1,283 @@
+{
+  "title": "VivaReal Brazil Scraper Input",
+  "description": "Search VivaReal Brazil by city, state, neighborhood, price, area, rooms, property type, and amenities, or look up specific listing URLs/IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search a Brazilian city for sale/rent listings, or fetch specific listings by URL or ID.",
+      "editor": "select",
+      "enum": [
+        "sale",
+        "rent",
+        "byUrls",
+        "searchForSale",
+        "searchForRent"
+      ],
+      "enumTitles": [
+        "Properties for sale",
+        "Properties for rent",
+        "Look up listings by URL or ID",
+        "Properties for sale (legacy saved task)",
+        "Properties for rent (legacy saved task)"
+      ],
+      "default": "sale",
+      "prefill": "sale"
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "Brazilian city to search, for example São Paulo, Rio de Janeiro, or Belo Horizonte. Use with State.",
+      "editor": "textfield",
+      "default": "São Paulo",
+      "prefill": "São Paulo"
+    },
+    "state": {
+      "title": "State",
+      "type": "string",
+      "description": "Brazilian state (UF) that contains the city.",
+      "editor": "select",
+      "enum": [
+        "AC",
+        "AL",
+        "AP",
+        "AM",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MT",
+        "MS",
+        "MG",
+        "PA",
+        "PB",
+        "PR",
+        "PE",
+        "PI",
+        "RJ",
+        "RN",
+        "RS",
+        "RO",
+        "RR",
+        "SC",
+        "SP",
+        "SE",
+        "TO"
+      ],
+      "enumTitles": [
+        "Acre",
+        "Alagoas",
+        "Amapá",
+        "Amazonas",
+        "Bahia",
+        "Ceará",
+        "Distrito Federal",
+        "Espírito Santo",
+        "Goiás",
+        "Maranhão",
+        "Mato Grosso",
+        "Mato Grosso do Sul",
+        "Minas Gerais",
+        "Pará",
+        "Paraíba",
+        "Paraná",
+        "Pernambuco",
+        "Piauí",
+        "Rio de Janeiro",
+        "Rio Grande do Norte",
+        "Rio Grande do Sul",
+        "Rondônia",
+        "Roraima",
+        "Santa Catarina",
+        "São Paulo",
+        "Sergipe",
+        "Tocantins"
+      ],
+      "default": "SP",
+      "prefill": "SP"
+    },
+    "neighborhood": {
+      "title": "Neighborhood",
+      "type": "string",
+      "description": "Optional neighborhood within the city, for example Pinheiros or Copacabana.",
+      "editor": "textfield"
+    },
+    "propertyType": {
+      "title": "Property Type",
+      "type": "string",
+      "description": "Filter by property type. Legacy values TERRAIN and COMMERCIAL still work.",
+      "editor": "select",
+      "enum": [
+        "ANY",
+        "APARTMENT",
+        "HOME",
+        "PENTHOUSE",
+        "FLAT",
+        "KITNET",
+        "OFFICE",
+        "ALLOTMENT_LAND",
+        "COMMERCIAL_PROPERTY",
+        "COMMERCIAL_BUILDING",
+        "WAREHOUSE",
+        "GARAGE",
+        "FARM",
+        "HOTEL",
+        "TERRAIN",
+        "COMMERCIAL"
+      ],
+      "enumTitles": [
+        "Any type",
+        "Apartment",
+        "House",
+        "Penthouse",
+        "Flat",
+        "Kitnet / studio",
+        "Office",
+        "Land / lot",
+        "Commercial property",
+        "Commercial building",
+        "Warehouse",
+        "Garage",
+        "Farm",
+        "Hotel",
+        "Land (legacy alias)",
+        "Commercial (legacy alias)"
+      ],
+      "default": "ANY",
+      "prefill": "ANY"
+    },
+    "usageType": {
+      "title": "Usage",
+      "type": "string",
+      "description": "Residential, commercial, or any usage.",
+      "editor": "select",
+      "enum": [
+        "ANY",
+        "RESIDENTIAL",
+        "COMMERCIAL"
+      ],
+      "enumTitles": [
+        "Any usage",
+        "Residential",
+        "Commercial"
+      ],
+      "default": "ANY",
+      "prefill": "ANY"
+    },
+    "listingType": {
+      "title": "Listing Type",
+      "type": "string",
+      "description": "Used resale listings, new-development listings, or both.",
+      "editor": "select",
+      "enum": [
+        "USED",
+        "DEVELOPMENT",
+        "ALL"
+      ],
+      "enumTitles": [
+        "Used / resale",
+        "New development",
+        "Both"
+      ],
+      "default": "USED",
+      "prefill": "USED"
+    },
+    "priceMin": {
+      "title": "Min Price (BRL)",
+      "type": "integer",
+      "description": "Minimum price in Brazilian reais. Not Colombian pesos.",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "priceMax": {
+      "title": "Max Price (BRL)",
+      "type": "integer",
+      "description": "Maximum price in Brazilian reais. Not Colombian pesos.",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "bedroomsMin": {
+      "title": "Min Bedrooms",
+      "type": "integer",
+      "description": "Minimum number of bedrooms.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bedroomsMax": {
+      "title": "Max Bedrooms",
+      "type": "integer",
+      "description": "Maximum number of bedrooms.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bathroomsMin": {
+      "title": "Min Bathrooms",
+      "type": "integer",
+      "description": "Minimum number of bathrooms.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bathroomsMax": {
+      "title": "Max Bathrooms",
+      "type": "integer",
+      "description": "Maximum number of bathrooms.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "parkingMin": {
+      "title": "Min Parking Spaces",
+      "type": "integer",
+      "description": "Minimum number of parking spaces.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "areaMin": {
+      "title": "Min Usable Area (m²)",
+      "type": "integer",
+      "description": "Minimum usable area in square meters.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "areaMax": {
+      "title": "Max Usable Area (m²)",
+      "type": "integer",
+      "description": "Maximum usable area in square meters.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "amenities": {
+      "title": "Amenities",
+      "type": "array",
+      "description": "Optional amenity codes the listing must have, for example POOL, GYM, ELEVATOR, BARBECUE_GRILL, or PETS_ALLOWED.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "listingUrls": {
+      "title": "Listing URLs or IDs",
+      "type": "array",
+      "description": "VivaReal listing URLs or numeric IDs to fetch (mode=byUrls). Example: https://www.vivareal.com.br/imovel/2918839249/",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of listings to return.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

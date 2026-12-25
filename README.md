@@ -1,8 +1,8 @@
 # Scraping Skills
 
-Agent skills (SKILL.md) for Claude Code and other agents that pull public web data from Google Maps, Amazon, Shopify, Zillow, Indeed, TikTok, Reddit, Google Trends and 86 more sources through Apify Actors and return named fields as JSON.
+Agent skills (SKILL.md) for Claude Code and other agents that pull public web data from Google Maps, Amazon, Shopify, Zillow, Indeed, TikTok, Reddit, Google Trends and 100 more sources through Apify Actors and return named fields as JSON.
 
-**123 skills** · 113 with a YouTube Short · last updated 2026-12-24 · MIT licence
+**141 skills** · 131 with a YouTube Short · last updated 2026-12-25 · MIT licence
 
 ## Quick start
 
@@ -37,6 +37,7 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | Google Maps search beyond 120 results | [google-maps-grid-based-market-saturation-scanner](skills/google-maps-grid-based-market-saturation-scanner/SKILL.md) | `name`, `categoryName`, `totalScore`, `reviewsCount`, `phone` |
 | New Jersey business entity search | [new-jersey-business-registry-lookup-and-name-checker](skills/new-jersey-business-registry-lookup-and-name-checker/SKILL.md) | `businessName`, `entityTypeAbbr`, `entityTypeFull`, `city`, `incorporatedDate` |
 | Find emails and phone numbers from a list of websites | [website-contact-page-email-and-phone-crawler](skills/website-contact-page-email-and-phone-crawler/SKILL.md) | `websiteUrl`, `status`, `emails`, `primaryEmail`, `phones` |
+| YouTube channel email finder | [youtube-channel-contact-email-finder](skills/youtube-channel-contact-email-finder/SKILL.md) | `handle`, `name`, `url`, `primaryEmail`, `emails` |
 
 ### E-commerce and price tracking
 
@@ -57,7 +58,9 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | Pinterest search demand | [pinterest-trending-topics-and-shopping-category-scraper](skills/pinterest-trending-topics-and-shopping-category-scraper/SKILL.md) | `term`, `title`, `name`, `region`, `rank` |
 | Shein homepage scraper | [shein-homepage-featured-products-scraper](skills/shein-homepage-featured-products-scraper/SKILL.md) | `title`, `url`, `salePrice`, `salePriceText`, `retailPrice` |
 | Scrape a Shopify store's products and prices | [shopify-store-catalog-and-pricing-extractor](skills/shopify-store-catalog-and-pricing-extractor/SKILL.md) | `title`, `price`, `compareAtPrice`, `available`, `vendor` |
+| Walmart, ross | [walmart-store-finder-and-marketplace-seller-scraper](skills/walmart-store-finder-and-marketplace-seller-scraper/SKILL.md) | `source`, `name`, `storeName`, `city`, `phone` |
 | World Market product scraper | [world-market-product-scraper](skills/world-market-product-scraper/SKILL.md) | `title`, `price`, `originalPrice`, `saleBadge`, `rating` |
+| Yahoo auctions japan live scraper | [yahoo-auctions-japan-keyword-and-category-price-scraper](skills/yahoo-auctions-japan-keyword-and-category-price-scraper/SKILL.md) | `title`, `currentPrice`, `buyItNowPrice`, `bids`, `watchCount` |
 
 ### Real estate
 
@@ -67,8 +70,11 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | Crexi commercial real estate, office | [crexi-commercial-property-listings-and-pricing-extractor](skills/crexi-commercial-property-listings-and-pricing-extractor/SKILL.md) | `source`, `name`, `price`, `price_usd`, `displayMonthlyPrice` |
 | Property MENA listings | [property-finder-mena-listings-and-agent-contact-extractor](skills/property-finder-mena-listings-and-agent-contact-extractor/SKILL.md) | `title`, `purpose`, `price`, `priceCurrency`, `brokerPhone` |
 | Walk Score for a list of addresses | [us-walkability-transit-and-bike-score-extractor](skills/us-walkability-transit-and-bike-score-extractor/SKILL.md) | `address`, `city`, `walkScore`, `transitScore`, `bikeScore` |
+| VivaReal brazil real estate listings | [vivareal-colombia-real-estate-listings-by-city-and-price](skills/vivareal-colombia-real-estate-listings-by-city-and-price/SKILL.md) | `title`, `price`, `condoFee`, `area`, `totalArea` |
 | Zillow county home value trends — ZHVI 6 | [zillow-research-county-home-value-trend-scraper](skills/zillow-research-county-home-value-trend-scraper/SKILL.md) | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` |
+| Zillow distressed property | [zillow-distressed-property-finder-by-city-or-zip](skills/zillow-distressed-property-finder-by-city-or-zip/SKILL.md) | `url`, `address`, `city`, `state`, `price` |
 | Zillow for-sale, rental and sold listings | [zillow-for-sale-rent-and-sold-listing-extractor](skills/zillow-for-sale-rent-and-sold-listing-extractor/SKILL.md) | `address`, `price`, `soldPrice`, `beds`, `baths` |
+| Zillow upcoming open house | [zillow-upcoming-open-house-finder-by-city-or-zip](skills/zillow-upcoming-open-house-finder-by-city-or-zip/SKILL.md) | `startDateTime`, `endDateTime`, `address`, `city`, `price` |
 
 ### Travel and short-term rentals
 
@@ -96,7 +102,7 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | Reddit posts and comments scraper | [reddit-multi-mode-scraper-for-posts-comments-and-profiles](skills/reddit-multi-mode-scraper-for-posts-comments-and-profiles/SKILL.md) | `subreddit_prefixed`, `title`, `author`, `score`, `commentCount` |
 | Snapchat discover publisher show scraper | [snapchat-discover-publisher-show-extractor](skills/snapchat-discover-publisher-show-extractor/SKILL.md) | `thumbnailUrl`, `publishedAt`, `videoTrackUrl`, `creator`, `previewSnap` |
 | Snapchat topic spotlight feed scraper | [snapchat-topic-spotlight-feed-and-content-tag-extractor](skills/snapchat-topic-spotlight-feed-and-content-tag-extractor/SKILL.md) | `creatorUsername`, `viewCount`, `uploadedAt`, `snapUrl` |
-| StockTwits ticker sentiment | [stocktwits-ticker-sentiment-and-trending-symbol-feed](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` |
+| StockTwits & xueqiu stock sentiment and trending tickers | [stocktwits-ticker-sentiment-and-trending-symbol-feed](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` |
 | Threads public post, reply scraper | [threads-public-post-reply-and-profile-data-extractor](skills/threads-public-post-reply-and-profile-data-extractor/SKILL.md) | `authorUsername`, `postText`, `likeCount`, `commentCount`, `shareCount` |
 | TikTok DSA ads transparency library scraper | [tiktok-dsa-ads-transparency-library-scraper](skills/tiktok-dsa-ads-transparency-library-scraper/SKILL.md) | `source`, `advertiserName`, `adTitle`, `adImpressions`, `likeCount` |
 | TikTok explore feed trending post scraper | [tiktok-explore-feed-trending-post-scraper](skills/tiktok-explore-feed-trending-post-scraper/SKILL.md) | `rank`, `marketRegion`, `playCount`, `likeCount`, `playsPerHour` |
@@ -104,6 +110,8 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | TikTok keyword discovery — videos, photos, hashtags | [tiktok-keyword-search-and-discovery-scraper](skills/tiktok-keyword-search-and-discovery-scraper/SKILL.md) | `rank`, `caption`, `playCount`, `likeCount`, `commentCount` |
 | TikTok post scraper | [tiktok-post-and-slideshow-detail-scraper](skills/tiktok-post-and-slideshow-detail-scraper/SKILL.md) | `postUrl`, `caption`, `playCount`, `likeCount`, `commentCount` |
 | TikTok verified mention | [tiktok-verified-mention-tracker](skills/tiktok-verified-mention-tracker/SKILL.md) | `targetUsername`, `postUrl`, `author.followerCount`, `playCount`, `likeCount` |
+| Twitch live stream, channel scraper | [twitch-live-stream-channel-and-vod-metadata-extractor](skills/twitch-live-stream-channel-and-vod-metadata-extractor/SKILL.md) | `title`, `channelName`, `displayName`, `viewersCount`, `viewCount` |
+| Username search | [username-search-and-cross-platform-identity-resolution](skills/username-search-and-cross-platform-identity-resolution/SKILL.md) | `username`, `foundCount`, `verifiedCount`, `checkedCount` |
 | Video discovery | [dailymotion-video-discovery-by-topic-and-channel](skills/dailymotion-video-discovery-by-topic-and-channel/SKILL.md) | `source`, `title`, `ownerUsername`, `views`, `likes` |
 | X broadcast viewer history scraper | [x-broadcast-viewer-history-and-replay-link-scraper](skills/x-broadcast-viewer-history-and-replay-link-scraper/SKILL.md) | `title`, `state`, `broadcaster.username`, `viewersNow`, `viewersTotal` |
 | X post, reply | [x-post-reply-and-profile-lookup-by-link-or-id](skills/x-post-reply-and-profile-lookup-by-link-or-id/SKILL.md) | `text`, `author.username`, `createdAt`, `likeCount`, `viewCount` |
@@ -125,6 +133,8 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | IMDb search, charts, reviews scraper | [imdb-top-charts-and-advanced-title-search](skills/imdb-top-charts-and-advanced-title-search/SKILL.md) | `title`, `year`, `rating`, `ratingCount`, `authorRating` |
 | RateMDs, healthgrades | [ratemds-patient-review-and-practice-finder](skills/ratemds-patient-review-and-practice-finder/SKILL.md) | `source`, `name`, `providerName`, `rating`, `reviewCount` |
 | Steam game reviews scraper | [steam-game-reviews-and-playtime-extractor](skills/steam-game-reviews-and-playtime-extractor/SKILL.md) | `gameTitle`, `rating`, `reviewText`, `authorName`, `authorPlaytimeForever` |
+| Yelp business profiles scraper | [yelp-business-search-and-review-scraper](skills/yelp-business-search-and-review-scraper/SKILL.md) | `name`, `rating`, `reviewCount`, `price`, `phone` |
+| Zlaté stránky slovak business | [zlate-stranky-slovak-business-and-review-finder](skills/zlate-stranky-slovak-business-and-review-finder/SKILL.md) | `name`, `categories`, `phone`, `rating`, `reviewCount` |
 
 ### Other public data
 
@@ -187,11 +197,19 @@ node ~/.claude/skills/amazon-multi-domain-product-price-and-detail-scraper/scrip
 | Thumbtack pro vetting scraper | [thumbtack-pro-vetting-and-hire-signal-scraper](skills/thumbtack-pro-vetting-and-hire-signal-scraper/SKILL.md) | `businessName`, `serviceCategory`, `rating`, `reviewCount`, `hireCount` |
 | Trading economics, FRED | [trading-economics-market-indicator-and-calendar-scraper](skills/trading-economics-market-indicator-and-calendar-scraper/SKILL.md) | `source`, `name`, `indicatorName`, `metalName`, `priceValue` |
 | Traveloka indonesia lodging | [traveloka-indonesia-lodging-and-xperience-articles](skills/traveloka-indonesia-lodging-and-xperience-articles/SKILL.md) | `name`, `title`, `starRating`, `userRating`, `numReviews` |
+| Trip.com hotel search | [trip-com-hotel-search-and-nightly-price-finder](skills/trip-com-hotel-search-and-nightly-price-finder/SKILL.md) | `name`, `address`, `starRating`, `rating`, `pricePerNight` |
+| TripAdvisor hotel, restaurant | [tripadvisor-hotel-restaurant-and-attraction-finder](skills/tripadvisor-hotel-restaurant-and-attraction-finder/SKILL.md) | `name`, `title`, `rating`, `reviewCount`, `ranking` |
 | Unsplash photo search | [unsplash-photo-search-by-topic-collection-and-creator](skills/unsplash-photo-search-by-topic-collection-and-creator/SKILL.md) | `title`, `photographerName`, `orientation`, `width`, `likes` |
+| US gas price | [us-gas-price-tracker-by-state-and-metro](skills/us-gas-price-tracker-by-state-and-metro/SKILL.md) | `scope`, `state`, `metro`, `regular`, `priceDate` |
+| USAJOBS federal vacancy | [usajobs-federal-vacancy-and-pay-grade-finder](skills/usajobs-federal-vacancy-and-pay-grade-finder/SKILL.md) | `positionTitle`, `organizationName`, `payScale`, `salaryMin`, `salaryMax` |
+| Vinted, poshmark, depop | [vinted-secondhand-listings-closets-and-seller-feedback](skills/vinted-secondhand-listings-closets-and-seller-feedback/SKILL.md) | `source`, `title`, `price`, `priceAmount`, `priceCurrency` |
+| Vrbo destination rental listings scraper | [vrbo-destination-rental-listings-extractor](skills/vrbo-destination-rental-listings-extractor/SKILL.md) | see the Actor page |
+| Wallapop listings | [wallapop-listings-by-keyword-item-and-seller](skills/wallapop-listings-by-keyword-item-and-seller/SKILL.md) | `title`, `price`, `condition`, `city`, `views` |
 | We Work Remotely job listings scraper | [we-work-remotely-job-listings-and-salary-extractor](skills/we-work-remotely-job-listings-and-salary-extractor/SKILL.md) | `title`, `company`, `category`, `salary`, `postedAt` |
 | Website to markdown scraper | [domain-scoped-site-crawler-for-markdown-datasets](skills/domain-scoped-site-crawler-for-markdown-datasets/SKILL.md) | `url`, `title`, `depth`, `wordCount`, `httpStatusCode` |
 | Workday careers site job listings scraper | [workday-careers-site-job-listings-extractor](skills/workday-careers-site-job-listings-extractor/SKILL.md) | `title`, `tenant`, `location`, `postedOn` |
 | WTA washington trails, hike details | [washington-trails-association-hike-and-trip-report-finder](skills/washington-trails-association-hike-and-trip-report-finder/SKILL.md) | `trailName`, `region`, `lengthMiles`, `rating`, `reviewCount` |
+| Yelp business profile, hours scraper | [yelp-business-profile-hours-and-menu-extractor](skills/yelp-business-profile-hours-and-menu-extractor/SKILL.md) | `name`, `aggregatedRating`, `reviewCount`, `priceRange`, `phone` |
 
 ## All skills
 
@@ -290,7 +308,7 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 89 | [SofaScore Live Scores, Standings & Match Data](skills/sofascore-live-scores-standings-and-team-search-data/SKILL.md) | SofaScore | `name`, `homeTeam`, `awayTeam`, `homeScore`, `awayScore` | [Watch](https://www.youtube.com/shorts/qMmkq9VlH8k) |
 | 90 | [startup.jobs Category & Keyword Job Scraper](skills/startup-jobs-category-and-keyword-job-scraper/SKILL.md) | startup.jobs | `title`, `company`, `location`, `salary`, `postedAt` | [Watch](https://www.youtube.com/shorts/SOMB7J9-Iak) |
 | 91 | [Steam Game Reviews & Playtime Extractor](skills/steam-game-reviews-and-playtime-extractor/SKILL.md) | Steam | `gameTitle`, `rating`, `reviewText`, `authorName`, `authorPlaytimeForever` | [Watch](https://www.youtube.com/shorts/SPN2mTIbS5M) |
-| 92 | [StockTwits Ticker Sentiment & Trending Symbol Feed](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | StockTwits | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` | [Watch](https://www.youtube.com/shorts/Xv7gw9VMcEc) |
+| 92 | [StockTwits & Xueqiu Stock Sentiment and Trending Tickers](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | StockTwits | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` | [Watch](https://www.youtube.com/shorts/Xv7gw9VMcEc) |
 | 93 | [The Conversation Academic Article Finder](skills/the-conversation-academic-article-finder/SKILL.md) | The | `title`, `authors`, `publishedAt`, `section`, `articleUrl` | [Watch](https://www.youtube.com/shorts/d_ckrRLxNxQ) |
 | 94 | [Threads Public Post, Reply & Profile Data Extractor](skills/threads-public-post-reply-and-profile-data-extractor/SKILL.md) | Threads | `authorUsername`, `postText`, `likeCount`, `commentCount`, `shareCount` | [Watch](https://www.youtube.com/shorts/VrUu5YRxyMo) |
 | 95 | [Thumbtack Pro Vetting & Hire Signal Scraper](skills/thumbtack-pro-vetting-and-hire-signal-scraper/SKILL.md) | Thumbtack | `businessName`, `serviceCategory`, `rating`, `reviewCount`, `hireCount` | [Watch](https://www.youtube.com/shorts/zVHuEmGEoNE) |
@@ -302,26 +320,44 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 101 | [TikTok Verified Mention Tracker](skills/tiktok-verified-mention-tracker/SKILL.md) | TikTok | `targetUsername`, `postUrl`, `author.followerCount`, `playCount`, `likeCount` | [Watch](https://www.youtube.com/shorts/06JYF6pVjgE) |
 | 102 | [Trading Economics, FRED & Scrap Metal Price Data](skills/trading-economics-market-indicator-and-calendar-scraper/SKILL.md) | Trading Economics | `source`, `name`, `indicatorName`, `metalName`, `priceValue` | [Watch](https://www.youtube.com/shorts/RkCCLYJi_8Y) |
 | 103 | [Traveloka Indonesia Lodging & Xperience Articles](skills/traveloka-indonesia-lodging-and-xperience-articles/SKILL.md) | Traveloka | `name`, `title`, `starRating`, `userRating`, `numReviews` | [Watch](https://www.youtube.com/shorts/dIzPWENXIU0) |
-| 104 | [Unsplash Photo Search by Topic, Collection & Creator](skills/unsplash-photo-search-by-topic-collection-and-creator/SKILL.md) | Unsplash | `title`, `photographerName`, `orientation`, `width`, `likes` | [Watch](https://www.youtube.com/shorts/X227KkxNLKE) |
-| 105 | [US Walkability, Transit & Bike Score Extractor](skills/us-walkability-transit-and-bike-score-extractor/SKILL.md) | Walk Score | `address`, `city`, `walkScore`, `transitScore`, `bikeScore` | [Watch](https://www.youtube.com/shorts/yCT9c3LRopU) |
-| 106 | [Video Discovery: Dailymotion, TED, Vimeo, YouTube & More](skills/dailymotion-video-discovery-by-topic-and-channel/SKILL.md) | YouTube | `source`, `title`, `ownerUsername`, `views`, `likes` |  |
-| 107 | [We Work Remotely Job Listings & Salary Extractor](skills/we-work-remotely-job-listings-and-salary-extractor/SKILL.md) | We Work Remotely | `title`, `company`, `category`, `salary`, `postedAt` | [Watch](https://www.youtube.com/shorts/aJWSYR7WvXE) |
-| 108 | [Website Contact Page Email & Phone Crawler](skills/website-contact-page-email-and-phone-crawler/SKILL.md) | Any website | `websiteUrl`, `status`, `emails`, `primaryEmail`, `phones` | [Watch](https://www.youtube.com/shorts/MHdeuiVwMZA) |
-| 109 | [Website Crawler to Markdown with SEO Metadata & Tech Stack](skills/domain-scoped-site-crawler-for-markdown-datasets/SKILL.md) | Website | `url`, `title`, `depth`, `wordCount`, `httpStatusCode` |  |
-| 110 | [Workday Careers Site Job Listings Extractor](skills/workday-careers-site-job-listings-extractor/SKILL.md) | Workday | `title`, `tenant`, `location`, `postedOn` | [Watch](https://www.youtube.com/shorts/cP29fxKOpvM) |
-| 111 | [World Market Product Scraper](skills/world-market-product-scraper/SKILL.md) | World Market | `title`, `price`, `originalPrice`, `saleBadge`, `rating` | [Watch](https://www.youtube.com/shorts/Fkk6_86DIpM) |
-| 112 | [WTA Washington Trails, Hike Details & Trip Reports](skills/washington-trails-association-hike-and-trip-report-finder/SKILL.md) | WTA | `trailName`, `region`, `lengthMiles`, `rating`, `reviewCount` | [Watch](https://www.youtube.com/shorts/0sgh1HcSZeM) |
-| 113 | [X Broadcast Viewer History & Replay Link Scraper](skills/x-broadcast-viewer-history-and-replay-link-scraper/SKILL.md) | X | `title`, `state`, `broadcaster.username`, `viewersNow`, `viewersTotal` | [Watch](https://www.youtube.com/shorts/qz4_2L_skN8) |
-| 114 | [X Post, Reply & Engaged Audience Lookup by Link or ID](skills/x-post-reply-and-profile-lookup-by-link-or-id/SKILL.md) | X | `text`, `author.username`, `createdAt`, `likeCount`, `viewCount` | [Watch](https://www.youtube.com/shorts/KNhmHdh3ySA) |
-| 115 | [YouTube Caption & Whisper AI Transcript Extractor](skills/youtube-caption-and-whisper-ai-transcript-extractor/SKILL.md) | YouTube | `video_id`, `title`, `channel_name`, `publishedAt`, `commentCount` |  |
-| 116 | [YouTube Channel Video Catalog & Profile Scraper](skills/youtube-channel-video-catalog-and-profile-scraper/SKILL.md) | YouTube | `title`, `viewCount`, `duration`, `publishedTimeText`, `url` | [Watch](https://www.youtube.com/shorts/xDHs0bY3IkI) |
-| 117 | [YouTube Community Posts, Polls & Comments Scraper](skills/youtube-community-tab-post-and-poll-scraper/SKILL.md) | YouTube | `channelName`, `contentText`, `publishedAt`, `likeCount`, `commentCount` | [Watch](https://www.youtube.com/shorts/1C7fkD7-Irg) |
-| 118 | [YouTube Search Results & Entity Type Scraper](skills/youtube-search-results-and-entity-type-scraper/SKILL.md) | YouTube | `title`, `channelName`, `viewCount`, `publishedAt`, `publishedTimeText` | [Watch](https://www.youtube.com/shorts/cENEfxTSy1Y) |
-| 119 | [YouTube Trending Feed Extractor by Category & Market](skills/youtube-trending-feed-extractor-by-category-and-market/SKILL.md) | YouTube | `sourceName`, `title`, `channelName`, `chartViewCount`, `viewCount` | [Watch](https://www.youtube.com/shorts/IntXPE8numc) |
-| 120 | [YouTube Video Comment & Reply Thread Scraper](skills/youtube-video-comment-and-reply-thread-scraper/SKILL.md) | YouTube | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` |  |
-| 121 | [YouTube Video Metadata & Chapter Extractor](skills/youtube-video-metadata-and-chapter-extractor/SKILL.md) | YouTube | `url`, `title`, `viewCount`, `likeCount`, `commentCount` | [Watch](https://www.youtube.com/shorts/7aje3REbe24) |
-| 122 | [Zillow County Home Value Trends — ZHVI 6 & 12-Month Change](skills/zillow-research-county-home-value-trend-scraper/SKILL.md) | Zillow | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` | [Watch](https://www.youtube.com/shorts/ZHpo1ej5zvc) |
-| 123 | [Zillow For-Sale, Rent & Sold Listing Extractor](skills/zillow-for-sale-rent-and-sold-listing-extractor/SKILL.md) | Zillow | `address`, `price`, `soldPrice`, `beds`, `baths` | [Watch](https://www.youtube.com/shorts/bNjKOMdRlSY) |
+| 104 | [Trip.com Hotel Search & Nightly Price Finder](skills/trip-com-hotel-search-and-nightly-price-finder/SKILL.md) | Trip.com | `name`, `address`, `starRating`, `rating`, `pricePerNight` | [Watch](https://www.youtube.com/shorts/L7Fxc14pbkU) |
+| 105 | [TripAdvisor Hotel, Restaurant & Attraction Finder](skills/tripadvisor-hotel-restaurant-and-attraction-finder/SKILL.md) | TripAdvisor | `name`, `title`, `rating`, `reviewCount`, `ranking` | [Watch](https://www.youtube.com/shorts/3i9W8Dz2Sf4) |
+| 106 | [Twitch Live Stream, Channel & VOD Metadata Extractor](skills/twitch-live-stream-channel-and-vod-metadata-extractor/SKILL.md) | Twitch | `title`, `channelName`, `displayName`, `viewersCount`, `viewCount` | [Watch](https://www.youtube.com/shorts/Z310zru69Lk) |
+| 107 | [Unsplash Photo Search by Topic, Collection & Creator](skills/unsplash-photo-search-by-topic-collection-and-creator/SKILL.md) | Unsplash | `title`, `photographerName`, `orientation`, `width`, `likes` | [Watch](https://www.youtube.com/shorts/X227KkxNLKE) |
+| 108 | [US Gas Price Tracker by State & Metro](skills/us-gas-price-tracker-by-state-and-metro/SKILL.md) | US | `scope`, `state`, `metro`, `regular`, `priceDate` | [Watch](https://www.youtube.com/shorts/vk5zArCYqg0) |
+| 109 | [US Walkability, Transit & Bike Score Extractor](skills/us-walkability-transit-and-bike-score-extractor/SKILL.md) | Walk Score | `address`, `city`, `walkScore`, `transitScore`, `bikeScore` | [Watch](https://www.youtube.com/shorts/yCT9c3LRopU) |
+| 110 | [USAJOBS Federal Vacancy & Pay Grade Finder](skills/usajobs-federal-vacancy-and-pay-grade-finder/SKILL.md) | USAJOBS | `positionTitle`, `organizationName`, `payScale`, `salaryMin`, `salaryMax` | [Watch](https://www.youtube.com/shorts/Rv496geYbdg) |
+| 111 | [Username Search & Cross-Platform Identity Resolution](skills/username-search-and-cross-platform-identity-resolution/SKILL.md) | Username | `username`, `foundCount`, `verifiedCount`, `checkedCount` | [Watch](https://www.youtube.com/shorts/5BiPc08D-UE) |
+| 112 | [Video Discovery: Dailymotion, TED, Vimeo, YouTube & More](skills/dailymotion-video-discovery-by-topic-and-channel/SKILL.md) | YouTube | `source`, `title`, `ownerUsername`, `views`, `likes` |  |
+| 113 | [Vinted, Poshmark, Depop & Mercari Resale Listings](skills/vinted-secondhand-listings-closets-and-seller-feedback/SKILL.md) | Vinted | `source`, `title`, `price`, `priceAmount`, `priceCurrency` | [Watch](https://www.youtube.com/shorts/VCHAQHB6-D8) |
+| 114 | [VivaReal Brazil Real Estate Listings by City & Price](skills/vivareal-colombia-real-estate-listings-by-city-and-price/SKILL.md) | VivaReal | `title`, `price`, `condoFee`, `area`, `totalArea` | [Watch](https://www.youtube.com/shorts/F1klh4jCh3Q) |
+| 115 | [Vrbo Destination Rental Listings Extractor](skills/vrbo-destination-rental-listings-extractor/SKILL.md) | Vrbo |  | [Watch](https://www.youtube.com/shorts/AI7QWQE1hKU) |
+| 116 | [Wallapop Listings by Keyword, Item & Seller](skills/wallapop-listings-by-keyword-item-and-seller/SKILL.md) | Wallapop | `title`, `price`, `condition`, `city`, `views` | [Watch](https://www.youtube.com/shorts/EJCzy_P_cWk) |
+| 117 | [Walmart, Ross & Grocery Outlet Store Locator and Sellers](skills/walmart-store-finder-and-marketplace-seller-scraper/SKILL.md) | Walmart | `source`, `name`, `storeName`, `city`, `phone` | [Watch](https://www.youtube.com/shorts/TDuEw8PwtnA) |
+| 118 | [We Work Remotely Job Listings & Salary Extractor](skills/we-work-remotely-job-listings-and-salary-extractor/SKILL.md) | We Work Remotely | `title`, `company`, `category`, `salary`, `postedAt` | [Watch](https://www.youtube.com/shorts/aJWSYR7WvXE) |
+| 119 | [Website Contact Page Email & Phone Crawler](skills/website-contact-page-email-and-phone-crawler/SKILL.md) | Any website | `websiteUrl`, `status`, `emails`, `primaryEmail`, `phones` | [Watch](https://www.youtube.com/shorts/MHdeuiVwMZA) |
+| 120 | [Website Crawler to Markdown with SEO Metadata & Tech Stack](skills/domain-scoped-site-crawler-for-markdown-datasets/SKILL.md) | Website | `url`, `title`, `depth`, `wordCount`, `httpStatusCode` |  |
+| 121 | [Workday Careers Site Job Listings Extractor](skills/workday-careers-site-job-listings-extractor/SKILL.md) | Workday | `title`, `tenant`, `location`, `postedOn` | [Watch](https://www.youtube.com/shorts/cP29fxKOpvM) |
+| 122 | [World Market Product Scraper](skills/world-market-product-scraper/SKILL.md) | World Market | `title`, `price`, `originalPrice`, `saleBadge`, `rating` | [Watch](https://www.youtube.com/shorts/Fkk6_86DIpM) |
+| 123 | [WTA Washington Trails, Hike Details & Trip Reports](skills/washington-trails-association-hike-and-trip-report-finder/SKILL.md) | WTA | `trailName`, `region`, `lengthMiles`, `rating`, `reviewCount` | [Watch](https://www.youtube.com/shorts/0sgh1HcSZeM) |
+| 124 | [X Broadcast Viewer History & Replay Link Scraper](skills/x-broadcast-viewer-history-and-replay-link-scraper/SKILL.md) | X | `title`, `state`, `broadcaster.username`, `viewersNow`, `viewersTotal` | [Watch](https://www.youtube.com/shorts/qz4_2L_skN8) |
+| 125 | [X Post, Reply & Engaged Audience Lookup by Link or ID](skills/x-post-reply-and-profile-lookup-by-link-or-id/SKILL.md) | X | `text`, `author.username`, `createdAt`, `likeCount`, `viewCount` | [Watch](https://www.youtube.com/shorts/KNhmHdh3ySA) |
+| 126 | [Yahoo Auctions Japan Live & Sold Auction Scraper](skills/yahoo-auctions-japan-keyword-and-category-price-scraper/SKILL.md) | Yahoo | `title`, `currentPrice`, `buyItNowPrice`, `bids`, `watchCount` | [Watch](https://www.youtube.com/shorts/FZOnl38BKOc) |
+| 127 | [Yelp Business Profile, Hours & Menu Extractor](skills/yelp-business-profile-hours-and-menu-extractor/SKILL.md) | Yelp | `name`, `aggregatedRating`, `reviewCount`, `priceRange`, `phone` | [Watch](https://www.youtube.com/shorts/DgvlRzMA0Bo) |
+| 128 | [Yelp Business Profiles & Review History Extractor](skills/yelp-business-search-and-review-scraper/SKILL.md) | Yelp | `name`, `rating`, `reviewCount`, `price`, `phone` | [Watch](https://www.youtube.com/shorts/5-c0S5bTA0I) |
+| 129 | [YouTube Caption & Whisper AI Transcript Extractor](skills/youtube-caption-and-whisper-ai-transcript-extractor/SKILL.md) | YouTube | `video_id`, `title`, `channel_name`, `publishedAt`, `commentCount` |  |
+| 130 | [YouTube Channel Contact Email Finder](skills/youtube-channel-contact-email-finder/SKILL.md) | YouTube | `handle`, `name`, `url`, `primaryEmail`, `emails` | [Watch](https://www.youtube.com/shorts/3zo7idHTMJA) |
+| 131 | [YouTube Channel Video Catalog & Profile Scraper](skills/youtube-channel-video-catalog-and-profile-scraper/SKILL.md) | YouTube | `title`, `viewCount`, `duration`, `publishedTimeText`, `url` | [Watch](https://www.youtube.com/shorts/xDHs0bY3IkI) |
+| 132 | [YouTube Community Posts, Polls & Comments Scraper](skills/youtube-community-tab-post-and-poll-scraper/SKILL.md) | YouTube | `channelName`, `contentText`, `publishedAt`, `likeCount`, `commentCount` | [Watch](https://www.youtube.com/shorts/1C7fkD7-Irg) |
+| 133 | [YouTube Search Results & Entity Type Scraper](skills/youtube-search-results-and-entity-type-scraper/SKILL.md) | YouTube | `title`, `channelName`, `viewCount`, `publishedAt`, `publishedTimeText` | [Watch](https://www.youtube.com/shorts/cENEfxTSy1Y) |
+| 134 | [YouTube Trending Feed Extractor by Category & Market](skills/youtube-trending-feed-extractor-by-category-and-market/SKILL.md) | YouTube | `sourceName`, `title`, `channelName`, `chartViewCount`, `viewCount` | [Watch](https://www.youtube.com/shorts/IntXPE8numc) |
+| 135 | [YouTube Video Comment & Reply Thread Scraper](skills/youtube-video-comment-and-reply-thread-scraper/SKILL.md) | YouTube | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` |  |
+| 136 | [YouTube Video Metadata & Chapter Extractor](skills/youtube-video-metadata-and-chapter-extractor/SKILL.md) | YouTube | `url`, `title`, `viewCount`, `likeCount`, `commentCount` | [Watch](https://www.youtube.com/shorts/7aje3REbe24) |
+| 137 | [Zillow County Home Value Trends — ZHVI 6 & 12-Month Change](skills/zillow-research-county-home-value-trend-scraper/SKILL.md) | Zillow | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` | [Watch](https://www.youtube.com/shorts/ZHpo1ej5zvc) |
+| 138 | [Zillow Distressed Property Finder by City or ZIP](skills/zillow-distressed-property-finder-by-city-or-zip/SKILL.md) | Zillow | `url`, `address`, `city`, `state`, `price` | [Watch](https://www.youtube.com/shorts/4Km7Xc_ex-w) |
+| 139 | [Zillow For-Sale, Rent & Sold Listing Extractor](skills/zillow-for-sale-rent-and-sold-listing-extractor/SKILL.md) | Zillow | `address`, `price`, `soldPrice`, `beds`, `baths` | [Watch](https://www.youtube.com/shorts/bNjKOMdRlSY) |
+| 140 | [Zillow Upcoming Open House Finder by City or ZIP](skills/zillow-upcoming-open-house-finder-by-city-or-zip/SKILL.md) | Zillow | `startDateTime`, `endDateTime`, `address`, `city`, `price` | [Watch](https://www.youtube.com/shorts/tAyaRqw55ow) |
+| 141 | [Zlaté stránky Slovak Business & Review Finder](skills/zlate-stranky-slovak-business-and-review-finder/SKILL.md) | Zlaté | `name`, `categories`, `phone`, `rating`, `reviewCount` | [Watch](https://www.youtube.com/shorts/o7QvcSSIMWA) |
 
 ## FAQ
 

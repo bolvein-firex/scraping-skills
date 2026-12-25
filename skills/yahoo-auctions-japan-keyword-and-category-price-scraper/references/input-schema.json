@@ -1,0 +1,340 @@
+{
+  "title": "Yahoo Auctions Japan Live & Sold Auction Scraper Input",
+  "description": "Search live or sold Yahoo Auctions Japan listings by keyword, category, seller or item ID. Filter by price, condition, listing type and prefecture, then enrich rows with full item details.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to scrape on Yahoo Auctions Japan.",
+      "editor": "select",
+      "enum": [
+        "keywordSearch",
+        "browseCategory",
+        "soldSearch",
+        "sellerListings",
+        "itemDetails",
+        "searchItems",
+        "soldItems",
+        "sellerItems"
+      ],
+      "enumTitles": [
+        "Keyword search (live auctions)",
+        "Browse category (live auctions)",
+        "Sold search (closed auctions, final prices)",
+        "Seller listings (live auctions by seller)",
+        "Item details (by item ID or URL)",
+        "Search items (legacy alias)",
+        "Sold items (legacy alias)",
+        "Seller items (legacy alias)"
+      ],
+      "default": "keywordSearch",
+      "prefill": "keywordSearch",
+      "sectionCaption": "What to scrape"
+    },
+    "searchQueries": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "One or more keywords, Japanese or English (mode=keywordSearch, soldSearch). Each keyword is searched separately until maxItems is reached.",
+      "editor": "stringList",
+      "prefill": [
+        "PlayStation 5"
+      ]
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "description": "Listings containing any of these words are removed (all search modes).",
+      "editor": "stringList"
+    },
+    "categoryIds": {
+      "title": "Category IDs",
+      "type": "array",
+      "description": "Yahoo Auctions category IDs, e.g. 23336 for Computers. Used by browseCategory and as an optional filter for keywordSearch/soldSearch.",
+      "editor": "stringList"
+    },
+    "sellerIds": {
+      "title": "Seller IDs",
+      "type": "array",
+      "description": "Seller IDs or seller page URLs (mode=sellerListings), e.g. FCm8JEeKSC4qTg4Ww3SAS54XL2aKF.",
+      "editor": "stringList"
+    },
+    "itemIds": {
+      "title": "Item IDs or URLs",
+      "type": "array",
+      "description": "Auction IDs or item page URLs (mode=itemDetails), e.g. w1250838886 or https://page.auctions.yahoo.co.jp/jp/auction/w1250838886.",
+      "editor": "stringList"
+    },
+    "condition": {
+      "title": "Item condition",
+      "type": "string",
+      "description": "Only return listings in this condition grade.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "new",
+        "used",
+        "likeNew",
+        "excellent",
+        "good",
+        "acceptable",
+        "poor"
+      ],
+      "enumTitles": [
+        "Any condition",
+        "New",
+        "Used (any grade)",
+        "Used - Like New",
+        "Used - Excellent",
+        "Used - Good",
+        "Used - Acceptable",
+        "Used - Poor"
+      ],
+      "default": "any",
+      "prefill": "any",
+      "sectionCaption": "Filters"
+    },
+    "listingType": {
+      "title": "Listing type",
+      "type": "string",
+      "description": "Auctions, fixed-price listings, or both.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "auction",
+        "fixedPrice"
+      ],
+      "enumTitles": [
+        "Auctions and fixed-price",
+        "Auctions only",
+        "Fixed-price only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Result order. When Yahoo's JSON endpoint is unavailable, fallback pages are sorted locally within each fetched page window.",
+      "editor": "select",
+      "enum": [
+        "endingSoon",
+        "endingLast",
+        "newest",
+        "priceAsc",
+        "priceDesc",
+        "bidsDesc",
+        "bidsAsc",
+        "buyNowPriceAsc",
+        "buyNowPriceDesc",
+        "totalPriceAsc",
+        "totalPriceDesc",
+        "watchCountDesc",
+        "relevance",
+        "featured",
+        "endTime",
+        "price_asc",
+        "price_desc",
+        "bids",
+        "new",
+        "popular"
+      ],
+      "enumTitles": [
+        "Ending soonest",
+        "Ending last",
+        "Newest listed",
+        "Price: low to high",
+        "Price: high to low",
+        "Most bids",
+        "Fewest bids",
+        "Buy-it-now price: low to high",
+        "Buy-it-now price: high to low",
+        "Total price incl. shipping: low to high",
+        "Total price incl. shipping: high to low",
+        "Most watched",
+        "Best match",
+        "Featured first",
+        "Ending soonest (legacy alias)",
+        "Price: low to high (legacy alias)",
+        "Price: high to low (legacy alias)",
+        "Most bids (legacy alias)",
+        "Newest listed (legacy alias)",
+        "Best match (legacy alias)"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "minPrice": {
+      "title": "Minimum price (JPY)",
+      "type": "integer",
+      "description": "Only include listings at or above this price in yen.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "maxPrice": {
+      "title": "Maximum price (JPY)",
+      "type": "integer",
+      "description": "Only include listings at or below this price in yen.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "priceType": {
+      "title": "Price filter applies to",
+      "type": "string",
+      "description": "Use the current bid price or the buy-it-now price for minPrice/maxPrice.",
+      "editor": "select",
+      "enum": [
+        "currentPrice",
+        "buyNowPrice"
+      ],
+      "enumTitles": [
+        "Current bid price",
+        "Buy-it-now price"
+      ],
+      "default": "currentPrice",
+      "prefill": "currentPrice"
+    },
+    "prefecture": {
+      "title": "Item location",
+      "type": "string",
+      "description": "Only include listings located in this prefecture.",
+      "editor": "select",
+      "enum": [
+        "",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47"
+      ],
+      "enumTitles": [
+        "Any prefecture",
+        "Hokkaido",
+        "Aomori",
+        "Iwate",
+        "Miyagi",
+        "Akita",
+        "Yamagata",
+        "Fukushima",
+        "Ibaraki",
+        "Tochigi",
+        "Gunma",
+        "Saitama",
+        "Chiba",
+        "Tokyo",
+        "Kanagawa",
+        "Niigata",
+        "Toyama",
+        "Ishikawa",
+        "Fukui",
+        "Yamanashi",
+        "Nagano",
+        "Gifu",
+        "Shizuoka",
+        "Aichi",
+        "Mie",
+        "Shiga",
+        "Kyoto",
+        "Osaka",
+        "Hyogo",
+        "Nara",
+        "Wakayama",
+        "Tottori",
+        "Shimane",
+        "Okayama",
+        "Hiroshima",
+        "Yamaguchi",
+        "Tokushima",
+        "Kagawa",
+        "Ehime",
+        "Kochi",
+        "Fukuoka",
+        "Saga",
+        "Nagasaki",
+        "Kumamoto",
+        "Oita",
+        "Miyazaki",
+        "Kagoshima",
+        "Okinawa"
+      ],
+      "default": ""
+    },
+    "freeShippingOnly": {
+      "title": "Free shipping only",
+      "type": "boolean",
+      "description": "Only return listings whose seller offers free shipping.",
+      "default": false,
+      "prefill": false
+    },
+    "buyItNowOnly": {
+      "title": "Has buy-it-now price",
+      "type": "boolean",
+      "description": "Only return listings that offer a buy-it-now price.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Maximum number of auction records to return across all keywords and pages.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 20,
+      "prefill": 3,
+      "sectionCaption": "Output"
+    },
+    "includeDetails": {
+      "title": "Fetch full item details",
+      "type": "boolean",
+      "description": "Open each item page to add description, all photos, bidder count, seller rating/location and shipping methods. Adds one request per record.",
+      "default": false,
+      "prefill": false
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}
