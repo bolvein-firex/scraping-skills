@@ -1,0 +1,42 @@
+{
+  "actor": "https://apify.com/xyrelith-data/cendoj-jurisprudence-finder",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "roj",
+      "label": "Roj"
+    },
+    {
+      "field": "ecli",
+      "label": "Ecli"
+    },
+    {
+      "field": "court",
+      "label": "Court"
+    },
+    {
+      "field": "resolutionDate",
+      "label": "Resolution Date"
+    },
+    {
+      "field": "resolutionType",
+      "label": "Resolution Type"
+    },
+    {
+      "field": "documentUrl",
+      "label": "Document Url"
+    }
+  ],
+  "all": [
+    "roj",
+    "ecli",
+    "court",
+    "resolutionDate",
+    "resolutionType",
+    "documentUrl",
+    "ponente",
+    "cendojId",
+    "fullText"
+  ]
+}

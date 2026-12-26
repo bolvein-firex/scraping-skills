@@ -1,0 +1,337 @@
+{
+  "title": "AWS Open Data Registry Catalog Input",
+  "description": "Export datasets from the Registry of Open Data on AWS, or inspect one dataset's detail page or AWS resources.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "`catalog` reads the full registry index, `resources` emits one row per S3 bucket, SNS topic or CloudFront distribution, `recent` returns the newest entries, `detail` reads individual registry pages, and `feed` reads the official RSS feed.",
+      "editor": "select",
+      "enum": [
+        "catalog",
+        "resources",
+        "recent",
+        "detail",
+        "feed"
+      ],
+      "enumTitles": [
+        "Full dataset catalog",
+        "One row per AWS resource",
+        "Newest datasets",
+        "Individual dataset pages",
+        "Official RSS feed items"
+      ],
+      "default": "catalog",
+      "prefill": "catalog"
+    },
+    "datasetIds": {
+      "title": "Dataset slugs or URLs (mode=detail)",
+      "type": "array",
+      "description": "Registry slugs such as `1000-genomes`, registry page URLs such as `https://registry.opendata.aws/1000-genomes/`, or hosted YAML URLs. Invalid entries are skipped and reported.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Case-insensitive search over dataset name, description, tags, managing organization, license and ADX categories. Multiple words must all match (mode=catalog, resources, recent, detail).",
+      "sectionCaption": "Filters",
+      "sectionDescription": "Optional filters for dataset records. All filters are combined with AND; list filters are case-insensitive and match when any entry matches unless noted."
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Registry tags or substrings such as `climate`, `satellite imagery`, `genomics`, `aws-pds`."
+    },
+    "tagMatch": {
+      "title": "Tag match",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "all"
+      ],
+      "enumTitles": [
+        "Match any tag",
+        "Match all tags"
+      ],
+      "default": "any",
+      "prefill": "any",
+      "description": "Whether a dataset must carry any one requested tag or all of them."
+    },
+    "organizations": {
+      "title": "Managing organizations",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Case-insensitive substrings of the managing organization, e.g. `NASA`, `NOAA`, `PhysioNet`."
+    },
+    "licenses": {
+      "title": "Licenses",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Case-insensitive substrings of the license text or URL, e.g. `CC BY 4.0`, `Open Data Commons`, `MIT`."
+    },
+    "regions": {
+      "title": "AWS regions",
+      "type": "array",
+      "editor": "stringList",
+      "description": "S3/SNS regions such as `us-east-1`, `us-west-2`, `eu-central-1`. A dataset matches when one of its resources is in any requested region."
+    },
+    "updateFrequency": {
+      "title": "Update frequency text",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Free-text match against the published update cadence, e.g. `daily`, `monthly`, `not updated`, `as needed`."
+    },
+    "updateFrequencyCategory": {
+      "title": "Update frequency category",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "",
+        "hourly",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "semiannual",
+        "annual",
+        "ongoing",
+        "irregular",
+        "static",
+        "varies",
+        "unknown"
+      ],
+      "enumTitles": [
+        "Any update cadence",
+        "Hourly",
+        "Daily",
+        "Weekly",
+        "Monthly",
+        "Quarterly",
+        "Twice a year",
+        "Annual",
+        "Ongoing or streaming",
+        "Irregular or as needed",
+        "Not updated",
+        "Varies by dataset",
+        "Unclassified"
+      ],
+      "default": "",
+      "prefill": "",
+      "description": "Normalized cadence derived from the published free-text value."
+    },
+    "resourceType": {
+      "title": "AWS resource type",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "",
+        "S3 Bucket",
+        "SNS Topic",
+        "CloudFront Distribution"
+      ],
+      "enumTitles": [
+        "Any resource type",
+        "S3 bucket",
+        "SNS topic",
+        "CloudFront distribution"
+      ],
+      "default": "",
+      "prefill": "",
+      "description": "Keep datasets that expose this resource type; in `resources` mode only rows of this type are emitted."
+    },
+    "requesterPaysOnly": {
+      "title": "Requester Pays only",
+      "type": "boolean",
+      "description": "Keep only datasets or resources whose S3 bucket is marked Requester Pays.",
+      "default": false,
+      "prefill": false
+    },
+    "controlledAccessOnly": {
+      "title": "Controlled access only",
+      "type": "boolean",
+      "description": "Keep only datasets or resources that publish a controlled-access request link.",
+      "default": false,
+      "prefill": false
+    },
+    "adxOnly": {
+      "title": "AWS Data Exchange categories only",
+      "type": "boolean",
+      "description": "Keep only datasets with registry ADX categories.",
+      "default": false,
+      "prefill": false
+    },
+    "hasUsageExamples": {
+      "title": "Has usage examples only",
+      "type": "boolean",
+      "description": "Keep only datasets with at least one tutorial, tool/application or publication.",
+      "default": false,
+      "prefill": false
+    },
+    "deprecationFilter": {
+      "title": "Deprecation filter",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "active",
+        "all",
+        "deprecated"
+      ],
+      "enumTitles": [
+        "Active datasets only",
+        "All datasets",
+        "Deprecated datasets only"
+      ],
+      "default": "active",
+      "prefill": "active",
+      "description": "The registry marks retired entries as deprecated. The default matches the public home page."
+    },
+    "minResourceCount": {
+      "title": "Minimum resource count",
+      "type": "integer",
+      "description": "Drop datasets with fewer AWS resources than this (0 = no floor).",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "prefill": 0
+    },
+    "addedAfter": {
+      "title": "Registry entry added after",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "ISO date. Applies to catalog, resources and recent modes, and to detail when structured metadata is on.",
+      "sectionCaption": "Date filters",
+      "sectionDescription": "Registry entry dates come from the official index and the hosted per-dataset YAML. Feed items and page-only detail records have no date, so they pass these filters."
+    },
+    "addedBefore": {
+      "title": "Registry entry added before",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "ISO date (catalog, resources, recent, structured detail)."
+    },
+    "modifiedAfter": {
+      "title": "Registry entry last modified after",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "ISO date (catalog, resources, recent, structured detail)."
+    },
+    "modifiedBefore": {
+      "title": "Registry entry last modified before",
+      "type": "string",
+      "editor": "datepicker",
+      "description": "ISO date (catalog, resources, recent, structured detail)."
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "registry",
+        "name",
+        "added",
+        "modified",
+        "resourceCount",
+        "usageExampleCount",
+        "tutorialCount",
+        "publicationCount"
+      ],
+      "enumTitles": [
+        "Registry order",
+        "Dataset name",
+        "Date added",
+        "Last modified",
+        "Resource count",
+        "Usage example count",
+        "Tutorial count",
+        "Publication count"
+      ],
+      "default": "registry",
+      "prefill": "registry",
+      "description": "Ordering for catalog and resources modes.",
+      "sectionCaption": "Ordering and limits",
+      "sectionDescription": "Pagination is offset + maxItems over the filtered records. Recent mode always orders by the selected recent date, newest first."
+    },
+    "sortDirection": {
+      "title": "Sort direction",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "enumTitles": [
+        "Ascending",
+        "Descending"
+      ],
+      "default": "asc",
+      "prefill": "asc",
+      "description": "Direction for catalog and resources sorting."
+    },
+    "recentBy": {
+      "title": "Recent mode date field",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "added",
+        "modified"
+      ],
+      "enumTitles": [
+        "Date added to the registry",
+        "Date last modified"
+      ],
+      "default": "added",
+      "prefill": "added",
+      "description": "Which registry date orders results in recent mode."
+    },
+    "offset": {
+      "title": "Offset",
+      "type": "integer",
+      "description": "Number of filtered records to skip before emitting. Use with maxItems to page through the registry.",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0,
+      "prefill": 0
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records. The full registry has about 1,500 datasets and 8,000 resources.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3
+    },
+    "includeResources": {
+      "title": "Include AWS resources",
+      "type": "boolean",
+      "description": "Include the nested resource list (ARN, region, type, access flags and explore links). Counts and filters work even when this is off.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Output detail",
+      "sectionDescription": "Turn nested lists off for smaller records; counts, filters, sorting and the resources mode stay available."
+    },
+    "includeUsageExamples": {
+      "title": "Include tutorials, tools and publications",
+      "type": "boolean",
+      "description": "Include the nested usage-example lists with titles, URLs, authors, services and notebook links.",
+      "default": true,
+      "prefill": true
+    },
+    "includeStructuredMetadata": {
+      "title": "Fetch hosted YAML in detail mode",
+      "type": "boolean",
+      "description": "When reading individual dataset pages, also read the registry's hosted YAML for dates, ADX categories, collaborations and complete metadata. Off = page HTML only (mode=detail).",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

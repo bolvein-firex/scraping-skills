@@ -1,0 +1,16 @@
+{
+  "source": "houzz",
+  "mode": "houzzSearch",
+  "city": "Los Angeles, CA",
+  "maxItems": 25,
+  "locationSlug": "chicago-il",
+  "size": "20",
+  "wasteType": "construction-dumpster-rental",
+  "homeGuideCategory": "house-cleaning",
+  "zipCode": "90210",
+  "pestWorldCountry": "Canada",
+  "snupitCategory": "builders",
+  "snupitCity": "johannesburg",
+  "budgetDumpsterLocation": "dallas-tx",
+  "keyword": "coffee shop"
+}

@@ -1,0 +1,6 @@
+{
+  "maxItems": 25,
+  "includeBodyText": false,
+  "includeEventLog": false,
+  "mode": "whatsNew"
+}

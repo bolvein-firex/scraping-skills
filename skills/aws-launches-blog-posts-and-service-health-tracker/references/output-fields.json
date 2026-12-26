@@ -1,0 +1,46 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/aws-launches-health-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "headline",
+      "label": "Headline"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "service",
+      "label": "Service"
+    },
+    {
+      "field": "region",
+      "label": "Region"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published At"
+    },
+    {
+      "field": "lastUpdatedAt",
+      "label": "Last Updated At"
+    }
+  ],
+  "all": [
+    "recordType",
+    "headline",
+    "title",
+    "service",
+    "region",
+    "status",
+    "publishedAt",
+    "lastUpdatedAt",
+    "sourceUrl"
+  ]
+}

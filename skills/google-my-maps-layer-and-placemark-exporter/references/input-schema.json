@@ -1,0 +1,114 @@
+{
+  "title": "Google My Maps Layer & Placemark Exporter Input",
+  "description": "Paste one or more public Google My Maps links (viewer, edit or embed) or map IDs. The actor reads Google's own KML/KMZ export without cookies, then exports layers, placemarks, shapes, custom fields and media as dataset rows, with optional GeoJSON and KML files.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mapUrls": {
+      "title": "Public My Maps URLs or map IDs",
+      "type": "array",
+      "description": "Viewer, edit or embed URLs from a map shared with \"Anyone with the link\", or the bare mid value. Share URLs with mid=, Drive open?id= links and old msid values are accepted. One map is read per item.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "prefill": [
+        "1DpJu2DbYssvxH0XsK6f6iXV6BN4"
+      ],
+      "default": [
+        "1DpJu2DbYssvxH0XsK6f6iXV6BN4"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum dataset rows",
+      "type": "integer",
+      "description": "Hard cap on rows written to the dataset, including one map summary row per map. The run stops fetching new maps when it is reached. Default 10,000 covers the largest My Maps exports; raise it for a bigger batch.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 10000,
+      "prefill": 3,
+      "sectionCaption": "What to export",
+      "sectionDescription": "Control the dataset size and the optional GIS files written to the key-value store."
+    },
+    "includeMapRecords": {
+      "title": "Include map summary rows",
+      "type": "boolean",
+      "description": "Write one summary row per map (title, description, layer list, placemark and geometry counts) before its placemark rows. Turn off for placemark-only datasets.",
+      "default": true,
+      "prefill": true
+    },
+    "includeGeoJson": {
+      "title": "Save GeoJSON files",
+      "type": "boolean",
+      "description": "Write one GeoJSON file per map plus my-maps-all.geojson (all filtered features) to the run's key-value store.",
+      "default": false,
+      "prefill": false
+    },
+    "includeKml": {
+      "title": "Save original KML files",
+      "type": "boolean",
+      "description": "Write the KML that Google served for each map to the run's key-value store as map-<id>.kml. KMZ archives are unpacked to their KML document.",
+      "default": false,
+      "prefill": false
+    },
+    "layers": {
+      "title": "Layers",
+      "type": "array",
+      "description": "Keep only features whose layer name or full layer path contains any of these values (case-insensitive). Leave empty for every layer.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Filters",
+      "sectionDescription": "Filters are applied to placemark and overlay rows. Map summary rows always describe the whole map."
+    },
+    "geometryTypes": {
+      "title": "Geometry types",
+      "type": "array",
+      "description": "Keep only these feature types. A MultiGeometry row matches when any of its parts matches. Leave empty for every type.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "point",
+          "line",
+          "polygon",
+          "multigeometry",
+          "overlay"
+        ],
+        "enumTitles": [
+          "Points",
+          "Lines and routes",
+          "Polygons and areas",
+          "Multi-geometries",
+          "Image overlays"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Keep features whose name, description, layer, address, phone or custom-field value contains this text (case-insensitive).",
+      "default": "",
+      "prefill": "",
+      "editor": "textfield"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional. The actor reads the public KML endpoint directly and falls back to Apify's datacenter proxy by itself. Set this only to force a specific proxy group or country.",
+      "editor": "proxy",
+      "sectionCaption": "Network",
+      "sectionDescription": "No proxy or account is required. Google's KML endpoint is read without cookies."
+    }
+  },
+  "required": [
+    "mapUrls"
+  ]
+}

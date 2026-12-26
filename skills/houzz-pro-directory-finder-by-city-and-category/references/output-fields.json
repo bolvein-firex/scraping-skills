@@ -1,0 +1,66 @@
+{
+  "actor": "https://apify.com/dataspryva/houzz-pro-directory-finder-by-city-and-category",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "ratingValue",
+      "label": "Rating Value"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "phoneNumber",
+      "label": "Phone Number"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "companyName",
+    "title",
+    "category",
+    "city",
+    "state",
+    "ratingValue",
+    "reviewCount",
+    "phoneNumber",
+    "sourceUrl",
+    "style",
+    "ownerName",
+    "metroArea",
+    "canonicalUrl",
+    "proName",
+    "rating",
+    "reviewerName",
+    "projectDate",
+    "relationship",
+    "profileUrl"
+  ]
+}

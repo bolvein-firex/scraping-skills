@@ -1,0 +1,9 @@
+{
+  "searchQueries": [
+    "Eiffel Tower"
+  ],
+  "maxItems": 25,
+  "includeAddress": false,
+  "includeElevation": false,
+  "mode": "search"
+}

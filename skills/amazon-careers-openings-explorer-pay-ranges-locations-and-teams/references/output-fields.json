@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/xyrelith-data/amazon-jobs-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "businessCategory",
+      "label": "Business Category"
+    },
+    {
+      "field": "scheduleType",
+      "label": "Schedule Type"
+    },
+    {
+      "field": "normalizedLocation",
+      "label": "Normalized Location"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "businessCategory",
+    "scheduleType",
+    "normalizedLocation",
+    "postedDate",
+    "salaryMin",
+    "salaryMax",
+    "salaryCurrency",
+    "jobUrl"
+  ]
+}

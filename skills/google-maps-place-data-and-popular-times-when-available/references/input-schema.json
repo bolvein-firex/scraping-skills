@@ -1,0 +1,191 @@
+{
+  "title": "Google Maps Place Data & Popular Times (When Available)",
+  "description": "Scrape Google Maps place data (name, address, category, phone, website, rating, open status, coordinates, local time, weekly opening hours, Plus Code, photos and review summary) and, when Google serves it to an anonymous page, Popular Times (hourly busy hours for every day) with live busyness vs the usual level. Google often serves signed-out sessions a limited view without Popular Times; those places are still returned as basic records (dataStatus=limited_view). No API key or login needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "placeUrls": {
+      "title": "Place URLs",
+      "type": "array",
+      "description": "Google Maps place URLs — copy the full URL from the address bar while viewing a place (short maps.app.goo.gl links also work). Full place URLs are the most reliable; for places with the same name nearby, prefer Place IDs.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.google.com/maps/place/McDonald%27s/@40.7577297,-73.9853627,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2597777397641:0x4387a82ee10d3e3b!8m2!3d40.7577297!4d-73.9853627!16s%2Fg%2F11fld77pvs"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 100000
+    },
+    "placeIds": {
+      "title": "Google Place IDs",
+      "type": "array",
+      "description": "Google Place IDs beginning with ChIJ (for example ChIJaXQRs6lZwokRY6EFpJnhNNE). Recommended for monitoring fixed lists: each ID always points to the same place. IDs that do not match a place are reported as unavailable, never guessed.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 100000
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Google Maps search terms, for example \"McDonald's Times Square New York\" or \"coffee shop Vancouver\". Each query opens Google Maps search and resolves the best organic matching place; a query that cannot be matched to exactly one place is reported as unavailable (or as a failed record with Include unavailable places).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 100000
+    },
+    "language": {
+      "title": "Google Maps language",
+      "type": "string",
+      "description": "Language of the Google Maps pages; text fields such as the live label and open status are returned in this language.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "ja",
+        "ko",
+        "zh",
+        "ar",
+        "ru"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Japanese",
+        "Korean",
+        "Chinese",
+        "Arabic",
+        "Russian"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "maxConcurrency": {
+      "title": "Places scraped in parallel",
+      "type": "integer",
+      "description": "How many places are scraped at the same time. Higher values finish large lists faster and need more run memory (about 1 GB per parallel place; the actor lowers this automatically if the run has less memory).",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 8,
+      "sectionCaption": "Speed, retries and failures",
+      "sectionDescription": "Control throughput and how much effort is spent on places Google does not return on the first try."
+    },
+    "maxAttemptsPerPlace": {
+      "title": "Max attempts per place",
+      "type": "integer",
+      "description": "Maximum number of fresh attempts for one place before it is reported as unavailable. Lower values cap time and cost for hard-to-reach places; higher values maximise coverage.",
+      "default": 8,
+      "prefill": 8,
+      "minimum": 1,
+      "maximum": 12
+    },
+    "placeTimeoutSecs": {
+      "title": "Time limit per place",
+      "type": "integer",
+      "unit": "seconds",
+      "description": "Hard time limit for one place across all of its attempts.",
+      "default": 240,
+      "prefill": 240,
+      "minimum": 30,
+      "maximum": 600
+    },
+    "includeFailedPlaces": {
+      "title": "Include unavailable places in the output",
+      "type": "boolean",
+      "description": "Also output one record per place (or search query) for which no place data could be resolved, with the reason and number of attempts. A limited view that still resolves to a place is a normal basic record, not a failure. Recommended for monitoring lists so every input appears in the results.",
+      "default": false,
+      "prefill": false
+    },
+    "includeOpeningHours": {
+      "title": "Include weekly opening hours",
+      "type": "boolean",
+      "description": "Return the week's opening hours as structured day-by-day entries. The actor opens Google's \"See more hours\" panel when needed and reads only the hours Google publishes; closed days and 24-hour entries keep Google's own text.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Opening hours, photos and reviews",
+      "sectionDescription": "Optional place details that Google renders on the page, including on its limited view."
+    },
+    "includePhotos": {
+      "title": "Include photo URLs",
+      "type": "boolean",
+      "description": "Return absolute URLs of the place photos Google shows, including its gallery when available. Photos are omitted by default to keep records compact.",
+      "default": false,
+      "prefill": false
+    },
+    "maxPhotos": {
+      "title": "Maximum photos per place",
+      "type": "integer",
+      "description": "How many photo URLs to return per place when photos are included.",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "includeLatestReviews": {
+      "title": "Include newest reviews and closure mentions",
+      "type": "boolean",
+      "description": "Also return each place's newest Google reviews (exact date, rating, text) and flag reviews that mention the place closing, such as \"final weekend\", \"it was closed\" or \"permanently closed\". Diners often report a closure in reviews before Google updates the listing.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Closure monitoring",
+      "sectionDescription": "Extra signals for tracking places that may have closed or are losing customers. Run the actor on a schedule with the same monitoring key to compare every reading with earlier ones."
+    },
+    "latestReviewsCount": {
+      "title": "Newest reviews per place",
+      "type": "integer",
+      "description": "How many of the newest reviews to return and check for closure mentions (used when newest reviews are included).",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 60
+    },
+    "monitoringKey": {
+      "title": "Monitoring key",
+      "type": "string",
+      "description": "Name for a monitoring list, for example \"vancouver-restaurants\". When set, each place's readings are kept in your account between runs and every record gets a monitoring summary: readings so far, low-activity and open-without-live-data streaks, recent vs earlier live/usual ratio, listing status changes, Popular Times removed or changed, new closure mentions. Use the same key on every scheduled run.",
+      "editor": "textfield"
+    },
+    "lowActivityRatio": {
+      "title": "Low activity threshold (live / usual)",
+      "type": "number",
+      "description": "A live reading counts as low when it is at most this share of the usual level (0.25 = a quarter of usual). Used for the low-activity streak in the monitoring summary.",
+      "default": 0.25,
+      "prefill": 0.25,
+      "minimum": 0.05,
+      "maximum": 1
+    },
+    "minUsualBusyness": {
+      "title": "Busy-hour threshold (usual busyness %)",
+      "type": "integer",
+      "description": "Readings count toward the monitoring streaks and medians only when Google's usual level for that hour is at least this value, so quiet hours (where a low reading means little) are ignored.",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 5,
+      "maximum": 100
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration (optional)",
+      "type": "object",
+      "description": "Optional. Places are fetched directly first. With no proxy configured every attempt is direct and no paid proxy is used. If you supply a proxy, the last two attempts for a hard-to-reach place use it; choose 'No proxy' to keep every attempt direct.",
+      "editor": "proxy",
+      "sectionCaption": "Proxy (optional)",
+      "sectionDescription": "No proxy is selected automatically. A caller-supplied proxy is only used as a last resort for places direct access could not retrieve."
+    }
+  },
+  "required": []
+}

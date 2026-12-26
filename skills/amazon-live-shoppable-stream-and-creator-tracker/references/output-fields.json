@@ -1,0 +1,35 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/amazon-live-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "creatorName",
+      "label": "Creator Name"
+    },
+    {
+      "field": "startTime",
+      "label": "Start Time"
+    },
+    {
+      "field": "productCount",
+      "label": "Product Count"
+    }
+  ],
+  "all": [
+    "recordType",
+    "status",
+    "title",
+    "creatorName",
+    "startTime",
+    "productCount"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "countries": [
+    "USA"
+  ],
+  "includeDetails": false,
+  "maxItems": 25,
+  "mode": "search",
+  "locationQuery": "New York, NY"
+}

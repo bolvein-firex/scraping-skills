@@ -1,0 +1,216 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/google-maps-popular-times-and-live-busyness",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "businessName",
+      "label": "Business name"
+    },
+    {
+      "field": "placeId",
+      "label": "Place ID"
+    },
+    {
+      "field": "featureId",
+      "label": "Feature ID"
+    },
+    {
+      "field": "cid",
+      "label": "CID"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
+      "field": "timezone",
+      "label": "Time zone"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "website",
+      "label": "Website"
+    },
+    {
+      "field": "plusCode",
+      "label": "Plus Code"
+    },
+    {
+      "field": "profileImageUrl",
+      "label": "Photo"
+    },
+    {
+      "field": "photos",
+      "label": "Photos"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "reviewSummary",
+      "label": "Review summary"
+    },
+    {
+      "field": "businessStatus",
+      "label": "Listing status"
+    },
+    {
+      "field": "isOpenNow",
+      "label": "Open now"
+    },
+    {
+      "field": "openStatusText",
+      "label": "Open status"
+    },
+    {
+      "field": "openingHours",
+      "label": "Opening hours"
+    },
+    {
+      "field": "popularTimesHasData",
+      "label": "Has popular times"
+    },
+    {
+      "field": "popularTimesAvailable",
+      "label": "Popular times available"
+    },
+    {
+      "field": "dataStatus",
+      "label": "Data status"
+    },
+    {
+      "field": "limitedViewReason",
+      "label": "Limited-view reason"
+    },
+    {
+      "field": "liveReadingStatus",
+      "label": "Live reading status"
+    },
+    {
+      "field": "currentBusyness",
+      "label": "Live busyness (%)"
+    },
+    {
+      "field": "usualBusyness",
+      "label": "Usual busyness (%)"
+    },
+    {
+      "field": "liveToUsualRatio",
+      "label": "Live / usual"
+    },
+    {
+      "field": "currentBusynessLevel",
+      "label": "Live label"
+    },
+    {
+      "field": "currentBusynessDay",
+      "label": "Live reading day"
+    },
+    {
+      "field": "currentBusynessHour",
+      "label": "Live reading hour"
+    },
+    {
+      "field": "currentBusynessText",
+      "label": "Live text"
+    },
+    {
+      "field": "typicalTimeSpent",
+      "label": "Typical time spent"
+    },
+    {
+      "field": "popularTimes",
+      "label": "Popular times (hourly)"
+    },
+    {
+      "field": "closureMentionCount",
+      "label": "Closure mentions"
+    },
+    {
+      "field": "latestReviewAt",
+      "label": "Latest review"
+    },
+    {
+      "field": "googleMapsUrl",
+      "label": "Google Maps link"
+    },
+    {
+      "field": "attempts",
+      "label": "Attempts"
+    }
+  ],
+  "all": [
+    "recordType",
+    "businessName",
+    "placeId",
+    "featureId",
+    "cid",
+    "searchQuery",
+    "category",
+    "address",
+    "latitude",
+    "longitude",
+    "timezone",
+    "phone",
+    "website",
+    "plusCode",
+    "profileImageUrl",
+    "photos",
+    "rating",
+    "reviewCount",
+    "reviewSummary",
+    "businessStatus",
+    "isOpenNow",
+    "openStatusText",
+    "openingHours",
+    "popularTimesHasData",
+    "popularTimesAvailable",
+    "dataStatus",
+    "limitedViewReason",
+    "liveReadingStatus",
+    "currentBusyness",
+    "usualBusyness",
+    "liveToUsualRatio",
+    "currentBusynessLevel",
+    "currentBusynessDay",
+    "currentBusynessHour",
+    "currentBusynessText",
+    "typicalTimeSpent",
+    "popularTimes",
+    "closureMentionCount",
+    "latestReviewAt",
+    "googleMapsUrl",
+    "failureReason",
+    "attempts",
+    "sourceUrl",
+    "scrapedAt",
+    "placeUrl",
+    "liveMinusUsual",
+    "usualBusynessAtObservedHour",
+    "observedAtLocal",
+    "daysSinceLatestReview",
+    "latestClosureMentionAt",
+    "monitoring"
+  ]
+}

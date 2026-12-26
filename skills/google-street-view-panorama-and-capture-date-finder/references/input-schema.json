@@ -1,0 +1,341 @@
+{
+  "title": "Google Street View Panorama & Capture Date Finder",
+  "description": "Find the nearest Street View panorama for coordinates, addresses, Place IDs or URLs, a route or a grid area. Returns panorama metadata, capture dates, historical capture timelines, imagery type, contributors, neighbours and Street View links. No API key, cookies or proxy needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to choose the locations to look up. Each mode reads its own input block below. Coordinates mode reads 'Coordinates', addresses reads 'Addresses', places reads 'Place IDs and Maps URLs', panoramaIds reads 'Panorama IDs and Street View URLs', route reads the route block, and grid reads the area block.",
+      "editor": "select",
+      "enum": [
+        "coordinates",
+        "addresses",
+        "places",
+        "panoramaIds",
+        "route",
+        "grid"
+      ],
+      "enumTitles": [
+        "Coordinates: latitude,longitude pairs",
+        "Addresses or place names (geocoded)",
+        "Place IDs, Google Maps place URLs or queries",
+        "Panorama IDs or Street View URLs",
+        "Route between two points sampled every N metres",
+        "Bounding box, circle or polygon grid"
+      ],
+      "default": "coordinates",
+      "prefill": "coordinates",
+      "sectionCaption": "Mode and output limits"
+    },
+    "panoramaType": {
+      "title": "Panorama type",
+      "type": "string",
+      "description": "Official Google car, trekker and scout coverage, user photo spheres, or both. 'Any' searches official first, then user, and returns the nearer panorama.",
+      "editor": "select",
+      "enum": [
+        "official",
+        "user",
+        "any"
+      ],
+      "enumTitles": [
+        "Official Google coverage",
+        "User photo spheres",
+        "Official and user (nearest)"
+      ],
+      "default": "official",
+      "prefill": "official"
+    },
+    "language": {
+      "title": "Label language",
+      "type": "string",
+      "description": "Language for street, place and address labels. Panos without a label in this language may omit the label.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "pt-BR",
+        "nl",
+        "pl",
+        "ru",
+        "tr",
+        "ar",
+        "hi",
+        "ja",
+        "ko",
+        "zh-CN",
+        "zh-TW",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "da",
+        "fi",
+        "no",
+        "cs",
+        "el",
+        "he",
+        "uk"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Portuguese (Brazil)",
+        "Dutch",
+        "Polish",
+        "Russian",
+        "Turkish",
+        "Arabic",
+        "Hindi",
+        "Japanese",
+        "Korean",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)",
+        "Thai",
+        "Vietnamese",
+        "Indonesian",
+        "Swedish",
+        "Danish",
+        "Finnish",
+        "Norwegian",
+        "Czech",
+        "Greek",
+        "Hebrew",
+        "Ukrainian"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "maxItems": {
+      "title": "Maximum panorama records",
+      "type": "integer",
+      "description": "Stop after this many panorama or no-panorama records. Route and grid runs stop as soon as this many panoramas are found.",
+      "default": 2,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "locations": {
+      "title": "Coordinates",
+      "type": "array",
+      "description": "Latitude,longitude pairs such as 40.758,-73.9855. A Google Maps URL with coordinates is also accepted.",
+      "editor": "stringList",
+      "prefill": [
+        "40.758,-73.9855"
+      ],
+      "default": [
+        "40.758,-73.9855"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Coordinates mode"
+    },
+    "addresses": {
+      "title": "Addresses or place names",
+      "type": "array",
+      "description": "Street addresses, postcodes, landmarks or queries. Each is geocoded to coordinates before the panorama search.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Addresses mode"
+    },
+    "places": {
+      "title": "Place IDs, Maps URLs or queries",
+      "type": "array",
+      "description": "Google Place IDs (ChIJ...), Google Maps place URLs, Street View URLs with a place, or free text. Place IDs are resolved through their public place page.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Places mode"
+    },
+    "panoramaIds": {
+      "title": "Panorama IDs or Street View URLs",
+      "type": "array",
+      "description": "Panorama IDs such as CIHM0ogKEICAgICqqPa_Kg, or full Street View URLs. Metadata, capture date and the historical capture list are fetched directly for each panorama.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Panorama IDs mode"
+    },
+    "routeStart": {
+      "title": "Route start",
+      "type": "string",
+      "description": "Starting coordinates or an address/place that is geocoded.",
+      "editor": "textfield",
+      "sectionCaption": "Route mode"
+    },
+    "routeEnd": {
+      "title": "Route end",
+      "type": "string",
+      "description": "Ending coordinates or an address/place that is geocoded.",
+      "editor": "textfield"
+    },
+    "routeWaypoints": {
+      "title": "Route waypoints",
+      "type": "array",
+      "description": "Optional ordered points between the start and end. Each is coordinates or a geocoded address.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sampleIntervalMeters": {
+      "title": "Route sample interval (metres)",
+      "type": "integer",
+      "description": "Distance between route samples along the straight line through the given points. Smaller values find more panoramas but make more requests.",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "gridSouth": {
+      "title": "Grid south latitude",
+      "type": "number",
+      "description": "Southern edge of the bounding box. Fill all four edges to use a bounding box, or use the centre and radius below.",
+      "minimum": -90,
+      "maximum": 90,
+      "sectionCaption": "Grid area mode"
+    },
+    "gridWest": {
+      "title": "Grid west longitude",
+      "type": "number",
+      "description": "Western edge of the bounding box.",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "gridNorth": {
+      "title": "Grid north latitude",
+      "type": "number",
+      "description": "Northern edge of the bounding box.",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "gridEast": {
+      "title": "Grid east longitude",
+      "type": "number",
+      "description": "Eastern edge of the bounding box.",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "gridCenter": {
+      "title": "Grid centre (circle)",
+      "type": "string",
+      "description": "Alternative to the bounding box: a latitude,longitude centre. Requires 'Grid radius'.",
+      "editor": "textfield"
+    },
+    "gridRadiusMeters": {
+      "title": "Grid radius (metres)",
+      "type": "integer",
+      "description": "Radius of the circular area around the grid centre.",
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "gridSpacingMeters": {
+      "title": "Grid spacing (metres)",
+      "type": "integer",
+      "description": "Distance between grid sample points. Smaller values cover the area more densely but make more requests.",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 5,
+      "maximum": 5000
+    },
+    "gridPolygon": {
+      "title": "GeoJSON polygon (optional)",
+      "type": "object",
+      "description": "A GeoJSON Polygon, MultiPolygon, Feature or FeatureCollection. Samples are kept only inside the polygon. The polygon bounds are used when no bounding box or centre is given.",
+      "editor": "json"
+    },
+    "searchRadiusMeters": {
+      "title": "Search radius (metres)",
+      "type": "integer",
+      "description": "How far from each requested point to look for a panorama. The nearest panorama inside this radius is returned.",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 500,
+      "sectionCaption": "Capture filters"
+    },
+    "minCaptureYear": {
+      "title": "Earliest capture year",
+      "type": "integer",
+      "description": "Keep the newest capture at each spot whose year is at least this value. When the current panorama is too old or too new, the matching historical panorama is fetched instead.",
+      "minimum": 2007,
+      "maximum": 2100
+    },
+    "maxCaptureYear": {
+      "title": "Latest capture year",
+      "type": "integer",
+      "description": "Keep the newest capture at each spot whose year is at most this value.",
+      "minimum": 2007,
+      "maximum": 2100
+    },
+    "maxSamples": {
+      "title": "Maximum sampled points",
+      "type": "integer",
+      "description": "Upper bound on route and grid samples (and therefore requests) before maxItems is applied.",
+      "default": 1000,
+      "prefill": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "includeHistory": {
+      "title": "Include historical captures",
+      "type": "boolean",
+      "description": "Add every other capture linked at the same spot with its date, panorama ID, coordinates and Street View URL.",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox",
+      "sectionCaption": "Output options"
+    },
+    "maxHistoryEntries": {
+      "title": "Maximum historical captures per panorama",
+      "type": "integer",
+      "description": "Cap on the historical capture array. The total available count is always reported in historyCount.",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 0,
+      "maximum": 200
+    },
+    "includeNeighbors": {
+      "title": "Include neighbouring panoramas",
+      "type": "boolean",
+      "description": "Add the linked panoramas you can walk to from this one, with coordinates, heading and Street View URLs.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "maxNeighbors": {
+      "title": "Maximum neighbouring panoramas",
+      "type": "integer",
+      "description": "Cap on the neighbours array.",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 0,
+      "maximum": 200
+    },
+    "includeImageUrls": {
+      "title": "Include thumbnail and tile URLs",
+      "type": "boolean",
+      "description": "Add a Google-hosted thumbnail URL and an equirectangular tile URL template. Images are not downloaded.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

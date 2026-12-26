@@ -1,0 +1,61 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/google-earth-location-coordinate-finder",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "place_name",
+      "label": "Place name"
+    },
+    {
+      "field": "google_place_id",
+      "label": "Google place id"
+    },
+    {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
+      "field": "elevation_meters",
+      "label": "Elevation meters"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "data_source",
+      "label": "Data source"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "columns",
+      "label": "Columns"
+    }
+  ],
+  "all": [
+    "place_name",
+    "google_place_id",
+    "latitude",
+    "longitude",
+    "elevation_meters",
+    "description",
+    "address",
+    "search_query",
+    "data_source",
+    "url",
+    "scraped_at",
+    "columns"
+  ]
+}

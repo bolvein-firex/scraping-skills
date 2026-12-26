@@ -1,0 +1,44 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/aws-open-data-registry-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "managedBy",
+      "label": "Managed By"
+    },
+    {
+      "field": "updateFrequency",
+      "label": "Update Frequency"
+    },
+    {
+      "field": "resourceCount",
+      "label": "Resource Count"
+    },
+    {
+      "field": "regionCount",
+      "label": "Region Count"
+    },
+    {
+      "field": "registryEntryLastModified",
+      "label": "Registry Entry Last Modified"
+    },
+    {
+      "field": "deprecated",
+      "label": "Deprecated"
+    }
+  ],
+  "all": [
+    "name",
+    "managedBy",
+    "updateFrequency",
+    "resourceCount",
+    "regionCount",
+    "registryEntryLastModified",
+    "deprecated"
+  ]
+}

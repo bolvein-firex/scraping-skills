@@ -1,0 +1,325 @@
+{
+  "title": "AWS Launches, Blog Posts & Service Health Tracker Input",
+  "description": "Choose What's New launch announcements, AWS blog posts, public AWS Health events, or monitor mode. Filter by service, category, region, blog, author, tag, keyword and date.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect.",
+      "editor": "select",
+      "enum": [
+        "whatsNew",
+        "blogs",
+        "health",
+        "monitor"
+      ],
+      "enumTitles": [
+        "What's New launches",
+        "AWS blog posts",
+        "Public service health",
+        "Monitor only new items"
+      ],
+      "default": "whatsNew",
+      "prefill": "whatsNew"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum records to emit in this run.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3
+    },
+    "locale": {
+      "title": "Locale",
+      "type": "string",
+      "description": "Content locale for What's New and blog directory requests. (mode=whatsNew, mode=blogs)",
+      "editor": "select",
+      "enum": [
+        "en_US",
+        "ja_JP",
+        "de_DE",
+        "fr_FR",
+        "es_ES",
+        "it_IT",
+        "pt_BR",
+        "zh_CN",
+        "zh_TW",
+        "ko_KR",
+        "id_ID",
+        "th_TH",
+        "vi_VN",
+        "tr_TR",
+        "ru_RU",
+        "pl_PL"
+      ],
+      "enumTitles": [
+        "English (US)",
+        "Japanese",
+        "German",
+        "French",
+        "Spanish",
+        "Italian",
+        "Portuguese (Brazil)",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)",
+        "Korean",
+        "Indonesian",
+        "Thai",
+        "Vietnamese",
+        "Turkish",
+        "Russian",
+        "Polish"
+      ],
+      "default": "en_US",
+      "prefill": "en_US"
+    },
+    "dateFrom": {
+      "title": "Published from",
+      "type": "string",
+      "description": "Only items published on or after this date (YYYY-MM-DD or ISO 8601).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Published to",
+      "type": "string",
+      "description": "Only items published on or before this date (YYYY-MM-DD or ISO 8601).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Search terms. Multiple keywords are searched separately and results are merged. (mode=whatsNew, mode=blogs, mode=monitor)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "whatsNewServices": {
+      "title": "AWS services",
+      "type": "array",
+      "description": "What's New service tags, e.g. amazon-ec2, aws-lambda, amazon-s3, amazon-bedrock, or short names like ec2 or lambda. Multiple services are merged. (mode=whatsNew)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "whatsNewCategories": {
+      "title": "What's New categories",
+      "type": "array",
+      "description": "Category slugs or names, e.g. compute, analytics, artificial-intelligence, security-identity-and-compliance, storage. (mode=whatsNew)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "whatsNewRegions": {
+      "title": "AWS regions",
+      "type": "array",
+      "description": "Region codes or names mentioned in an announcement, e.g. us-east-1, eu-west-1, Tokyo, N. Virginia. (mode=whatsNew)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "includeBodyText": {
+      "title": "Include full announcement text",
+      "type": "boolean",
+      "description": "Add the plain-text announcement body to each What's New record. (mode=whatsNew)",
+      "default": true,
+      "prefill": false
+    },
+    "blogs": {
+      "title": "Blogs",
+      "type": "array",
+      "description": "AWS blog slugs or URLs, e.g. aws, compute, machine-learning, security, architecture, big-data, database, devops, storage, containers. (mode=blogs)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "blogAuthors": {
+      "title": "Blog authors",
+      "type": "array",
+      "description": "Author names to match against the post's contributors, e.g. Rodolfo Brenes. Multiple names are merged. (mode=blogs)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "blogTags": {
+      "title": "Blog tags",
+      "type": "array",
+      "description": "Post tag slugs, e.g. generative-ai, amazon-bedrock, security-blog. Multiple tags are merged. (mode=blogs)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "blogCategories": {
+      "title": "Blog categories",
+      "type": "array",
+      "description": "Technology categories, e.g. ai-ml, security-identity-compliance, compute, databases, analytics, devtools. (mode=blogs)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "includeFeaturedImage": {
+      "title": "Include featured image URL",
+      "type": "boolean",
+      "description": "Add the blog post's featured image URL when the source provides one. (mode=blogs)",
+      "default": true,
+      "prefill": true
+    },
+    "healthSource": {
+      "title": "Health source",
+      "type": "string",
+      "description": "Public health feed to read: recent events, current events, or the AWS status RSS feed. (mode=health, mode=monitor)",
+      "editor": "select",
+      "enum": [
+        "events",
+        "current",
+        "rss"
+      ],
+      "enumTitles": [
+        "Recent public events",
+        "Current events",
+        "Status RSS feed"
+      ],
+      "default": "events",
+      "prefill": "events"
+    },
+    "healthServices": {
+      "title": "Health services",
+      "type": "array",
+      "description": "Service codes or names to match, e.g. EC2, Amazon EC2, MULTIPLE_SERVICES. Partial matching is case-insensitive. (mode=health)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "healthRegions": {
+      "title": "Health regions",
+      "type": "array",
+      "description": "Region codes or names, e.g. us-east-1, me-central-1, UAE, Bahrain. (mode=health)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "healthStatus": {
+      "title": "Event status",
+      "type": "string",
+      "description": "Keep events in one AWS status state. (mode=health)",
+      "editor": "select",
+      "enum": [
+        "all",
+        "investigating",
+        "identified",
+        "monitoring",
+        "resolved"
+      ],
+      "enumTitles": [
+        "All statuses",
+        "Investigating",
+        "Identified",
+        "Monitoring",
+        "Resolved"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "healthSeverity": {
+      "title": "Event severity",
+      "type": "string",
+      "description": "Keep events by derived severity: disruption, impact, informational or resolved. (mode=health)",
+      "editor": "select",
+      "enum": [
+        "all",
+        "disruption",
+        "impact",
+        "informational",
+        "resolved"
+      ],
+      "enumTitles": [
+        "All severities",
+        "Disruption",
+        "Impact",
+        "Informational",
+        "Resolved"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "includeResolved": {
+      "title": "Include resolved events",
+      "type": "boolean",
+      "description": "Keep events that AWS has marked resolved. (mode=health)",
+      "default": true,
+      "prefill": true
+    },
+    "includeEventLog": {
+      "title": "Include event log",
+      "type": "boolean",
+      "description": "Add the full list of status updates to each health event. (mode=health)",
+      "default": true,
+      "prefill": false
+    },
+    "monitorSources": {
+      "title": "Monitor sources",
+      "type": "array",
+      "description": "Which feeds monitor mode watches. (mode=monitor)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "whatsNew"
+      ],
+      "prefill": [
+        "whatsNew"
+      ]
+    },
+    "monitorStateKey": {
+      "title": "Monitor state key",
+      "type": "string",
+      "description": "Key-value store key holding the monitor baseline. Use a different key for independent schedules. (mode=monitor)",
+      "default": "aws-launches-health-monitor",
+      "prefill": "aws-launches-health-monitor",
+      "editor": "textfield"
+    },
+    "emitOnFirstRun": {
+      "title": "Emit on first run",
+      "type": "boolean",
+      "description": "On a new monitor baseline, emit the matching items. Off saves the baseline silently. (mode=monitor)",
+      "default": true,
+      "prefill": true
+    },
+    "includeUpdates": {
+      "title": "Emit health event updates",
+      "type": "boolean",
+      "description": "Emit an existing health event again when its status or latest update changes. (mode=monitor)",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

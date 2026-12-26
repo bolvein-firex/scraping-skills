@@ -1,0 +1,7 @@
+{
+  "maxItems": 25,
+  "includeUnpricedDestinations": false,
+  "origins": [
+    "JFK"
+  ]
+}

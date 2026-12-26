@@ -1,0 +1,67 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-street-view",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "mode",
+      "label": "Mode"
+    },
+    {
+      "field": "panoramaId",
+      "label": "Panorama Id"
+    },
+    {
+      "field": "panoramaType",
+      "label": "Panorama Type"
+    },
+    {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
+      "field": "distanceMeters",
+      "label": "Distance Meters"
+    },
+    {
+      "field": "captureDate",
+      "label": "Capture Date"
+    },
+    {
+      "field": "locationLabel",
+      "label": "Location Label"
+    },
+    {
+      "field": "locality",
+      "label": "Locality"
+    },
+    {
+      "field": "historyCount",
+      "label": "History Count"
+    },
+    {
+      "field": "streetViewUrl",
+      "label": "Street View Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "mode",
+    "input",
+    "panoramaId",
+    "panoramaType",
+    "latitude",
+    "longitude",
+    "distanceMeters",
+    "captureDate",
+    "locationLabel",
+    "locality",
+    "historyCount",
+    "streetViewUrl",
+    "scrapedAt"
+  ]
+}

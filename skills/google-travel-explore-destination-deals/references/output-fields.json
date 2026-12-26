@@ -1,0 +1,85 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-travel-explore",
+  "source": "dataset-schema",
+  "build": "0.1.13",
+  "shown": [
+    {
+      "field": "originCode",
+      "label": "Origin Code"
+    },
+    {
+      "field": "destinationName",
+      "label": "Destination Name"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "region",
+      "label": "Region"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "departureDate",
+      "label": "Departure Date"
+    },
+    {
+      "field": "returnDate",
+      "label": "Return Date"
+    },
+    {
+      "field": "tripLengthDays",
+      "label": "Trip Length Days"
+    },
+    {
+      "field": "airlineName",
+      "label": "Airline Name"
+    },
+    {
+      "field": "flightNumber",
+      "label": "Flight Number"
+    },
+    {
+      "field": "stops",
+      "label": "Stops"
+    },
+    {
+      "field": "durationMinutes",
+      "label": "Duration Minutes"
+    },
+    {
+      "field": "destinationAirportCode",
+      "label": "Destination Airport Code"
+    },
+    {
+      "field": "flightUrl",
+      "label": "Flight Url"
+    }
+  ],
+  "all": [
+    "originCode",
+    "destinationName",
+    "country",
+    "region",
+    "price",
+    "currency",
+    "departureDate",
+    "returnDate",
+    "tripLengthDays",
+    "airlineName",
+    "flightNumber",
+    "stops",
+    "durationMinutes",
+    "destinationAirportCode",
+    "flightUrl",
+    "scrapedAt"
+  ]
+}

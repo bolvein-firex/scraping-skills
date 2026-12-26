@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-maps-transit-stations",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "stationName",
+      "label": "Station Name"
+    },
+    {
+      "field": "transitType",
+      "label": "Transit Type"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "agencyName",
+      "label": "Agency Name"
+    },
+    {
+      "field": "lineNames",
+      "label": "Line Names"
+    },
+    {
+      "field": "wheelchairAccessibleEntrance",
+      "label": "Wheelchair Accessible Entrance"
+    },
+    {
+      "field": "alertCount",
+      "label": "Alert Count"
+    },
+    {
+      "field": "departureCount",
+      "label": "Departure Count"
+    }
+  ],
+  "all": [
+    "stationName",
+    "transitType",
+    "address",
+    "agencyName",
+    "lineNames",
+    "wheelchairAccessibleEntrance",
+    "alertCount",
+    "departureCount"
+  ]
+}

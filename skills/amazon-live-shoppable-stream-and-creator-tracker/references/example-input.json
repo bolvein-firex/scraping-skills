@@ -1,0 +1,6 @@
+{
+  "maxProductsPerStream": 3,
+  "maxItems": 25,
+  "mode": "streams",
+  "keyword": "coffee shop"
+}

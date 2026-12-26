@@ -1,0 +1,57 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-local-services-ads",
+  "source": "dataset-schema",
+  "build": "1.0.10",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "yearsInBusiness",
+      "label": "Years In Business"
+    },
+    {
+      "field": "serviceArea",
+      "label": "Service Area"
+    },
+    {
+      "field": "hoursSummary",
+      "label": "Hours Summary"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    }
+  ],
+  "all": [
+    "name",
+    "category",
+    "rating",
+    "reviewCount",
+    "yearsInBusiness",
+    "serviceArea",
+    "hoursSummary",
+    "phone",
+    "position",
+    "searchQuery",
+    "googleVerified",
+    "verificationLabel",
+    "trustBadge",
+    "profileUrl",
+    "bookingUrl",
+    "messagingUrl"
+  ]
+}

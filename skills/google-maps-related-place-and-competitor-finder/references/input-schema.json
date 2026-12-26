@@ -1,0 +1,204 @@
+{
+  "title": "Google Maps Similar Places Input",
+  "description": "Find related places Google Maps shows for a business, or discover same-category competitors near it.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose how to enter the source places.",
+      "editor": "select",
+      "enum": [
+        "byPlace",
+        "byQuery"
+      ],
+      "enumTitles": [
+        "By place URL or Place ID",
+        "By place name and location"
+      ],
+      "default": "byPlace",
+      "prefill": "byPlace"
+    },
+    "placeUrls": {
+      "title": "Place URLs or IDs",
+      "type": "array",
+      "description": "Google Maps place URLs, canonical ChIJ Place IDs, or legacy 0x…:0x… feature IDs. Mixed values are allowed (mode=byPlace).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.google.com/maps/place/The+Ritz+London/@51.5070782,-0.1416273,17z/data=!3m1!4b1!4m6!3m5!1s0x48760529d30fc857:0x596135811e044014!8m2!3d51.5070782!4d-0.1416273!16zL20vMDQ3enJ2?hl=en"
+      ],
+      "example": [
+        "ChIJ8Q2WSpJZwokRQz-bYYgEskM",
+        "https://maps.app.goo.gl/example"
+      ]
+    },
+    "searchQueries": {
+      "title": "Place names",
+      "type": "array",
+      "description": "Business, hotel, or landmark names to resolve and analyze (mode=byQuery).",
+      "editor": "stringList",
+      "example": [
+        "Joe's Pizza",
+        "The Ritz London"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "City or area appended to every place name (mode=byQuery).",
+      "editor": "textfield",
+      "example": "New York"
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Maximum number of similar places to return across all sources.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100,
+      "prefill": 3
+    },
+    "similaritySource": {
+      "title": "Related places source",
+      "type": "string",
+      "description": "Auto uses Google's related carousel and falls back to same-category nearby places when the carousel has fewer than Min similar. Carousel never uses the fallback. Same category skips the carousel.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "carousel",
+        "sameCategory"
+      ],
+      "enumTitles": [
+        "Auto (carousel, then same category)",
+        "Google carousel only",
+        "Same category nearby only"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "minSimilar": {
+      "title": "Min similar",
+      "type": "integer",
+      "description": "In auto mode, use the same-category fallback when the carousel has fewer usable rows than this number and cannot already fill Max results.",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 5,
+      "prefill": 1
+    },
+    "categoryOverride": {
+      "title": "Category override",
+      "type": "string",
+      "description": "Use this category for the same-category fallback instead of the source place's own category.",
+      "editor": "textfield",
+      "example": "Pizza restaurant"
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Drop related places rated below this value. Places without a published rating are dropped when this is above zero.",
+      "minimum": 0,
+      "maximum": 5,
+      "example": 4.5
+    },
+    "minReviews": {
+      "title": "Minimum reviews",
+      "type": "integer",
+      "description": "Drop related places with fewer than this many reviews.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 1000
+    },
+    "maxDistanceKm": {
+      "title": "Maximum distance (km)",
+      "type": "number",
+      "description": "Keep only related places within this straight-line distance from the source. Requires published coordinates.",
+      "minimum": 0.1,
+      "maximum": 50,
+      "example": 2
+    },
+    "categoryFilter": {
+      "title": "Category contains",
+      "type": "string",
+      "description": "Keep only places whose category list contains this text (case-insensitive).",
+      "editor": "textfield",
+      "example": "Hotel"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order of the returned rows. Recommended keeps Google's carousel and search order.",
+      "editor": "select",
+      "enum": [
+        "recommended",
+        "rating",
+        "reviews",
+        "distance"
+      ],
+      "enumTitles": [
+        "Recommended (Google order)",
+        "Highest rating",
+        "Most reviews",
+        "Closest first"
+      ],
+      "default": "recommended",
+      "prefill": "recommended"
+    },
+    "deduplicate": {
+      "title": "Remove duplicates",
+      "type": "boolean",
+      "description": "Keep one row per place, using the canonical Place ID, then the feature ID, then name and coordinates.",
+      "default": true,
+      "prefill": true
+    },
+    "includeDetails": {
+      "title": "Include details",
+      "type": "boolean",
+      "description": "Look up each returned place's own page for its canonical Place ID, address, website, phone, categories, plus code, photo count, and image. Adds one request per row and slows dense runs.",
+      "default": true,
+      "prefill": false
+    },
+    "includeMedia": {
+      "title": "Include images",
+      "type": "boolean",
+      "description": "Include the image URL when Google publishes one.",
+      "default": true,
+      "prefill": true
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Google Maps interface language. Affects names, categories, and the fallback category query.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "ja",
+        "ko",
+        "zh",
+        "ar",
+        "ru"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Japanese",
+        "Korean",
+        "Chinese",
+        "Arabic",
+        "Russian"
+      ],
+      "default": "en",
+      "prefill": "en"
+    }
+  },
+  "required": []
+}

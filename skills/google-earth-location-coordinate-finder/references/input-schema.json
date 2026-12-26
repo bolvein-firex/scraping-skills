@@ -1,0 +1,223 @@
+{
+  "title": "Google Earth Location Coordinate Finder Input",
+  "description": "Resolve place names, addresses, coordinates and public Google Earth URLs into precise coordinates, place IDs, terrain elevation and available place-card details.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose whether to search by text or resolve Google Earth URLs. (mode=search / mode=byUrls)",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byUrls"
+      ],
+      "enumTitles": [
+        "Search by place name or address",
+        "Resolve Google Earth URLs"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Place names, addresses, postal codes or coordinate strings to search on Google Earth. (mode=search) Each query returns one result by default; raise 'Results per query' to collect more. Use specific queries such as 'KFC New York' for a particular branch.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 100,
+      "prefill": [
+        "Eiffel Tower"
+      ],
+      "example": [
+        "Eiffel Tower",
+        "1600 Pennsylvania Avenue NW, Washington, DC",
+        "48.8584, 2.2945"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "startUrls": {
+      "title": "Google Earth URLs",
+      "type": "array",
+      "description": "Public earth.google.com/web URLs to resolve. A URL can contain a search text, a resolved view with coordinates and a data token, or both. URLs with a data token also unlock the place knowledge card (address, website, Wikipedia, photos and opening hours). (mode=byUrls)",
+      "editor": "requestListSources",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "title": "URL",
+            "type": "string",
+            "description": "Public earth.google.com/web URL."
+          }
+        }
+      }
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Global cap on the number of location records saved across all queries or URLs.",
+      "default": 100,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "maxResultsPerQuery": {
+      "title": "Results per query",
+      "type": "integer",
+      "description": "How many Google Earth matches to save for each search query. The default of 1 keeps the exact-name match. Raise it to collect every ranked match; the 'rank' field preserves Google's original order.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language used for place names, descriptions and details returned by Google Earth.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "ar",
+        "bn",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh"
+      ],
+      "enumTitles": [
+        "English",
+        "Arabic",
+        "Bengali",
+        "Czech",
+        "Danish",
+        "German",
+        "Greek",
+        "Spanish",
+        "Persian",
+        "Finnish",
+        "French",
+        "Hebrew",
+        "Hindi",
+        "Hungarian",
+        "Indonesian",
+        "Italian",
+        "Japanese",
+        "Korean",
+        "Malay",
+        "Dutch",
+        "Norwegian",
+        "Polish",
+        "Portuguese",
+        "Romanian",
+        "Russian",
+        "Swedish",
+        "Thai",
+        "Turkish",
+        "Ukrainian",
+        "Urdu",
+        "Vietnamese",
+        "Chinese"
+      ],
+      "default": "en",
+      "prefill": "en",
+      "sectionCaption": "Search filters",
+      "sectionDescription": "Optional language and geographic bias for search mode."
+    },
+    "searchArea": {
+      "title": "Search area (viewport)",
+      "type": "object",
+      "description": "Optional north/south/east/west bounding box that biases Google Earth's ranking toward a region. Leave it unset to search worldwide. All four bounds are recommended; missing bounds fall back to the world.",
+      "properties": {
+        "north": {
+          "title": "North latitude",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "example": 41,
+          "description": "Northern latitude bound of the search area."
+        },
+        "south": {
+          "title": "South latitude",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "example": 40.4,
+          "description": "Southern latitude bound of the search area."
+        },
+        "east": {
+          "title": "East longitude",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "example": -73.5,
+          "description": "Eastern longitude bound of the search area."
+        },
+        "west": {
+          "title": "West longitude",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "example": -74.3,
+          "description": "Western longitude bound of the search area."
+        }
+      },
+      "editor": "json"
+    },
+    "includeAddress": {
+      "title": "Match addresses",
+      "type": "boolean",
+      "description": "Add a street address when Google's suggestion results identify the same place unambiguously. Adds one lightweight request per query.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Output options",
+      "sectionDescription": "Optional enrichment fields. Disable them for the fastest, smallest run."
+    },
+    "includeElevation": {
+      "title": "Terrain elevation",
+      "type": "boolean",
+      "description": "Add terrain elevation in metres above sea level for every resolved coordinate, using Google Earth's public elevation service.",
+      "default": true,
+      "prefill": false
+    },
+    "includeKml": {
+      "title": "Generate KML",
+      "type": "boolean",
+      "description": "Add a ready-to-import KML Placemark string to every record. Useful for opening the results in Google Earth, QGIS or other GIS tools.",
+      "default": false,
+      "prefill": false
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

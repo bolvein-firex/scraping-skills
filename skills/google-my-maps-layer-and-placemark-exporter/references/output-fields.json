@@ -1,0 +1,57 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-my-maps-exporter",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "mapTitle",
+      "label": "Map Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "layer",
+      "label": "Layer"
+    },
+    {
+      "field": "geometryType",
+      "label": "Geometry Type"
+    },
+    {
+      "field": "coordinateCount",
+      "label": "Coordinate Count"
+    },
+    {
+      "field": "googleMapsUrl",
+      "label": "Google Maps Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "status",
+    "mapTitle",
+    "name",
+    "layer",
+    "geometryType",
+    "coordinateCount",
+    "googleMapsUrl",
+    "mapId",
+    "layerCount",
+    "placemarkCount",
+    "overlayCount",
+    "featureCount",
+    "mapUrl",
+    "latitude",
+    "longitude",
+    "centroidLat",
+    "centroidLng",
+    "styleColor",
+    "customFieldCount"
+  ]
+}

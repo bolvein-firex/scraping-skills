@@ -1,0 +1,51 @@
+{
+  "actor": "https://apify.com/dataspryva/hibid-auction-lots-bids-and-auctioneer-directory",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "auctionTitle",
+      "label": "Auction Title"
+    },
+    {
+      "field": "auctioneerName",
+      "label": "Auctioneer Name"
+    },
+    {
+      "field": "currentBid",
+      "label": "Current Bid"
+    },
+    {
+      "field": "soldPrice",
+      "label": "Sold Price"
+    },
+    {
+      "field": "estimateLow",
+      "label": "Estimate Low"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "title",
+    "auctionTitle",
+    "auctioneerName",
+    "currentBid",
+    "soldPrice",
+    "estimateLow",
+    "status",
+    "sourceUrl"
+  ]
+}

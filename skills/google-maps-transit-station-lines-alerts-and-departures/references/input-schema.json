@@ -1,0 +1,143 @@
+{
+  "title": "Google Maps Transit Stations Input",
+  "description": "List Google Maps transit stations by city and transit type, by station name, or by Maps URL/ID, and read their lines, accessibility, service alerts and live departure boards.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. searchStations finds stations in a city; stationNames and stationUrls read named stations; departures returns the departure board; monitorAlerts returns only alerts that appeared or cleared since the previous run.",
+      "editor": "select",
+      "enum": [
+        "searchStations",
+        "stationNames",
+        "stationUrls",
+        "departures",
+        "monitorAlerts"
+      ],
+      "enumTitles": [
+        "Find stations by city and transit type",
+        "Read stations by name",
+        "Read stations by Google Maps URL or ID",
+        "Departure board",
+        "Monitor alert changes"
+      ],
+      "default": "searchStations",
+      "prefill": "searchStations"
+    },
+    "city": {
+      "title": "City or area",
+      "type": "string",
+      "description": "City, district or area to search, e.g. `New York`, `London`, `Berlin Mitte`. Used by mode=searchStations, and as a fallback in departures/monitorAlerts when no station names or URLs are given.",
+      "editor": "textfield",
+      "default": "New York",
+      "prefill": "New York"
+    },
+    "transitTypes": {
+      "title": "Transit types",
+      "type": "array",
+      "description": "Transit types to search for (mode=searchStations, and the fallback in departures/monitorAlerts). Each selected type is searched in the city.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "subway",
+          "train",
+          "bus",
+          "tram",
+          "ferry"
+        ],
+        "enumTitles": [
+          "Subway / metro",
+          "Train / rail",
+          "Bus",
+          "Tram / light rail",
+          "Ferry"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [
+        "subway"
+      ],
+      "prefill": [
+        "subway"
+      ]
+    },
+    "stationNames": {
+      "title": "Station names",
+      "type": "array",
+      "description": "Station names to look up (mode=stationNames, departures, monitorAlerts), e.g. `Times Sq-42 St`, `Oxford Circus`, `Alexanderplatz`. Add a city inside the name when it is ambiguous.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "stationUrls": {
+      "title": "Station URLs or IDs",
+      "type": "array",
+      "description": "Google Maps place URLs (including share links), `ChIJ...` place IDs, or `0x...:0x...` feature IDs (mode=stationUrls, departures, monitorAlerts).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "includeDepartures": {
+      "title": "Include departure board",
+      "type": "boolean",
+      "description": "Attach the upcoming departures Google publishes for each station to its station record (mode=searchStations, stationNames, stationUrls). The separate departures mode always returns departure rows.",
+      "default": false,
+      "prefill": false
+    },
+    "maxDeparturesPerLine": {
+      "title": "Departures per line",
+      "type": "integer",
+      "description": "Maximum upcoming departures kept per line in a station record and returned per line in the departures mode.",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 3,
+      "prefill": 3
+    },
+    "maxLinesPerStation": {
+      "title": "Lines per station",
+      "type": "integer",
+      "description": "Maximum line entries kept per station. Large rail terminals can list hundreds of train numbers; raise this only when you need the full list.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "prefill": 100
+    },
+    "includeLineColors": {
+      "title": "Line colours",
+      "type": "boolean",
+      "description": "Resolve each line badge colour (hex) from Google's public line icon. Adds one cached request per unique line icon.",
+      "default": true,
+      "prefill": true
+    },
+    "includeClearedAlerts": {
+      "title": "Include cleared alerts",
+      "type": "boolean",
+      "description": "In mode=monitorAlerts, also emit a row when an alert present in the previous run is no longer shown.",
+      "default": true,
+      "prefill": true
+    },
+    "monitorStateKey": {
+      "title": "Monitor state key",
+      "type": "string",
+      "description": "Separate saved alert state for mode=monitorAlerts, so different tasks can monitor the same station independently. Keep the same value on every scheduled run.",
+      "editor": "textfield",
+      "default": "default",
+      "prefill": "default"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted dataset rows: stations in station modes, departure rows in departures mode, change rows in monitorAlerts mode.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 2
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

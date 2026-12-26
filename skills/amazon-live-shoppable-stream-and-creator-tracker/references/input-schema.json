@@ -1,0 +1,230 @@
+{
+  "title": "Amazon Live Shoppable Stream & Creator Tracker Input",
+  "description": "Choose a stream feed, creator channels or exact stream URLs. Filter by status, date, creator type, duration or title keyword, and optionally enrich each stream with its featured products.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect: browse a stream feed, discover creators, list a creator's recent streams, or resolve exact streams.",
+      "editor": "select",
+      "enum": [
+        "streams",
+        "creators",
+        "creatorStreams",
+        "streamDetails"
+      ],
+      "enumTitles": [
+        "Browse streams feed",
+        "Discover creators",
+        "Recent streams by creator",
+        "Exact stream URLs or IDs"
+      ],
+      "default": "streams",
+      "prefill": "streams"
+    },
+    "feed": {
+      "title": "Stream feed",
+      "type": "string",
+      "description": "(mode=streams) Which Amazon Live feed to browse. The Top Livestreams and Category feeds are populated on Amazon.com; For You and Upcoming are available on every supported marketplace.",
+      "editor": "select",
+      "enum": [
+        "forYou",
+        "topLivestreams",
+        "upcoming",
+        "category"
+      ],
+      "enumTitles": [
+        "For You (live + recent)",
+        "Top livestreams",
+        "Upcoming streams",
+        "Category channel"
+      ],
+      "default": "forYou",
+      "prefill": "forYou",
+      "sectionCaption": "Stream feed",
+      "sectionDescription": "Choose the feed, category and filters for mode=streams."
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "(mode=streams, feed=category) Amazon Live category channel to browse. Category channels are populated on Amazon.com; other marketplaces return their For You feed only.",
+      "editor": "select",
+      "enum": [
+        "toplivestreams",
+        "home",
+        "realitystars",
+        "electronics",
+        "fashionandbeauty",
+        "cooking",
+        "fitness",
+        "upcoming",
+        "featured",
+        "deals",
+        "gaming",
+        "pets",
+        "health",
+        "food",
+        "books",
+        "baby",
+        "media",
+        "everythingelse"
+      ],
+      "enumTitles": [
+        "Top Livestreams",
+        "Home",
+        "TV Personalities",
+        "Electronics",
+        "Fashion & Beauty",
+        "Cooking",
+        "Fitness",
+        "Upcoming Streams",
+        "Featured Creators",
+        "Epic Daily Deals",
+        "Gaming",
+        "Pets",
+        "Health & Wellness",
+        "Food",
+        "Books",
+        "Baby",
+        "Media",
+        "Everything Else"
+      ],
+      "default": "electronics",
+      "prefill": "electronics"
+    },
+    "status": {
+      "title": "Stream status",
+      "type": "string",
+      "description": "Keep only live streams, upcoming streams, replays, or all of them.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "live",
+        "upcoming",
+        "replay"
+      ],
+      "enumTitles": [
+        "All statuses",
+        "Live now",
+        "Upcoming",
+        "Replays"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "marketplace": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Amazon marketplace whose Amazon Live catalog to collect. Full stream and product detail: Amazon.com and Amazon.in. Feed-level coverage only: Amazon.co.uk, Amazon.de and Amazon.fr.",
+      "editor": "select",
+      "enum": [
+        "amazon.com",
+        "amazon.in",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.fr"
+      ],
+      "enumTitles": [
+        "Amazon.com (US)",
+        "Amazon.in (India)",
+        "Amazon.co.uk (UK)",
+        "Amazon.de (Germany)",
+        "Amazon.fr (France)"
+      ],
+      "default": "amazon.com",
+      "prefill": "amazon.com"
+    },
+    "streamedWithinDays": {
+      "title": "Streamed within (days)",
+      "type": "integer",
+      "description": "Optional. Keep streams that started within this many days. Upcoming streams are not excluded.",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "creatorType": {
+      "title": "Creator type",
+      "type": "string",
+      "description": "Keep only brand channels, influencer channels, or both.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "brand",
+        "influencer"
+      ],
+      "enumTitles": [
+        "Brands and influencers",
+        "Brands only",
+        "Influencers only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "minDurationMinutes": {
+      "title": "Minimum duration (minutes)",
+      "type": "integer",
+      "description": "Optional. Drop finished streams shorter than this. Streams whose duration is not published pass through.",
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "keyword": {
+      "title": "Title keyword",
+      "type": "string",
+      "description": "Optional. Keep streams whose title contains this text (case-insensitive).",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "creators": {
+      "title": "Creators",
+      "type": "array",
+      "description": "(mode=creators, creatorStreams) Creator names, Amazon Live channel URLs or channel IDs. Leave empty in mode=creators to use Amazon's featured creators. Creator names must appear in Amazon's featured or For You feeds; use a channel URL or ID for an exact creator.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Creator inputs",
+      "sectionDescription": "Provide creator names, channel URLs or channel IDs for creator modes."
+    },
+    "streamUrls": {
+      "title": "Stream URLs or IDs",
+      "type": "array",
+      "description": "(mode=streamDetails) Amazon Live broadcast URLs or broadcast IDs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "includeProducts": {
+      "title": "Include featured products",
+      "type": "boolean",
+      "description": "Fetch title, price, list price, deal badge, rating and review count for each product shown during the stream.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Product enrichment",
+      "sectionDescription": "Control how much product data is collected per stream."
+    },
+    "maxProductsPerStream": {
+      "title": "Max products per stream",
+      "type": "integer",
+      "description": "Maximum featured products to enrich per stream.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "prefill": 3
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on stream or creator records pushed to the dataset.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 1,
+      "sectionCaption": "Output limits",
+      "sectionDescription": "Stop the run after this many records."
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

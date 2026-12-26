@@ -1,0 +1,35 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-partners-directory",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "website",
+      "label": "Website"
+    },
+    {
+      "field": "premier",
+      "label": "Premier"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "name",
+    "country",
+    "website",
+    "premier",
+    "profileUrl"
+  ]
+}
