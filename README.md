@@ -2,7 +2,7 @@
 
 Agent skills (SKILL.md) for Claude Code and other agents that pull public web data from Google Maps, Amazon, Shopify, Zillow, Airbnb, Indeed, TikTok, Reddit and 105 more sources through Apify Actors and return named fields as JSON.
 
-**159 skills** · 133 with a YouTube Short · last updated 2026-12-26 · MIT licence
+**159 skills** · 134 with a YouTube Short · last updated 2026-12-26 · MIT licence
 
 ## Quick start
 
@@ -106,7 +106,7 @@ node ~/.claude/skills/local-business-lead-finder-google-maps-hotfrog-and-open-da
 | Reddit posts and comments scraper | [reddit-multi-mode-scraper-for-posts-comments-and-profiles](skills/reddit-multi-mode-scraper-for-posts-comments-and-profiles/SKILL.md) | `subreddit_prefixed`, `title`, `author`, `score`, `commentCount` |
 | Snapchat discover publisher show scraper | [snapchat-discover-publisher-show-extractor](skills/snapchat-discover-publisher-show-extractor/SKILL.md) | `thumbnailUrl`, `publishedAt`, `videoTrackUrl`, `creator`, `previewSnap` |
 | Snapchat topic spotlight feed scraper | [snapchat-topic-spotlight-feed-and-content-tag-extractor](skills/snapchat-topic-spotlight-feed-and-content-tag-extractor/SKILL.md) | `creatorUsername`, `viewCount`, `uploadedAt`, `snapUrl` |
-| StockTwits & xueqiu stock sentiment and trending tickers | [stocktwits-ticker-sentiment-and-trending-symbol-feed](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` |
+| StockTwits & xueqiu stock sentiment and trending tickers | [stocktwits-ticker-sentiment-and-trending-symbol-feed](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | `source`, `symbol`, `stockName`, `title`, `price` |
 | Threads public post, reply scraper | [threads-public-post-reply-and-profile-data-extractor](skills/threads-public-post-reply-and-profile-data-extractor/SKILL.md) | `authorUsername`, `postText`, `likeCount`, `commentCount`, `shareCount` |
 | TikTok DSA ads transparency library scraper | [tiktok-dsa-ads-transparency-library-scraper](skills/tiktok-dsa-ads-transparency-library-scraper/SKILL.md) | `source`, `advertiserName`, `adTitle`, `adImpressions`, `likeCount` |
 | TikTok explore feed trending post scraper | [tiktok-explore-feed-trending-post-scraper](skills/tiktok-explore-feed-trending-post-scraper/SKILL.md) | `rank`, `marketRegion`, `playCount`, `likeCount`, `playsPerHour` |
@@ -243,7 +243,7 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 6 | [Amazon Careers Openings Explorer: Pay Ranges, Locations & Teams](skills/amazon-careers-openings-explorer-pay-ranges-locations-and-teams/SKILL.md) | Amazon | `title`, `companyName`, `salaryMin`, `salaryMax`, `salaryCurrency` |  |
 | 7 | [Amazon Customer Review & Rating Summary Scraper](skills/amazon-customer-review-and-rating-summary-scraper/SKILL.md) | Amazon | `productAsin`, `ratingScore`, `reviewTitle`, `reviewDescription`, `isVerified` | [Watch](https://www.youtube.com/shorts/WhVOks5q4MU) |
 | 8 | [Amazon Deals Grid Tracker by Category & Discount](skills/amazon-deals-grid-tracker-by-category-and-discount/SKILL.md) | Amazon | `asin`, `title`, `dealPrice`, `savingsPercent`, `averageRating` | [Watch](https://www.youtube.com/shorts/rbaQJ__OtNg) |
-| 9 | [Amazon Live Shoppable Stream & Creator Tracker](skills/amazon-live-shoppable-stream-and-creator-tracker/SKILL.md) | Amazon | `status`, `title`, `creatorName`, `startTime`, `productCount` |  |
+| 9 | [Amazon Live Shoppable Stream & Creator Tracker](skills/amazon-live-shoppable-stream-and-creator-tracker/SKILL.md) | Amazon | `status`, `title`, `creatorName`, `startTime`, `productCount` | [Watch](https://www.youtube.com/shorts/xjXmJb2knZE) |
 | 10 | [Amazon Multi-Domain Product Price & Detail Scraper](skills/amazon-multi-domain-product-price-and-detail-scraper/SKILL.md) | Amazon | `title`, `asin`, `price`, `stars`, `reviewsCount` | [Watch](https://www.youtube.com/shorts/SqsDoB0jyD8) |
 | 11 | [Amazon Review Aggregates & Extended History Scraper](skills/amazon-review-aggregates-and-extended-history-scraper/SKILL.md) | Amazon | `productAsin`, `ratingScore`, `reviewTitle`, `reviewDescription`, `isVerified` |  |
 | 12 | [Amazon Wishlist & Registry Scraper](skills/amazon-wishlist-and-registry-scraper/SKILL.md) | Amazon | `title`, `accessClassification`, `asin`, `price`, `rating` | [Watch](https://www.youtube.com/shorts/iUm8vtUsx-4) |
@@ -344,7 +344,7 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 107 | [SofaScore Live Scores, Standings & Match Data](skills/sofascore-live-scores-standings-and-team-search-data/SKILL.md) | SofaScore | `name`, `homeTeam`, `awayTeam`, `homeScore`, `awayScore` | [Watch](https://www.youtube.com/shorts/qMmkq9VlH8k) |
 | 108 | [startup.jobs Category & Keyword Job Scraper](skills/startup-jobs-category-and-keyword-job-scraper/SKILL.md) | startup.jobs | `title`, `company`, `location`, `salary`, `postedAt` | [Watch](https://www.youtube.com/shorts/SOMB7J9-Iak) |
 | 109 | [Steam Game Reviews & Playtime Extractor](skills/steam-game-reviews-and-playtime-extractor/SKILL.md) | Steam | `gameTitle`, `rating`, `reviewText`, `authorName`, `authorPlaytimeForever` | [Watch](https://www.youtube.com/shorts/SPN2mTIbS5M) |
-| 110 | [StockTwits & Xueqiu Stock Sentiment and Trending Tickers](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | StockTwits | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` | [Watch](https://www.youtube.com/shorts/Xv7gw9VMcEc) |
+| 110 | [StockTwits & Xueqiu Stock Sentiment and Trending Tickers](skills/stocktwits-ticker-sentiment-and-trending-symbol-feed/SKILL.md) | StockTwits | `source`, `symbol`, `stockName`, `title`, `price` | [Watch](https://www.youtube.com/shorts/Xv7gw9VMcEc) |
 | 111 | [The Conversation Academic Article Finder](skills/the-conversation-academic-article-finder/SKILL.md) | The | `title`, `authors`, `publishedAt`, `section`, `articleUrl` | [Watch](https://www.youtube.com/shorts/d_ckrRLxNxQ) |
 | 112 | [Threads Public Post, Reply & Profile Data Extractor](skills/threads-public-post-reply-and-profile-data-extractor/SKILL.md) | Threads | `authorUsername`, `postText`, `likeCount`, `commentCount`, `shareCount` | [Watch](https://www.youtube.com/shorts/VrUu5YRxyMo) |
 | 113 | [Thumbtack Pro Vetting & Hire Signal Scraper](skills/thumbtack-pro-vetting-and-hire-signal-scraper/SKILL.md) | Thumbtack | `businessName`, `serviceCategory`, `rating`, `reviewCount`, `hireCount` | [Watch](https://www.youtube.com/shorts/zVHuEmGEoNE) |

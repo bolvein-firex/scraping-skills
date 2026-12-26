@@ -1,6 +1,6 @@
 ---
 name: stocktwits-ticker-sentiment-and-trending-symbol-feed
-description: "Scrape StockTwits messages, sentiment history and trending symbols, plus Xueqiu, East Money, 10jqka, Finviz and Yahoo Finance hot lists, quotes, K-lines, discussions and news. No login. Output fields: symbol, title, sentimentScore, priceLast, pricePercentChange and more, as JSON rows. Use it for requests like \"StockTwits & xueqiu stock sentiment and trending tickers\", or a CSV/JSON export of public StockTwits data."
+description: "Scrape StockTwits messages, sentiment history and trending symbols, plus Xueqiu, East Money, 10jqka, Finviz and Yahoo Finance hot lists, quotes, K-lines, discussions and news. No login. Output fields: source, symbol, stockName, title, price and more, as JSON rows. Use it for requests like \"StockTwits & xueqiu stock sentiment and trending tickers\", or a CSV/JSON export of public StockTwits data."
 ---
 
 # StockTwits & Xueqiu Stock Sentiment and Trending Tickers
@@ -29,19 +29,19 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `symbol`: Symbol
+- `stockName`: Stock Name
 - `title`: Title
 - `sentiment`: Sentiment
-- `sentimentScore`: Sentiment Score
-- `priceLast`: Price Last
-- `pricePercentChange`: Price Percent Change
+- `price`: Price
+- `changePct`: Change Pct
 - `body`: Body
 - `username`: Username
 - `rank`: Rank
 - `createdAt`: Created At
-- `stocktwitsUrl`: Stocktwits Url
 
-All 12 declared fields: `references/output-fields.json`.
+All 13 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

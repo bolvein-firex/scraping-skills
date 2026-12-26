@@ -13,6 +13,9 @@ Track Amazon Live shoppable livestreams and their creators across supported mark
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Find the creators showing electronics live](https://www.youtube.com/shorts/xjXmJb2knZE)
+
 ## When to use
 
 Use this skill when the user wants:
