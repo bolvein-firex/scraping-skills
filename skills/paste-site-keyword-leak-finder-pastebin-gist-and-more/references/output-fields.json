@@ -1,0 +1,67 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/paste-site-keyword-leak-finder-pastebin-gist",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "postedAt",
+      "label": "Posted"
+    },
+    {
+      "field": "matchedKeyword",
+      "label": "Keyword"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "author",
+    "postedAt",
+    "matchedKeyword",
+    "url",
+    "syntax",
+    "language",
+    "views",
+    "matchedKeywords",
+    "rawUrl",
+    "snippet",
+    "sourceQuery",
+    "recordType",
+    "pasteId",
+    "gistId",
+    "postedAtText",
+    "expiresAt",
+    "expiryText",
+    "category",
+    "sizeBytes",
+    "visibility",
+    "files",
+    "fileCount",
+    "description",
+    "stars",
+    "forks",
+    "comments",
+    "content",
+    "contentLength",
+    "contentTruncated",
+    "regexMatches",
+    "regexMatchCount",
+    "scrapedAt"
+  ]
+}

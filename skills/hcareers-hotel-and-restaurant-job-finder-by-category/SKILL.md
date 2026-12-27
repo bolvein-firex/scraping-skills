@@ -42,20 +42,22 @@ One JSON row per result. Columns from the Actor's dataset schema:
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | What to fetch. |
-| `keywords` | string | no |  | Free-text search terms (job title, skill, employer/brand name). Leave empty to browse by category/state/brand only. (mode=search) |
-| `location` | string | no |  | City, region, or landmark to search near (e.g. `New York, NY`, `Miami Beach`). (mode=search) |
-| `state` | string | no |  | Restrict to a US state or Canadian province. Oregon, Puerto Rico and Quebec are kept for older saved tasks; they have no current Hcareers postings. (mode=search) |
-| `category` | string | no |  | Restrict to a specific hospitality job category. (mode=search) |
-| `brand` | string | no |  | Restrict to jobs at properties of a specific hotel brand or group. (mode=search) |
-| `remoteOnly` | boolean | no | false | Only remote-eligible positions. On its own this uses Hcareers' dedicated remote list; combined with other filters it keeps only remote matches of the combined search. (mode=search) |
-| `employmentTypes` | array | no | [] | Keep only jobs whose listing badges match one of the selected types. (mode=search) |
-| `jobUrls` | array | no | [] | Direct Hcareers job posting URLs or job IDs, e.g. `https://www.hcareers.com/jobs/4239412-bell-person` or `4239412`. |
+| `mode` | string | yes | search | What to fetch. `search` browses or searches with the filters; `allJobs` walks the source's full open-job index; `byUrls` fetches specific job postings; `employers` reads Hcareers… |
+| `source` | string | no | hcareers | Which hospitality job board to read. Choose 'auto' in mode=byUrls to route a mixed list of pasted URLs to each board automatically. |
+| `keywords` | string | no |  | Free-text search terms (job title, skill, employer/brand name). Leave empty to browse by category/state/brand/filters. |
+| `location` | string | no |  | City, state/province, region or country to search near (e.g. `New York, NY`, `Miami Beach`, `London`, `United Arab Emirates`). |
+| `state` | string | no |  | Restrict to a US state or Canadian province (Hcareers, CoolWorks, Poached and Hospitality Online; Hozpitality uses country pages). |
+| `category` | string | no |  | Restrict to a hospitality job category. Hcareers categories use the site's own taxonomy; Poached categories match its job-card sections; CoolWorks, Hospitality Online and… |
+| `brand` | string | no |  | Restrict to jobs at properties of a hotel brand or group. Hcareers uses its brand filter; other sources match the employer/brand name. |
+| `remoteOnly` | boolean | no | false | Only remote-eligible positions. On Hcareers without other filters this uses the site's dedicated remote list; elsewhere it keeps records marked remote. |
+| `employmentTypes` | array | no | [] | Keep only jobs matching one of the selected employment types (matched across each source's full-time/part-time/seasonal/contract labels). |
+| `minPay` | integer | no |  | Keep jobs whose posted minimum pay is at least this amount (in the source's posted currency and period). Jobs without posted pay pass through, per the actor's filter convention. |
+| `maxPay` | integer | no |  | Keep jobs whose posted maximum pay is at most this amount (in the source's posted currency and period). Jobs without posted pay pass through, per the actor's filter convention. |
+| `jobUrls` | array | no | [] | Direct job posting URLs (or Hcareers numeric job IDs), e.g. `https://www.hcareers.com/jobs/4239412-bell-person`, `https://poachedjobs.com/jobs/...`… |
 | `employerUrls` | array | no | [] | Hcareers employer profile URLs or slugs, e.g. `https://www.hcareers.com/omni-hotels-resorts` or `grand-casinos`. |
-| `includeEmployerJobs` | boolean | no | true | Also collect each employer's open job postings beside its profile. (mode=employers) |
-| `fetchFullDescription` | boolean | no | true | In mode=search, visit each job's detail page for the full description, pay, apply link, photos and property profile. Always on for mode=allJobs and mode=byUrls. (mode=search) |
-| `updatedSince` | string | no |  | Optional cutoff for incremental runs — a date `2026-10-11` or a full timestamp `2026-10-11T08:30:00`. Only jobs whose Hcareers index entry changed on/after it are returned. |
-| `maxItems` | integer | no | 24 | Hard cap on emitted records (jobs plus employer profiles). |
+| `includeEmployerJobs` | boolean | no | true | Also collect each employer's open job postings beside its profile (mode=employers, source=hcareers). |
+
+3 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

@@ -47,22 +47,22 @@ All 13 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | symbolMessages | What to fetch from StockTwits. |
-| `symbols` | array | no | ["AAPL"] | Tickers to fetch, e.g. AAPL, TSLA, BTC.X, BRK.B, SHOP.TSX. Accepts $cashtags and StockTwits symbol URLs. Use .X for crypto. |
+| `mode` | string | yes | symbolMessages | What to fetch. Legacy aliases trendingMessages, symbolSearch, hotStocks and byStock are accepted for saved tasks. |
+| `source` | string | no | stocktwits | Which platform to read. StockTwits is the default; Xueqiu and East Money cover China A-share/HK/US data, 10jqka adds Chinese hot-stock analysis, Finviz covers the US screener/news… |
+| `symbols` | array | no | ["AAPL"] | Tickers or stock codes for symbol modes. StockTwits: AAPL, TSLA, BTC.X, BRK.B, SHOP.TSX, $cashtags or StockTwits symbol URLs. |
+| `hotListType` | string | no | 10 | Which Xueqiu hot-stock ranking board to fetch. |
+| `hotPeriod` | string | no | hour | Hourly or daily hot-stock ranking from 10jqka. |
+| `marketRank` | string | no | allA | Which East Money market board to rank for movers. |
+| `rankSort` | string | no | changePct | Field to rank movers by. Finviz supports changePct, volume, marketCap and peRatio; other values apply to East Money. Unsupported values fall back to changePct on Finviz. |
+| `rankDirection` | string | no | desc | Top (highest first) or bottom (lowest first) of the chosen metric. |
 | `usernames` | array | no | [] | StockTwits usernames without @, or profile URLs, e.g. KirRoyalTrader, `https://stocktwits.com/Fibonaccino.` |
-| `searchQueries` | array | no | [] | Company names, tickers, or trader names to search for, e.g. tesla, apple, TraderLion. |
+| `searchQueries` | array | no | [] | Keywords for search mode: company names, tickers or trader names on StockTwits; Chinese keywords for Xueqiu stocks/discussions and East Money news; tickers for Finviz ticker news. |
 | `searchType` | string | no | all | What to return from each query. |
 | `streamFilter` | string | no | all | All = newest first, Top = StockTwits ranking, Trending = curated high-engagement posts for the ticker (up to 100). |
-| `contentFilter` | string | no | all | Keep only messages with this attachment. Videos are rare; All keeps every message. |
+| `contentFilter` | string | no | all | Keep only messages with this attachment. Links = attached links; Charts = chart images or GIF/media attachments; Videos = video posts (rare). All keeps every message. |
 | `sentimentFilter` | string | no | any | Keep posts by the author's self-tagged sentiment. Most posts are untagged; Any keeps all. |
-| `onlyPriceTargets` | boolean | no | false | Keep only messages where the author attached a StockTwits price prediction (price target). |
-| `feedType` | string | no | trending | Trending = market-wide trending posts; Suggested = posts from StockTwits' curated suggested traders; All = public market-wide firehose (deep, chronological). |
-| `trendingAssetClass` | string | no | all | Which trending instruments to keep. All includes stocks, ETFs, crypto, ADRs, commodities, and other classes. |
-| `sentimentRange` | string | no | now | Now = current sentiment across 15m, 24h, now, 1D–ALL. Other values return the daily/intraday history for that window. |
-| `chartZoom` | string | no | 1M | Intraday windows use 5-minute (1D) or 30-minute (1W) bars; other windows use daily/weekly bars. |
-| `includeUserProfile` | boolean | no | false | Add one profile record per username before that trader's posts. |
 
-5 more optional fields on the Actor's Input tab.
+18 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

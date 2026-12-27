@@ -1,0 +1,145 @@
+{
+  "title": "CommercialRealEstate.com.au Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose how to find listings: build a search from filters, or provide specific URLs.",
+      "editor": "select",
+      "default": "search",
+      "prefill": "search",
+      "enum": [
+        "search",
+        "startUrls"
+      ],
+      "enumTitles": [
+        "Search — find listings by listing type, state, property type, or keyword",
+        "Start URLs — scrape specific commercialrealestate.com.au URLs you provide"
+      ]
+    },
+    "listingMode": {
+      "title": "Listing Type",
+      "type": "string",
+      "description": "Which type of listings to scrape (used in Search mode).",
+      "editor": "select",
+      "default": "sold",
+      "prefill": "sold",
+      "enum": [
+        "for-sale",
+        "for-lease",
+        "sold",
+        "business"
+      ],
+      "enumTitles": [
+        "For Sale — active commercial properties for sale",
+        "For Lease — active commercial properties for lease",
+        "Sold — recently sold commercial properties",
+        "Business — businesses for sale"
+      ]
+    },
+    "states": {
+      "title": "States / Territories",
+      "type": "array",
+      "description": "Limit results to one or more Australian states/territories (used in Search mode). Leave empty for all of Australia.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NSW",
+          "VIC",
+          "QLD",
+          "SA",
+          "WA",
+          "TAS",
+          "ACT",
+          "NT"
+        ],
+        "enumTitles": [
+          "New South Wales",
+          "Victoria",
+          "Queensland",
+          "South Australia",
+          "Western Australia",
+          "Tasmania",
+          "Australian Capital Territory",
+          "Northern Territory"
+        ]
+      },
+      "prefill": [
+        "NSW"
+      ]
+    },
+    "propertyType": {
+      "title": "Property Type",
+      "type": "string",
+      "description": "Filter by commercial property category (used in Search mode; business listings use their own categories and ignore this). Leave empty for all types.",
+      "editor": "select",
+      "enum": [
+        "offices",
+        "industrial-warehouse",
+        "retail",
+        "development-land",
+        "rural-commercial-farming",
+        "showrooms-bulky-goods",
+        "medical-consulting",
+        "hotel-leisure",
+        "parking-car-space",
+        "serviced-offices",
+        "other"
+      ],
+      "enumTitles": [
+        "Offices",
+        "Industrial / Warehouse",
+        "Shop & Retail",
+        "Development / Land",
+        "Rural Commercial / Farming",
+        "Showrooms / Bulky Goods",
+        "Medical / Consulting",
+        "Hotel / Leisure",
+        "Parking / Car Space",
+        "Serviced Offices",
+        "Other"
+      ]
+    },
+    "locationSlug": {
+      "title": "Location Slug",
+      "type": "string",
+      "description": "Specific location slug from a CRE URL, e.g. 'sydney-nsw', 'melbourne-vic-3000', or 'brisbane-qld'. Overrides States filter.",
+      "editor": "textfield"
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Keyword to search for in listing titles and descriptions, e.g. 'warehouse', 'childcare', 'petrol station'.",
+      "editor": "textfield"
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "List of commercialrealestate.com.au search-result or individual property URLs to scrape (used in Start URLs mode). Pagination is followed automatically when maxItems is larger than one page.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://www.commercialrealestate.com.au/sold/nsw/offices/"
+        }
+      ]
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of listings to return. Results are fetched 20 per page and pagination is followed automatically, up to the site’s 10,000-listing limit per search.",
+      "default": 20,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional custom proxy. Leave empty: the actor uses direct requests and switches to an Australian residential Apify proxy automatically only when the site blocks a listing type (for-sale, for-lease, business, or property-detail pages). No proxy setup is required.",
+      "editor": "proxy"
+    }
+  }
+}

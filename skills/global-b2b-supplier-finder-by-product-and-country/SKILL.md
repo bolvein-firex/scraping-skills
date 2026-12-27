@@ -46,23 +46,28 @@ All 11 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | searchCompanies | Choose what to do: search by keyword, browse a country/type directory, browse activity/region URLs, or fetch profile URLs. |
-| `query` | string | no | pumps | Company name, product, or service keyword (mode=searchCompanies). |
-| `searchType` | string | no | all | Match all text, company names only, or products/services only (mode=searchCompanies). |
-| `country` | string | no | DE | Kompass market used for search and directory browsing, and to filter records to that country. |
-| `companyType` | string | no | any | Filter by company role. Directory mode opens the matching country path; search mode filters card roles. |
-| `sector` | string | no | any | Kompass sector used by mode=browseDirectory. Choose any to skip the sector path. |
-| `directoryUrls` | array | no | [] | Activity, region, sector, producer, distributor, service, importer, or exporter URLs (mode=browseCategoryOrRegion). Paste page URLs from any Kompass country site. |
-| `companyUrls` | array | no | [] | Kompass company profile URLs or bare Kompass IDs such as IT0050676 (mode=companyDetails). |
-| `includeDetails` | boolean | no | true | Fetch each company profile for contacts, address, legal IDs, executives, products, and catalogues. Turn this off for cheaper card-only searches. |
-| `maxItems` | integer | no | 100 | Maximum number of company records to return. Status rows do not count toward this limit. |
-| `maxPages` | integer | no | 5 | Maximum live keyword-search pages to read (mode=searchCompanies). Kompass exposes about five pages per keyword. |
-| `archivePages` | integer | no | 8 | Wayback CDX index pages to scan per market when live pages are blocked (mode=searchCompanies). Each page holds about 1,700 archived company URLs. |
+| `mode` | string | yes | searchCompanies | What to fetch. Intent modes are searchProducts, searchSuppliers, companyDetails, productDetails, buyLeads, byCategory, byLetter, browseDirectory and browseCategoryOrRegion. |
+| `source` | string | no | kompass | Which directory to query. Choose `auto` to detect the source from pasted URLs; otherwise pick one site. Missing source defaults to Kompass for saved tasks. |
+| `query` | string | no | pumps | Product, company or service keyword. Legacy keys keyword, searchQuery and buyLeadsQuery are mapped here in code. |
+| `searchType` | string | no | all | Kompass matching mode: all text, company names only, or products/services only. |
+| `country` | string | no |  | Filter results to a country. Kompass uses its 62 country markets; TradeKey maps the code to its country IDs; other sources post-filter on ISO2 codes. |
+| `companyType` | string | no | any | Filter Kompass directory/search results by company role. |
+| `sector` | string | no | any | Kompass sector used by mode=browseDirectory (with source=kompass). |
+| `state` | string | no | any | Filter suppliers to a US state. Used by IQS Directory and post-filtered on other sources that publish a state. |
+| `category` | string | no | ball-bearings | One of 208 IQS Directory product categories (mode=byCategory, source=iqs). |
+| `letter` | string | no | A | Starting letter for the IQS Directory A-Z company index (mode=byLetter, source=iqs). |
+| `directoryUrls` | array | no | [] | Kompass activity, region, sector or company-type URLs (mode=browseCategoryOrRegion). |
+| `companyUrls` | array | no | [] | Company profile URLs or IDs for mode=companyDetails. Accepts Kompass URLs/IDs, TradeKey company URLs, IQS profile URLs, and GLEIF LEIs/record URLs. |
+| `productUrls` | array | no | [] | TradeKey product detail URLs (mode=productDetails). |
+| `includeDetails` | boolean | no | true | Fetch per-company profile pages where supported (Kompass company fields, IQS profile enrichment, TradeKey supplier details). Turn off for cheaper list-only runs. |
+
+8 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
 ```json
 {
+  "country": "DE",
   "includeDetails": false,
   "maxItems": 25,
   "maxPages": 1,

@@ -43,22 +43,22 @@ All 14 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | auto | What to scrape. Auto runs every non-empty input you provide. |
-| `bookUrls` | array | no | [] | Goodreads book URLs, bare book IDs, or ISBNs. Used by books, reviews, editions, similar, and bookLists. (mode=books, reviews, editions, similar, bookLists, auto) |
-| `searchQueries` | array | no | [] | Titles, authors, or keywords to search for. (mode=search, auto) |
-| `isbns` | array | no | [] | ISBN-10 or ISBN-13 values. Hyphens and spaces are accepted. (mode=isbns, auto) |
-| `authorUrls` | array | no | [] | Goodreads author URLs or bare author IDs. (mode=authors, auto) |
-| `seriesUrls` | array | no | [] | Goodreads series URLs or bare series IDs. (mode=series, auto) |
+| `mode` | string | yes | auto | What to scrape. `auto` runs every non-empty input for the selected source. Source-specific modes are labelled in the option titles. |
+| `source` | string | no | auto | Which site to scrape. `auto` detects Hardcover, GradeSaver or Open Library links in your URLs and otherwise uses Goodreads. All sources are public and cookieless. |
+| `bookUrls` | array | no | [] | Book, guide, work, or ISBN inputs. Goodreads: book URLs/IDs/ISBNs; Hardcover: book URLs/slugs; GradeSaver: guide URLs/slugs; Open Library: work/edition URLs, IDs, or ISBNs. |
+| `searchQueries` | array | no | [] | Titles, authors, or keywords to search for on the selected source. (mode=search, searchGuides, auto) |
+| `isbns` | array | no | [] | ISBN-10 or ISBN-13 values. Hyphens and spaces are accepted. Works for Goodreads and Open Library. (mode=isbns, auto) |
+| `authorUrls` | array | no | [] | Author URLs or IDs. Goodreads author URLs/IDs; Hardcover author URLs/slugs; Open Library author URLs/IDs. (mode=authors, byAuthor) |
+| `authorName` | string | no |  | Author name, URL, or slug for Hardcover modes `byAuthor` and `authorProfile` (e.g. `Rebecca Yarros` or `https://hardcover.app/authors/rebecca-yarros`). |
+| `seriesUrls` | array | no | [] | Goodreads series URLs or bare series IDs. (mode=series, auto). For Hardcover use `seriesName`. |
+| `seriesName` | string | no |  | Exact series name for Hardcover `bySeries` (e.g. `The Empyrean`). Combine with `sortBy: seriesOrder` for reading order. |
 | `listUrls` | array | no | [] | Listopia /list/show/ URLs or bare list IDs. (mode=lists, auto) |
 | `shelfNames` | array | no | [] | Popular shelf names such as mystery, fantasy, or historical-fiction. (mode=shelves, auto) |
-| `genreNames` | array | no | [] | Genre slugs such as fantasy, romance, or science-fiction. (mode=genres, auto) |
-| `maxItems` | integer | no | 50 | Hard cap on every record emitted in the run, including review, edition, quote, list, and summary records. |
-| `detailLevel` | string | no | full | Full returns complete book records. Listing returns lighter row records for search, author, series, list, shelf, and genre results. |
-| `includeMetadata` | boolean | no | false | Also emit one author, series, or Listopia summary record alongside the books. |
-| `includeRelated` | boolean | no | false | In auto mode, also collect reviews, editions, similar books, and lists for each book URL. |
-| `minRating` | number | no |  | Drop books rated below this value. Decimals such as 4.5 are supported. |
+| `genreNames` | array | no | [] | Goodreads genre slugs such as fantasy, romance, or science-fiction. (mode=genres, auto). For other sources use `genre`. |
+| `genre` | string | no |  | Genre to browse for Hardcover `byGenre` or to narrow search results. (Goodreads uses `genreNames`.) |
+| `mood` | string | no |  | Reader-tagged mood to browse for Hardcover `byMood` or to filter results. 14 shared moods. |
 
-21 more optional fields on the Actor's Input tab.
+34 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

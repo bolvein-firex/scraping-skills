@@ -2,5 +2,6 @@
   "mode": "forward",
   "addresses": [
     "1600 Amphitheatre Parkway, Mountain View, CA"
-  ]
+  ],
+  "maxItems": 25
 }

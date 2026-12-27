@@ -1,0 +1,137 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/pinterest-pins-profiles-boards-and-idea-topics",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "pinId",
+      "label": "Pin Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    },
+    {
+      "field": "creator",
+      "label": "Creator"
+    },
+    {
+      "field": "creatorUsername",
+      "label": "Creator Username"
+    },
+    {
+      "field": "creatorFollowerCount",
+      "label": "Creator Follower Count"
+    },
+    {
+      "field": "boardName",
+      "label": "Board Name"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image Url"
+    },
+    {
+      "field": "linkUrl",
+      "label": "Link Url"
+    },
+    {
+      "field": "saves",
+      "label": "Saves"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    },
+    {
+      "field": "mediaType",
+      "label": "Media Type"
+    },
+    {
+      "field": "commentCount",
+      "label": "Comment Count"
+    },
+    {
+      "field": "likeCount",
+      "label": "Like Count"
+    },
+    {
+      "field": "reactionCount",
+      "label": "Reaction Count"
+    },
+    {
+      "field": "reactionCounts",
+      "label": "Reaction Counts"
+    },
+    {
+      "field": "detailAvailable",
+      "label": "Detail Available"
+    },
+    {
+      "field": "idIsEncrypted",
+      "label": "Id Is Encrypted"
+    },
+    {
+      "field": "sectionId",
+      "label": "Section Id"
+    },
+    {
+      "field": "sectionTitle",
+      "label": "Section Title"
+    },
+    {
+      "field": "ideaId",
+      "label": "Idea Id"
+    },
+    {
+      "field": "videoDurationSec",
+      "label": "Video Duration Sec"
+    },
+    {
+      "field": "hashtags",
+      "label": "Hashtags"
+    },
+    {
+      "field": "priceValue",
+      "label": "Price Value"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Price Currency"
+    }
+  ],
+  "all": [
+    "recordType",
+    "pinId",
+    "sourceUrl",
+    "title",
+    "description",
+    "creator",
+    "creatorUsername",
+    "creatorFollowerCount",
+    "boardName",
+    "imageUrl",
+    "linkUrl",
+    "saves",
+    "createdAt",
+    "mediaType",
+    "commentCount",
+    "likeCount",
+    "reactionCount",
+    "reactionCounts",
+    "detailAvailable",
+    "idIsEncrypted",
+    "sourceType",
+    "sectionId",
+    "sectionTitle",
+    "ideaId",
+    "videoDurationSec",
+    "hashtags",
+    "priceValue",
+    "priceCurrency"
+  ]
+}

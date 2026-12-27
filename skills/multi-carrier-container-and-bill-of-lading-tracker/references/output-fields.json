@@ -1,0 +1,70 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/multi-carrier-container-tracking",
+  "source": "dataset-schema",
+  "build": "1.0.8",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "carrier",
+      "label": "Carrier"
+    },
+    {
+      "field": "trackingNumber",
+      "label": "Tracking Number"
+    },
+    {
+      "field": "containerNumber",
+      "label": "Container Number"
+    },
+    {
+      "field": "vesselName",
+      "label": "Vessel Name"
+    },
+    {
+      "field": "indexCode",
+      "label": "Index Code"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "portOfLoading",
+      "label": "Port Of Loading"
+    },
+    {
+      "field": "portOfDischarge",
+      "label": "Port Of Discharge"
+    },
+    {
+      "field": "estimatedArrival",
+      "label": "Estimated Arrival"
+    },
+    {
+      "field": "actualArrival",
+      "label": "Actual Arrival"
+    },
+    {
+      "field": "delayDays",
+      "label": "Delay Days"
+    }
+  ],
+  "all": [
+    "recordType",
+    "source",
+    "carrier",
+    "trackingNumber",
+    "containerNumber",
+    "vesselName",
+    "indexCode",
+    "status",
+    "portOfLoading",
+    "portOfDischarge",
+    "estimatedArrival",
+    "actualArrival",
+    "delayDays"
+  ]
+}

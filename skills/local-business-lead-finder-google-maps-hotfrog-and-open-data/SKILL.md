@@ -59,10 +59,12 @@ All 47 declared fields: `references/output-fields.json`.
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `mode` | string | no | searchPlaces | Search Google Maps, look up specific places, or enrich a list of websites you already have. |
+| `source` | string | no | auto | Search Google Maps, the Hotfrog business directory, the German GelbeSeiten directory or OpenStreetMap. |
 | `searchQueries` | array | no |  | Natural-language searches such as 'coffee shops in Austin TX'. Include the place in each phrase, or use the location field below. |
-| `locationQuery` | string | no |  | Adds a shared location to every search phrase, for example 'Austin, TX, USA'. Leave empty when your phrases already name the place. |
-| `category` | string | no | bakery | Business category such as bakery, dentist or plumber. Used when keyword and search phrases are empty. |
-| `keyword` | string | no |  | Custom search term such as 'boutique coffee' or 'pet grooming'. Takes priority over category. |
+| `locationQuery` | string | no |  | Shared location added to every search, for example 'Austin, TX, USA'. Required for Hotfrog and GelbeSeiten search mode; the legacy 'location' key is accepted. |
+| `category` | string | no | bakery | Business category such as bakery, dentist or plumber. Used when search phrases, keyword and businessType are empty. |
+| `keyword` | string | no |  | Custom search term such as 'boutique coffee' or 'pet grooming'. Takes priority over businessType and category. |
+| `businessType` | string | no | none | Ready-made healthcare business preset. Takes priority over category; choose Custom to use your own term in keyword. |
 | `state` | string | no | All | US state for the search. Choose 'All' for nationwide. Ignored for non-US countries. |
 | `country` | string | no | US | Country for the search. Other countries can be named directly in a search phrase. |
 | `websites` | array | no |  | Websites to read for contact details, one per line. Bare domains such as example.com are accepted. |
@@ -70,10 +72,8 @@ All 47 declared fields: `references/output-fields.json`.
 | `placeIds` | array | no |  | Canonical Google Place IDs starting with 'ChIJ'. |
 | `max_results` | integer | no | 100 | Maximum number of leads to save. Google returns a ranked window of roughly 150-220 businesses per search phrase, so a larger request may end when that window ends. |
 | `minRating` | number | no |  | Keep only businesses rated at least this value (1.0-5.0). Leave empty for any rating. |
-| `extractEmails` | boolean | no | true | Visit each business website for public emails, phone numbers and social profiles. Turn off for a faster Maps-only run. |
-| `maxEmailsPerWebsite` | integer | no | 5 | Maximum email addresses to keep for one business website. |
 
-6 more optional fields on the Actor's Input tab.
+10 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

@@ -52,21 +52,21 @@ One JSON row per result. Columns from the Actor's dataset schema:
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `mode` | string | yes | searchJobs | What to scrape. `searchJobs` runs a keyword search with filters. `browseAll` walks the newest-updated feed. `byCompany` returns a company's open roles. |
+| `source` | string | no | himalayas | Which job board to read. Himalayas is the default and keeps the original behavior. Arc.dev adds remote developer roles; Remote OK, We Work Remotely, Remotive, Jobicy and Working… |
 | `searchQuery` | string | no |  | Free-text keyword search (mode=searchJobs). Leave blank to page through the newest searchable listings. Himalayas caps keyword searches at 5,000 results. |
 | `companySlug` | string | no |  | Canonical company slug or Himalayas company URL, e.g. `stripe` or `https://himalayas.app/companies/stripe`. Comma-separate several slugs, e.g. `stripe,vercel`. |
 | `jobUrls` | array | no | [] | Himalayas job page URLs, e.g. `https://himalayas.app/companies/stripe/jobs/senior-engineer`. Closed or invalid URLs are skipped. |
 | `country` | string | no |  | Only jobs open to this country. Leave blank for any country. Worldwide jobs are included unless Exclude worldwide is on. |
 | `worldwide` | boolean | no | false | Only jobs with no country restrictions. Overrides the country filter. |
 | `excludeWorldwide` | boolean | no | false | When a country is set, exclude jobs that are open worldwide. Requires country. |
-| `seniority` | array | no | [] | Keep jobs at any of these seniority levels. Leave empty for all levels. |
+| `seniority` | array | no | [] | Keep jobs at any of these seniority levels: Entry-level, Junior, Mid-level, Senior, Lead, Intern, Student, Manager, Director, Executive. Leave empty for all levels. |
 | `employmentType` | string | no |  | Keep jobs of this employment type. Leave blank for all types. |
+| `tech` | string | no |  | Technology filter (mode=searchByTech or as a shared tech-stack filter). Arc.dev maps each value to its technology category; other boards match the tech tags, categories or skills… |
 | `timezone` | string | no |  | Keep jobs that accept this UTC offset, e.g. `-5`, `UTC-5` or `UTC+05:30`. Leave blank for any timezone. |
 | `categories` | array | no | [] | Keep jobs whose categories, parent categories or tech tags contain any of these terms (case-insensitive), e.g. `python`, `react`, `developer`. |
 | `minSalary` | integer | no |  | Annualised salary floor. Hourly, weekly and monthly pay is converted to a yearly figure before comparison. Use salaryCurrency to compare in a specific currency. |
-| `maxSalary` | integer | no |  | Annualised salary ceiling. Jobs whose annualised range starts above this value are excluded. |
-| `salaryCurrency` | string | no |  | Only compare and keep jobs paid in this currency. Leave blank to compare each listing in its own currency (no conversion is applied). |
 
-4 more optional fields on the Actor's Input tab.
+11 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

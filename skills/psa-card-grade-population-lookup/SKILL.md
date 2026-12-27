@@ -47,22 +47,22 @@ All 38 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | searchCards | Search cards by keyword, fetch a full set population report, or look up specific spec numbers. |
-| `query` | string | no | 1952 Topps Mickey Mantle | Player, card, set or year to search, for example "1952 Topps Mickey Mantle" or "Charizard". |
-| `setUrls` | array | no | [] | PSA population set links, for example `https://www.psacard.com/pop/baseball-cards/1952/topps/49722.` Used by setPopulation and as the set context for cardPopulation. |
-| `headingIds` | array | no | [] | Numeric PSA set IDs from a population URL's last path segment. Use when you already store set IDs. |
-| `specNumbers` | array | no | [] | PSA spec IDs to pick out of the supplied set (mode=cardPopulation). Also accepts comma-separated values. |
-| `category` | string | no | all | Limit search results and label records with the collectible category. Choose All to search every category. |
-| `subjectContains` | string | no |  | Keep only cards whose player, character or subject contains this text. |
-| `varietyContains` | string | no |  | Keep only cards whose variety, parallel or pedigree contains this text. |
-| `minTotal` | integer | no |  | Keep cards with at least this many graded copies. |
-| `maxTotal` | integer | no |  | Keep cards with at most this many graded copies. |
-| `minGrade10` | integer | no |  | Keep cards with at least this many PSA 10 copies. |
-| `maxGrade10` | integer | no |  | Keep cards with at most this many PSA 10 copies. |
-| `isPsaDna` | boolean | no | false | Use the PSA/DNA certified population line instead of the standard card population. |
-| `includeSetTotal` | boolean | no | false | Emit one extra row with the set-wide grade census (mode=setPopulation). |
+| `mode` | string | yes | searchCards | search finds cards/coins/notes by keyword; population reads a set, series or category report; lookup resolves exact IDs; listCategories, listSubcategories and listSeries show the… |
+| `source` | string | no | auto | Which population report to read: PSA cards (default when no source or URL decides), NGC coins, CGC Cards (trading/sports/non-sports), CGC Comics (comics/magazines/pulps/concert… |
+| `query` | string | no | 1952 Topps Mickey Mantle | Player, card, coin, comic, note, set or series keyword, for example "1952 Topps Mickey Mantle", "Morgan Dollar", "Charizard" or "morgan". |
+| `setUrls` | array | no | [] | Pasted population-report page URLs. Supported hosts: psacard.com/pop, ngccoin.com/population-report, cgccards.com/population-report, cgccomics.com/population-report and… |
+| `headingIds` | array | no | [] | Numeric PSA set heading IDs (last path segment of a PSA pop URL). For NGC/CGC, numeric series/group IDs are also accepted here when seriesId is empty. |
+| `seriesId` | integer | no |  | NGC research group ID or CGC research group/set ID (population/listSeries). Use listSeries to discover IDs. |
+| `categoryId` | integer | no |  | NGC coin category ID, CGC card category ID, or PMG note category ID (with countryId). Use listCategories/listSubcategories to discover IDs. |
+| `subcategoryId` | integer | no |  | NGC subcategory ID, CGC set-family subcategory ID, or PMG denomination subcategory ID. |
+| `countryId` | integer | no |  | PMG country ID from listCategories; use it to list that country's note categories or, together with categoryId, its denominations. |
+| `populationIds` | array | no | [] | Exact NGC population IDs, CGC population IDs or PMG note IDs for mode=lookup. The legacy populationId key is accepted in code. |
+| `specNumbers` | array | no | [] | PSA spec IDs to pick out of the supplied set (mode=cardPopulation or lookup). Also accepts comma-separated values. |
+| `vertical` | string | no | auto | CGC Cards vertical (trading-cards, sports-cards, non-sports-cards) or CGC Comics vertical (comics, magazines, pulps, concert-posters, lobby-cards). |
+| `category` | string | no | all | Limit PSA search results and label PSA records with the collectible category. Choose All to search every PSA category. Legacy sport is accepted in code. |
+| `subjectContains` | string | no |  | Keep only records whose player, character, coin, comic, note, set or category text contains this value (case-insensitive). |
 
-5 more optional fields on the Actor's Input tab.
+17 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

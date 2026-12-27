@@ -56,15 +56,22 @@ All 85 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | no |  | Forward turns an address, place name or postal code into coordinates. Reverse turns a coordinate pair into the nearest address. Place ID resolves a Google Place ID or Maps URL. |
-| `address` | string | no |  | One address, landmark, business name or postal code for forward geocoding. Example: 1600 Amphitheatre Parkway, Mountain View, CA. |
-| `addresses` | array | no |  | One address, place name or postal code per line. Add a country bias for ambiguous postal codes. A lat,lng line is treated as reverse geocoding. |
-| `location` | object | no |  | One reverse-geocoding point as {"lat": 40.7484, "lng": -73.9857}. Decimal degrees, WGS84. |
-| `locations` | array | no |  | A list of reverse-geocoding points. Each item is {"lat": 40.7484, "lng": -73.9857} or a "lat,lng" string. |
+| `source` | string | no | auto | Which lookup service to use. Auto picks Google Maps for address, reverse and Place ID modes, Zippopotam for postal-code modes, and FCC for censusBlock mode. |
+| `mode` | string | no |  | What to look up: forward geocoding (address/place to coordinates), reverse geocoding (coordinates to address/geography), Place ID resolution, mixed Google batch, postal-code… |
+| `address` | string | no |  | One address, landmark, business name or place name for forward geocoding. Works with Google Maps, US Census (addresses), Open-Meteo (place names) and ArcGIS. |
+| `addresses` | array | no |  | One address or place name per line for forward geocoding. Works with Google Maps, US Census (US addresses), Open-Meteo (place names) and ArcGIS. |
+| `postalCodes` | array | no |  | One or more postal or ZIP codes for postalCode mode. Zippopotam supports about 70 countries and spaces/hyphens (e.g. |
+| `state` | string | no |  | State or region abbreviation as Zippopotam indexes it (e.g. CA for California, BE for Berlin). Used by mode=placeToPostalCode. |
+| `city` | string | no |  | City or place name to resolve into postal codes (e.g. Beverly Hills). Used by mode=placeToPostalCode. |
+| `location` | object | no |  | One coordinate pair as {"lat": 40.7484, "lng": -73.9857} (or {"latitude": ..., "longitude": ...}). |
+| `locations` | array | no |  | A list of coordinate objects. Each item is {"lat": 40.7484, "lng": -73.9857}, {"latitude": ..., "longitude": ..., "label": "HQ"} or a "lat,lng" string. |
+| `latitude` | number | no |  | Latitude in decimal degrees for a single census block or US Census coordinate lookup (e.g. 40.7128). Used together with longitude; location/locations also work. |
+| `longitude` | number | no |  | Longitude in decimal degrees for a single census block or US Census coordinate lookup (e.g. -74.0060). Used together with latitude; location/locations also work. |
+| `label` | string | no |  | Optional name attached to a single FCC census block result (e.g. HQ, New York City). Included as-is in the output record. |
 | `placeId` | string | no |  | One Google Place ID (starts with ChIJ) or a full Google Maps place URL. Returns the place's address, coordinates and structured components. |
 | `placeIds` | array | no |  | One Google Place ID or Google Maps place URL per line. |
-| `language` | string | no | en | Language of the returned names, formatted address and country names. Google Maps translates the result; it does not translate the input. |
-| `country` | string | no |  | Optional ISO 3166-1 alpha-2 country code. The country name is appended to forward queries so an ambiguous address is resolved in that country first. Leave empty for no bias. |
+
+3 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
@@ -73,11 +80,12 @@ Example (`references/example-input.json`):
   "mode": "forward",
   "addresses": [
     "1600 Amphitheatre Parkway, Mountain View, CA"
-  ]
+  ],
+  "maxItems": 25
 }
 ```
 
-The input passes the Actor's input schema (checked at every publish). The run size follows the number of inputs you pass.
+The input passes the Actor's input schema (checked at every publish). First run: `maxItems` = 25, small enough for the 300-second sync wait; raise it once the rows look right.
 
 ## Run it
 

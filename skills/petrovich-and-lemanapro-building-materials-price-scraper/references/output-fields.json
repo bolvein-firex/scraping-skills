@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/petrovich-building-materials-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "sku",
+      "label": "Sku"
+    },
+    {
+      "field": "availability",
+      "label": "Availability"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product Url"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "price",
+    "currency",
+    "brand",
+    "sku",
+    "availability",
+    "productUrl"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "title": "Multi-Carrier Container & Bill of Lading Tracker Input",
+  "description": "Paste container, bill-of-lading or booking numbers and get normalized ocean tracking records from MSC, Maersk, ONE and Evergreen.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "trackingNumbers": {
+      "title": "Tracking numbers",
+      "type": "array",
+      "description": "Container numbers (11 characters, e.g. `MEDU1234562`), master bill-of-lading numbers (e.g. `MEDUUG990010`, `261048375`, `NB6BS4513400`, `149611057930`) or booking references. Spaces and dashes are ignored. Duplicates are tracked once.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "MEDU1234562"
+      ]
+    },
+    "carrier": {
+      "title": "Carrier",
+      "type": "string",
+      "description": "Leave on Auto-detect to resolve the line from the number. Force a carrier when a leased container or an ambiguous reference needs it.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "msc",
+        "maersk",
+        "one",
+        "evergreen"
+      ],
+      "enumTitles": [
+        "Auto-detect from the number",
+        "MSC (MSCU, MEDU, MSDU, MSMU, GTIU...)",
+        "Maersk (MSKU, MRKU, MAEU, SUDU, 9-digit B/L...)",
+        "ONE (ONEU, NYKU, KKFU, ONEY...)",
+        "Evergreen (EGHU, EGSU, EISU, EITU, EGLV...)"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "referenceType": {
+      "title": "Number type",
+      "type": "string",
+      "description": "How to read each number. Auto-detect handles 11-character container numbers, carrier prefixes and standard bill-of-lading formats. Use Booking for a booking reference that looks like a bill of lading.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "container",
+        "billOfLading",
+        "booking"
+      ],
+      "enumTitles": [
+        "Auto-detect each number",
+        "Container number",
+        "Bill of lading",
+        "Booking reference"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "includeEvents": {
+      "title": "Include full movement timeline",
+      "type": "boolean",
+      "description": "Add every movement the carrier reports to each record. Turn off for a compact status-only dataset.",
+      "default": true,
+      "prefill": true
+    },
+    "maxEvents": {
+      "title": "Max events per container",
+      "type": "integer",
+      "description": "Keep only the latest N movements per container. 0 keeps every movement the carrier reports.",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 0,
+      "prefill": 0
+    },
+    "onlyChanged": {
+      "title": "Only changed shipments",
+      "type": "boolean",
+      "description": "Scheduling mode: store a snapshot in the actor's named key-value store and emit only containers whose status, latest movement, event count, estimated arrival or actual arrival changed since the previous run. The first run emits everything and creates the baseline.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on emitted container records. A bill of lading with several containers emits one record per container.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "trackingNumbers"
+  ]
+}

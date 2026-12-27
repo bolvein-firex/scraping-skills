@@ -1,0 +1,13 @@
+{
+  "source": "ats",
+  "platforms": [
+    "greenhouse:airbnb"
+  ],
+  "includeDetails": false,
+  "discipline": "nursing",
+  "maxJobsPerSource": 1,
+  "maxItems": 25,
+  "mode": "platforms",
+  "location": "New York, NY",
+  "keyword": "coffee shop"
+}

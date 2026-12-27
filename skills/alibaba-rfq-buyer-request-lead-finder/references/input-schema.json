@@ -1,0 +1,269 @@
+{
+  "title": "Alibaba RFQ Buyer Request Lead Finder",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search Alibaba buying requests, monitor them for new leads, or open specific RFQ URLs and IDs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "monitor",
+        "rfqUrls"
+      ],
+      "enumTitles": [
+        "Search RFQs",
+        "Monitor new RFQs",
+        "Open RFQ URLs or IDs"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to collect"
+    },
+    "searchQueries": {
+      "title": "Product keywords",
+      "type": "array",
+      "description": "One or more product or sourcing keywords, for example \"led light\" or \"solar panel\". Each keyword is searched separately and duplicate RFQs are returned once. Leave empty together with search URLs to browse the newest RFQs across all categories.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": [
+        "led light"
+      ],
+      "prefill": [
+        "led light"
+      ]
+    },
+    "searchUrls": {
+      "title": "RFQ list URLs (optional)",
+      "type": "array",
+      "description": "Alibaba RFQ list URLs whose own filters and page number you want to keep, for example a URL copied from sourcing.alibaba.com/rfq/rfq_search_list.htm. Each URL is paginated from the page it contains and uses the same keyword-only filters you leave empty.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "rfqUrls": {
+      "title": "RFQ URLs or IDs",
+      "type": "array",
+      "description": "Used by mode \"Open RFQ URLs or IDs\". Paste sourcing.alibaba.com/rfq_detail.htm links or numeric RFQ IDs. Every RFQ is opened and returned with its full public detail, regardless of the detail toggle below.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "maxItems": {
+      "title": "Maximum RFQs",
+      "type": "integer",
+      "description": "Hard cap on the total number of RFQs returned across all keywords, URLs and filters. Alibaba lists up to 5,000 RFQs per search (250 pages of 20).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 50000,
+      "default": 100,
+      "prefill": 2
+    },
+    "maxPagesPerSource": {
+      "title": "Maximum pages per keyword or URL",
+      "type": "integer",
+      "description": "How many 20-RFQ list pages to read for each keyword, URL and filter combination. The site stops at page 250 per search.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 250,
+      "default": 25
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Newest first puts the freshest buying requests at the top. Best match follows Alibaba's relevance order.",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "relevance"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Best match"
+      ],
+      "default": "newest",
+      "sectionCaption": "Search filters"
+    },
+    "postedWithin": {
+      "title": "Date posted",
+      "type": "string",
+      "description": "Only return RFQs posted inside this window. \"Older than 7 days\" returns requests posted before the last seven days.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1h",
+        "3h",
+        "12h",
+        "24h",
+        "2d",
+        "3d",
+        "7d",
+        "olderThan7d"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last hour",
+        "Last 3 hours",
+        "Last 12 hours",
+        "Last 24 hours",
+        "Last 2 days",
+        "Last 3 days",
+        "Last 7 days",
+        "Older than 7 days"
+      ],
+      "default": "any"
+    },
+    "buyerCountries": {
+      "title": "Buyer countries",
+      "type": "array",
+      "description": "Keep RFQs from these buyer countries. Use two-letter codes such as US, UK, DE or full names such as Germany. Each country is searched separately and results are deduplicated; leave empty for all countries.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "categoryIds": {
+      "title": "Category IDs",
+      "type": "array",
+      "description": "Keep RFQs in these Alibaba category IDs, for example 39 for Lights & Lighting. Category IDs appear in the category filter links on Alibaba's RFQ page. Each ID is searched separately.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "quantityMin": {
+      "title": "Minimum quantity",
+      "type": "integer",
+      "description": "Lowest quantity the buyer asks for. Alibaba applies this to the requested quantity.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "quantityMax": {
+      "title": "Maximum quantity",
+      "type": "integer",
+      "description": "Highest quantity the buyer asks for. Leave empty for no upper bound.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "onlyOpen": {
+      "title": "Only open RFQs",
+      "type": "boolean",
+      "description": "Keep requests that still accept quotations.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "onlyWithAttachments": {
+      "title": "Only with attachments",
+      "type": "boolean",
+      "description": "Keep requests where the buyer attached a file or picture.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "rfqTypes": {
+      "title": "RFQ type",
+      "type": "array",
+      "description": "Keep one or more special RFQ types. Selected types are searched separately and deduplicated. Leave empty for all types.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "silver",
+          "bronze",
+          "industrySelection",
+          "hottest"
+        ],
+        "enumTitles": [
+          "Silver RFQ",
+          "Bronze RFQ",
+          "RFQ selection",
+          "Hottest RFQ"
+        ]
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "language": {
+      "title": "Buyer language",
+      "type": "string",
+      "description": "Only return RFQs written in this language. Leave as Any language to include every language.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "en",
+        "es",
+        "pt",
+        "fr",
+        "ru",
+        "it",
+        "de",
+        "ja",
+        "ko"
+      ],
+      "enumTitles": [
+        "Any language",
+        "English",
+        "Spanish",
+        "Portuguese",
+        "French",
+        "Russian",
+        "Italian",
+        "German",
+        "Japanese",
+        "Korean"
+      ],
+      "default": "any"
+    },
+    "fetchQuoteActivity": {
+      "title": "Fetch quotes received and competition",
+      "type": "boolean",
+      "description": "Add how many quotes the RFQ has already received, the maximum number of quotes it accepts, the exact expiry date and the public list of masked supplier quotes. Uses two small JSON requests per RFQ.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Detail enrichment"
+    },
+    "includeDetails": {
+      "title": "Open every RFQ for full details",
+      "type": "boolean",
+      "description": "Open each RFQ's detail page and add the full description, original-language text, exact posting date, expiry date, category, buyer flags, requirements and attachment links. Slower but complete.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "description": "Used by mode \"Monitor new RFQs\". Each monitor name remembers its own previously returned RFQs in a named key-value store, so two monitors can watch the same filters independently.",
+      "editor": "textfield",
+      "default": "default",
+      "prefill": "default",
+      "sectionCaption": "New-lead monitoring"
+    },
+    "resetMonitor": {
+      "title": "Reset this monitor",
+      "type": "boolean",
+      "description": "Clear the remembered RFQs for this monitor name before the run, so every current result is returned as new once.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    }
+  },
+  "required": []
+}

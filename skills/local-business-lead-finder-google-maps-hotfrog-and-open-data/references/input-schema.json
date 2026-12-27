@@ -24,10 +24,32 @@
       "prefill": "searchPlaces",
       "sectionCaption": "How to find businesses"
     },
+    "source": {
+      "title": "Where to search",
+      "type": "string",
+      "description": "Search Google Maps, the Hotfrog business directory, the German GelbeSeiten directory or OpenStreetMap. Auto-detect recognizes pasted Hotfrog, GelbeSeiten and OpenStreetMap profile links in specific-place mode.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "googleMaps",
+        "hotfrog",
+        "gelbeSeiten",
+        "openStreetMap"
+      ],
+      "enumTitles": [
+        "Auto-detect",
+        "Google Maps",
+        "Hotfrog directory",
+        "GelbeSeiten directory (Germany)",
+        "OpenStreetMap"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
     "searchQueries": {
       "title": "Search phrases",
       "type": "array",
-      "description": "Natural-language searches such as 'coffee shops in Austin TX'. Include the place in each phrase, or use the location field below.",
+      "description": "Natural-language searches such as 'coffee shops in Austin TX'. Include the place in each phrase, or use the location field below. For directory sources, each phrase is a search term and locationQuery supplies the place.",
       "editor": "stringList",
       "items": {
         "type": "string"
@@ -39,14 +61,14 @@
     "locationQuery": {
       "title": "Location (optional)",
       "type": "string",
-      "description": "Adds a shared location to every search phrase, for example 'Austin, TX, USA'. Leave empty when your phrases already name the place.",
+      "description": "Shared location added to every search, for example 'Austin, TX, USA'. Required for Hotfrog and GelbeSeiten search mode; the legacy 'location' key is accepted.",
       "editor": "textfield",
       "prefill": ""
     },
     "category": {
       "title": "Category",
       "type": "string",
-      "description": "Business category such as bakery, dentist or plumber. Used when keyword and search phrases are empty.",
+      "description": "Business category such as bakery, dentist or plumber. Used when search phrases, keyword and businessType are empty.",
       "editor": "textfield",
       "prefill": "bakery",
       "default": "bakery"
@@ -54,8 +76,44 @@
     "keyword": {
       "title": "Keyword (overrides category)",
       "type": "string",
-      "description": "Custom search term such as 'boutique coffee' or 'pet grooming'. Takes priority over category.",
+      "description": "Custom search term such as 'boutique coffee' or 'pet grooming'. Takes priority over businessType and category.",
       "editor": "textfield"
+    },
+    "businessType": {
+      "title": "Business type preset",
+      "type": "string",
+      "description": "Ready-made healthcare business preset. Takes priority over category; choose Custom to use your own term in keyword.",
+      "editor": "select",
+      "enum": [
+        "none",
+        "Dentist",
+        "Doctor",
+        "Clinic",
+        "Orthodontist",
+        "Chiropractor",
+        "Veterinarian",
+        "Pharmacy",
+        "Physical Therapist",
+        "Dermatologist",
+        "Optometrist",
+        "Custom"
+      ],
+      "enumTitles": [
+        "No preset (use category or keyword)",
+        "Dentist",
+        "Doctor",
+        "Clinic",
+        "Orthodontist",
+        "Chiropractor",
+        "Veterinarian",
+        "Pharmacy",
+        "Physical Therapist",
+        "Dermatologist",
+        "Optometrist",
+        "Custom term in keyword"
+      ],
+      "default": "none",
+      "prefill": "none"
     },
     "state": {
       "title": "US state",
@@ -270,6 +328,13 @@
       "prefill": true,
       "sectionCaption": "Contact extraction"
     },
+    "extractSocials": {
+      "title": "Find social profiles",
+      "type": "boolean",
+      "description": "Collect Facebook, Instagram, LinkedIn, X, YouTube, TikTok, Pinterest, Threads, WhatsApp and Telegram profile links from the business website.",
+      "default": true,
+      "prefill": true
+    },
     "maxEmailsPerWebsite": {
       "title": "Emails per website",
       "type": "integer",
@@ -306,6 +371,24 @@
       ],
       "default": "allPlaces",
       "prefill": "allPlaces"
+    },
+    "outputFormat": {
+      "title": "Output layout",
+      "type": "string",
+      "description": "Full lead record, or CRM-ready HubSpot or Salesforce lead field names.",
+      "editor": "select",
+      "enum": [
+        "full",
+        "hubspot",
+        "salesforce"
+      ],
+      "enumTitles": [
+        "Full lead record",
+        "HubSpot lead fields",
+        "Salesforce lead fields"
+      ],
+      "default": "full",
+      "prefill": "full"
     },
     "categoryFilter": {
       "title": "Category filter words",

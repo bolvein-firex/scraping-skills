@@ -47,22 +47,22 @@ All 12 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | getPlayerStats | What to fetch. Nine modes cover teams, players/rosters, player stats, game logs, schedules, standings, box scores, leaders, and reference data. |
-| `seasons` | array | no | [] | Season years, e.g. 2024 or 2025. Leave empty for the current season. Stats cover 1876 onward; schedules cover 1901 onward. |
+| `mode` | string | yes | getPlayerStats | What to fetch. Modes belong to the selected source (or are auto-routed by mode): MLB Stats API has nine modes for teams, players/rosters, player stats, game logs, schedules… |
+| `source` | string | no | mlb | Which data source to query. Defaults to MLB's official Stats API. |
+| `seasons` | array | no | [] | Season years, e.g. 2024 or 2025. Leave empty for the current season. Stats cover 1876 onward; schedules cover 1901 onward; Baseball Savant covers 2015 onward; FanGraphs covers… |
 | `teamIds` | array | no | [] | Filter by MLB team IDs (147 = Yankees), team names (Yankees), abbreviations (NYY), or team URLs (`https://www.mlb.com/yankees`). Leave empty for all teams. |
-| `playerIds` | array | no | [] | MLB player IDs, e.g. 660271 for Shohei Ohtani. Used by players, player stats, and game log modes. Use Search query to find a player ID by name. |
-| `gamePks` | array | no | [] | MLB game IDs (gamePk), e.g. 822974. Used by mode=getBoxscore. Leave empty to derive games from seasons, dates, or teams. |
+| `playerIds` | array | no | [] | MLB player IDs, e.g. 660271 for Shohei Ohtani. Used by MLB players, player stats and game log modes. Use Search query to find a player ID by name. |
+| `gamePks` | array | no | [] | MLB game IDs (gamePk), e.g. 822974, used by mode=getBoxscore. Leave empty to derive games from seasons, dates or teams. |
 | `startDate` | string | no |  | Start date in YYYY-MM-DD format. Used by schedule, box score, and player stats (statType=byDateRange). A single date can be set in either date field. |
 | `endDate` | string | no |  | End date in YYYY-MM-DD format. Used by schedule, box score, and player stats (statType=byDateRange). |
 | `statGroup` | string | no | hitting | Which stat category to return for players, player stats, game logs, box scores, and leaders. |
-| `statType` | string | no | season | Scope for mode=getPlayerStats. Season, career, and date-range stats work for the whole player pool; season-by-season, month, day-of-week, and home/away splits require playerIds or… |
+| `statType` | string | no | season | Scope for mode=getPlayerStats. Season, career and date-range stats work for the whole player pool; season-by-season, month, day-of-week and home-and-away splits require playerIds… |
+| `playerSide` | string | no | batter | Batter or pitcher leaderboard for Baseball Savant modes (xStats, percentileRankings, statcast). |
 | `rosterType` | string | no | active | Which roster to return for mode=getPlayers when teamIds is set. |
 | `searchQuery` | string | no |  | Find players by name for mode=getPlayers, e.g. Ohtani or Aaron Judge. Returns up to 50 matching players. |
-| `leagueId` | string | no | both | Filter standings and leaders to the American League, National League, or both. |
-| `gameType` | string | no | R | Filter games and stats by game type. Regular season is R; other codes include spring training (S), wild card (F), division series (D), league championship (L), World Series (W)… |
-| `leaderCategory` | string | no | homeRuns | Stat category for mode=getLeaders. Choose a category that belongs to the selected stat group, e.g. |
+| `leagueId` | string | no | both | Filter standings, leaders and FanGraphs/ESPN standings by league. |
 
-4 more optional fields on the Actor's Input tab.
+8 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

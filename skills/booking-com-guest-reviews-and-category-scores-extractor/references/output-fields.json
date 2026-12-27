@@ -1,0 +1,104 @@
+{
+  "actor": "https://apify.com/xyrelith-data/booking-reviews-scraper-v2",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "hotelName",
+      "label": "Hotel Name"
+    },
+    {
+      "field": "reviewScore",
+      "label": "Review Score"
+    },
+    {
+      "field": "reviewDate",
+      "label": "Review Date"
+    },
+    {
+      "field": "reviewTitle",
+      "label": "Review Title"
+    },
+    {
+      "field": "likedText",
+      "label": "Liked Text"
+    },
+    {
+      "field": "reviewerCountryName",
+      "label": "Reviewer Country Name"
+    },
+    {
+      "field": "travelerType",
+      "label": "Traveler Type"
+    },
+    {
+      "field": "roomTypeName",
+      "label": "Room Type Name"
+    },
+    {
+      "field": "helpfulVotes",
+      "label": "Helpful Votes"
+    }
+  ],
+  "all": [
+    "hotelName",
+    "reviewScore",
+    "reviewDate",
+    "reviewTitle",
+    "likedText",
+    "reviewerCountryName",
+    "travelerType",
+    "roomTypeName",
+    "helpfulVotes",
+    "reviewsCount",
+    "cleanlinessScore",
+    "comfortScore",
+    "locationScore",
+    "staffScore",
+    "valueScore",
+    "recordType",
+    "dataSource",
+    "reviewId",
+    "dislikedText",
+    "reviewLanguage",
+    "reviewerName",
+    "reviewerCountryCode",
+    "reviewerAnonymous",
+    "travelerTypeCode",
+    "roomTypeId",
+    "roomId",
+    "checkInDate",
+    "checkOutDate",
+    "nights",
+    "stayStatus",
+    "reviewPhotoUrls",
+    "reviewPhotoCount",
+    "partnerReply",
+    "isTranslatable",
+    "hotelId",
+    "hotelUrl",
+    "hotelCountryCode",
+    "hotelCity",
+    "ufi",
+    "latitude",
+    "longitude",
+    "formattedAddress",
+    "reviewScoreCount",
+    "facilitiesScore",
+    "freeWifiScore",
+    "scoreBandCounts",
+    "languageCounts",
+    "travelerTypeCounts",
+    "timeOfYearCounts",
+    "roomTypes",
+    "topics",
+    "availableSorters",
+    "reviewSummaryText",
+    "reviewSummaryReviewCount",
+    "reviewSummaryPros",
+    "reviewSummaryCons",
+    "travelerTypeScores",
+    "sourceUrl",
+    "scrapedAt"
+  ]
+}

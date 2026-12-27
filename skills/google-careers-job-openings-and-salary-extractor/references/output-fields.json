@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-careers-jobs",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "jobId",
+      "label": "Job Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "primaryLocation",
+      "label": "Primary Location"
+    },
+    {
+      "field": "experienceLevel",
+      "label": "Experience Level"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "remoteEligible",
+      "label": "Remote Eligible"
+    },
+    {
+      "field": "postedAt",
+      "label": "Posted At"
+    }
+  ],
+  "all": [
+    "jobId",
+    "title",
+    "company",
+    "primaryLocation",
+    "experienceLevel",
+    "salaryMin",
+    "salaryMax",
+    "salaryCurrency",
+    "remoteEligible",
+    "postedAt"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "states": [
+    "NSW"
+  ],
+  "startUrls": [
+    {
+      "url": "https://www.commercialrealestate.com.au/sold/nsw/offices/"
+    }
+  ],
+  "maxItems": 25,
+  "keyword": "coffee shop"
+}

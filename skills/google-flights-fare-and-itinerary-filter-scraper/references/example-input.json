@@ -1,7 +1,7 @@
 {
-  "outboundDate": "2027-01-15",
   "maxResults": 25,
   "includePriceInsights": false,
   "priceGraphDays": 1,
-  "mode": "search"
+  "mode": "search",
+  "maxItems": 50
 }

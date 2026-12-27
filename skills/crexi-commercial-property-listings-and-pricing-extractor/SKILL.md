@@ -46,22 +46,22 @@ All 263 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `propertyUrls` | array | no | [] | Paste Crexi property links or IDs (e.g. `https://www.crexi.com/properties/123456/name,` /lease/properties/987/name, a bare ID, or a property-record link) to fetch those exact… |
+| `source` | string | no | auto | Which site to read. Auto detects the source from pasted URLs and otherwise uses Crexi so saved tasks keep working. |
+| `mode` | string | no | auto | What to fetch. Auto uses pasted URLs when present, otherwise the selected source's default search. Search uses the filters and city/market inputs. URLs reads the pasted links. |
+| `propertyUrls` | array | no | [] | Paste direct links or IDs. Crexi property/lease links, bare IDs, property-record links and Crexi search URLs; SquareFoot building URLs; Coworker.com city/country listing URLs… |
 | `transactionTypes` | array | no | [] | Which Crexi marketplaces to search. Empty = for-sale listings only. |
 | `searchTerms` | array | no | [] | Free-text keywords matched against listing names, descriptions and addresses (e.g. warehouse, medical office). |
 | `propertyTypes` | array | no | [] | One or more commercial property categories. Empty searches every type. |
 | `subtypes` | array | no | [] | Narrow to specific subtypes (e.g. Shopping Center, Medical Office, Warehouse). Note: some subtypes exist only for sale or only for lease listings. |
 | `locations` | array | no | [] | US states to search, by two-letter code or full name. Each state is searched and combined. Empty searches nationwide. |
-| `cities` | array | no | [] | City names to filter by (e.g. Austin). Works alongside or instead of states. |
+| `cities` | array | no | [] | City names. For Crexi this filters listings (e.g. Austin); for OfficeSpace.com it selects city pages (e.g. |
 | `counties` | array | no | [] | County names to filter by, including the word County where Crexi uses it (e.g. Travis County). |
 | `zipCodes` | array | no | [] | US ZIP codes to filter by (e.g. 78701). |
 | `minPrice` | integer | no |  | Only return listings asking at least this much. Sale and auction listings only. |
 | `maxPrice` | integer | no |  | Only return listings asking at most this much. Sale and auction listings only. |
 | `minPricePerSqft` | number | no |  | Only return sale listings priced at or above this per square foot. |
-| `maxPricePerSqft` | number | no |  | Only return sale listings priced at or below this per square foot. |
-| `minCapRate` | number | no |  | Only return sale listings with a published cap rate at or above this percentage. |
 
-13 more optional fields on the Actor's Input tab.
+27 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

@@ -1,0 +1,125 @@
+{
+  "actor": "https://apify.com/xyrelith-data/wayfair-furniture-price-stock-and-review-extractor",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "siteName",
+      "label": "Site Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "sku",
+      "label": "Sku"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "previousPrice",
+      "label": "Previous Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "stockStatus",
+      "label": "Stock Status"
+    },
+    {
+      "field": "isPurchasable",
+      "label": "Is Purchasable"
+    },
+    {
+      "field": "ratingValue",
+      "label": "Rating Value"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "subCategory",
+      "label": "Sub Category"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product Url"
+    },
+    {
+      "field": "reviewId",
+      "label": "Review Id"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    },
+    {
+      "field": "body",
+      "label": "Body"
+    },
+    {
+      "field": "productTitle",
+      "label": "Product Title"
+    },
+    {
+      "field": "productSku",
+      "label": "Product Sku"
+    }
+  ],
+  "all": [
+    "source",
+    "siteName",
+    "title",
+    "name",
+    "sku",
+    "brand",
+    "price",
+    "previousPrice",
+    "currency",
+    "stockStatus",
+    "isPurchasable",
+    "ratingValue",
+    "reviewCount",
+    "category",
+    "subCategory",
+    "country",
+    "productUrl",
+    "recordType",
+    "reviewId",
+    "rating",
+    "date",
+    "body",
+    "productTitle",
+    "productSku"
+  ]
+}

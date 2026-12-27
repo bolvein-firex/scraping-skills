@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "title": "IMDb Title Extras Scraper",
+  "description": "Choose title IDs/URLs or a search query, then pick the editorial sections to export.",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Fetch titles by IMDb ID/URL, or find titles with an IMDb search query and expand each match.",
+      "enum": [
+        "byIds",
+        "search"
+      ],
+      "enumTitles": [
+        "By IMDb ID or URL",
+        "Search IMDb titles"
+      ],
+      "default": "byIds",
+      "sectionCaption": "What to scrape"
+    },
+    "titleIds": {
+      "title": "IMDb title IDs or URLs",
+      "type": "array",
+      "description": "Title IDs such as tt0111161 or full IMDb title URLs. Used in byIds mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "tt0111161"
+      ]
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Free-text title search used in search mode. Combine with the advanced filters below.",
+      "editor": "textfield"
+    },
+    "sections": {
+      "title": "Sections",
+      "type": "array",
+      "description": "Editorial sections to export. Each item becomes one dataset row. Leave empty to export all twelve sections.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "trivia",
+          "goofs",
+          "quotes",
+          "filmingLocations",
+          "parentsGuide",
+          "soundtrack",
+          "connections",
+          "crazyCredits",
+          "alternateVersions",
+          "taglines",
+          "keywords",
+          "faqs"
+        ],
+        "enumTitles": [
+          "Trivia",
+          "Goofs",
+          "Quotes",
+          "Filming locations",
+          "Parents guide",
+          "Soundtrack",
+          "Movie connections",
+          "Crazy credits",
+          "Alternate versions",
+          "Taglines",
+          "Plot keywords",
+          "FAQ"
+        ]
+      },
+      "prefill": [
+        "trivia"
+      ]
+    },
+    "goofCategories": {
+      "title": "Goof categories",
+      "type": "array",
+      "description": "Only keep goofs in these categories. Leave empty for all categories.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "anachronism",
+          "audio_visual_unsynchronized",
+          "boom_mic_visible",
+          "character_error",
+          "continuity",
+          "crew_or_equipment_visible",
+          "error_in_geography",
+          "factual_error",
+          "miscellaneous",
+          "not_a_goof",
+          "plot_hole",
+          "revealing_mistake"
+        ],
+        "enumTitles": [
+          "Anachronisms",
+          "Audio/visual unsynchronised",
+          "Boom mic visible",
+          "Character error",
+          "Continuity",
+          "Crew or equipment visible",
+          "Errors in geography",
+          "Factual errors",
+          "Miscellaneous",
+          "Incorrectly regarded as goofs",
+          "Plot holes",
+          "Revealing mistakes"
+        ]
+      }
+    },
+    "connectionCategories": {
+      "title": "Connection types",
+      "type": "array",
+      "description": "Only keep movie connections of these types. Leave empty for all types.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "featured_in",
+          "features",
+          "referenced_in",
+          "edited_into",
+          "edited_from",
+          "follows",
+          "followed_by",
+          "references",
+          "spoofs",
+          "spoofed_in",
+          "spin_off",
+          "version_of",
+          "remake_of",
+          "remade_as"
+        ],
+        "enumTitles": [
+          "Featured in",
+          "Features",
+          "Referenced in",
+          "Edited into",
+          "Edited from",
+          "Follows",
+          "Followed by",
+          "References",
+          "Spoofs",
+          "Spoofed in",
+          "Spin-off",
+          "Version of",
+          "Remake of",
+          "Remade as"
+        ]
+      }
+    },
+    "parentsGuideCategories": {
+      "title": "Parents guide categories",
+      "type": "array",
+      "description": "Only keep parents guide items in these categories. Leave empty for all five.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "NUDITY",
+          "VIOLENCE",
+          "PROFANITY",
+          "ALCOHOL",
+          "FRIGHTENING"
+        ],
+        "enumTitles": [
+          "Sex & nudity",
+          "Violence & gore",
+          "Profanity",
+          "Alcohol, drugs & smoking",
+          "Frightening & intense scenes"
+        ]
+      }
+    },
+    "excludeSpoilers": {
+      "title": "Exclude spoilers",
+      "type": "boolean",
+      "description": "Drop items flagged as spoilers by IMDb.",
+      "default": false,
+      "prefill": false
+    },
+    "minInterestScore": {
+      "title": "Minimum interest votes",
+      "type": "integer",
+      "description": "Drop items with fewer 'interested' votes than this. Items without a vote count are kept.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxItemsPerSection": {
+      "title": "Max items per section",
+      "type": "integer",
+      "description": "Maximum number of items to fetch from each section of each title.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 1,
+      "sectionCaption": "Limits"
+    },
+    "maxItems": {
+      "title": "Max dataset items",
+      "type": "integer",
+      "description": "Stop after this many dataset rows across all titles and sections.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 1000,
+      "prefill": 2
+    },
+    "maxTitles": {
+      "title": "Max titles from search",
+      "type": "integer",
+      "description": "In search mode, expand at most this many matched titles.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5
+    },
+    "titleType": {
+      "title": "Title type",
+      "type": "string",
+      "description": "Search filter: only titles of this type.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "movie",
+        "tvSeries",
+        "tvMiniSeries",
+        "tvEpisode",
+        "tvMovie",
+        "tvSpecial",
+        "short",
+        "video",
+        "videoGame",
+        "podcastSeries",
+        "podcastEpisode"
+      ],
+      "enumTitles": [
+        "Any",
+        "Movie",
+        "TV series",
+        "TV mini-series",
+        "TV episode",
+        "TV movie",
+        "TV special",
+        "Short",
+        "Video",
+        "Video game",
+        "Podcast series",
+        "Podcast episode"
+      ],
+      "default": "any",
+      "sectionCaption": "Search filters (search mode)"
+    },
+    "genres": {
+      "title": "Genres",
+      "type": "array",
+      "description": "Search filter: titles must have all selected genres.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "action",
+          "adventure",
+          "animation",
+          "biography",
+          "comedy",
+          "crime",
+          "documentary",
+          "drama",
+          "family",
+          "fantasy",
+          "film-noir",
+          "game-show",
+          "history",
+          "horror",
+          "music",
+          "musical",
+          "mystery",
+          "news",
+          "reality-tv",
+          "romance",
+          "sci-fi",
+          "short",
+          "sport",
+          "talk-show",
+          "thriller",
+          "war",
+          "western"
+        ],
+        "enumTitles": [
+          "Action",
+          "Adventure",
+          "Animation",
+          "Biography",
+          "Comedy",
+          "Crime",
+          "Documentary",
+          "Drama",
+          "Family",
+          "Fantasy",
+          "Film-Noir",
+          "Game-Show",
+          "History",
+          "Horror",
+          "Music",
+          "Musical",
+          "Mystery",
+          "News",
+          "Reality-TV",
+          "Romance",
+          "Sci-Fi",
+          "Short",
+          "Sport",
+          "Talk-Show",
+          "Thriller",
+          "War",
+          "Western"
+        ]
+      }
+    },
+    "yearFrom": {
+      "title": "Release year from",
+      "type": "integer",
+      "description": "Search filter: earliest release year.",
+      "minimum": 1874,
+      "maximum": 2100
+    },
+    "yearTo": {
+      "title": "Release year to",
+      "type": "integer",
+      "description": "Search filter: latest release year.",
+      "minimum": 1874,
+      "maximum": 2100
+    },
+    "minRating": {
+      "title": "Minimum IMDb rating",
+      "type": "number",
+      "description": "Search filter: minimum aggregate user rating.",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "minVotes": {
+      "title": "Minimum rating votes",
+      "type": "integer",
+      "description": "Search filter: minimum number of user rating votes.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "sortBy": {
+      "title": "Search sort",
+      "type": "string",
+      "description": "Sort order for search results.",
+      "editor": "select",
+      "enum": [
+        "POPULARITY",
+        "USER_RATING",
+        "USER_RATING_COUNT",
+        "RELEASE_DATE",
+        "RUNTIME"
+      ],
+      "enumTitles": [
+        "Popularity",
+        "User rating",
+        "Number of ratings",
+        "Release date",
+        "Runtime"
+      ],
+      "default": "POPULARITY"
+    },
+    "sortOrder": {
+      "title": "Search sort direction",
+      "type": "string",
+      "description": "Direction of the search sort order.",
+      "editor": "select",
+      "enum": [
+        "DESC",
+        "ASC"
+      ],
+      "enumTitles": [
+        "Descending",
+        "Ascending"
+      ],
+      "default": "DESC"
+    }
+  },
+  "required": []
+}

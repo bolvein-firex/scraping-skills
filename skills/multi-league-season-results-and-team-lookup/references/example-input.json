@@ -1,5 +1,7 @@
 {
   "teamQuery": "Arsenal",
   "enrichTeams": false,
-  "mode": "results"
+  "mode": "results",
+  "keyword": "coffee shop",
+  "searchQuery": "head of growth"
 }

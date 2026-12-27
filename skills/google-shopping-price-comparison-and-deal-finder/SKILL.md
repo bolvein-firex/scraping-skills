@@ -42,22 +42,22 @@ All 54 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | no | search | What to collect: keyword search, product lookup by ID/viewer URL, deals, or a department category. |
-| `queries` | array | no |  | Product keywords for search/deals mode. Ignored in product mode; optional in category mode. |
-| `productIds` | array | no |  | Google Shopping catalog IDs, product IDs, product viewer URLs, or legacy /shopping/product/ URLs. Used in product mode. |
-| `category` | string | no |  | Google Shopping department for category mode. |
-| `countryCode` | string | no | us | Country used for the Google domain, UULE location and price hint. The actual currency is always detected from the response, never relabelled. |
-| `languageCode` | string | no | en | Interface and result language (hl parameter). |
-| `sortBy` | string | no |  | Client-side sort of the collected rows. Google ignores server-side sort on this page. |
+| `source` | string | no | auto | Which price comparison source to query. Auto-detect picks PriceRunner for legacy PriceRunner fields or pasted product URLs and Google Shopping otherwise. |
+| `mode` | string | no | search | What to collect: keyword search, product lookup by ID/URL, deals, or category browse. productPrices/productDetails and categoryBrowse are accepted aliases. |
+| `queries` | array | no |  | Product keywords for search, deals and category mode. Legacy keyword/query keys are mapped in code. |
+| `productIds` | array | no |  | Product or catalog IDs, viewer URLs, or product comparison page URLs. Google accepts IDs or viewer URLs; PriceRunner, PriceSpy, Geizhals and Kakaku accept their product URLs… |
+| `category` | string | no |  | Department for category mode. Google and PriceRunner share consumer departments; Geizhals uses geizhalsCategory. |
+| `geizhalsCategory` | string | no |  | Product category for Geizhals category mode (source=geizhals, mode=category). |
+| `countryCode` | string | no | us | Market used for the domain, location hint and default price currency. Google supports 48 countries; PriceRunner uses uk/se/dk; PriceSpy uses uk/se/dk/no; Geizhals uses de/at… |
+| `languageCode` | string | no | en | Interface and result language for Google Shopping (hl parameter). |
+| `sortBy` | string | no |  | Client-side sort of the collected rows. Google ignores server-side sort on this page; other sources are sorted the same way after collection. |
 | `condition` | string | no |  | Condition hint sent to Google and verified when the result card shows a condition. |
-| `minPrice` | integer | no |  | Minimum price in the detected local currency. Applied through a shoprs filter and verified on every output row. |
-| `maxPrice` | integer | no |  | Maximum price in the detected local currency. Applied through a shoprs filter and verified on every output row. |
+| `minPrice` | integer | no |  | Minimum price in the detected local currency. Applied through a Google shoprs filter where supported and verified on every output row. |
+| `maxPrice` | integer | no |  | Maximum price in the detected local currency. Applied through a Google shoprs filter where supported and verified on every output row. |
 | `onSale` | boolean | no | false | Ask Google for discounted products and keep rows with an observed original price or discount. |
 | `freeShipping` | boolean | no | false | Ask Google for free-shipping products and keep rows whose delivery text says free. |
-| `minRating` | string | no | 0 | Minimum product rating (0-5). Applied through a shoprs rating chip and verified on every output row. |
-| `store` | string | no |  | Optional store name to bias and verify, e.g. Best Buy or Amazon. |
 
-3 more optional fields on the Actor's Input tab.
+5 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/amazon-prime-video-catalog",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "titleType",
+      "label": "Type"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "releaseYear",
+      "label": "Year"
+    },
+    {
+      "field": "imdbRating",
+      "label": "IMDb"
+    },
+    {
+      "field": "amazonRating",
+      "label": "Amazon"
+    },
+    {
+      "field": "availability",
+      "label": "Availability"
+    },
+    {
+      "field": "minRentPrice",
+      "label": "Rent from"
+    },
+    {
+      "field": "minBuyPrice",
+      "label": "Buy from"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "recordType",
+    "titleType",
+    "title",
+    "releaseYear",
+    "imdbRating",
+    "amazonRating",
+    "availability",
+    "minRentPrice",
+    "minBuyPrice",
+    "url"
+  ]
+}

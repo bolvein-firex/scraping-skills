@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/xyrelith-data/udemy-course-catalog-and-rating-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "primaryInstructor",
+      "label": "Primary Instructor"
+    },
+    {
+      "field": "avgRating",
+      "label": "Avg Rating"
+    },
+    {
+      "field": "numSubscribers",
+      "label": "Num Subscribers"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "discountPrice",
+      "label": "Discount Price"
+    },
+    {
+      "field": "level",
+      "label": "Level"
+    },
+    {
+      "field": "contentLengthMin",
+      "label": "Content Length Min"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "primaryInstructor",
+    "avgRating",
+    "numSubscribers",
+    "price",
+    "discountPrice",
+    "level",
+    "contentLengthMin",
+    "url"
+  ]
+}

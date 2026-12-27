@@ -1,0 +1,337 @@
+{
+  "title": "Pinterest Scraper Pro Input",
+  "description": "Collect public Pinterest Pins, profiles, boards, board sections, idea topics, search results, and comments. No login or cookies required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to collect",
+      "type": "string",
+      "description": "Choose the Pinterest use case. Every mode uses public Pinterest data and needs no login.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "pinDetail",
+        "comments",
+        "searchPins",
+        "searchVideos",
+        "searchUsers",
+        "searchBoards",
+        "userProfile",
+        "userPins",
+        "userBoards",
+        "boardDetail",
+        "boardPins",
+        "boardSections",
+        "ideas",
+        "search",
+        "relatedPins"
+      ],
+      "enumTitles": [
+        "Auto-detect mixed Pinterest URLs",
+        "Pin details by URL",
+        "Comments and Pin activity by URL",
+        "Search Pins",
+        "Search video Pins",
+        "Search people",
+        "Search boards",
+        "Public profile details",
+        "Pins created by a person",
+        "Boards owned by a person",
+        "Board details",
+        "Pins inside a board or board section",
+        "Sections inside a board",
+        "Idea topic details and Pins",
+        "Search Pins (legacy alias)",
+        "Related Pins (unavailable from Apify cloud)"
+      ],
+      "default": "searchPins",
+      "prefill": "searchPins"
+    },
+    "startUrls": {
+      "title": "Pinterest URLs (auto-detect)",
+      "type": "array",
+      "description": "Mixed public Pinterest links for mode=`auto`. Unambiguous Pin, profile, board, board-section, idea, and search links are routed to the matching collector; unsupported links are skipped.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "keywords": {
+      "title": "Search words",
+      "type": "array",
+      "description": "Words or phrases for search modes, for example `minimalist kitchen`.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "minimalist kitchen"
+      ]
+    },
+    "pinUrls": {
+      "title": "Pin URLs or IDs",
+      "type": "array",
+      "description": "Public Pinterest Pin links or numeric IDs. Used by mode=`pinDetail` and `comments`. Opaque e1_ IDs from feeds are list-only and cannot be opened directly.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "https://www.pinterest.com/pin/142567144448888376/"
+      ]
+    },
+    "usernames": {
+      "title": "Pinterest usernames",
+      "type": "array",
+      "description": "Pinterest usernames, @usernames, or public profile links.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "nasa"
+      ]
+    },
+    "boardUrls": {
+      "title": "Board or section URLs",
+      "type": "array",
+      "description": "Public board links, `username/board-name` paths, or a section link such as `https://www.pinterest.com/krity_s/home-decor/mens/`.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "https://www.pinterest.com/nasa/ceres/"
+      ]
+    },
+    "ideaUrls": {
+      "title": "Idea topic URLs",
+      "type": "array",
+      "description": "Public Pinterest idea-topic links, for example `https://www.pinterest.com/ideas/beauty/935541271955/`.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "https://www.pinterest.com/ideas/beauty/935541271955/"
+      ]
+    },
+    "ideaSlugs": {
+      "title": "Idea topic paths",
+      "type": "array",
+      "description": "Idea topic path pairs such as `beauty/935541271955`. Used when `mode=ideas`.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum rows returned across all supplied inputs.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 50,
+      "prefill": 1
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Maximum result pages to walk per feed (one page is about 25-50 Pins).",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 10,
+      "prefill": 1
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Pinterest UI language. It affects ranked search results and localized labels.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "ja",
+        "ko",
+        "ar",
+        "hi",
+        "id",
+        "th",
+        "vi",
+        "nl",
+        "pl",
+        "tr",
+        "ru",
+        "cs",
+        "da",
+        "el",
+        "fi",
+        "hu",
+        "no",
+        "ro",
+        "sv",
+        "uk",
+        "zh",
+        "bn",
+        "ms",
+        "fil",
+        "bg",
+        "ca",
+        "et",
+        "he",
+        "hr",
+        "lt",
+        "lv",
+        "sk",
+        "sl",
+        "sr"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Japanese",
+        "Korean",
+        "Arabic",
+        "Hindi",
+        "Indonesian",
+        "Thai",
+        "Vietnamese",
+        "Dutch",
+        "Polish",
+        "Turkish",
+        "Russian",
+        "Czech",
+        "Danish",
+        "Greek",
+        "Finnish",
+        "Hungarian",
+        "Norwegian",
+        "Romanian",
+        "Swedish",
+        "Ukrainian",
+        "Chinese",
+        "Bengali",
+        "Malay",
+        "Filipino",
+        "Bulgarian",
+        "Catalan",
+        "Estonian",
+        "Hebrew",
+        "Croatian",
+        "Lithuanian",
+        "Latvian",
+        "Slovak",
+        "Slovenian",
+        "Serbian"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "minSaves": {
+      "title": "Minimum saves",
+      "type": "integer",
+      "description": "Keep Pins whose published save count is at least N. Pins without a published count pass through as unknown.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "minCreatorFollowers": {
+      "title": "Minimum creator followers",
+      "type": "integer",
+      "description": "Keep Pins whose public creator follower count reaches N. Unknown counts pass through.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "verifiedOnly": {
+      "title": "Verified accounts only",
+      "type": "boolean",
+      "description": "Keep only rows where Pinterest explicitly reports a verified creator or profile.",
+      "default": false,
+      "prefill": false
+    },
+    "requireOutboundLink": {
+      "title": "Require destination link",
+      "type": "boolean",
+      "description": "For Pin results, keep only Pins with a public destination URL supplied by Pinterest.",
+      "default": false,
+      "prefill": false
+    },
+    "imageOnly": {
+      "title": "Image Pins only",
+      "type": "boolean",
+      "description": "Drop video Pins and keep image Pins only.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeAds": {
+      "title": "Exclude promoted Pins",
+      "type": "boolean",
+      "description": "Drop Pins that Pinterest explicitly marks as promoted or sponsored.",
+      "default": false,
+      "prefill": false
+    },
+    "commerceOnly": {
+      "title": "Shoppable Pins only",
+      "type": "boolean",
+      "description": "Keep only Pins that carry Pinterest product or shopping metadata.",
+      "default": false,
+      "prefill": false
+    },
+    "enrichPinDetails": {
+      "title": "Enrich collection Pins",
+      "type": "boolean",
+      "description": "For `userPins` and `boardPins`, visit each numeric Pin page for detail-only fields. Slower but more complete.",
+      "default": false,
+      "prefill": false
+    },
+    "includeComments": {
+      "title": "Include Pin comments",
+      "type": "boolean",
+      "description": "Add real public comment and activity rows for collected numeric Pins.",
+      "default": false,
+      "prefill": false
+    },
+    "includeIdeaPins": {
+      "title": "Include idea-topic Pins",
+      "type": "boolean",
+      "description": "When mode=`ideas`, also emit the Pins shown on the idea-topic page.",
+      "default": false,
+      "prefill": false
+    },
+    "maxComments": {
+      "title": "Maximum comments per Pin",
+      "type": "integer",
+      "description": "Maximum public comment and activity rows per Pin when comments are enabled or mode=`comments`.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 10,
+      "prefill": 10
+    },
+    "proxyConfiguration": {
+      "title": "Optional proxy",
+      "type": "object",
+      "description": "Optional Apify proxy override. The actor automatically falls back to Apify datacenter proxy and direct traffic, so no proxy setup is required.",
+      "editor": "proxy"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

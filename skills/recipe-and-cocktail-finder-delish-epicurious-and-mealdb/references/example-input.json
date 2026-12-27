@@ -1,0 +1,8 @@
+{
+  "mode": "byUrls",
+  "site": "epicurious",
+  "fetchDetails": false,
+  "maxItems": 1,
+  "maxPages": 1,
+  "maxTotalTimeMinutes": 25
+}

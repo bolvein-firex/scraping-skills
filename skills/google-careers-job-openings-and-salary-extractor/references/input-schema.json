@@ -1,0 +1,262 @@
+{
+  "title": "Google Careers Job Openings Input",
+  "description": "Search Google's own careers site by keyword, location, category, employment type, experience, degree and company, or monitor for newly posted jobs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "`search` collects the current result set. `monitor` keeps a state record in the key-value store and emits only postings that were not emitted by an earlier run with the same filters.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "monitor"
+      ],
+      "enumTitles": [
+        "Search current postings",
+        "Monitor new postings"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "Search",
+      "sectionDescription": "Choose what to search and where. All filters combine with AND; values inside a filter combine with OR."
+    },
+    "searchQuery": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Free-text keyword matched against job titles and descriptions, e.g. `software engineer`, `data scientist`, `UX designer`.",
+      "editor": "textfield",
+      "default": "software engineer",
+      "prefill": "software engineer"
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "City, region or country names accepted by Google Careers, e.g. `United States`, `London, UK`, `Bengaluru, India`. Multiple values are combined with OR.",
+      "editor": "stringList",
+      "default": [
+        "United States"
+      ],
+      "prefill": [
+        "United States"
+      ]
+    },
+    "locationDistanceMiles": {
+      "title": "Location radius (miles)",
+      "type": "integer",
+      "description": "Optional radius around each location. Google's default is 50 miles; only sent when at least one location is set.",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "remoteOnly": {
+      "title": "Remote eligible only",
+      "type": "boolean",
+      "description": "Keep only postings marked remote eligible by Google Careers.",
+      "default": false,
+      "prefill": false
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Relevance (Google's default) or posting date, newest first. Monitor mode always uses date so the watermark stays valid.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "date"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest first"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "categories": {
+      "title": "Categories / teams",
+      "type": "array",
+      "description": "Google job families. Multiple values are combined with OR.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ADMINISTRATIVE",
+          "BUSINESS_STRATEGY",
+          "DATA_CENTER_OPERATIONS",
+          "FINANCE",
+          "HARDWARE_ENGINEERING",
+          "INFORMATION_TECHNOLOGY",
+          "LEGAL",
+          "MARKETING",
+          "NETWORK_ENGINEERING",
+          "PARTNERSHIPS",
+          "PRODUCT_MANAGEMENT",
+          "PROGRAM_MANAGEMENT",
+          "REAL_ESTATE",
+          "SALES",
+          "SALES_OPERATIONS",
+          "SOFTWARE_ENGINEERING",
+          "TECHNICAL_SOLUTIONS",
+          "TECHNICAL_WRITING",
+          "USER_EXPERIENCE"
+        ],
+        "enumTitles": [
+          "Administrative",
+          "Business Strategy",
+          "Data Center Operations",
+          "Finance",
+          "Hardware Engineering",
+          "Information Technology",
+          "Legal",
+          "Marketing",
+          "Network Engineering",
+          "Partnerships",
+          "Product Management",
+          "Program Management",
+          "Real Estate",
+          "Sales",
+          "Sales Operations",
+          "Software Engineering",
+          "Technical Solutions",
+          "Technical Writing",
+          "User Experience"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Filters",
+      "sectionDescription": "Narrow the result set. Leave a filter empty to include every value."
+    },
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Google organizations that publish roles on Google Careers.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Google",
+          "YouTube",
+          "DeepMind",
+          "Waymo",
+          "Wing"
+        ],
+        "enumTitles": [
+          "Google",
+          "YouTube",
+          "DeepMind",
+          "Waymo",
+          "Wing"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "employmentTypes": {
+      "title": "Employment types",
+      "type": "array",
+      "description": "Full-time, part-time, temporary or intern roles.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "FULL_TIME",
+          "PART_TIME",
+          "TEMPORARY",
+          "INTERN"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Part-time",
+          "Temporary",
+          "Intern"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "experienceLevels": {
+      "title": "Experience levels",
+      "type": "array",
+      "description": "Google's career levels, from internships to director and above.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "INTERN_AND_APPRENTICE",
+          "EARLY",
+          "MID",
+          "ADVANCED",
+          "DIRECTOR_PLUS"
+        ],
+        "enumTitles": [
+          "Intern & Apprentice",
+          "Early",
+          "Mid",
+          "Advanced",
+          "Director+"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "degrees": {
+      "title": "Degrees",
+      "type": "array",
+      "description": "Degree level accepted or pursued by the role.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PURSUING_DEGREE",
+          "ASSOCIATE",
+          "BACHELORS",
+          "MASTERS",
+          "DOCTORATE"
+        ],
+        "enumTitles": [
+          "Pursuing Degree",
+          "Associate",
+          "Bachelor's",
+          "Master's",
+          "Ph.D."
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "skills": {
+      "title": "Skills & qualifications keywords",
+      "type": "array",
+      "description": "Free-text skills matched by Google Careers, e.g. `python`, `kubernetes`, `figma`. Multiple values are combined with OR.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxItems": {
+      "title": "Max jobs",
+      "type": "integer",
+      "description": "Hard cap on emitted records. Pagination continues until this cap or the end of the result set.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 3,
+      "sectionCaption": "Output & monitoring",
+      "sectionDescription": "Control the record cap and, for monitor mode, the state namespace."
+    },
+    "monitorKey": {
+      "title": "Monitor state key",
+      "type": "string",
+      "description": "Optional namespace for monitor mode. Use different keys when you run several monitors with the same filters. Defaults to a hash of the filters.",
+      "editor": "textfield"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

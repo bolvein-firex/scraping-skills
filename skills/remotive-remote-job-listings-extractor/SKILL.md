@@ -43,20 +43,22 @@ One JSON row per result. Columns from the Actor's dataset schema:
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | no | browse | Browse the catalog or search with a keyword. Both modes accept all filters and paginate the public result pages. |
-| `query` | string | no |  | Keyword matched by Remotive against job titles and descriptions. Leave blank to browse. Old inputs that use 'search' or 'keyword' still work. |
-| `category` | string | no |  | Keep jobs from one Remotive category. Legacy slugs such as software-dev are mapped automatically. |
-| `location` | string | no |  | Keep jobs whose candidate location includes this country or region, e.g. USA, Europe, Worldwide, Germany. Any Remotive location facet is accepted. |
+| `source` | string | no | remotive | Which remote job board to read. Choose 'auto' to detect the board from a pasted job URL. |
+| `mode` | string | no | browse | Browse the catalog, search with a keyword, or look up specific jobs by ID or URL. Every mode accepts the shared filters. |
+| `query` | string | no |  | Keyword matched against job titles, companies, descriptions, categories and tags. Leave blank to browse. Old inputs that use 'search' or 'keyword' still work. |
+| `jobIds` | array | no | [] | Job IDs, slugs or full job URLs to resolve when Mode is 'Look up jobs by ID or URL'. Accepts mixed boards and removes duplicates. |
+| `category` | string | no |  | Keep jobs from one category or industry. Remotive categories are listed; other boards accept their own category, industry or tag labels. |
+| `location` | string | no |  | Keep jobs open to this candidate country or region, e.g. USA, Europe, Worldwide, Germany, United Kingdom. Works across all boards. |
 | `jobType` | string | no |  | Keep one employment type. Legacy labels such as Full-time, full_time and Full Time are accepted. |
 | `seniority` | string | no |  | Keep one career level. Legacy labels such as Midweight, Director and Any are mapped automatically. |
-| `language` | string | no |  | Keep listings written in one language. Use an ISO 639-1 code such as en, de, fr, es, pt or ja. |
+| `language` | string | no |  | Keep listings written in one language (Remotive). Use an ISO 639-1 code such as en, de, fr, es, pt or ja. |
 | `skills` | array | no | [] | Keep jobs tagged with these skills, e.g. python, react, sql. Combine with 'Skill matching' to require any or all of them. |
 | `skillMatch` | string | no | any | Return jobs that match any listed skill, or only jobs that carry every listed skill. |
 | `postedWithinDays` | integer | no | 0 | Keep jobs published within this many days. 0 disables the filter. |
 | `salaryDisclosedOnly` | boolean | no | false | Keep only listings that show a salary range. |
 | `excludeKeywords` | array | no | [] | Drop jobs whose title or company contains any of these words, e.g. senior, manager, commission. |
-| `includeDetails` | boolean | no | true | Open each job page for the full description, expiry date, company website and eligible countries. Disable for a faster metadata-only run. |
-| `maxItems` | integer | no | 100 | Maximum number of job records to return. |
+
+2 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

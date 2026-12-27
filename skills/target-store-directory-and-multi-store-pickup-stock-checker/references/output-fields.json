@@ -1,0 +1,105 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/target-store-stock-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.13",
+  "shown": [
+    {
+      "field": "mode",
+      "label": "Mode"
+    },
+    {
+      "field": "storeId",
+      "label": "Store Id"
+    },
+    {
+      "field": "storeName",
+      "label": "Store Name"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "stateCode",
+      "label": "State Code"
+    },
+    {
+      "field": "distanceMiles",
+      "label": "Distance Miles"
+    },
+    {
+      "field": "tcin",
+      "label": "Tcin"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "dpci",
+      "label": "Dpci"
+    },
+    {
+      "field": "upc",
+      "label": "Upc"
+    },
+    {
+      "field": "inStoreStatus",
+      "label": "In Store Status"
+    },
+    {
+      "field": "quantity",
+      "label": "Quantity"
+    },
+    {
+      "field": "quantityBucket",
+      "label": "Quantity Bucket"
+    },
+    {
+      "field": "orderPickupStatus",
+      "label": "Order Pickup Status"
+    },
+    {
+      "field": "driveUpStatus",
+      "label": "Drive Up Status"
+    },
+    {
+      "field": "shipToStoreStatus",
+      "label": "Ship To Store Status"
+    },
+    {
+      "field": "aisle",
+      "label": "Aisle"
+    },
+    {
+      "field": "storePrice",
+      "label": "Store Price"
+    },
+    {
+      "field": "onlineStatus",
+      "label": "Online Status"
+    }
+  ],
+  "all": [
+    "recordType",
+    "mode",
+    "storeId",
+    "storeName",
+    "city",
+    "stateCode",
+    "distanceMiles",
+    "tcin",
+    "title",
+    "dpci",
+    "upc",
+    "inStoreStatus",
+    "quantity",
+    "quantityBucket",
+    "orderPickupStatus",
+    "driveUpStatus",
+    "shipToStoreStatus",
+    "aisle",
+    "storePrice",
+    "onlineStatus"
+  ]
+}

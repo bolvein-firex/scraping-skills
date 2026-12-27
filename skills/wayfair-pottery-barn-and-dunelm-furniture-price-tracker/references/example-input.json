@@ -1,0 +1,8 @@
+{
+  "priceMin": 0,
+  "priceMax": 500,
+  "ratingMin": 4,
+  "maxReviews": 25,
+  "maxItems": 5,
+  "maxPagesPerListing": 2
+}

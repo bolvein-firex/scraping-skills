@@ -1,0 +1,13 @@
+{
+  "searchKeywords": [
+    "test"
+  ],
+  "sources": [
+    "gist"
+  ],
+  "maxItems": 25,
+  "maxItemsPerSource": 3,
+  "maxPastesToScan": 10,
+  "maxContentChars": 1000,
+  "mode": "searchKeywords"
+}

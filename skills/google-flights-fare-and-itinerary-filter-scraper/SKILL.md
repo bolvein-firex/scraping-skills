@@ -46,10 +46,11 @@ All 12 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | Search flights, or collect the cheapest fare for each date around your departure date. |
+| `mode` | string | yes | search | Google Flights: `search` or `calendar`. Seat-map sources: `byAirline`, `byAircraft`, or `byVariant`. |
+| `source` | string | no | google_flights | Which public data source to use: Google Flights fares/calendars, AeroLOPA seat-map cabin facts, or SeatMaps.com seat maps with pitch, width and recline. |
 | `originAirport` | string | no | JFK | Three-letter IATA airport or city code, e.g. JFK, LHR, NYC. One code per search; use `searches` for alternate airports. |
 | `destinationAirport` | string | no | LHR | Three-letter IATA airport or city code, e.g. LHR, HND, LON. One code per search; use `searches` for alternate airports. |
-| `outboundDate` | string | no |  | Departure date in YYYY-MM-DD format. Leave empty to use 30 days from today (UTC); the chosen date is logged. |
+| `outboundDate` | string | no |  | Departure date in YYYY-MM-DD format. Leave empty to use 30 days from today (UTC); a date in the past is moved to 30 days from today and logged. |
 | `returnDate` | string | no |  | Return date in YYYY-MM-DD format. Leave empty for a one-way search. |
 | `adults` | integer | no | 1 | Travellers aged 12 and over (1-9). |
 | `children` | integer | no | 0 | Travellers aged 2-11 (0-8). |
@@ -59,19 +60,18 @@ All 12 declared fields: `references/output-fields.json`.
 | `currency` | string | no | USD | Currency for every price. |
 | `language` | string | no | en | Language Google Flights uses for airport and airline names. |
 | `country` | string | no | US | Country whose fares and availability Google should show. |
-| `maxStops` | string | no | any | Largest number of stops allowed on any leg. |
 
-16 more optional fields on the Actor's Input tab.
+28 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
 ```json
 {
-  "outboundDate": "2027-01-15",
   "maxResults": 25,
   "includePriceInsights": false,
   "priceGraphDays": 1,
-  "mode": "search"
+  "mode": "search",
+  "maxItems": 50
 }
 ```
 

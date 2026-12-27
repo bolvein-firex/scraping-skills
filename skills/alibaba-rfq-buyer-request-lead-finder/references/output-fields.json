@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/xyrelith-data/alibaba-rfq-buyer-lead-finder",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "rfqId",
+      "label": "Rfq Id"
+    },
+    {
+      "field": "subject",
+      "label": "Subject"
+    },
+    {
+      "field": "buyerCountry",
+      "label": "Buyer Country"
+    },
+    {
+      "field": "buyerCountryCode",
+      "label": "Buyer Country Code"
+    },
+    {
+      "field": "quantity",
+      "label": "Quantity"
+    },
+    {
+      "field": "quantityUnit",
+      "label": "Quantity Unit"
+    },
+    {
+      "field": "quotesLeft",
+      "label": "Quotes Left"
+    },
+    {
+      "field": "rfqLevel",
+      "label": "Rfq Level"
+    },
+    {
+      "field": "postedText",
+      "label": "Posted Text"
+    },
+    {
+      "field": "matchedKeyword",
+      "label": "Matched Keyword"
+    }
+  ],
+  "all": [
+    "rfqId",
+    "subject",
+    "buyerCountry",
+    "buyerCountryCode",
+    "quantity",
+    "quantityUnit",
+    "quotesLeft",
+    "rfqLevel",
+    "postedText",
+    "matchedKeyword"
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "title": "Paste Site Keyword Leak Finder Input",
+  "description": "Search public pastes by keyword, fetch known paste URLs, or scan the newest public pastes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose how to find public pastes.",
+      "editor": "select",
+      "enum": [
+        "searchKeywords",
+        "byUrls",
+        "recentPastes"
+      ],
+      "enumTitles": [
+        "Search by keyword",
+        "Fetch these paste URLs",
+        "Scan the newest public pastes"
+      ],
+      "default": "searchKeywords",
+      "prefill": "searchKeywords"
+    },
+    "searchKeywords": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "Words or phrases to look for in public paste content (mode=searchKeywords). Each keyword is searched independently.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "test"
+      ]
+    },
+    "startUrls": {
+      "title": "Paste URLs",
+      "type": "array",
+      "description": "Direct links to public Pastebin, Gist, Ideone, Paste.org, or paste.gg pastes (mode=byUrls).",
+      "editor": "requestListSources",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Paste URL",
+            "description": "Public paste URL."
+          }
+        }
+      },
+      "default": [],
+      "prefill": []
+    },
+    "sources": {
+      "title": "Paste sites",
+      "type": "array",
+      "description": "Which public paste sites to include: pastebin, gist, ideone, paste_org, paste_gg. The default is all five.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": [
+        "pastebin",
+        "gist",
+        "ideone",
+        "paste_org",
+        "paste_gg"
+      ],
+      "prefill": [
+        "gist"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Hard limit on the total number of paste records returned.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 3
+    },
+    "maxItemsPerSource": {
+      "title": "Maximum results per site",
+      "type": "integer",
+      "description": "Limit on how many matching pastes or recent pastes are returned from each site.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 10,
+      "prefill": 3
+    },
+    "maxPastesToScan": {
+      "title": "Maximum pastes to scan",
+      "type": "integer",
+      "description": "How many recent public pastes to inspect per site. Pastebin archive scans are capped at 250 keys per run.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 250,
+      "prefill": 10
+    },
+    "syntaxes": {
+      "title": "Pastebin syntax archives",
+      "type": "array",
+      "description": "Optional Pastebin syntax archives to scan in addition to the main archive. Leave empty for the main archive only.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "python",
+          "javascript",
+          "json",
+          "sql",
+          "xml",
+          "bash",
+          "c",
+          "cpp",
+          "csharp",
+          "java",
+          "php",
+          "css",
+          "html",
+          "ruby",
+          "perl",
+          "go",
+          "rust",
+          "typescript",
+          "yaml",
+          "markdown",
+          "diff",
+          "nginx",
+          "docker",
+          "powershell",
+          "lua",
+          "kotlin",
+          "swift",
+          "scala",
+          "haskell"
+        ],
+        "enumTitles": [
+          "Text",
+          "Python",
+          "JavaScript",
+          "JSON",
+          "SQL",
+          "XML",
+          "Bash",
+          "C",
+          "C++",
+          "C#",
+          "Java",
+          "PHP",
+          "CSS",
+          "HTML",
+          "Ruby",
+          "Perl",
+          "Go",
+          "Rust",
+          "TypeScript",
+          "YAML",
+          "Markdown",
+          "Diff",
+          "Nginx",
+          "Docker",
+          "PowerShell",
+          "Lua",
+          "Kotlin",
+          "Swift",
+          "Scala",
+          "Haskell"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "includeContent": {
+      "title": "Include full paste text",
+      "type": "boolean",
+      "description": "Return the paste text (up to the character limit) in addition to the metadata. Leave off for a smaller dataset.",
+      "default": false,
+      "prefill": false
+    },
+    "maxContentChars": {
+      "title": "Maximum content characters",
+      "type": "integer",
+      "description": "Character limit for the returned paste text when full text is enabled.",
+      "minimum": 100,
+      "maximum": 50000,
+      "default": 5000,
+      "prefill": 1000
+    },
+    "extractPatterns": {
+      "title": "Extract regex patterns",
+      "type": "array",
+      "description": "Optional regular expressions to run over paste text. Matches are returned in `regexMatches`; this does not filter results.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

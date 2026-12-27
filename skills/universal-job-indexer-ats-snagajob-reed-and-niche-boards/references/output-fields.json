@@ -1,0 +1,72 @@
+{
+  "actor": "https://apify.com/dataspryva/universal-job-indexer",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "jobId",
+      "label": "Job Id"
+    },
+    {
+      "field": "platform",
+      "label": "Platform"
+    },
+    {
+      "field": "locations",
+      "label": "Locations"
+    },
+    {
+      "field": "workplaceType",
+      "label": "Workplace Type"
+    },
+    {
+      "field": "employmentType",
+      "label": "Employment Type"
+    },
+    {
+      "field": "postedAt",
+      "label": "Posted At"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "firstSeenAt",
+      "label": "First Seen At"
+    },
+    {
+      "field": "applyUrl",
+      "label": "Apply Url"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "company",
+    "jobId",
+    "platform",
+    "locations",
+    "workplaceType",
+    "employmentType",
+    "postedAt",
+    "status",
+    "firstSeenAt",
+    "applyUrl",
+    "recordType",
+    "changeType",
+    "lastChangedAt"
+  ]
+}

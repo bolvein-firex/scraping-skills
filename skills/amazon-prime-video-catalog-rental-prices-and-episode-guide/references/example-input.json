@@ -1,0 +1,10 @@
+{
+  "titleIds": [
+    "B07K6XX8TB"
+  ],
+  "includeEpisodes": false,
+  "maxEpisodesPerTitle": 10,
+  "expandCollections": false,
+  "maxItems": 25,
+  "mode": "titles"
+}

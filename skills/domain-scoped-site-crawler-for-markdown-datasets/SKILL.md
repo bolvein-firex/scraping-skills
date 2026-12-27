@@ -37,22 +37,22 @@ One JSON row per result. Columns from the Actor's dataset schema:
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `startUrls` | array | yes |  | One or more URLs to start crawling from. The crawler follows links found on these pages and stays on the domain of the first start URL. |
+| `startUrls` | array | no |  | One or more URLs to start crawling from. The crawler follows links found on these pages and stays on the domain of the first start URL. |
 | `maxCrawlDepth` | integer | no | 10 | How many links deep to follow from the start URLs. 0 means only the start URLs are crawled. |
 | `maxCrawlPages` | integer | no | 20 | Maximum number of pages (and files) to store. The crawl stops when this limit is reached. |
 | `useSitemaps` | boolean | no | false | Look for sitemaps (from robots.txt and /sitemap.xml) and enqueue the URLs they list. Finds pages that are not linked from the start URLs. |
 | `useLlmsTxt` | boolean | no | false | Look for /llms.txt at the start URL domains and enqueue the files listed there (common on documentation sites). |
+| `useFeeds` | boolean | no | false | Discover RSS and Atom feeds (from page meta links and common feed paths) and enqueue their entries as pages. Feed URLs passed as start URLs are parsed too. |
+| `useWordPressApi` | boolean | no | false | When the site exposes a public WordPress REST API (/wp-json/wp/v2), fetch recent posts and pages with their full rendered content, authors, dates and featured images as records. |
+| `useWaybackFallback` | boolean | no | false | If a page cannot be fetched or is blocked or returns an error, try the Internet Archive Wayback Machine snapshot and store it with source wayback. |
 | `respectRobotsTxtFile` | boolean | no | true | Skip discovered pages that the site's robots.txt disallows. Start URLs are always crawled. |
 | `crawlOnlyPagesChangedSince` | string | no |  | Optional date (YYYY-MM-DD or full ISO date-time). Crawls only pages that may have changed since then and outputs a delta. Leave empty to crawl everything. |
 | `includeUrlGlobs` | array | no | [] | Only crawl discovered URLs matching these glob patterns (e.g. `https://example.com/docs/*`). Leave empty to allow everything on the domain. |
 | `excludeUrlGlobs` | array | no | [] | Skip discovered URLs matching any of these glob patterns (e.g. *login*, *.pdf). |
 | `includeUrlRegexps` | array | no | [] | Only crawl discovered URLs matching at least one of these regular expressions. Combined with glob patterns (both must pass when both are set). |
 | `excludeUrlRegexps` | array | no | [] | Skip discovered URLs matching any of these regular expressions. |
-| `keepUrlFragments` | boolean | no | false | Treat URLs that differ only in #fragment as different pages. Enable for single-page sites that use fragments as routes. |
-| `ignoreCanonicalUrl` | boolean | no | false | When disabled, pages whose canonical URL points to a page that was already crawled are skipped as duplicates. |
-| `outputFormat` | string | no | markdown | How page content is returned. Markdown keeps headings, lists, tables, and links — best for LLMs and RAG. |
 
-12 more optional fields on the Actor's Input tab.
+19 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

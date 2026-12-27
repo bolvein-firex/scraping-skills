@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/commercialrealestate-com-au-sold-lease-listing",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "displayableAddress",
+      "label": "Displayable Address"
+    },
+    {
+      "field": "suburb",
+      "label": "Suburb"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "saleType",
+      "label": "Sale Type"
+    },
+    {
+      "field": "mainCategory",
+      "label": "Main Category"
+    },
+    {
+      "field": "areaDisplay",
+      "label": "Area Display"
+    },
+    {
+      "field": "agencyName",
+      "label": "Agency Name"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "displayableAddress",
+    "suburb",
+    "state",
+    "price",
+    "saleType",
+    "mainCategory",
+    "areaDisplay",
+    "agencyName",
+    "url"
+  ]
+}

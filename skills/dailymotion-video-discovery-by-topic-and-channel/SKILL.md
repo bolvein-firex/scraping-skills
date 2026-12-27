@@ -41,22 +41,22 @@ All 9 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | search | What to fetch from Dailymotion. |
-| `searchQueries` | array | no |  | One or more keywords to search (mode=search, mode=searchUsers). Each query is paginated up to Max items. Existing tasks with the old `searchQuery` field keep working. |
-| `topic` | string | no | news | Dailymotion category to browse (mode=byTopic). |
-| `videoIds` | array | no | [] | Specific videos to look up (mode=byVideoIds). Accepts bare IDs (`x4d4447`), dailymotion.com/video/... links, or dai.ly links. Unavailable IDs are skipped. |
-| `sortBy` | string | no | relevance | Result order. Values apply where the Dailymotion API supports them: `relevance` needs mode=search/searchUsers; `popular` is mode=searchUsers only; `old`/`id-asc` are not available… |
-| `language` | string | no |  | Only include videos in this language. Leave as All languages for every language. |
-| `country` | string | no |  | Only include videos published from this country (mode=search, trending). Leave as All countries for every country. |
-| `verifiedOnly` | boolean | no | false | Only include videos from verified Dailymotion channels (mode=search, trending). |
-| `liveOnly` | boolean | no | false | Only include live streams instead of on-demand videos. |
-| `tag` | string | no |  | Only include videos carrying this tag (mode=search, byTopic, byUser, byPlaylist). Example: `jazz`. |
-| `createdAfter` | string | no |  | Only include videos published on or after this date, as `YYYY-MM-DD` (mode=search, trending, byTopic, byUser). Long ranges are fetched automatically in overlapping windows. |
-| `createdBefore` | string | no |  | Only include videos published on or before this date, as `YYYY-MM-DD` (mode=search, trending, byTopic, byUser). Long ranges are fetched automatically in overlapping windows. |
-| `minDuration` | integer | no |  | Only include videos at least this many seconds long. |
-| `maxDuration` | integer | no |  | Only include videos at most this many seconds long. |
+| `mode` | string | yes | search | What to fetch. Dailymotion modes: search, trending, byTopic, byUser, byPlaylist, byVideoIds, searchUsers. TED modes: byUrls, byTopic, bySearch, bySpeaker, byPlaylist, browse. |
+| `source` | string | no | auto | Which site to read. `auto` detects TED modes/fields, URL hosts and the selected topic; Dailymotion is the default for target modes. |
+| `searchQueries` | array | no |  | One or more keywords to search (mode=search, bySearch, searchUsers). Each query is paginated up to Max items. Existing tasks with the old `searchQuery` field keep working. |
+| `topic` | string | no | news | Dailymotion category (17 built-ins), TED topic slug (source=tedtalks), or a subject keyword when source=internetarchive and mode=byTopic. |
+| `videoIds` | array | no | [] | Specific videos to look up (mode=byVideoIds, or TED byUrls). Accepts Dailymotion IDs/URLs, TED talk URLs/slugs, archive.org identifiers/URLs, Vimeo video IDs/URLs, or PeerTube… |
+| `sortBy` | string | no | relevance | Result order. Dailymotion values apply where its API supports them; other sources map the closest reliable order (recent/old, visited/popular/trending) and warn when a value is… |
+| `language` | string | no |  | Only include videos in this language. Leave as All languages for every language. Dailymotion maps zh-cn/zh-tw to zh; other sources apply the closest language match. |
+| `country` | string | no |  | Only include Dailymotion videos published from this country (mode=search, trending). Leave as All countries for every country; other sources ignore this filter with a warning. |
+| `verifiedOnly` | boolean | no | false | Only include Dailymotion videos from verified channels (mode=search, trending). Other sources ignore this filter with a warning. |
+| `liveOnly` | boolean | no | false | Only include Dailymotion live streams instead of on-demand videos. Other sources ignore this filter with a warning. |
+| `tag` | string | no |  | Only include records carrying this tag/subject (Dailymotion tags, Internet Archive subject, PeerTube tags, Vimeo tags, TED topics/speakers). Example: `jazz`. |
+| `createdAfter` | string | no |  | Only include videos published on or after this date, as `YYYY-MM-DD`. Applied server-side on Dailymotion and client-side on TED and the other sources. |
+| `createdBefore` | string | no |  | Only include videos published on or before this date, as `YYYY-MM-DD`. Applied server-side on Dailymotion and client-side on TED and the other sources. |
+| `minDuration` | integer | no |  | Only include videos at least this many seconds long (applies to every video source). |
 
-3 more optional fields on the Actor's Input tab.
+7 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

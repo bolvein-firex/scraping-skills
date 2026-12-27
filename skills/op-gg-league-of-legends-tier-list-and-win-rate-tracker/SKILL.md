@@ -49,16 +49,22 @@ All 64 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | tierList | What to fetch: a champion tier list, champion statistics, or every matchup for selected champions. `byPosition` is a legacy alias for a position-scoped tier list. |
-| `queueType` | string | no | ranked | Queue to read. Classic applies to tierList and fullCounters; ARAM applies to championStats. |
-| `region` | string | no | global | Server to read. Global combines every server OP.GG tracks. |
-| `rankTier` | string | no | emerald_plus | Only include games from this rank. Champion stats mode uses the base tier for plus tiers (e.g. Emerald+ → Emerald). |
-| `position` | string | no | ALL | Lane to read. ALL returns every lane; in fullCounters it uses each champion's primary lane. |
-| `champions` | array | no |  | Champion names, keys, or OP.GG build URLs to fetch every matchup for (mode=fullCounters). Example: Ahri, jinx, `https://op.gg/lol/champions/ahri/build/mid.` |
-| `patch` | string | no | latest | Tier-list and fullCounter patch. OP.GG keeps the latest and previous patch; Classic has no patch history. |
-| `minTier` | string | no | all | Tier-list cutoff. OP is the strongest, then 1 through 5. Lower numbers keep stronger champions. |
-| `period` | string | no | month | Time window for champion statistics (mode=championStats). |
-| `maxItems` | integer | no | 100 | Hard cap on emitted records. OP.GG returns at most 271 tier rows or 173 stat rows per filter. |
+| `mode` | string | yes | tierList | What to fetch. OP.GG modes apply with source=opgg; OpenDota modes apply with source=opendota (legacy Dota inputs route automatically); championCatalog applies with source=riot. |
+| `source` | string | no | opgg | Where to read data from. OP.GG is the default and keeps the original actor's behavior; legacy inputs that use a Dota 2 mode route to OpenDota automatically. |
+| `queueType` | string | no | ranked | OP.GG queue to read (source=opgg). Classic applies to tierList and fullCounters; ARAM applies to championStats. |
+| `region` | string | no | global | OP.GG server to read (source=opgg). Global combines every server OP.GG tracks. |
+| `rankTier` | string | no | emerald_plus | OP.GG player rank filter (source=opgg). Champion stats mode uses the base tier for plus tiers (for example Emerald+ becomes Emerald). |
+| `position` | string | no | ALL | OP.GG lane to read (source=opgg). ALL returns every lane; in fullCounters it uses each champion's primary lane. |
+| `champions` | array | no |  | OP.GG champion names, keys or build URLs for mode=fullCounters (source=opgg), or champion names, keys, IDs or slugs to select and fetch full details for mode=championCatalog… |
+| `heroes` | array | no |  | Dota 2 hero names, IDs or hero URLs for mode=heroMatchups (source=opendota). Example: Anti-Mage, 1, `https://www.dota2.com/hero/anti-mage.` |
+| `patch` | string | no | latest | Read the latest or previous game patch for OP.GG tierList/fullCounters and Riot Data Dragon championCatalog. OP.GG Classic has no patch history and returns its current table. |
+| `language` | string | no | en_US | Locale for Riot Data Dragon championCatalog records (source=riot). OP.GG and OpenDota data is English. |
+| `minTier` | string | no | all | OP.GG tierList cutoff (source=opgg). OP is the strongest, then 1 through 5. Lower numbers keep stronger champions. |
+| `period` | string | no | month | Time window for OP.GG champion statistics (source=opgg, mode=championStats). |
+| `primaryAttr` | string | no | any | Filter Dota 2 heroes by primary attribute (source=opendota, mode=heroes or heroStats). |
+| `attackType` | string | no | any | Filter Dota 2 heroes by attack type (source=opendota, mode=heroes or heroStats). |
+
+8 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

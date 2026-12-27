@@ -1,0 +1,101 @@
+{
+  "actor": "https://apify.com/dataspryva/national-provider-identifier-lookup-and-search",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "npi",
+      "label": "Npi"
+    },
+    {
+      "field": "entityType",
+      "label": "Entity Type"
+    },
+    {
+      "field": "firstName",
+      "label": "First Name"
+    },
+    {
+      "field": "lastName",
+      "label": "Last Name"
+    },
+    {
+      "field": "organizationName",
+      "label": "Organization Name"
+    },
+    {
+      "field": "primarySpecialty",
+      "label": "Primary Specialty"
+    },
+    {
+      "field": "specialty",
+      "label": "Specialty"
+    },
+    {
+      "field": "medicalSchool",
+      "label": "Medical School"
+    },
+    {
+      "field": "graduationYear",
+      "label": "Graduation Year"
+    },
+    {
+      "field": "practiceState",
+      "label": "Practice State"
+    },
+    {
+      "field": "practiceCity",
+      "label": "Practice City"
+    },
+    {
+      "field": "practicePhone",
+      "label": "Practice Phone"
+    },
+    {
+      "field": "acceptsMedicareAssignment",
+      "label": "Accepts Medicare Assignment"
+    },
+    {
+      "field": "recipientNpi",
+      "label": "Recipient Npi"
+    },
+    {
+      "field": "manufacturerName",
+      "label": "Manufacturer Name"
+    },
+    {
+      "field": "totalAmountUsd",
+      "label": "Total Amount Usd"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "npi",
+    "entityType",
+    "firstName",
+    "lastName",
+    "organizationName",
+    "primarySpecialty",
+    "specialty",
+    "medicalSchool",
+    "graduationYear",
+    "practiceState",
+    "practiceCity",
+    "practicePhone",
+    "acceptsMedicareAssignment",
+    "recipientNpi",
+    "manufacturerName",
+    "totalAmountUsd",
+    "sourceUrl",
+    "url"
+  ]
+}

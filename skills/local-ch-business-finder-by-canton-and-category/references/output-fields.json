@@ -1,0 +1,50 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/local-ch-business-finder-by-canton-and-category",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "street",
+      "label": "Street"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "website",
+      "label": "Website"
+    }
+  ],
+  "all": [
+    "name",
+    "category",
+    "city",
+    "street",
+    "phone",
+    "rating",
+    "reviewCount",
+    "website",
+    "sourceUrl"
+  ]
+}

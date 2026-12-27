@@ -1,0 +1,40 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/multi-site-recipe-and-nutrition-data-extractor",
+  "source": "dataset-schema",
+  "build": "2.1.2",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "ratingValue",
+      "label": "Rating Value"
+    },
+    {
+      "field": "totalTimeMinutes",
+      "label": "Total Time Minutes"
+    },
+    {
+      "field": "recipeYield",
+      "label": "Recipe Yield"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "source",
+    "name",
+    "recordType",
+    "ratingValue",
+    "totalTimeMinutes",
+    "recipeYield",
+    "url"
+  ]
+}

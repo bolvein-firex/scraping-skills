@@ -1,0 +1,6 @@
+{
+  "mode": "stockByZip",
+  "maxStoresPerItem": 3,
+  "location": "10001",
+  "maxItems": 25
+}
