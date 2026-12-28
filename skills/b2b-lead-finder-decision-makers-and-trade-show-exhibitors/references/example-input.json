@@ -1,0 +1,18 @@
+{
+  "companyDomains": [
+    "hubspot.com"
+  ],
+  "fetchDetails": false,
+  "includeContacts": false,
+  "maxConcurrency": 4,
+  "maxLeads": 2,
+  "maxPerCompany": 2,
+  "maxPagesPerCompany": 4,
+  "dataSources": [
+    "website",
+    "wikidata",
+    "linkedinProfiles"
+  ],
+  "verifyEmails": false,
+  "searchQuery": "head of growth"
+}

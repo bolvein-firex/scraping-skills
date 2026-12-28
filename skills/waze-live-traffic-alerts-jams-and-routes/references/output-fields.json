@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/xyrelith-data/waze-live-traffic-alerts-jams-routes",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "alertCategory",
+      "label": "Alert Category"
+    },
+    {
+      "field": "alertType",
+      "label": "Alert Type"
+    },
+    {
+      "field": "street",
+      "label": "Street"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "level",
+      "label": "Level"
+    },
+    {
+      "field": "severity",
+      "label": "Severity"
+    },
+    {
+      "field": "distanceMeters",
+      "label": "Distance Meters"
+    },
+    {
+      "field": "reportedAt",
+      "label": "Reported At"
+    },
+    {
+      "field": "polledAt",
+      "label": "Polled At"
+    }
+  ],
+  "all": [
+    "recordType",
+    "alertCategory",
+    "alertType",
+    "street",
+    "city",
+    "country",
+    "level",
+    "severity",
+    "distanceMeters",
+    "reportedAt",
+    "polledAt"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "searchQueries": [
+    "python developer"
+  ],
+  "maxItems": 25,
+  "includeJobDetails": false,
+  "mode": "keywordSearch"
+}

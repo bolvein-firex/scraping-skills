@@ -1,0 +1,6 @@
+{
+  "location": "Berlin",
+  "forecastDays": 1,
+  "maxItems": 25,
+  "mode": "forecast"
+}

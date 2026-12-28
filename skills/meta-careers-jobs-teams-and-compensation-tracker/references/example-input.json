@@ -1,0 +1,6 @@
+{
+  "maxItems": 25,
+  "maxConcurrency": 2,
+  "mode": "search",
+  "searchQuery": "head of growth"
+}

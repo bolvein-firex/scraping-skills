@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/meta-careers-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "teams",
+      "label": "Teams"
+    },
+    {
+      "field": "locationNames",
+      "label": "Location Names"
+    },
+    {
+      "field": "employmentType",
+      "label": "Employment Type"
+    },
+    {
+      "field": "datePosted",
+      "label": "Date Posted"
+    },
+    {
+      "field": "compensationMinimum",
+      "label": "Compensation Minimum"
+    },
+    {
+      "field": "compensationCurrency",
+      "label": "Compensation Currency"
+    },
+    {
+      "field": "changeType",
+      "label": "Change Type"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "title",
+    "teams",
+    "locationNames",
+    "employmentType",
+    "datePosted",
+    "compensationMinimum",
+    "compensationCurrency",
+    "changeType",
+    "url"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "actor": "https://apify.com/dataspryva/b2b-leads-finder",
+  "source": "dataset-schema",
+  "build": "1.0.12",
+  "shown": [
+    {
+      "field": "fullName",
+      "label": "Full Name"
+    },
+    {
+      "field": "jobTitle",
+      "label": "Job Title"
+    },
+    {
+      "field": "seniority",
+      "label": "Seniority"
+    },
+    {
+      "field": "department",
+      "label": "Department"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "companyDomain",
+      "label": "Company Domain"
+    },
+    {
+      "field": "eventName",
+      "label": "Event Name"
+    },
+    {
+      "field": "booth",
+      "label": "Booth"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "workEmail",
+      "label": "Work Email"
+    },
+    {
+      "field": "emailStatus",
+      "label": "Email Status"
+    },
+    {
+      "field": "website",
+      "label": "Website"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile Url"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    }
+  ],
+  "all": [
+    "recordType",
+    "fullName",
+    "jobTitle",
+    "seniority",
+    "department",
+    "companyName",
+    "companyDomain",
+    "eventName",
+    "booth",
+    "city",
+    "country",
+    "workEmail",
+    "emailStatus",
+    "website",
+    "profileUrl",
+    "source"
+  ]
+}

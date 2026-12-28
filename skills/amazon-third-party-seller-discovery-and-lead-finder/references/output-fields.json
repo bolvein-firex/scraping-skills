@@ -1,0 +1,68 @@
+{
+  "actor": "https://apify.com/xyrelith-data/amazon-seller-discovery-leads",
+  "source": "dataset-schema",
+  "build": "1.0.18",
+  "shown": [
+    {
+      "field": "sellerName",
+      "label": "Seller"
+    },
+    {
+      "field": "sellerId",
+      "label": "Seller ID"
+    },
+    {
+      "field": "marketplace",
+      "label": "Marketplace"
+    },
+    {
+      "field": "businessName",
+      "label": "Business name"
+    },
+    {
+      "field": "businessCountry",
+      "label": "Country"
+    },
+    {
+      "field": "positiveRatingPercent",
+      "label": "Positive %"
+    },
+    {
+      "field": "ratingCountLifetime",
+      "label": "Lifetime count"
+    },
+    {
+      "field": "offerCount",
+      "label": "Offers"
+    },
+    {
+      "field": "fbaSharePercent",
+      "label": "FBA %"
+    }
+  ],
+  "all": [
+    "recordType",
+    "sellerName",
+    "sellerId",
+    "marketplace",
+    "businessName",
+    "businessCountry",
+    "positiveRatingPercent",
+    "ratingCountLifetime",
+    "offerCount",
+    "fbaSharePercent",
+    "sourceUrl",
+    "businessType",
+    "businessAddress",
+    "businessRegistrationNumber",
+    "businessVatNumber",
+    "businessPhone",
+    "businessEmail",
+    "customerServiceAddress",
+    "ratingCountLastMonth",
+    "ratingCountLast3Months",
+    "ratingCountLast12Months",
+    "ratingLast12Months",
+    "ratingLifetime"
+  ]
+}

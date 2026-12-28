@@ -1,0 +1,292 @@
+{
+  "title": "Amazon Pharmacy Prescription Price & Prime Discount Lookup Input",
+  "description": "Find Amazon Pharmacy prescription prices by drug name, product URL or a bulk list of drug/strength/quantity combinations. Returns retail price, Prime-member price, Prime discount, average insurance price, supply and medication details.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to find the medications to price.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byUrl",
+        "bulk"
+      ],
+      "enumTitles": [
+        "Search by drug name",
+        "Look up product URLs or ASINs",
+        "Bulk drug + strength + quantity list"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQueries": {
+      "title": "Drug names (mode=search)",
+      "type": "array",
+      "description": "One or more generic or brand drug names, e.g. `atorvastatin`, `Lipitor`, `metformin ER`. Every query is searched and all matching products are priced.",
+      "editor": "stringList",
+      "default": [
+        "atorvastatin"
+      ],
+      "prefill": [
+        "atorvastatin"
+      ]
+    },
+    "sortBy": {
+      "title": "Sort search results by",
+      "type": "string",
+      "description": "Order of the Amazon search result pages (mode=search).",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "priceLowToHigh",
+        "priceHighToLow",
+        "reviewRank",
+        "newest"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Price: low to high",
+        "Price: high to low",
+        "Customer review",
+        "Newest arrivals"
+      ],
+      "default": "relevance"
+    },
+    "startUrls": {
+      "title": "Product URLs or ASINs (mode=byUrl)",
+      "type": "array",
+      "description": "Amazon Pharmacy product URLs, `pharmacy.amazon.com/dp/...` links or `amazon.com/dp/...` links (mode=byUrl). Use `asins` for bare IDs.",
+      "editor": "requestListSources",
+      "default": [],
+      "prefill": []
+    },
+    "asins": {
+      "title": "ASINs (mode=byUrl)",
+      "type": "array",
+      "description": "Bare Amazon ASINs such as `B0846GFL6G` (mode=byUrl). Combine with product URLs if you like.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "bulkDrugs": {
+      "title": "Bulk drug list (mode=bulk)",
+      "type": "array",
+      "description": "Each entry is a drug to resolve and price. Optional per-entry strength, form, quantity and days supply narrow the matching options. Example: `[{\"drugName\": \"atorvastatin\", \"strength\": \"80 MG\", \"quantity\": 30}]`.",
+      "editor": "json",
+      "default": [],
+      "prefill": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "drugName": {
+            "title": "Drug name",
+            "type": "string",
+            "description": "Generic or brand drug name."
+          },
+          "strength": {
+            "title": "Strength",
+            "type": "string",
+            "description": "Strength to match, e.g. `80 MG` or `500 MG/5 ML`."
+          },
+          "dosageForm": {
+            "title": "Dosage form",
+            "type": "string",
+            "description": "Dosage form to match, e.g. `TABLET` or `CAPSULE`."
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer",
+            "description": "Exact number of units to match, e.g. `30`."
+          },
+          "daysSupply": {
+            "title": "Days supply",
+            "type": "integer",
+            "description": "Days of supply to match: `30` or `90`.",
+            "minimum": 1,
+            "maximum": 365
+          }
+        },
+        "required": [
+          "drugName"
+        ]
+      }
+    },
+    "strength": {
+      "title": "Strength filter",
+      "type": "string",
+      "description": "Only keep options whose strength contains this text, e.g. `80 MG`. Leave empty for all strengths.",
+      "editor": "textfield"
+    },
+    "dosageForm": {
+      "title": "Dosage form filter",
+      "type": "string",
+      "description": "Only keep options in this dosage form. Leave on Any for all forms.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "TABLET",
+        "CAPSULE",
+        "SOFTGEL CAPSULE",
+        "SUSTAINED RELEASE TABLET",
+        "DELAYED RELEASE CAPSULE",
+        "EXTENDED RELEASE TABLET",
+        "CREAM",
+        "OINTMENT",
+        "SOLUTION",
+        "TOPICAL SOLUTION",
+        "INHALATION SOLUTION",
+        "SUSPENSION",
+        "POWDER FOR ORAL SUSPENSION",
+        "NASAL SPRAY",
+        "SPRAY",
+        "INHALER",
+        "INHALANT POWDER",
+        "PEN INJECTOR",
+        "VIAL",
+        "INJECTION",
+        "PATCH",
+        "GEL",
+        "LOTION",
+        "DROPS",
+        "SUPPOSITORY",
+        "POWDER",
+        "PACK",
+        "DEVICE",
+        "TABLETS",
+        "CHEWABLE TABLET",
+        "DELAYED RELEASE TABLET",
+        "GRANULE",
+        "ORAL SOLUTION"
+      ],
+      "enumTitles": [
+        "Any form",
+        "Tablet",
+        "Capsule",
+        "Softgel capsule",
+        "Sustained release tablet",
+        "Delayed release capsule",
+        "Extended release tablet",
+        "Cream",
+        "Ointment",
+        "Solution",
+        "Topical solution",
+        "Inhalation solution",
+        "Suspension",
+        "Powder for oral suspension",
+        "Nasal spray",
+        "Spray",
+        "Inhaler",
+        "Inhalant powder",
+        "Pen injector",
+        "Vial",
+        "Injection",
+        "Patch",
+        "Gel",
+        "Lotion",
+        "Drops",
+        "Suppository",
+        "Powder",
+        "Pack",
+        "Device",
+        "Tablets",
+        "Chewable tablet",
+        "Delayed release tablet",
+        "Granule",
+        "Oral solution"
+      ],
+      "default": "any"
+    },
+    "daysSupply": {
+      "title": "Days supply filter",
+      "type": "integer",
+      "description": "Only keep options for exactly this many days of supply, e.g. `30` or `90`. Leave empty for all supply lengths.",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "dailyDose": {
+      "title": "Daily dose filter",
+      "type": "string",
+      "description": "Only keep options for this many units per day.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "enumTitles": [
+        "Any daily dose",
+        "1 per day",
+        "2 per day",
+        "3 per day",
+        "4 per day",
+        "5 per day"
+      ],
+      "default": "any"
+    },
+    "quantity": {
+      "title": "Quantity filter",
+      "type": "integer",
+      "description": "Only keep options with exactly this many units. Leave empty for all quantities.",
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "drugType": {
+      "title": "Generic or brand",
+      "type": "string",
+      "description": "Keep only generic products, only brand products, or both.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "generic",
+        "brand"
+      ],
+      "enumTitles": [
+        "Generics and brands",
+        "Generics only",
+        "Brands only"
+      ],
+      "default": "any"
+    },
+    "includeRxPass": {
+      "title": "Include RxPass eligibility",
+      "type": "boolean",
+      "description": "Check Amazon's RxPass medication list and flag products included in the $5/month RxPass subscription.",
+      "default": true,
+      "prefill": false
+    },
+    "includeMedicationSummary": {
+      "title": "Include medication summary headings",
+      "type": "boolean",
+      "description": "Add the headings from the product page's medication summary (about, usage, side effects, interactions).",
+      "default": true,
+      "prefill": true
+    },
+    "maxSearchPages": {
+      "title": "Max search pages",
+      "type": "integer",
+      "description": "How many Amazon search result pages to read per drug name (16 results per page).",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 3,
+      "prefill": 1
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum number of price-option rows to emit. Each row is one daily-dose and supply combination for one product.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 2
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

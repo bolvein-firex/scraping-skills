@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/airbnb-business-host-finder",
+  "source": "dataset-schema",
+  "build": "0.1.7",
+  "shown": [
+    {
+      "field": "platform",
+      "label": "Platform"
+    },
+    {
+      "field": "businessName",
+      "label": "Business Name"
+    },
+    {
+      "field": "hostName",
+      "label": "Host Name"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "businessRegistrationNumber",
+      "label": "Business Registration Number"
+    },
+    {
+      "field": "businessEmail",
+      "label": "Business Email"
+    },
+    {
+      "field": "businessPhone",
+      "label": "Business Phone"
+    },
+    {
+      "field": "listingCount",
+      "label": "Listing Count"
+    }
+  ],
+  "all": [
+    "platform",
+    "businessName",
+    "hostName",
+    "city",
+    "businessRegistrationNumber",
+    "businessEmail",
+    "businessPhone",
+    "listingCount"
+  ]
+}

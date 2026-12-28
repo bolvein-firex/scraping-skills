@@ -1,0 +1,44 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-store-ratings",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "storeName",
+      "label": "Store Name"
+    },
+    {
+      "field": "storeDomain",
+      "label": "Store Domain"
+    },
+    {
+      "field": "storeRating",
+      "label": "Store Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "topQualityStore",
+      "label": "Top Quality Store"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    }
+  ],
+  "all": [
+    "source",
+    "storeName",
+    "storeDomain",
+    "storeRating",
+    "reviewCount",
+    "topQualityStore",
+    "country"
+  ]
+}

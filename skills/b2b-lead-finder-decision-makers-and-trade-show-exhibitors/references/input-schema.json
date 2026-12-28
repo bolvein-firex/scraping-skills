@@ -1,0 +1,514 @@
+{
+  "title": "B2B Leads Finder Input",
+  "description": "Find public decision makers, employees and trade-show exhibitors with public work-email evidence, without logins, cookies or paid data providers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose how to find leads: decision makers at companies, person/profile/email lookups, URL-parsed searches, or trade-show exhibitor directories. Legacy Trade Show Exhibitor Scraper modes `url` and `event` are accepted and mapped to exhibitorList.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "companyLeads",
+        "personLookup",
+        "profileLookup",
+        "emailLookup",
+        "fromUrl",
+        "exhibitorList",
+        "url",
+        "event"
+      ],
+      "enumTitles": [
+        "Search by filters",
+        "Company domains or names to leads",
+        "Name + company lookup",
+        "LinkedIn profile URLs",
+        "Work email lookup",
+        "Apollo or Sales Navigator URL",
+        "Trade show exhibitors (URLs or event)",
+        "Trade show exhibitor URLs (legacy source alias)",
+        "Event lookup (legacy source alias)"
+      ],
+      "default": "companyLeads",
+      "prefill": "companyLeads"
+    },
+    "jobTitles": {
+      "title": "Job titles",
+      "type": "array",
+      "description": "(Lead modes) Titles to match, for example CEO, Head of Sales, Software Engineer. Synonyms such as revenue for sales are also matched.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "seniorities": {
+      "title": "Seniority",
+      "type": "array",
+      "description": "(Lead modes) Normalized seniority levels to keep.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "founder",
+          "c_level",
+          "vp",
+          "director",
+          "head",
+          "manager",
+          "senior",
+          "entry",
+          "board",
+          "other"
+        ],
+        "enumTitles": [
+          "Owner",
+          "Founder",
+          "C-Level",
+          "VP",
+          "Director",
+          "Head",
+          "Manager",
+          "Senior",
+          "Entry / Junior",
+          "Board",
+          "Other"
+        ]
+      },
+      "prefill": []
+    },
+    "departments": {
+      "title": "Departments",
+      "type": "array",
+      "description": "(Lead modes) Departments or functions to keep.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "executive",
+          "sales",
+          "marketing",
+          "engineering",
+          "product",
+          "design",
+          "finance",
+          "hr",
+          "legal",
+          "operations",
+          "support",
+          "data",
+          "security",
+          "research",
+          "other"
+        ],
+        "enumTitles": [
+          "Executive",
+          "Sales",
+          "Marketing",
+          "Engineering",
+          "Product",
+          "Design",
+          "Finance",
+          "HR / People",
+          "Legal",
+          "Operations",
+          "Support",
+          "Data",
+          "Security",
+          "Research",
+          "Other"
+        ]
+      },
+      "prefill": []
+    },
+    "companyNames": {
+      "title": "Company names",
+      "type": "array",
+      "description": "Company names to resolve and scan for people, or (exhibitorList) company names to keep.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "pastCompanies": {
+      "title": "Past companies",
+      "type": "array",
+      "description": "(Lead modes) Keep people whose public profile lists one of these past employers.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "companyDomains": {
+      "title": "Company domains",
+      "type": "array",
+      "description": "Domains to scan in companyLeads/search, or (exhibitorList) only keep exhibitors whose website matches one of these domains.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "hubspot.com"
+      ]
+    },
+    "excludeCompanyDomains": {
+      "title": "Exclude company domains",
+      "type": "array",
+      "description": "Drop leads or exhibitors from these website domains.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "excludeJobTitles": {
+      "title": "Exclude job titles",
+      "type": "array",
+      "description": "Drop leads whose title or headline contains any of these phrases; in exhibitorList, drop matching public contacts from each exhibitor.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "industries": {
+      "title": "Industries",
+      "type": "array",
+      "description": "Industry terms for search mode, or (exhibitorList) match exhibitor categories and descriptions.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "companySizes": {
+      "title": "Company size bands",
+      "type": "array",
+      "description": "(Lead modes) Employee-count bands to keep.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1-10",
+          "11-50",
+          "51-200",
+          "201-500",
+          "501-1000",
+          "1001-5000",
+          "5001-10000",
+          "10001+"
+        ],
+        "enumTitles": [
+          "1-10",
+          "11-50",
+          "51-200",
+          "201-500",
+          "501-1,000",
+          "1,001-5,000",
+          "5,001-10,000",
+          "10,001+"
+        ]
+      },
+      "prefill": []
+    },
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "description": "Country names or ISO codes to keep (leads and exhibitors).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "regions": {
+      "title": "Regions or states",
+      "type": "array",
+      "description": "States, provinces or regions to keep (leads and exhibitors).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "cities": {
+      "title": "Cities",
+      "type": "array",
+      "description": "Cities to keep (leads and exhibitors).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "locations": {
+      "title": "Free-text locations",
+      "type": "array",
+      "description": "Any location text such as London, United Kingdom or New York, NY (leads and exhibitors).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Extra phrases that must appear in lead identity fields, or in exhibitor name, categories or description.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Convenience free-text keyword added to keywords (leads and exhibitors), for example fintech payments.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "names": {
+      "title": "People names",
+      "type": "array",
+      "description": "(Lead modes) Names to look up in personLookup mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "profileUrls": {
+      "title": "LinkedIn profile URLs",
+      "type": "array",
+      "description": "(Lead modes) Public linkedin.com/in/ URLs to resolve in profileLookup mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "emails": {
+      "title": "Work emails",
+      "type": "array",
+      "description": "(Lead modes) Email addresses to resolve in emailLookup mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "sourceUrl": {
+      "title": "Apollo or Sales Navigator URL",
+      "type": "string",
+      "description": "(Lead modes) An Apollo people-search URL or a LinkedIn Sales Navigator lead-search URL whose filters are parsed and run on public sources.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "exhibitorUrls": {
+      "title": "Exhibitor-list URLs (exhibitorList mode)",
+      "type": "array",
+      "description": "One or more public exhibitor-directory pages. Map Your Show (including show-hosted /8_0/ domains), a2z/Personify Exhibitors.aspx, EXPOCAD FX exfx.html, ExpoFP event/floor-plan URLs and organiser company/booth tables are auto-detected. Legacy Trade Show Exhibitor Scraper `urls` are mapped here.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Trade-show exhibitor mode (mode=exhibitorList)"
+    },
+    "eventName": {
+      "title": "Event name (exhibitorList)",
+      "type": "string",
+      "description": "Show name such as `PACK EXPO International 2026`; used for the output label and slug-based discovery of Map Your Show / a2z / ExpoFP directories when no URL is supplied.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "eventUrls": {
+      "title": "Event website URLs",
+      "type": "array",
+      "description": "Event homepage or exhibitor landing pages; the actor follows their exhibitor / floor-plan / directory links to the platform list.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "eventIdentifier": {
+      "title": "Platform event identifier",
+      "type": "string",
+      "description": "Platform-specific identifier, e.g. `packexpo26.mapyourshow.com`, `kbis.a2zinc.net/kbis2026`, `hbagt/2026thb` (EXPOCAD) or `rsna2026` / `rsna2026.expofp.com` (ExpoFP).",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "eventPlatform": {
+      "title": "Exhibitor platform hint",
+      "type": "string",
+      "description": "Restrict event lookup to one exhibitor platform, or let the actor auto-detect.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "mapyourshow",
+        "a2z",
+        "expocad",
+        "expofp",
+        "generic"
+      ],
+      "enumTitles": [
+        "Auto-detect",
+        "Map Your Show",
+        "a2z / Personify",
+        "EXPOCAD FX",
+        "ExpoFP",
+        "Generic organiser page"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "fetchDetails": {
+      "title": "Open exhibitor detail pages",
+      "type": "boolean",
+      "description": "Fetch each public exhibitor profile for address, website, social links, logo and categories where the platform exposes them (Map Your Show, a2z, generic profiles). ExpoFP and EXPOCAD already include detail data in their data files. Turn off for a fast name-and-booth list.",
+      "default": true,
+      "prefill": false
+    },
+    "includeContacts": {
+      "title": "Include publicly listed contacts",
+      "type": "boolean",
+      "description": "Keep contact person names/titles and company emails/phones only when the public directory displays them.",
+      "default": true,
+      "prefill": false
+    },
+    "dedupeByDomain": {
+      "title": "Deduplicate exhibitor companies",
+      "type": "boolean",
+      "description": "Merge the same company across inputs, matching website domain first and company name second.",
+      "default": true,
+      "prefill": true
+    },
+    "maxConcurrency": {
+      "title": "Exhibitor detail-page concurrency",
+      "type": "integer",
+      "description": "How many exhibitor profile pages to read in parallel per input.",
+      "minimum": 1,
+      "maximum": 24,
+      "default": 8,
+      "prefill": 4
+    },
+    "requestDelayMs": {
+      "title": "Delay between directory requests (ms)",
+      "type": "integer",
+      "description": "A polite pause before each directory request (also applies to the shared HTTP client).",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 150,
+      "prefill": 150
+    },
+    "timeoutSecs": {
+      "title": "Request timeout (seconds)",
+      "type": "integer",
+      "description": "Per-request timeout for directory/profile and lead fetches.",
+      "minimum": 5,
+      "maximum": 120,
+      "default": 30,
+      "prefill": 30
+    },
+    "maxLeads": {
+      "title": "Max leads",
+      "type": "integer",
+      "description": "Maximum number of lead or exhibitor records to return.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 10000,
+      "prefill": 2
+    },
+    "maxPerCompany": {
+      "title": "Max leads per company",
+      "type": "integer",
+      "description": "(Lead modes) Maximum number of leads from one company.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 200,
+      "prefill": 2
+    },
+    "maxPagesPerCompany": {
+      "title": "Max pages per company",
+      "type": "integer",
+      "description": "(Lead modes) Maximum public pages to read per company website.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 30,
+      "prefill": 4
+    },
+    "dataSources": {
+      "title": "Data sources",
+      "type": "array",
+      "description": "(Lead modes) Public sources to use. All are cookieless.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "website",
+          "wikidata",
+          "sec",
+          "companiesHouse",
+          "github",
+          "linkedinSearch",
+          "linkedinProfiles",
+          "norwayRegistry"
+        ],
+        "enumTitles": [
+          "Company websites",
+          "Wikidata",
+          "SEC EDGAR",
+          "UK Companies House",
+          "GitHub",
+          "LinkedIn via search snippets",
+          "LinkedIn guest profiles",
+          "Norway Brønnøysund Registry"
+        ]
+      },
+      "prefill": [
+        "website",
+        "wikidata",
+        "linkedinProfiles"
+      ]
+    },
+    "verifyEmails": {
+      "title": "Verify pattern candidates",
+      "type": "boolean",
+      "description": "(Lead modes) Try MX and SMTP verification for generated email candidates. Published addresses are always treated as evidence.",
+      "default": true,
+      "prefill": false
+    },
+    "requireEmail": {
+      "title": "Only leads with an email",
+      "type": "boolean",
+      "description": "Drop leads without a valid, catch-all or published work email, or exhibitors without a public email.",
+      "default": false,
+      "prefill": false
+    },
+    "includePhones": {
+      "title": "Include public phone numbers",
+      "type": "boolean",
+      "description": "(Lead modes) Add public phone numbers next to a person's name.",
+      "default": false,
+      "prefill": false
+    },
+    "includePersonalEmails": {
+      "title": "Include personal emails",
+      "type": "boolean",
+      "description": "(Lead modes) Add published free-mail addresses next to a person's name.",
+      "default": false,
+      "prefill": false
+    },
+    "includeCompanySummary": {
+      "title": "Include company summary",
+      "type": "boolean",
+      "description": "Write per-company and per-search (or per-exhibitor) counts to the run summary key-value record.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": []
+}

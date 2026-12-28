@@ -1,0 +1,210 @@
+{
+  "title": "Business Host Finder Input",
+  "description": "Search Airbnb and Booking.com for vacation-rental hosts that operate as businesses, or load specific listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search a city, load specific listing URLs, or return one row per business host.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "listingUrls",
+        "aggregateHosts"
+      ],
+      "enumTitles": [
+        "Search a city or region",
+        "Load specific listing URLs or IDs",
+        "Group results by business host"
+      ],
+      "default": "search",
+      "prefill": "listingUrls",
+      "sectionCaption": "What to search"
+    },
+    "location": {
+      "title": "City or region",
+      "type": "string",
+      "description": "City, region or country to search, e.g. Paris, Berlin, Barcelona (mode=search).",
+      "editor": "textfield",
+      "prefill": "Paris",
+      "default": "Paris"
+    },
+    "countryMarket": {
+      "title": "Country market",
+      "type": "string",
+      "description": "EU country whose Airbnb site and Booking.com locale are used. Business-host disclosures appear on EU country sites (mode=search and listingUrls).",
+      "editor": "select",
+      "enum": [
+        "FR",
+        "DE",
+        "ES",
+        "IT",
+        "PT",
+        "NL",
+        "BE",
+        "IE",
+        "AT",
+        "GR",
+        "DK",
+        "SE",
+        "FI",
+        "PL",
+        "CZ",
+        "HU",
+        "RO",
+        "BG",
+        "HR",
+        "SI",
+        "SK",
+        "LT",
+        "LV",
+        "EE",
+        "LU",
+        "MT",
+        "CY"
+      ],
+      "enumTitles": [
+        "France",
+        "Germany",
+        "Spain",
+        "Italy",
+        "Portugal",
+        "Netherlands",
+        "Belgium",
+        "Ireland",
+        "Austria",
+        "Greece",
+        "Denmark",
+        "Sweden",
+        "Finland",
+        "Poland",
+        "Czechia",
+        "Hungary",
+        "Romania",
+        "Bulgaria",
+        "Croatia",
+        "Slovenia",
+        "Slovakia",
+        "Lithuania",
+        "Latvia",
+        "Estonia",
+        "Luxembourg",
+        "Malta",
+        "Cyprus"
+      ],
+      "default": "FR",
+      "prefill": "FR"
+    },
+    "platforms": {
+      "title": "Platforms",
+      "type": "array",
+      "description": "Which platforms to search (mode=search).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "airbnb",
+          "booking"
+        ],
+        "enumTitles": [
+          "Airbnb",
+          "Booking.com"
+        ]
+      },
+      "default": [
+        "airbnb",
+        "booking"
+      ],
+      "prefill": [
+        "airbnb"
+      ]
+    },
+    "listingUrls": {
+      "title": "Listing URLs or IDs",
+      "type": "array",
+      "description": "Airbnb room URLs/IDs or Booking.com property URLs. Mixing platforms is allowed (mode=listingUrls).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.airbnb.fr/rooms/1423687913527325454"
+      ],
+      "sectionCaption": "Specific listings",
+      "default": []
+    },
+    "listingIds": {
+      "title": "Listing IDs",
+      "type": "array",
+      "description": "Numeric Airbnb listing IDs. Use listing URLs for Booking.com (mode=listingUrls).",
+      "editor": "stringList"
+    },
+    "checkIn": {
+      "title": "Check-in date",
+      "type": "string",
+      "description": "Stay start date in YYYY-MM-DD format. Optional; when set, price quotes use the stay.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "nullable": true
+    },
+    "checkOut": {
+      "title": "Check-out date",
+      "type": "string",
+      "description": "Stay end date in YYYY-MM-DD format. Must be after check-in.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "nullable": true
+    },
+    "adults": {
+      "title": "Adults",
+      "type": "integer",
+      "description": "Number of adult guests (1-16).",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 16
+    },
+    "businessHostsOnly": {
+      "title": "Business hosts only",
+      "type": "boolean",
+      "description": "Keep only listings whose host is registered as a business. Turn off to include private hosts too.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Filters and output"
+    },
+    "minListingsPerHost": {
+      "title": "Minimum listings per host",
+      "type": "integer",
+      "description": "Drop hosts with fewer listings than this in the current run. Useful in aggregate mode to find multi-property operators.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 100,
+      "prefill": 1
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum listing records (or business-host rows in aggregate mode) to return.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 500,
+      "prefill": 1
+    },
+    "maxScanListings": {
+      "title": "Max listings to scan",
+      "type": "integer",
+      "description": "Safety cap on candidate listings inspected while looking for business hosts. Each candidate needs one detail request.",
+      "default": 120,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration (optional)",
+      "type": "object",
+      "description": "Optional. The actor works without a proxy and escalates automatically only after a block.",
+      "editor": "proxy",
+      "sectionCaption": "Advanced"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

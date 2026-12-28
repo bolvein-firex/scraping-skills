@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/xyrelith-data/rozee-pk-jobs-search-full-details",
+  "source": "dataset-schema",
+  "build": "1.0.12",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "salaryText",
+      "label": "Salary Text"
+    },
+    {
+      "field": "experienceText",
+      "label": "Experience Text"
+    },
+    {
+      "field": "careerLevel",
+      "label": "Career Level"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "city",
+    "salaryText",
+    "experienceText",
+    "careerLevel",
+    "postedDate",
+    "jobUrl"
+  ]
+}

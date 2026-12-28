@@ -1,0 +1,390 @@
+{
+  "title": "EstateSales.net Scraper Input",
+  "description": "Find estate, moving, and auction sales on EstateSales.net by state, city, ZIP, map radius, or keyword, or paste sale links. Filter by sale type and date, and optionally watch for new sales on a schedule.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search for sales, fetch nationally featured sales, or look up exact sale links.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "nationallyFeatured",
+        "byUrls"
+      ],
+      "enumTitles": [
+        "Search by location, keyword, or map radius",
+        "Nationally featured sales",
+        "Paste sale links or IDs"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchTerm": {
+      "title": "Keyword (optional)",
+      "type": "string",
+      "description": "Free-text search over sale titles and descriptions, e.g. 'mid century', 'jewelry', 'tools'. Combine with a location or leave location empty to search nationwide. With full details on, every emitted row is checked against the full description and terms.",
+      "editor": "textfield"
+    },
+    "state": {
+      "title": "US state",
+      "type": "string",
+      "description": "Two-letter state code, or \"All US states\" for a nationwide list. City, ZIP, coordinates, and keyword can narrow it further.",
+      "editor": "select",
+      "enum": [
+        "ALL",
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY"
+      ],
+      "enumTitles": [
+        "All US states",
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "District of Columbia",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming"
+      ],
+      "default": "ALL",
+      "prefill": "CA"
+    },
+    "states": {
+      "title": "Extra states (optional)",
+      "type": "array",
+      "description": "Fetch several states in one run. Add two-letter codes; when set, this list is used instead of the single state above. Useful for a multi-state sweep.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "city": {
+      "title": "City (optional)",
+      "type": "string",
+      "description": "City name within the chosen state, e.g. Dallas or Los Angeles. Leave blank to search the whole state.",
+      "editor": "textfield",
+      "prefill": "Los Angeles"
+    },
+    "zipCode": {
+      "title": "ZIP code (optional)",
+      "type": "string",
+      "description": "5-digit US ZIP. Works on its own, or with a city to measure distance from that ZIP.",
+      "editor": "textfield"
+    },
+    "zipCodes": {
+      "title": "Extra ZIP codes (optional)",
+      "type": "array",
+      "description": "Fetch several ZIP codes in one run. Add more 5-digit ZIPs here.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "latitude": {
+      "title": "Latitude (optional)",
+      "type": "number",
+      "description": "Map latitude for a radius search, e.g. 32.7767. Use together with longitude.",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "title": "Longitude (optional)",
+      "type": "number",
+      "description": "Map longitude for a radius search, e.g. -96.7970. Use together with latitude.",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "radiusMiles": {
+      "title": "Search radius in miles",
+      "type": "integer",
+      "description": "How far around the map point, ZIP, or city to search. 0 means exact location matching (no radius).",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 0,
+      "prefill": 0
+    },
+    "featuredScope": {
+      "title": "Featured sales window (mode=nationallyFeatured)",
+      "type": "string",
+      "description": "Only sales featured this week, or every sale that has ever been nationally featured.",
+      "editor": "select",
+      "enum": [
+        "thisWeek",
+        "anyWeek"
+      ],
+      "enumTitles": [
+        "Featured this week",
+        "Featured in any week"
+      ],
+      "default": "thisWeek",
+      "prefill": "thisWeek"
+    },
+    "saleType": {
+      "title": "Sale type",
+      "type": "string",
+      "description": "Filter to one of EstateSales.net's real sale-type categories.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "estateSales",
+        "auctions",
+        "movingSales",
+        "businessClosings",
+        "movedOffsiteToWarehouse",
+        "byAppointment",
+        "onlineOnlyAuctions",
+        "auctionHouse",
+        "movedOffsiteToStore",
+        "charitySales",
+        "outsideSales",
+        "singleItemTypeCollections",
+        "buyoutsOrCleanouts",
+        "demolitionSales",
+        "onlineEstateSales"
+      ],
+      "enumTitles": [
+        "All Sale Types",
+        "Estate Sales",
+        "Auctions",
+        "Moving Sales",
+        "Business Closings",
+        "Moved Offsite to Warehouse",
+        "By Appointment",
+        "Online-Only Auctions",
+        "Auction House",
+        "Moved Offsite to Store",
+        "Charity Sales",
+        "Outside Sales",
+        "Single Item-Type Collections",
+        "Buyouts or Cleanouts",
+        "Demolition Sales",
+        "Online Estate Sales"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "dateFrom": {
+      "title": "Sale date from (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only include sales running on or after this date.",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Sale date to (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only include sales running on or before this date.",
+      "editor": "textfield"
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "How to order the results.",
+      "editor": "select",
+      "enum": [
+        "dateThenTime",
+        "distance",
+        "dateThenDistance",
+        "newlyListed"
+      ],
+      "enumTitles": [
+        "Date, then time",
+        "Distance",
+        "Date, then distance",
+        "Newest listings first"
+      ],
+      "default": "dateThenTime",
+      "prefill": "dateThenTime"
+    },
+    "maxItems": {
+      "title": "Max sales",
+      "type": "integer",
+      "description": "Hard cap on emitted sales. Set 0 for every matching sale.",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 20,
+      "prefill": 3
+    },
+    "fetchDetails": {
+      "title": "Fetch full details",
+      "type": "boolean",
+      "description": "Add the full description, terms, every sale session, and the full photo gallery list. One extra request per batch of sales; leave off for a fast listing-only run.",
+      "default": true,
+      "prefill": false
+    },
+    "includePictures": {
+      "title": "Include photo gallery URLs",
+      "type": "boolean",
+      "description": "Add direct image URLs for each sale's gallery when full details are on. The exact photo count is always included as photoCount.",
+      "default": true,
+      "prefill": false
+    },
+    "maxPicturesPerSale": {
+      "title": "Max pictures per sale",
+      "type": "integer",
+      "description": "Cap how many image URLs are emitted per sale when photo galleries are on. 0 means every picture.",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 20,
+      "prefill": 20
+    },
+    "monitorMode": {
+      "title": "Monitor for new sales",
+      "type": "boolean",
+      "description": "On a schedule, diff against the previous run for the same search and emit only newly listed sales. The first run establishes the baseline.",
+      "default": false,
+      "prefill": false
+    },
+    "alertOnNewSale": {
+      "title": "Send alerts for new sales",
+      "type": "boolean",
+      "description": "When monitor mode is on, send one alert per new sale to the webhook and/or Slack URL below.",
+      "default": false,
+      "prefill": false
+    },
+    "webhookUrl": {
+      "title": "Webhook URL (optional)",
+      "type": "string",
+      "description": "Receives one JSON body per new sale when monitor mode and alerts are on. Works with Make, Zapier, n8n, or your own endpoint.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "slackWebhookUrl": {
+      "title": "Slack webhook URL (optional)",
+      "type": "string",
+      "description": "Slack incoming-webhook URL for a short new-sale message per alert.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "saleUrls": {
+      "title": "Sale links or IDs (mode=byUrls)",
+      "type": "array",
+      "description": "Paste EstateSales.net sale links or numeric sale IDs. Invalid entries are skipped. Expired sales work when the link or ID is still known.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "requestConcurrency": {
+      "title": "Parallel requests",
+      "type": "integer",
+      "description": "How many detail requests to run at once. Higher is faster; 5 is a safe default.",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 5,
+      "prefill": 5
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional proxy settings. The site works without a proxy, so the cheapest option is no proxy.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

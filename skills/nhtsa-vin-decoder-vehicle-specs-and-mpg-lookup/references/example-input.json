@@ -1,0 +1,10 @@
+{
+  "mode": "getRecalls",
+  "vin": "1HGCM82633A004352",
+  "make": "Toyota",
+  "model": "Camry",
+  "modelYear": 2022,
+  "manufacturer": "Toyota",
+  "wmi": "1HG",
+  "maxItems": 25
+}

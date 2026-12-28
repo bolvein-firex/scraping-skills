@@ -1,0 +1,383 @@
+{
+  "title": "TEAC / DYCTEA Doctrine Finder Input",
+  "description": "Search Spanish TEAC and TEAR tax doctrine in DYCTEA and the historical DOCTRINA archive. All sources are public and need no account, cookie or proxy setup.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "sectionCaption": "What to search",
+      "title": "Mode",
+      "type": "string",
+      "description": "`search` runs a free-text and filtered search. `byNumber` looks up exact resolution numbers or criterion URLs/IDs. `byTribunal` browses one or more DYCTEA tribunals. `byTaxConcept` browses a tax concept. `doctrine` returns binding Doctrina only. `historical` searches the 1998-2013 TEAC archive.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byNumber",
+        "byTribunal",
+        "byTaxConcept",
+        "doctrine",
+        "historical"
+      ],
+      "enumTitles": [
+        "Search by text and filters",
+        "Look up by resolution number or criterion URL",
+        "Browse a tribunal (DYCTEA)",
+        "Browse a tax concept",
+        "Binding doctrine only",
+        "Historical TEAC archive (1998-2013)"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "source": {
+      "title": "Data source",
+      "type": "string",
+      "description": "Which database(s) to search. Leave empty to use the mode default: DYCTEA for search/byTribunal/byTaxConcept/doctrine, both databases for byNumber, and historical for historical. `dyctea` covers TEAC criteria from 2009 and regional TEAR criteria from 2018; `historical` is the separate TEAC archive for 1998-2013.",
+      "editor": "select",
+      "enum": [
+        "dyctea",
+        "historical",
+        "both"
+      ],
+      "enumTitles": [
+        "DYCTEA (TEAC + TEAR)",
+        "Historical TEAC archive (1998-2013)",
+        "Both databases"
+      ]
+    },
+    "searchText": {
+      "title": "Search text",
+      "type": "string",
+      "description": "Free text. In DYCTEA every word must appear; in the historical archive the phrase is matched as published. Leave empty to browse with filters.",
+      "editor": "textfield",
+      "prefill": "operaciones vinculadas"
+    },
+    "exactPhrase": {
+      "title": "Exact phrase",
+      "type": "string",
+      "description": "Optional phrase that must appear verbatim in DYCTEA; in the historical archive it is an additional required phrase. Combine with Search text if needed.",
+      "editor": "textfield"
+    },
+    "searchIn": {
+      "title": "Search inside",
+      "type": "string",
+      "description": "Where the free text is matched: the criterion text, the full resolution text, or both.",
+      "editor": "select",
+      "enum": [
+        "criterios",
+        "resoluciones",
+        "ambos"
+      ],
+      "enumTitles": [
+        "Criterion text only",
+        "Full resolution text only",
+        "Criterion and resolution text"
+      ],
+      "default": "criterios",
+      "prefill": "criterios"
+    },
+    "criteriaType": {
+      "title": "Criterion type",
+      "type": "string",
+      "description": "Binding doctrine (`Doctrina`) is the TEAC doctrine that binds the tax administration. `All criteria` includes non-binding TEAR criteria.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "binding",
+        "nonBinding"
+      ],
+      "enumTitles": [
+        "All criteria",
+        "Binding doctrine only",
+        "Non-binding criteria only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "tribunals": {
+      "sectionCaption": "Tribunal and tax filters",
+      "title": "Tribunals",
+      "type": "array",
+      "description": "Keep only these DYCTEA resolving units. Leave empty for all. The historical archive only contains the central TEAC; use Historical vocalía there.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "Sala Desconc. de Alicante",
+          "Sala Desconc. de Granada",
+          "Sala Desconc. de Tenerife",
+          "TEAC",
+          "TEAR de Andalucía",
+          "TEAR de Aragón",
+          "TEAR de Asturias",
+          "TEAR de Baleares",
+          "TEAR de Canarias",
+          "TEAR de Cantabria",
+          "TEAR de Castilla y León",
+          "TEAR de Castilla-La Mancha",
+          "TEAR de Cataluña",
+          "TEAR de Extremadura",
+          "TEAR de Galicia",
+          "TEAR de La Rioja",
+          "TEAR de Madrid",
+          "TEAR de Murcia",
+          "TEAR de Navarra",
+          "TEAR de Valencia",
+          "TEAR del País Vasco"
+        ],
+        "enumTitles": [
+          "Sala Desconc. de Alicante",
+          "Sala Desconc. de Granada",
+          "Sala Desconc. de Tenerife",
+          "TEAC",
+          "TEAR de Andalucía",
+          "TEAR de Aragón",
+          "TEAR de Asturias",
+          "TEAR de Baleares",
+          "TEAR de Canarias",
+          "TEAR de Cantabria",
+          "TEAR de Castilla y León",
+          "TEAR de Castilla-La Mancha",
+          "TEAR de Cataluña",
+          "TEAR de Extremadura",
+          "TEAR de Galicia",
+          "TEAR de La Rioja",
+          "TEAR de Madrid",
+          "TEAR de Murcia",
+          "TEAR de Navarra",
+          "TEAR de Valencia",
+          "TEAR del País Vasco"
+        ]
+      },
+      "prefill": [],
+      "default": []
+    },
+    "taxConcept": {
+      "title": "Tax concept",
+      "type": "string",
+      "description": "Browse criteria tagged with a main Spanish tax. In DYCTEA it uses the site's own concept taxonomy; in the historical archive it maps to the corresponding level-1 area where one exists.",
+      "editor": "select",
+      "enum": [
+        "IVA",
+        "IRPF",
+        "Impuesto sobre Sociedades",
+        "ITP-AJD",
+        "Impuesto sobre Sucesiones y Donaciones",
+        "Impuesto sobre el Patrimonio",
+        "IRNR",
+        "IAE",
+        "IBI",
+        "ICIO",
+        "IIVTNU (plusvalía municipal)",
+        "Impuesto sobre Ventas Minoristas de Hidrocarburos",
+        "IVPEE",
+        "Impuesto sobre Gases Fluorados",
+        "Impuesto sobre el Depósito de Residuos",
+        "Impuesto sobre Combustible Nuclear Gastado",
+        "Impuesto sobre Producción de Energía Nuclear"
+      ],
+      "enumTitles": [
+        "Impuesto sobre el Valor Añadido (IVA)",
+        "Impuesto sobre la Renta de las Personas Físicas (IRPF)",
+        "Impuesto sobre Sociedades (IS)",
+        "Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados (ITP-AJD)",
+        "Impuesto sobre Sucesiones y Donaciones (ISD)",
+        "Impuesto sobre el Patrimonio (IP)",
+        "Impuesto sobre la Renta de No Residentes (IRNR)",
+        "Impuesto sobre Actividades Económicas (IAE)",
+        "Impuesto sobre Bienes Inmuebles (IBI)",
+        "Impuesto sobre Construcciones, Instalaciones y Obras (ICIO)",
+        "Impuesto sobre el Incremento del Valor de los Terrenos de Naturaleza Urbana (IIVTNU)",
+        "Impuesto sobre Ventas Minoristas de Determinados Hidrocarburos",
+        "Impuesto sobre el Valor de la Producción de la Energía Eléctrica (IVPEE)",
+        "Impuesto sobre los Gases Fluorados de Efecto Invernadero",
+        "Impuesto sobre el depósito de residuos en vertederos, la incineración y la coincineración de residuos",
+        "Impuesto sobre el almacenamiento de combustible nuclear gastado y residuos radiactivos en instalaciones centralizadas",
+        "Impuesto sobre producción de combustible nuclear gastado y residuos radiactivos...generación energía nucleoeléctrica (IPCNGRR)"
+      ]
+    },
+    "concepts": {
+      "title": "Additional concept names",
+      "type": "array",
+      "description": "DYCTEA-only concept tags such as `Exenciones`, `Operaciones vinculadas` or `Prescripción`. The site accepts at most three concept filters in total, counting Tax concept. Leave empty for none.",
+      "editor": "stringList",
+      "prefill": [],
+      "default": []
+    },
+    "norm": {
+      "title": "Cited norm",
+      "type": "string",
+      "description": "DYCTEA-only filter by the norm cited in the criterion. Pass a law title (e.g. `Ley 58/2003 General Tributaria`) or the site code (e.g. `01:01:00:00:00`).",
+      "editor": "textfield"
+    },
+    "precepto": {
+      "title": "Article or provision",
+      "type": "string",
+      "description": "DYCTEA-only article/provision within Cited norm, e.g. `221` or `34.1`. Requires norm.",
+      "editor": "textfield"
+    },
+    "dateFrom": {
+      "sectionCaption": "Dates",
+      "title": "Resolution date from",
+      "type": "string",
+      "description": "Earliest resolution date. Use YYYY-MM-DD or DD/MM/YYYY.",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Resolution date to",
+      "type": "string",
+      "description": "Latest resolution date. Use YYYY-MM-DD or DD/MM/YYYY.",
+      "editor": "textfield"
+    },
+    "identifiers": {
+      "sectionCaption": "Exact lookups",
+      "title": "Resolution numbers or criterion URLs",
+      "type": "array",
+      "description": "Exact lookups for mode=byNumber. Accepts DYCTEA resolution numbers (00/60616/2026/00/00), historical numbers (00/5595/2011), criterion IDs (00/60616/2026/00/0/1), number/year pairs (60616/2026), a bare claim number, or a pasted DYCTEA criterion/detail URL.",
+      "editor": "stringList",
+      "prefill": [],
+      "default": []
+    },
+    "historicalVocalia": {
+      "sectionCaption": "Historical archive filters",
+      "title": "Historical vocalía",
+      "type": "string",
+      "description": "Historical DOCTRINA resolving unit (Vocalía, Sala Especial or Pleno). Used by historical mode and by search when source includes historical.",
+      "editor": "select",
+      "enum": [
+        "All units (vocalías)",
+        "Vocalía Primera",
+        "Vocalía Segunda",
+        "Vocalía Tercera",
+        "Vocalía Cuarta",
+        "Vocalía Quinta",
+        "Vocalía Sexta",
+        "Vocalía Séptima",
+        "Vocalía Octava",
+        "Vocalía Novena",
+        "Vocalía Décima",
+        "Vocalía Undécima",
+        "Vocalía Duodécima-Coordinadora",
+        "Sala especial de Unificación de Doctrina",
+        "Pleno"
+      ],
+      "enumTitles": [
+        "All units (vocalías)",
+        "Vocalía Primera",
+        "Vocalía Segunda",
+        "Vocalía Tercera",
+        "Vocalía Cuarta",
+        "Vocalía Quinta",
+        "Vocalía Sexta",
+        "Vocalía Séptima",
+        "Vocalía Octava",
+        "Vocalía Novena",
+        "Vocalía Décima",
+        "Vocalía Undécima",
+        "Vocalía Duodécima-Coordinadora",
+        "Sala especial de Unificación de Doctrina",
+        "Pleno"
+      ],
+      "default": "All units (vocalías)",
+      "prefill": "All units (vocalías)"
+    },
+    "historicalTaxArea": {
+      "title": "Historical tax area",
+      "type": "string",
+      "description": "Broad historical DOCTRINA tax area (level 1). Leave `All tax areas` to use the Tax concept mapping when one exists.",
+      "editor": "select",
+      "enum": [
+        "All tax areas",
+        "Impuesto sobre la Renta de las Personas Físicas",
+        "Impuesto sobre Sociedades",
+        "Impuesto sobre el Valor Añadido",
+        "Impuestos Patrimoniales",
+        "Tráfico Exterior",
+        "Impuestos Especiales",
+        "Otros Tributos y Exacciones",
+        "Procedimientos de Gestión",
+        "Procedimiento Económico-Administrativo",
+        "Ley General Tributaria",
+        "Clases Pasivas"
+      ],
+      "enumTitles": [
+        "All tax areas",
+        "Impuesto sobre la Renta de las Personas Físicas",
+        "Impuesto sobre Sociedades",
+        "Impuesto sobre el Valor Añadido",
+        "Impuestos Patrimoniales",
+        "Tráfico Exterior",
+        "Impuestos Especiales",
+        "Otros Tributos y Exacciones",
+        "Procedimientos de Gestión",
+        "Procedimiento Económico-Administrativo",
+        "Ley General Tributaria",
+        "Clases Pasivas"
+      ],
+      "default": "All tax areas",
+      "prefill": "All tax areas"
+    },
+    "unificationOnly": {
+      "sectionCaption": "Criterion flags",
+      "title": "Unification of criteria only",
+      "type": "boolean",
+      "description": "Keep only criteria from resolutions that unify criteria. DYCTEA reports this in the resolution header; the historical archive has an explicit Unificación de criterio field.",
+      "default": false,
+      "prefill": false
+    },
+    "extraordinaryAppealOnly": {
+      "title": "Extraordinary appeals only",
+      "type": "boolean",
+      "description": "Keep only criteria whose resolution is an extraordinary appeal (recurso extraordinario), where the published text identifies it.",
+      "default": false,
+      "prefill": false
+    },
+    "changesOfCriterionOnly": {
+      "title": "Change of criterion only",
+      "type": "boolean",
+      "description": "Keep only criteria whose published text marks a change of criterion (cambio de criterio).",
+      "default": false,
+      "prefill": false
+    },
+    "reiteratedCriteriaOnly": {
+      "title": "Reiterated criteria only",
+      "type": "boolean",
+      "description": "Keep only criteria whose published text marks a reiterated criterion (criterio reiterado).",
+      "default": false,
+      "prefill": false
+    },
+    "includeFullText": {
+      "sectionCaption": "Enrichment",
+      "title": "Include full resolution text",
+      "type": "boolean",
+      "description": "Add the complete published resolution text to every record. This is large; leave it off for metadata-only datasets.",
+      "default": false,
+      "prefill": false
+    },
+    "includeResolutionMetadata": {
+      "title": "Include resolution metadata",
+      "type": "boolean",
+      "description": "DYCTEA only. Read the resolution header to add its nature (for example extraordinary appeal or unification of criteria), procedure numbers and the CONCEPTO line. One extra request per record.",
+      "default": true,
+      "prefill": true
+    },
+    "includeRelatedCriteria": {
+      "title": "Include related criteria",
+      "type": "boolean",
+      "description": "DYCTEA only. Add the other criterion IDs published under the same resolution.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Maximum number of criterion rows to save. DYCTEA shows 100 results per query and the historical archive 50; above those caps the actor splits date ranges automatically.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 50,
+      "prefill": 3
+    }
+  },
+  "required": []
+}

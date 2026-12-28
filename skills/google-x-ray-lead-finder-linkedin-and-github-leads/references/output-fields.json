@@ -1,0 +1,65 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-xray-lead-finder",
+  "source": "dataset-schema",
+  "build": "0.2.1",
+  "shown": [
+    {
+      "field": "mode",
+      "label": "Mode"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "headline",
+      "label": "Headline"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile Url"
+    },
+    {
+      "field": "platform",
+      "label": "Platform"
+    },
+    {
+      "field": "jobTitle",
+      "label": "Job Title"
+    },
+    {
+      "field": "seniority",
+      "label": "Seniority"
+    },
+    {
+      "field": "jobFunction",
+      "label": "Job Function"
+    },
+    {
+      "field": "followerCount",
+      "label": "Follower Count"
+    }
+  ],
+  "all": [
+    "mode",
+    "name",
+    "headline",
+    "company",
+    "location",
+    "profileUrl",
+    "platform",
+    "query",
+    "jobTitle",
+    "seniority",
+    "jobFunction",
+    "followerCount"
+  ]
+}

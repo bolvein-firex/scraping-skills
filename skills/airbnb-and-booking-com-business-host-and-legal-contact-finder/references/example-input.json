@@ -1,0 +1,10 @@
+{
+  "mode": "listingUrls",
+  "platforms": [
+    "airbnb"
+  ],
+  "listingUrls": [
+    "https://www.airbnb.fr/rooms/1423687913527325454"
+  ],
+  "maxItems": 25
+}

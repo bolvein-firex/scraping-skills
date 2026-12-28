@@ -1,0 +1,80 @@
+{
+  "actor": "https://apify.com/dataspryva/open-meteo-forecast-historical-and-air-quality",
+  "source": "dataset-schema",
+  "build": "3.0.2",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "county",
+      "label": "County"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    },
+    {
+      "field": "time",
+      "label": "Time"
+    },
+    {
+      "field": "dataGranularity",
+      "label": "Data Granularity"
+    },
+    {
+      "field": "temperature",
+      "label": "Temperature"
+    },
+    {
+      "field": "temperatureMax",
+      "label": "Temperature Max"
+    },
+    {
+      "field": "temperatureMin",
+      "label": "Temperature Min"
+    },
+    {
+      "field": "precipitation",
+      "label": "Precipitation"
+    },
+    {
+      "field": "aqi",
+      "label": "Aqi"
+    },
+    {
+      "field": "weatherDescription",
+      "label": "Weather Description"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "location",
+    "city",
+    "state",
+    "county",
+    "date",
+    "time",
+    "dataGranularity",
+    "temperature",
+    "temperatureMax",
+    "temperatureMin",
+    "precipitation",
+    "aqi",
+    "weatherDescription"
+  ]
+}

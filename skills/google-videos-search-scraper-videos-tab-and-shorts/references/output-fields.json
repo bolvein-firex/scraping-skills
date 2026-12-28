@@ -1,0 +1,40 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-videos-search",
+  "source": "dataset-schema",
+  "build": "1.0.10",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Caption"
+    },
+    {
+      "field": "platform",
+      "label": "Platform"
+    },
+    {
+      "field": "channelName",
+      "label": "Creator"
+    },
+    {
+      "field": "duration",
+      "label": "Duration"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published"
+    },
+    {
+      "field": "videoUrl",
+      "label": "Video URL"
+    }
+  ],
+  "all": [
+    "title",
+    "platform",
+    "channelName",
+    "duration",
+    "publishedAt",
+    "videoUrl",
+    "previewUrl"
+  ]
+}

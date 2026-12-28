@@ -1,0 +1,323 @@
+{
+  "title": "Waze Live Traffic input",
+  "description": "Choose a bounding box, a radius around a place or coordinates, or a route. Add polling for time series.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "bbox reads north/south/west/east; radius geocodes a place or uses centerLat/centerLng; route builds driving alternatives between two points.",
+      "editor": "select",
+      "enum": [
+        "bbox",
+        "radius",
+        "route"
+      ],
+      "enumTitles": [
+        "Bounding box",
+        "Radius around a place",
+        "Route between two points"
+      ],
+      "default": "bbox",
+      "prefill": "bbox"
+    },
+    "north": {
+      "title": "North latitude",
+      "type": "number",
+      "description": "Northern edge of the bounding box (bbox mode).",
+      "minimum": -90,
+      "maximum": 90,
+      "default": 40.775,
+      "prefill": 40.775,
+      "sectionCaption": "Bounding box",
+      "sectionDescription": "Used when mode = bbox. A box crossing the antimeridian (west > east) is split into two queries."
+    },
+    "south": {
+      "title": "South latitude",
+      "type": "number",
+      "description": "Southern edge of the bounding box.",
+      "minimum": -90,
+      "maximum": 90,
+      "default": 40.74,
+      "prefill": 40.74
+    },
+    "west": {
+      "title": "West longitude",
+      "type": "number",
+      "description": "Western edge of the bounding box.",
+      "minimum": -180,
+      "maximum": 180,
+      "default": -74.01,
+      "prefill": -74.01
+    },
+    "east": {
+      "title": "East longitude",
+      "type": "number",
+      "description": "Eastern edge of the bounding box.",
+      "minimum": -180,
+      "maximum": 180,
+      "default": -73.96,
+      "prefill": -73.96
+    },
+    "location": {
+      "title": "Place or address",
+      "type": "string",
+      "description": "Place to geocode for radius mode, e.g. 'Times Square, New York'. A 'lat,lng' string is also accepted. When set, it wins over centerLat/centerLng.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "",
+      "sectionCaption": "Radius",
+      "sectionDescription": "Used when mode = radius. If centerLat and centerLng are set they win over location."
+    },
+    "centerLat": {
+      "title": "Center latitude",
+      "type": "number",
+      "description": "Latitude of the radius center. Used when location is empty.",
+      "minimum": -90,
+      "maximum": 90,
+      "default": 40.758,
+      "prefill": 0
+    },
+    "centerLng": {
+      "title": "Center longitude",
+      "type": "number",
+      "description": "Longitude of the radius center. Used when location is empty.",
+      "minimum": -180,
+      "maximum": 180,
+      "default": -73.9855,
+      "prefill": 0
+    },
+    "radiusKm": {
+      "title": "Radius (km)",
+      "type": "number",
+      "description": "Radius around the center. Larger areas are tiled automatically when Waze caps a result list.",
+      "minimum": 0.1,
+      "maximum": 100,
+      "default": 2,
+      "prefill": 1
+    },
+    "fromLocation": {
+      "title": "Route origin",
+      "type": "string",
+      "description": "Origin place or address for route mode. When set, it wins over fromLat/fromLng.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "",
+      "sectionCaption": "Route",
+      "sectionDescription": "Used when mode = route. Coordinates win over text; text is geocoded through Waze autocomplete."
+    },
+    "fromLat": {
+      "title": "Origin latitude",
+      "type": "number",
+      "description": "Latitude of the route origin.",
+      "minimum": -90,
+      "maximum": 90,
+      "default": 40.758,
+      "prefill": 0
+    },
+    "fromLng": {
+      "title": "Origin longitude",
+      "type": "number",
+      "description": "Longitude of the route origin.",
+      "minimum": -180,
+      "maximum": 180,
+      "default": -73.9855,
+      "prefill": 0
+    },
+    "toLocation": {
+      "title": "Route destination",
+      "type": "string",
+      "description": "Destination place or address for route mode. When set, it wins over toLat/toLng.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "toLat": {
+      "title": "Destination latitude",
+      "type": "number",
+      "description": "Latitude of the route destination.",
+      "minimum": -90,
+      "maximum": 90,
+      "default": 40.6413,
+      "prefill": 0
+    },
+    "toLng": {
+      "title": "Destination longitude",
+      "type": "number",
+      "description": "Longitude of the route destination.",
+      "minimum": -180,
+      "maximum": 180,
+      "default": -73.7781,
+      "prefill": 0
+    },
+    "routeAlternatives": {
+      "title": "Route alternatives",
+      "type": "integer",
+      "description": "How many driving alternatives to return (Waze supports up to 3).",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 3,
+      "prefill": 1
+    },
+    "departAt": {
+      "title": "Depart at (ISO 8601)",
+      "type": "string",
+      "description": "Optional departure time for route mode, e.g. 2026-12-08T08:30:00-05:00. Ignored when arriveAt is set.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "arriveAt": {
+      "title": "Arrive at (ISO 8601)",
+      "type": "string",
+      "description": "Optional arrival time for route mode. Takes precedence over departAt.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "dataTypes": {
+      "title": "Data types",
+      "type": "array",
+      "description": "Which event layers to collect. In route mode this controls whether on-route jam and alert summaries are included.",
+      "editor": "stringList",
+      "default": [
+        "alerts",
+        "jams"
+      ],
+      "prefill": [
+        "alerts",
+        "jams"
+      ],
+      "sectionCaption": "Filters",
+      "sectionDescription": "Filters apply to alerts and jams in bbox/radius mode, and to on-route summaries in route mode.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alertTypes": {
+      "title": "Alert categories",
+      "type": "array",
+      "description": "Keep only these alert categories. Empty means all. Categories are derived from Waze type and subtype; construction closures match both road_closed and construction.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "minJamLevel": {
+      "title": "Minimum jam level",
+      "type": "integer",
+      "description": "0 = keep every jam, 5 = only standstill. Waze jam levels run 0-5.",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 0,
+      "prefill": 0
+    },
+    "region": {
+      "title": "Waze region",
+      "type": "string",
+      "description": "Waze server region. auto detects it from the query center and falls back to the other regions when a feed is empty.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "na",
+        "row",
+        "il"
+      ],
+      "enumTitles": [
+        "Auto-detect",
+        "North America (na)",
+        "Rest of world (row)",
+        "Israel (il)"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Global cap across alerts, jams, routes and removal records.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 3,
+      "sectionCaption": "Output and time series",
+      "sectionDescription": "maxItems caps the dataset. Polling repeats the snapshot every interval until duration or maxPolls is reached."
+    },
+    "includeLineGeometry": {
+      "title": "Include line geometry",
+      "type": "boolean",
+      "description": "Include jam and route polylines. Disable for smaller records.",
+      "default": true,
+      "prefill": false
+    },
+    "autoTile": {
+      "title": "Auto-tile capped areas",
+      "type": "boolean",
+      "description": "Split a bounding box into quarters when Waze returns its ~200-per-type cap, then merge by ID.",
+      "default": true,
+      "prefill": false
+    },
+    "tileDepth": {
+      "title": "Maximum tile depth",
+      "type": "integer",
+      "description": "Recursive split depth when autoTile is on (0 = no splitting, 3 = up to 64 leaf tiles).",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 2,
+      "prefill": 0
+    },
+    "enrichArea": {
+      "title": "Enrich area city",
+      "type": "boolean",
+      "description": "Reverse-geocode the query center once to fill areaCity/areaName on records that lack a city.",
+      "default": true,
+      "prefill": false
+    },
+    "pollIntervalSeconds": {
+      "title": "Poll interval (seconds)",
+      "type": "integer",
+      "description": "Seconds between snapshots. 0 disables polling. Values below 10 are raised to 10.",
+      "minimum": 0,
+      "maximum": 3600,
+      "default": 0,
+      "prefill": 0
+    },
+    "durationMinutes": {
+      "title": "Polling duration (minutes)",
+      "type": "integer",
+      "description": "How long to keep polling. 0 disables polling. Each poll is one snapshot.",
+      "minimum": 0,
+      "maximum": 1440,
+      "default": 0,
+      "prefill": 0
+    },
+    "maxPolls": {
+      "title": "Maximum polls",
+      "type": "integer",
+      "description": "Hard cap on snapshots per run, even if the duration would allow more.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 60,
+      "prefill": 1
+    },
+    "emitRemovals": {
+      "title": "Emit removal records",
+      "type": "boolean",
+      "description": "In polling mode, emit a status=removed record when an alert or jam disappears from the next snapshot.",
+      "default": false,
+      "prefill": false
+    },
+    "freeFlowSpeedKmh": {
+      "title": "Free-flow speed (km/h)",
+      "type": "integer",
+      "description": "Reference speed used to estimate delaySeconds on jams. Clearly flagged as estimated.",
+      "minimum": 10,
+      "maximum": 130,
+      "default": 50,
+      "prefill": 50
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/google-maps-route-and-distance-matrix-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "origin",
+      "label": "Origin"
+    },
+    {
+      "field": "destination",
+      "label": "Destination"
+    },
+    {
+      "field": "originResolved",
+      "label": "Origin Resolved"
+    },
+    {
+      "field": "destinationResolved",
+      "label": "Destination Resolved"
+    },
+    {
+      "field": "routeName",
+      "label": "Route Name"
+    },
+    {
+      "field": "routeIndex",
+      "label": "Route Index"
+    },
+    {
+      "field": "isRecommended",
+      "label": "Is Recommended"
+    },
+    {
+      "field": "travelMode",
+      "label": "Travel Mode"
+    },
+    {
+      "field": "profile",
+      "label": "Profile"
+    },
+    {
+      "field": "distance",
+      "label": "Distance"
+    },
+    {
+      "field": "distanceMeters",
+      "label": "Distance Meters"
+    },
+    {
+      "field": "duration",
+      "label": "Duration"
+    },
+    {
+      "field": "durationSeconds",
+      "label": "Duration Seconds"
+    },
+    {
+      "field": "durationInTraffic",
+      "label": "Duration In Traffic"
+    },
+    {
+      "field": "typicalDuration",
+      "label": "Typical Duration"
+    },
+    {
+      "field": "noTrafficDuration",
+      "label": "No Traffic Duration"
+    },
+    {
+      "field": "trafficRange",
+      "label": "Traffic Range"
+    },
+    {
+      "field": "trafficCondition",
+      "label": "Traffic Condition"
+    },
+    {
+      "field": "departureTime",
+      "label": "Departure Time"
+    },
+    {
+      "field": "arrivalTime",
+      "label": "Arrival Time"
+    },
+    {
+      "field": "fare",
+      "label": "Fare"
+    },
+    {
+      "field": "availableModes",
+      "label": "Available Modes"
+    },
+    {
+      "field": "googleMapsUrl",
+      "label": "Google Maps Url"
+    },
+    {
+      "field": "steps",
+      "label": "Steps"
+    },
+    {
+      "field": "notes",
+      "label": "Notes"
+    }
+  ],
+  "all": [
+    "recordType",
+    "source",
+    "origin",
+    "destination",
+    "originResolved",
+    "destinationResolved",
+    "routeName",
+    "routeIndex",
+    "isRecommended",
+    "travelMode",
+    "profile",
+    "distance",
+    "distanceMeters",
+    "duration",
+    "durationSeconds",
+    "durationInTraffic",
+    "typicalDuration",
+    "noTrafficDuration",
+    "trafficRange",
+    "trafficCondition",
+    "departureTime",
+    "arrivalTime",
+    "fare",
+    "availableModes",
+    "googleMapsUrl",
+    "sourceUrl",
+    "scrapedAt",
+    "steps",
+    "notes",
+    "originIndex",
+    "destinationIndex",
+    "pairIndex",
+    "routesAvailable",
+    "transitLine",
+    "transitVehicle",
+    "transitHeadsign",
+    "transit",
+    "queryCoordinate",
+    "nearestCoordinate",
+    "nearestLatitude",
+    "nearestLongitude",
+    "nearestRoadName",
+    "distanceToRoadMeters",
+    "contourMetric",
+    "contourValue",
+    "contourMinutes",
+    "contourDistanceKm"
+  ]
+}

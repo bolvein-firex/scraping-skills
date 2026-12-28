@@ -1,0 +1,48 @@
+{
+  "actor": "https://apify.com/xyrelith-data/teac-dyctea-doctrine-finder",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "criterionId",
+      "label": "Criterion Id"
+    },
+    {
+      "field": "tribunal",
+      "label": "Tribunal"
+    },
+    {
+      "field": "resolutionDate",
+      "label": "Resolution Date"
+    },
+    {
+      "field": "calificacion",
+      "label": "Calificacion"
+    },
+    {
+      "field": "subject",
+      "label": "Subject"
+    },
+    {
+      "field": "documentUrl",
+      "label": "Document Url"
+    }
+  ],
+  "all": [
+    "source",
+    "criterionId",
+    "tribunal",
+    "resolutionDate",
+    "calificacion",
+    "subject",
+    "documentUrl",
+    "criterionText",
+    "resolutionText",
+    "citedNorms",
+    "concepts"
+  ]
+}

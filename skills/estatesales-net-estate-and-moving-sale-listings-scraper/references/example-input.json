@@ -1,0 +1,11 @@
+{
+  "state": "CA",
+  "city": "Los Angeles",
+  "maxItems": 25,
+  "fetchDetails": false,
+  "includePictures": false,
+  "proxyConfiguration": {
+    "useApifyProxy": false
+  },
+  "mode": "search"
+}

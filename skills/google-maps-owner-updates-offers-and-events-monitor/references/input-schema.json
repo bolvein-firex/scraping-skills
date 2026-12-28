@@ -1,0 +1,150 @@
+{
+  "title": "Google Maps Owner Posts Input",
+  "description": "Collect the updates, offers and events a business publishes on Google Maps. Paste place links or IDs, or search a market by keyword and location.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "placeInputs": {
+      "title": "Places",
+      "type": "array",
+      "description": "One business per line. A Google Maps place link (full or maps.app.goo.gl short link), a Place ID (ChIJ...), a CID, a 0x...:0x... feature ID, a \"business name, city\" phrase, or a Google Maps search link.",
+      "editor": "stringList",
+      "sectionCaption": "Places",
+      "sectionDescription": "Paste direct business links or IDs. A name is matched only when Google Maps returns one clear place.",
+      "default": [],
+      "prefill": [
+        "ChIJG8JxzsbHwoARAywbA13iB5E"
+      ]
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "Business types or keywords to search on Google Maps, for example \"dentist\" or \"car dealership\". Each term is combined with the location below.",
+      "editor": "stringList",
+      "sectionCaption": "Searches",
+      "sectionDescription": "Use searches to find a market. You can combine searches with the Places list in one run.",
+      "default": [],
+      "prefill": []
+    },
+    "location": {
+      "title": "Search location",
+      "type": "string",
+      "description": "A city, region or address added to every search term (for example \"Austin, TX\"). You can also enter coordinates as \"lat,lng\" to anchor the map.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "maxPlacesPerSearch": {
+      "title": "Maximum businesses per search",
+      "type": "integer",
+      "description": "How many businesses Google Maps lists first for each search term are read.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10,
+      "prefill": 3
+    },
+    "maxPostsPerPlace": {
+      "title": "Maximum posts per business",
+      "type": "integer",
+      "description": "How many of the newest posts are read for each business. This is the reading window; the post type and date filters are applied inside it. Google Maps keeps older posts reachable, up to 1,000 per business.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 10,
+      "prefill": 2
+    },
+    "postTypes": {
+      "title": "Post types",
+      "type": "array",
+      "description": "Only deliver these kinds of post. Leave empty for every kind.",
+      "editor": "select",
+      "sectionCaption": "Filters",
+      "sectionDescription": "Narrow the posts without changing how many are read per business.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "update",
+          "offer",
+          "event",
+          "alert"
+        ],
+        "enumTitles": [
+          "Update (What's new)",
+          "Offer",
+          "Event",
+          "Alert"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "postedWithinDays": {
+      "title": "Posted within the last N days",
+      "type": "integer",
+      "description": "Deliver only posts published in the last N days. Use 0 for posts of any age.",
+      "minimum": 0,
+      "maximum": 3650,
+      "default": 0,
+      "prefill": 0
+    },
+    "maxItems": {
+      "title": "Maximum dataset rows",
+      "type": "integer",
+      "description": "Stop after this many rows. Summary rows count toward the limit, and a summary row is written before that business's posts.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 500,
+      "prefill": 3,
+      "sectionCaption": "Output",
+      "sectionDescription": "Summary rows support posting-activity audits; post rows carry the full content."
+    },
+    "includePosts": {
+      "title": "Include post rows",
+      "type": "boolean",
+      "description": "Write one row per post. Turn this off for an activity-only audit.",
+      "default": true,
+      "prefill": true
+    },
+    "includePlaceSummaries": {
+      "title": "Include place summary rows",
+      "type": "boolean",
+      "description": "Write one activity row per business, including businesses with no posts. A business with no posts gets a zero-post row, never an error.",
+      "default": true,
+      "prefill": true
+    },
+    "onlyNewPosts": {
+      "title": "Only new posts since the previous run",
+      "type": "boolean",
+      "description": "Monitor mode. Posts already delivered under the same monitor name are skipped, so a scheduled run reports only what is new.",
+      "sectionCaption": "Monitoring",
+      "sectionDescription": "Monitor state is stored in this Actor's key-value store.",
+      "default": false,
+      "prefill": false
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "description": "Use a different name for each independent schedule or market you monitor. The name keeps their seen-post histories separate.",
+      "editor": "textfield",
+      "default": "default",
+      "prefill": "default"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language code for Google Maps labels, categories and relative dates (for example en, es, de, pt-BR). The businesses' own post text is never translated.",
+      "editor": "textfield",
+      "sectionCaption": "Market",
+      "sectionDescription": "Language and country change the local view Google answers with.",
+      "default": "en",
+      "prefill": "en"
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Two-letter country code Google answers for (for example us, gb, au). Use the businesses' country for the local view.",
+      "editor": "textfield",
+      "default": "us",
+      "prefill": "us"
+    }
+  }
+}

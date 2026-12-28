@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/general-osteopathic-council-register-scraper",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "registrationNumber",
+      "label": "Registration Number"
+    },
+    {
+      "field": "practisingStatus",
+      "label": "Practising Status"
+    },
+    {
+      "field": "statusCategory",
+      "label": "Status Category"
+    },
+    {
+      "field": "isPractising",
+      "label": "Is Practising"
+    },
+    {
+      "field": "primaryPracticeName",
+      "label": "Primary Practice Name"
+    },
+    {
+      "field": "distanceMiles",
+      "label": "Distance Miles"
+    }
+  ],
+  "all": [
+    "name",
+    "registrationNumber",
+    "practisingStatus",
+    "statusCategory",
+    "isPractising",
+    "primaryPracticeName",
+    "distanceMiles",
+    "sourceUrl"
+  ]
+}

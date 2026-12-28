@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/amazon-pharmacy-price-lookup",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "drugName",
+      "label": "Drug Name"
+    },
+    {
+      "field": "strength",
+      "label": "Strength"
+    },
+    {
+      "field": "dosageForm",
+      "label": "Dosage Form"
+    },
+    {
+      "field": "quantityLabel",
+      "label": "Quantity Label"
+    },
+    {
+      "field": "retailPrice",
+      "label": "Retail Price"
+    },
+    {
+      "field": "primePrice",
+      "label": "Prime Price"
+    },
+    {
+      "field": "primeDiscountPercent",
+      "label": "Prime Discount Percent"
+    },
+    {
+      "field": "rxPassEligible",
+      "label": "Rx Pass Eligible"
+    }
+  ],
+  "all": [
+    "drugName",
+    "strength",
+    "dosageForm",
+    "quantityLabel",
+    "retailPrice",
+    "primePrice",
+    "primeDiscountPercent",
+    "rxPassEligible"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "surname": "Smith",
+  "registrationNumbers": [
+    "1766"
+  ],
+  "maxItems": 25,
+  "mode": "search",
+  "location": "New York, NY"
+}

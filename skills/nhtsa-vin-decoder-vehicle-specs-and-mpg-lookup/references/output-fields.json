@@ -1,0 +1,106 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/nhtsa-vin-decoder-and-vehicle-model-lookup",
+  "source": "dataset-schema",
+  "build": "2.0.2",
+  "shown": [
+    {
+      "field": "make",
+      "label": "Make"
+    },
+    {
+      "field": "model",
+      "label": "Model"
+    },
+    {
+      "field": "modelYear",
+      "label": "Model Year"
+    },
+    {
+      "field": "vin",
+      "label": "Vin"
+    },
+    {
+      "field": "overallRating",
+      "label": "Overall Rating"
+    },
+    {
+      "field": "nhtsaId",
+      "label": "Nhtsa Id"
+    },
+    {
+      "field": "summary",
+      "label": "Summary"
+    },
+    {
+      "field": "vehicleId",
+      "label": "Vehicle Id"
+    },
+    {
+      "field": "wmi",
+      "label": "Wmi"
+    },
+    {
+      "field": "odiNumber",
+      "label": "Odi Number"
+    },
+    {
+      "field": "manufacturerName",
+      "label": "Manufacturer Name"
+    },
+    {
+      "field": "bodyClass",
+      "label": "Body Class"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "trim",
+      "label": "Trim"
+    },
+    {
+      "field": "mpgCombined",
+      "label": "Mpg Combined"
+    },
+    {
+      "field": "msrp",
+      "label": "Msrp"
+    },
+    {
+      "field": "horsepower",
+      "label": "Horsepower"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    }
+  ],
+  "all": [
+    "make",
+    "model",
+    "modelYear",
+    "vin",
+    "overallRating",
+    "nhtsaId",
+    "summary",
+    "scrapedAt",
+    "vehicleId",
+    "wmi",
+    "odiNumber",
+    "manufacturerName",
+    "bodyClass",
+    "source",
+    "recordType",
+    "url",
+    "trim",
+    "mpgCombined",
+    "msrp",
+    "horsepower",
+    "rating"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-maps-business-posts",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "postType",
+      "label": "postType"
+    },
+    {
+      "field": "status",
+      "label": "status"
+    },
+    {
+      "field": "businessName",
+      "label": "businessName"
+    },
+    {
+      "field": "title",
+      "label": "title"
+    },
+    {
+      "field": "text",
+      "label": "text"
+    },
+    {
+      "field": "publishedAt",
+      "label": "publishedAt"
+    },
+    {
+      "field": "ctaLabel",
+      "label": "ctaLabel"
+    },
+    {
+      "field": "daysSinceLastPost",
+      "label": "daysSinceLastPost"
+    },
+    {
+      "field": "searchTerm",
+      "label": "searchTerm"
+    }
+  ],
+  "all": [
+    "recordType",
+    "postType",
+    "status",
+    "businessName",
+    "title",
+    "text",
+    "publishedAt",
+    "ctaLabel",
+    "daysSinceLastPost",
+    "searchTerm",
+    "scrapedAt",
+    "postedLabel",
+    "ctaUrl",
+    "offerRedeemUrl",
+    "offerCouponCode",
+    "imageCount",
+    "videoCount",
+    "placeId",
+    "sourceInput",
+    "postsFound",
+    "postsScanned",
+    "newPosts",
+    "newestPostAt",
+    "postsLast30Days",
+    "postsLast90Days",
+    "postTypeCounts",
+    "offerPostShare",
+    "eventPostShare",
+    "category",
+    "address",
+    "stopReason",
+    "statusReason",
+    "postId",
+    "links",
+    "hashtags",
+    "expiresAt",
+    "startDate",
+    "endDate",
+    "dateRangeLabel",
+    "offerBadge",
+    "ctaType",
+    "ctaPhone",
+    "imageUrls",
+    "videoUrls",
+    "videoThumbnailUrls",
+    "postUrl",
+    "positionInPlace",
+    "newestPostLabel",
+    "oldestPostAt",
+    "cid",
+    "featureId",
+    "kgmid",
+    "categories",
+    "rating",
+    "reviewCount",
+    "phone",
+    "website",
+    "latitude",
+    "longitude",
+    "mapsUrl",
+    "searchRank",
+    "timezone"
+  ]
+}

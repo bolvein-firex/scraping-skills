@@ -1,0 +1,89 @@
+{
+  "actor": "https://apify.com/dataspryva/google-maps-timezone-and-local-time-lookup",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "mode",
+      "label": "Mode"
+    },
+    {
+      "field": "inputAddress",
+      "label": "Input Address"
+    },
+    {
+      "field": "inputLocation",
+      "label": "Input Location"
+    },
+    {
+      "field": "placeName",
+      "label": "Place Name"
+    },
+    {
+      "field": "formattedAddress",
+      "label": "Formatted Address"
+    },
+    {
+      "field": "timezone",
+      "label": "Timezone"
+    },
+    {
+      "field": "timezoneAbbreviation",
+      "label": "Timezone Abbreviation"
+    },
+    {
+      "field": "utcOffset",
+      "label": "Utc Offset"
+    },
+    {
+      "field": "currentLocalTime",
+      "label": "Current Local Time"
+    },
+    {
+      "field": "currentUtcTime",
+      "label": "Current Utc Time"
+    },
+    {
+      "field": "dayOfWeek",
+      "label": "Day Of Week"
+    },
+    {
+      "field": "isDaylightSavingTime",
+      "label": "Is Daylight Saving Time"
+    },
+    {
+      "field": "googleMapsUrl",
+      "label": "Google Maps Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "mode",
+    "inputAddress",
+    "inputLocation",
+    "placeName",
+    "formattedAddress",
+    "timezone",
+    "timezoneAbbreviation",
+    "utcOffset",
+    "currentLocalTime",
+    "currentUtcTime",
+    "dayOfWeek",
+    "isDaylightSavingTime",
+    "googleMapsUrl",
+    "scrapedAt",
+    "resolved",
+    "inputPlaceId",
+    "location",
+    "placeId",
+    "featureId",
+    "countryCode",
+    "categories",
+    "utcOffsetSeconds",
+    "unixTimestamp",
+    "daylightSavings",
+    "distanceMeters",
+    "language",
+    "sourceUrl"
+  ]
+}

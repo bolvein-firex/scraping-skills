@@ -1,0 +1,9 @@
+{
+  "maxResultsPerQuery": 3,
+  "maxItems": 25,
+  "countryCode": "de",
+  "maxProfilesToEnrich": 3,
+  "jobTitle": "machine learning engineer",
+  "location": "Berlin",
+  "mode": "linkedinPeople"
+}

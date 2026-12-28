@@ -1,0 +1,9 @@
+{
+  "searchQueries": [
+    "cooking pasta"
+  ],
+  "hl": "en",
+  "maxItems": 25,
+  "maxPagesPerQuery": 1,
+  "mode": "search"
+}

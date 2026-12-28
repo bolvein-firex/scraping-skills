@@ -1,0 +1,18 @@
+{
+  "stops": [
+    "Times Square, New York, NY",
+    "Central Park, New York, NY"
+  ],
+  "origins": [
+    "Times Square, New York, NY",
+    "Grand Central Terminal, New York, NY"
+  ],
+  "destinations": [
+    "Central Park, New York, NY",
+    "Brooklyn Bridge, New York, NY",
+    "JFK Airport, New York, NY"
+  ],
+  "maxAlternatives": 1,
+  "maxItems": 25,
+  "includeSteps": false
+}

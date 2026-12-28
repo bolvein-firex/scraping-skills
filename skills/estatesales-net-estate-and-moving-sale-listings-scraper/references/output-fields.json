@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/vexaloom-labs/estatesales-net-estate-and-moving-sale-listings",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "saleTypeName",
+      "label": "Sale Type Name"
+    },
+    {
+      "field": "startDate",
+      "label": "Start Date"
+    },
+    {
+      "field": "endDate",
+      "label": "End Date"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "distanceMiles",
+      "label": "Distance Miles"
+    },
+    {
+      "field": "sellerName",
+      "label": "Seller Name"
+    },
+    {
+      "field": "photoCount",
+      "label": "Photo Count"
+    }
+  ],
+  "all": [
+    "title",
+    "saleTypeName",
+    "startDate",
+    "endDate",
+    "city",
+    "state",
+    "distanceMiles",
+    "sellerName",
+    "photoCount",
+    "sourceUrl"
+  ]
+}

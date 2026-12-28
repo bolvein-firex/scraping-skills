@@ -1,0 +1,17 @@
+{
+  "centerLat": 0,
+  "centerLng": 0,
+  "radiusKm": 1,
+  "fromLat": 0,
+  "fromLng": 0,
+  "toLat": 0,
+  "toLng": 0,
+  "routeAlternatives": 1,
+  "maxItems": 25,
+  "includeLineGeometry": false,
+  "autoTile": false,
+  "tileDepth": 0,
+  "enrichArea": false,
+  "maxPolls": 1,
+  "location": "New York, NY"
+}

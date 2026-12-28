@@ -1,0 +1,257 @@
+{
+  "title": "Amazon Third-Party Seller Lead Finder",
+  "description": "Discover third-party Amazon sellers behind keywords, categories, best-seller lists, brands or ASINs, and enrich each seller with the business identity and ratings Amazon publishes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Discovery mode",
+      "type": "string",
+      "description": "How seller leads are discovered. Keyword search, category page, best-seller list, brand search or a list of ASINs. Every mode walks the products found and reads the sellers behind their offers.",
+      "editor": "select",
+      "enum": [
+        "keyword",
+        "category",
+        "bestsellers",
+        "brand",
+        "asins"
+      ],
+      "enumTitles": [
+        "Keyword search",
+        "Category / browse node",
+        "Best Sellers list",
+        "Brand search",
+        "ASIN list"
+      ],
+      "default": "keyword",
+      "prefill": "keyword"
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Product keywords to search on each selected marketplace. Each search is paged until the product limit is reached, then the offers behind every product are read and their sellers collected.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "wireless charger",
+        "phone case"
+      ],
+      "default": [],
+      "prefill": [
+        "wireless charger"
+      ]
+    },
+    "categoryUrls": {
+      "title": "Category or browse-node URLs",
+      "type": "array",
+      "description": "Amazon category pages or browse nodes, for example https://www.amazon.com/b?node=172282, https://www.amazon.com/s?rh=n%3A172282 or just 172282. A URL keeps its own marketplace.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "bestSellerUrls": {
+      "title": "Best Sellers lists",
+      "type": "array",
+      "description": "Amazon Best Sellers pages, for example https://www.amazon.com/gp/bestsellers/electronics/ or an /zgbs/ path. The page's top-100 product ranking is read without a browser.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "brands": {
+      "title": "Brands",
+      "type": "array",
+      "description": "Brand names to search for, or Amazon brand-store URLs. A bare brand runs on every selected marketplace.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "asins": {
+      "title": "ASINs",
+      "type": "array",
+      "description": "Product ASINs or product URLs whose every visible offer should be scanned. A URL keeps its own marketplace; a bare ASIN runs on the selected marketplaces.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "marketplaces": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "Amazon stores to scan. Bare keywords, brands and ASINs run on every selected store; a pasted URL uses the store in the URL. EU stores publish the full legally required business identity (VAT, register number, phone, email).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "amazon.com",
+          "amazon.co.uk",
+          "amazon.de",
+          "amazon.fr",
+          "amazon.it",
+          "amazon.es",
+          "amazon.ca",
+          "amazon.co.jp",
+          "amazon.in",
+          "amazon.com.au"
+        ],
+        "enumTitles": [
+          "United States (amazon.com)",
+          "United Kingdom (amazon.co.uk)",
+          "Germany (amazon.de)",
+          "France (amazon.fr)",
+          "Italy (amazon.it)",
+          "Spain (amazon.es)",
+          "Canada (amazon.ca)",
+          "Japan (amazon.co.jp)",
+          "India (amazon.in)",
+          "Australia (amazon.com.au)"
+        ]
+      },
+      "default": [
+        "amazon.com"
+      ],
+      "prefill": [
+        "amazon.com"
+      ]
+    },
+    "maxProducts": {
+      "title": "Products to scan per input",
+      "type": "integer",
+      "description": "How many product listings to inspect for each keyword, category, best-seller list, brand or ASIN input. Each product's offer list yields the sellers behind it.",
+      "sectionCaption": "Scan size",
+      "sectionDescription": "Controls how wide the seller discovery walks. A search page holds 16-48 products; the actor pages the source until this limit is reached.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 10,
+      "prefill": 2
+    },
+    "maxSellers": {
+      "title": "Max seller leads",
+      "type": "integer",
+      "description": "Hard cap on unique seller rows emitted across the whole run, after filters. The actor keeps reading products until this many sellers pass or the inputs are exhausted.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 1
+    },
+    "maxOfferPages": {
+      "title": "Offer pages per product",
+      "type": "integer",
+      "description": "How many pages of a product's All Offers Display to read. Each page holds up to 10 offers with their seller IDs. Two pages cover the featured offer plus 19 more.",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 2,
+      "prefill": 1
+    },
+    "includeAllOffers": {
+      "title": "Read every offer page",
+      "type": "boolean",
+      "description": "When on, each product's offer list is paged until Amazon's own reported offer count is reached, instead of stopping at the offer-page limit. Slower but finds the deepest-tail resellers.",
+      "default": false,
+      "prefill": false
+    },
+    "businessCountries": {
+      "title": "Only these seller countries",
+      "type": "array",
+      "description": "Keep only sellers whose published business address ends in one of these two-letter country codes, for example DE, GB or US. Leave empty to keep every country. A seller with no business address on Amazon is skipped when this filter is set.",
+      "sectionCaption": "Seller filters",
+      "sectionDescription": "Filters run after each seller profile is read, so they apply to the registered business identity, not the store name.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "excludeBusinessCountries": {
+      "title": "Exclude seller countries",
+      "type": "array",
+      "description": "Drop sellers whose published business address ends in one of these two-letter country codes, for example CN or HK. Many China-based sellers trade through a Hong Kong company, so list both to leave them out.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "minLifetimeRatings": {
+      "title": "Minimum lifetime ratings",
+      "type": "integer",
+      "description": "Drop sellers below this lifetime rating count. Sellers Amazon shows no rating count for pass through.",
+      "minimum": 0,
+      "maximum": 100000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "minPositivePercent": {
+      "title": "Minimum 12-month positive percent",
+      "type": "integer",
+      "description": "Drop sellers below this share of positive ratings in the last 12 months, from 0 to 100. Sellers without a rating summary pass through.",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0,
+      "prefill": 0
+    },
+    "fulfillment": {
+      "title": "Fulfillment filter",
+      "type": "string",
+      "description": "Keep only sellers with at least one discovered offer fulfilled by Amazon (FBA) or shipped by the merchant (FBM). ANY keeps everyone.",
+      "editor": "select",
+      "enum": [
+        "ANY",
+        "FBA",
+        "FBM"
+      ],
+      "enumTitles": [
+        "Any fulfillment",
+        "Fulfilled by Amazon (FBA)",
+        "Fulfilled by merchant (FBM)"
+      ],
+      "default": "ANY",
+      "prefill": "ANY"
+    },
+    "excludeAmazonRetail": {
+      "title": "Exclude Amazon's own accounts",
+      "type": "boolean",
+      "description": "Skip offers sold by Amazon itself (Amazon.com, Amazon US, Amazon EU, Amazon Resale and similar) so every row is a third-party seller. Recommended on.",
+      "default": true,
+      "prefill": true
+    },
+    "includeFeedback": {
+      "title": "Include buyer feedback",
+      "type": "boolean",
+      "description": "Attach each seller's newest individual buyer feedback (stars, text, date, rater, whether Amazon struck it, seller reply) by paging Amazon's feedback endpoint. Adds one or more requests per seller.",
+      "sectionCaption": "Buyer feedback",
+      "sectionDescription": "Optional per-seller feedback history. Leave off for the fastest and cheapest lead list.",
+      "default": false,
+      "prefill": false
+    },
+    "maxFeedbackPerSeller": {
+      "title": "Max feedback rows per seller",
+      "type": "integer",
+      "description": "How many of the seller's newest feedback entries to attach when buyer feedback is on. Amazon serves 5 rows per request.",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 10,
+      "prefill": 0
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration (optional)",
+      "type": "object",
+      "description": "Optional Apify Proxy override. The actor works with no setup and picks a working connection automatically when Amazon blocks a request.",
+      "editor": "proxy"
+    }
+  }
+}
