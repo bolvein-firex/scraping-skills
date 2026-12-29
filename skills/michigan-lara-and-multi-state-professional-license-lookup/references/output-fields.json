@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/michigan-lara-professional-license-verification",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "licenseNumber",
+      "label": "License Number"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "licenseType",
+      "label": "License Type"
+    },
+    {
+      "field": "licenseStatus",
+      "label": "License Status"
+    },
+    {
+      "field": "licenseExpirationDate",
+      "label": "License Expiration Date"
+    },
+    {
+      "field": "county",
+      "label": "County"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    }
+  ],
+  "all": [
+    "source",
+    "licenseNumber",
+    "name",
+    "licenseType",
+    "licenseStatus",
+    "licenseExpirationDate",
+    "county",
+    "state"
+  ]
+}

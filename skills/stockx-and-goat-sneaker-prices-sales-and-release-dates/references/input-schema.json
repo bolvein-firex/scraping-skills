@@ -1,0 +1,507 @@
+{
+  "title": "Sneaker Market & Release Calendar Input",
+  "description": "Choose a source and mode: StockX, GOAT or Stadium Goods prices and sales, or SneakerFiles and Nice Kicks release calendars.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Source",
+      "type": "string",
+      "description": "Marketplace or release calendar to read: StockX, GOAT, Stadium Goods, SneakerFiles or Nice Kicks.",
+      "editor": "select",
+      "enum": [
+        "stockx",
+        "goat",
+        "sneakerfiles",
+        "nicekicks",
+        "stadiumgoods"
+      ],
+      "enumTitles": [
+        "StockX",
+        "GOAT",
+        "SneakerFiles release calendar",
+        "Nice Kicks release calendar",
+        "Stadium Goods"
+      ],
+      "default": "stockx",
+      "prefill": "stockx",
+      "sectionCaption": "Source & mode"
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Search, brand, category, product, URL, trending and release-calendar modes work across sources; salesHistory is StockX-only.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byBrand",
+        "byCategory",
+        "byProduct",
+        "byUrl",
+        "salesHistory",
+        "bySlug",
+        "trending",
+        "releases"
+      ],
+      "enumTitles": [
+        "Search products by keyword",
+        "Browse a brand",
+        "Browse a category",
+        "Fetch exact products by slug or URL",
+        "Fetch pasted URLs (auto-detects the source)",
+        "Sales history for products (StockX)",
+        "Single product by slug (legacy alias)",
+        "Trending / featured products",
+        "Release calendar (SneakerFiles / Nice Kicks)"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "One or more keywords for mode=search, e.g. 'jordan 4 retro', 'yeezy 350', 'rolex submariner'. For release calendars in search mode it also filters release titles, colorways and style codes.",
+      "editor": "stringList",
+      "default": [
+        "jordan"
+      ],
+      "prefill": [
+        "jordan"
+      ]
+    },
+    "productSlugs": {
+      "title": "Product slugs or URLs",
+      "type": "array",
+      "description": "Products for mode=byProduct or mode=salesHistory. Paste a StockX, GOAT or Stadium Goods product URL or the slug/handle after the product path.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "startUrls": {
+      "title": "Pasted URLs",
+      "type": "array",
+      "description": "Search, category, brand, browse, collection, release-calendar or product URLs for mode=byUrl. Each URL's host selects its source; a mixed-source list splits maxItems across the sources.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "brand": {
+      "title": "Brand or release brand",
+      "type": "string",
+      "description": "Brand alias for mode=byBrand, e.g. 'jordan', 'nike', 'new-balance', 'casio'. When set in other marketplace modes it narrows results to that brand. On release-calendar sources it maps to a release brand such as 'nike' or 'air_jordan'.",
+      "editor": "textfield",
+      "sectionCaption": "Product filters"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Category for mode=byCategory or to narrow marketplace results. GOAT supports sneakers, apparel, accessories, watches and collectibles; Stadium Goods supports sneakers, apparel, accessories and watches; release calendars support sneakers/shoes.",
+      "editor": "select",
+      "enum": [
+        "sneakers",
+        "shoes",
+        "apparel",
+        "accessories",
+        "electronics",
+        "collectibles",
+        "trading-cards",
+        "watches"
+      ],
+      "enumTitles": [
+        "Sneakers",
+        "Shoes (sneakers)",
+        "Apparel",
+        "Accessories",
+        "Electronics",
+        "Collectibles",
+        "Trading cards",
+        "Watches"
+      ]
+    },
+    "gender": {
+      "title": "Gender",
+      "type": "string",
+      "description": "Optional audience filter for StockX and GOAT search/brand/category modes; Stadium Goods matches audience tags where present.",
+      "editor": "select",
+      "enum": [
+        "men",
+        "women",
+        "kids"
+      ],
+      "enumTitles": [
+        "Men",
+        "Women",
+        "Kids"
+      ]
+    },
+    "color": {
+      "title": "Color",
+      "type": "string",
+      "description": "Optional color filter for StockX and GOAT search/brand/category modes; release calendars match colorways where published.",
+      "editor": "select",
+      "enum": [
+        "black",
+        "white",
+        "red",
+        "blue",
+        "green",
+        "grey",
+        "brown",
+        "pink",
+        "yellow",
+        "multi"
+      ],
+      "enumTitles": [
+        "Black",
+        "White",
+        "Red",
+        "Blue",
+        "Green",
+        "Grey",
+        "Brown",
+        "Pink",
+        "Yellow",
+        "Multi"
+      ]
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Order of results: StockX sorts, GOAT sorts, or price/date sorting on other sources.",
+      "editor": "select",
+      "enum": [
+        "featured",
+        "most-active",
+        "lowest_ask",
+        "highest_bid",
+        "recent_bids",
+        "recent_asks",
+        "deadstock_sold",
+        "release_date",
+        "price_premium",
+        "last_sale",
+        "most_popular",
+        "lowest_price",
+        "highest_price",
+        "newest"
+      ],
+      "enumTitles": [
+        "Featured",
+        "Top selling",
+        "Price: low to high",
+        "Bid: high to low",
+        "Recent high bids",
+        "Recent price drops",
+        "Total sold: high to low",
+        "Release date: newest first",
+        "Price premium: high to low",
+        "Last sale: high to low",
+        "Most popular (GOAT)",
+        "Lowest price (GOAT / price ascending)",
+        "Highest price (price descending)",
+        "Newest (GOAT / release date)"
+      ],
+      "default": "featured",
+      "prefill": "featured"
+    },
+    "condition": {
+      "title": "Product condition",
+      "type": "string",
+      "description": "Optional condition filter for GOAT marketplace records.",
+      "editor": "select",
+      "enum": [
+        "",
+        "new_no_defects",
+        "new_with_defects",
+        "used"
+      ],
+      "enumTitles": [
+        "Any condition",
+        "New (no defects)",
+        "New (with defects)",
+        "Used"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "releaseBrand": {
+      "title": "Release brand",
+      "type": "string",
+      "description": "Only include releases from this brand on SneakerFiles or Nice Kicks. 'all' includes every brand.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "nike",
+        "air_jordan",
+        "adidas",
+        "new_balance",
+        "reebok",
+        "converse",
+        "puma",
+        "saucony",
+        "asics",
+        "vans",
+        "other"
+      ],
+      "enumTitles": [
+        "All brands",
+        "Nike",
+        "Air Jordan",
+        "adidas",
+        "New Balance",
+        "Reebok",
+        "Converse",
+        "Puma",
+        "Saucony",
+        "Asics",
+        "Vans",
+        "Other brands"
+      ],
+      "default": "all",
+      "prefill": "all",
+      "sectionCaption": "Release calendar"
+    },
+    "dateFrom": {
+      "title": "Date from (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only include releases or products on or after this date (filters records that publish a release date).",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Date to (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only include releases or products on or before this date (filters records that publish a release date).",
+      "editor": "textfield"
+    },
+    "fetchRetailerLinks": {
+      "title": "Fetch retailer purchase links",
+      "type": "boolean",
+      "description": "For each matching SneakerFiles release, also fetch its detail page's \"Where to Buy\" retailer links (one extra request per release). Nice Kicks cards already include retailer links.",
+      "default": false,
+      "prefill": false
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "description": "Currency for prices from StockX and Stadium Goods; GOAT and release calendars publish USD prices.",
+      "editor": "select",
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY",
+        "CAD",
+        "AUD",
+        "CHF",
+        "HKD",
+        "SGD",
+        "MXN",
+        "KRW",
+        "SEK",
+        "PLN",
+        "NZD",
+        "NOK",
+        "BRL",
+        "CLP",
+        "CNY",
+        "IDR",
+        "ILS",
+        "KWD",
+        "MOP",
+        "MYR",
+        "PEN",
+        "PHP",
+        "THB",
+        "TWD",
+        "VND"
+      ],
+      "enumTitles": [
+        "US Dollar (USD)",
+        "Euro (EUR)",
+        "British Pound (GBP)",
+        "Japanese Yen (JPY)",
+        "Canadian Dollar (CAD)",
+        "Australian Dollar (AUD)",
+        "Swiss Franc (CHF)",
+        "Hong Kong Dollar (HKD)",
+        "Singapore Dollar (SGD)",
+        "Mexican Peso (MXN)",
+        "South Korean Won (KRW)",
+        "Swedish Krona (SEK)",
+        "Polish Zloty (PLN)",
+        "New Zealand Dollar (NZD)",
+        "Norwegian Krone (NOK)",
+        "Brazilian Real (BRL)",
+        "Chilean Peso (CLP)",
+        "Chinese Yuan (CNY)",
+        "Indonesian Rupiah (IDR)",
+        "Israeli New Shekel (ILS)",
+        "Kuwaiti Dinar (KWD)",
+        "Macanese Pataca (MOP)",
+        "Malaysian Ringgit (MYR)",
+        "Peruvian Sol (PEN)",
+        "Philippine Peso (PHP)",
+        "Thai Baht (THB)",
+        "New Taiwan Dollar (TWD)",
+        "Vietnamese Dong (VND)"
+      ],
+      "default": "USD",
+      "prefill": "USD",
+      "sectionCaption": "Region & pricing"
+    },
+    "country": {
+      "title": "Market / region",
+      "type": "string",
+      "description": "StockX market that determines the order book and localized prices.",
+      "editor": "select",
+      "enum": [
+        "US",
+        "GB",
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "NL",
+        "JP",
+        "AU",
+        "CA",
+        "CH",
+        "HK",
+        "SG",
+        "MX",
+        "KR",
+        "BR",
+        "CL",
+        "CN",
+        "NZ",
+        "SE",
+        "PL",
+        "NO",
+        "DK",
+        "IL"
+      ],
+      "enumTitles": [
+        "United States",
+        "United Kingdom",
+        "Germany",
+        "France",
+        "Italy",
+        "Spain",
+        "Netherlands",
+        "Japan",
+        "Australia",
+        "Canada",
+        "Switzerland",
+        "Hong Kong",
+        "Singapore",
+        "Mexico",
+        "South Korea",
+        "Brazil",
+        "Chile",
+        "China",
+        "New Zealand",
+        "Sweden",
+        "Poland",
+        "Norway",
+        "Denmark",
+        "Israel"
+      ],
+      "default": "US",
+      "prefill": "US"
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "number",
+      "description": "Drop records priced below this value in the selected currency (retail price on release calendars).",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "number",
+      "description": "Drop records priced above this value in the selected currency (retail price on release calendars).",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "minSalesLast72Hours": {
+      "title": "Minimum sales in 72 hours",
+      "type": "integer",
+      "description": "Keep StockX products that sold at least this many units in the last 72 hours. Products without a count are kept.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "includeProductDetails": {
+      "title": "Fetch product details",
+      "type": "boolean",
+      "description": "When browsing or searching StockX, fetch each product's full record. On Stadium Goods it enables detail enrichment where available.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Detail & sales"
+    },
+    "includeVariants": {
+      "title": "Include per-size order book",
+      "type": "boolean",
+      "description": "Add per-size prices/order-book rows to full product records on StockX, GOAT and Stadium Goods.",
+      "default": true,
+      "prefill": false
+    },
+    "includeSalesHistory": {
+      "title": "Include recent sales",
+      "type": "boolean",
+      "description": "StockX only: add recent individual sales to each product record. Use mode=salesHistory to emit sales as separate rows.",
+      "default": false,
+      "prefill": false
+    },
+    "salesLimit": {
+      "title": "Sales per product",
+      "type": "integer",
+      "description": "StockX only: maximum individual sales to collect per product (1-500).",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50,
+      "prefill": 50
+    },
+    "salesCondition": {
+      "title": "Sale condition",
+      "type": "string",
+      "description": "Condition filter for StockX sales history. If StockX does not serve filtered sales for a product, all conditions are returned and the run says so.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "new-and-verified",
+        "new-other",
+        "used"
+      ],
+      "enumTitles": [
+        "All conditions",
+        "New & Verified",
+        "New - Other",
+        "Used"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on emitted records. StockX itself caps each query at 1,000 results.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 25,
+      "prefill": 1,
+      "sectionCaption": "Limits"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Maximum listing, calendar or collection pages per query. StockX stops at 25 pages of 40 products.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 5,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

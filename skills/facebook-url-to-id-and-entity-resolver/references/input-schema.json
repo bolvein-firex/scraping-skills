@@ -1,0 +1,50 @@
+{
+  "title": "Facebook URL & ID Resolver input",
+  "description": "Resolve public Facebook URLs, handles or numeric IDs to canonical links, numeric IDs and entity metadata. No login, cookies or API key are needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Facebook URLs, handles or IDs",
+      "type": "array",
+      "description": "One public Facebook link per line. Pages, profiles, groups, group posts, Page posts and permalinks, videos, watch links, Reels, photos, events, Ad Library links, fb.watch and /share/ links, vanity names and @handles are accepted. Mobile, mbasic, web, locale subdomains, fb.com and tracking parameters are normalised automatically.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "https://www.facebook.com/nintendo"
+      ],
+      "sectionCaption": "Inputs"
+    },
+    "ids": {
+      "title": "Numeric IDs to reverse",
+      "type": "array",
+      "description": "Optional numeric Facebook IDs (Page, profile, group, post, video, Reel or photo). Each ID is resolved to its canonical URL and entity type, so a list of IDs can be audited or turned back into links.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "includeMetadata": {
+      "title": "Include extra metadata",
+      "type": "boolean",
+      "description": "Add Page category, followers and talking-about counts; group privacy, exact member count, activity, creation date, description, rules count, locations and tags; post text and engagement; video views, reactions and duration; and Ad Library creative details. Turn this off for the fastest ID-only runs.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Output"
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Hard cap on returned records. One record is emitted for every unique input, and duplicate inputs resolving to the same entity are collapsed.",
+      "default": 100,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

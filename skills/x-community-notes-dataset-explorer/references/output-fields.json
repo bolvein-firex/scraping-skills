@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/xyrelith-data/twitter-community-notes",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "noteId",
+      "label": "Note Id"
+    },
+    {
+      "field": "postId",
+      "label": "Post Id"
+    },
+    {
+      "field": "classification",
+      "label": "Classification"
+    },
+    {
+      "field": "currentStatus",
+      "label": "Current Status"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    },
+    {
+      "field": "citedUrlCount",
+      "label": "Cited Url Count"
+    },
+    {
+      "field": "summary",
+      "label": "Summary"
+    }
+  ],
+  "all": [
+    "noteId",
+    "postId",
+    "classification",
+    "currentStatus",
+    "createdAt",
+    "citedUrlCount",
+    "summary",
+    "statusLabel",
+    "firstNonNmrStatus",
+    "latestNonNmrStatus",
+    "statusLocked",
+    "decidedBy",
+    "participantId",
+    "enrollmentState",
+    "modelingPopulation",
+    "modelingGroup",
+    "numberOfTimesEarnedOut",
+    "notesAuthoredCount"
+  ]
+}

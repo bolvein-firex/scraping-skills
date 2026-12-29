@@ -1,0 +1,126 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/foodpanda-restaurant-discovery-and-full-menu",
+  "source": "dataset-schema",
+  "build": "1.2.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Platform"
+    },
+    {
+      "field": "name",
+      "label": "Vendor"
+    },
+    {
+      "field": "cuisines",
+      "label": "Cuisines"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "vendorType",
+      "label": "Type"
+    },
+    {
+      "field": "isOpen",
+      "label": "Open"
+    },
+    {
+      "field": "deliveryFee",
+      "label": "Delivery Fee"
+    },
+    {
+      "field": "minimumOrder",
+      "label": "Min Order"
+    },
+    {
+      "field": "estimatedDeliveryTime",
+      "label": "ETA"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    }
+  ],
+  "all": [
+    "source",
+    "name",
+    "cuisines",
+    "rating",
+    "vendorType",
+    "isOpen",
+    "deliveryFee",
+    "minimumOrder",
+    "estimatedDeliveryTime",
+    "city",
+    "country",
+    "sourceUrl",
+    "menuCategoryCount",
+    "menuItemCount",
+    "itemsWithImageCount",
+    "itemsWithDescCount",
+    "reviewCount",
+    "address",
+    "scrapedAt",
+    "recordType",
+    "vendorCode",
+    "vendorUrl",
+    "vendorId",
+    "restaurantId",
+    "branchId",
+    "brandId",
+    "brandName",
+    "slug",
+    "description",
+    "heroImageUrl",
+    "logoUrl",
+    "imageUrl",
+    "ratingPercent",
+    "totalRatings",
+    "totalReviews",
+    "cuisine",
+    "foodCharacteristics",
+    "isHalal",
+    "isVegetarian",
+    "isVeg",
+    "storeType",
+    "status",
+    "isNew",
+    "isSuperVendor",
+    "isTopRated",
+    "isSponsored",
+    "isMarketplace",
+    "storeTier",
+    "deliveryMethods",
+    "isDeliveryEnabled",
+    "isPickupEnabled",
+    "addressLine2",
+    "postcode",
+    "countryName",
+    "latitude",
+    "longitude",
+    "distanceKm",
+    "deliveryFeeLabel",
+    "deliveryTimeMinutes",
+    "deliveryTimeText",
+    "costForTwo",
+    "costForTwoAmount",
+    "currency",
+    "promotionText",
+    "discountText",
+    "offers",
+    "hasDiscount",
+    "hasFreeDelivery",
+    "phone",
+    "timezone",
+    "menu",
+    "menuTruncated",
+    "rank"
+  ]
+}

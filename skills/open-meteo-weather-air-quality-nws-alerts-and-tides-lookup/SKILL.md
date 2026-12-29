@@ -13,6 +13,9 @@ Get forecasts, historical weather, climate normals, marine, flood and tide data 
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Put your site forecast in one sheet](https://www.youtube.com/shorts/op3Q_oOAW3Q)
+
 ## When to use
 
 Use this skill when the user wants:

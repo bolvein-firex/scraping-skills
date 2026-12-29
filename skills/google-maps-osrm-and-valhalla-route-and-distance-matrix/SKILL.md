@@ -13,6 +13,9 @@ Get driving, walking, cycling and transit directions for multi-stop trips with r
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Find the longest drives in your itinerary](https://www.youtube.com/shorts/RIsJYkdxViY)
+
 ## When to use
 
 Use this skill when the user wants:

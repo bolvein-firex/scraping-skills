@@ -1,0 +1,72 @@
+{
+  "actor": "https://apify.com/xyrelith-data/linkedin-public-profile-credentials-and-company",
+  "source": "dataset-schema",
+  "build": "1.0.1",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "headline",
+      "label": "Headline"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "currentTitle",
+      "label": "Current Title"
+    },
+    {
+      "field": "currentCompany",
+      "label": "Company Data"
+    },
+    {
+      "field": "followersCount",
+      "label": "Followers"
+    },
+    {
+      "field": "connectionsCount",
+      "label": "Connections"
+    },
+    {
+      "field": "dataQuality",
+      "label": "Data Quality"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile URL"
+    }
+  ],
+  "all": [
+    "name",
+    "headline",
+    "location",
+    "currentTitle",
+    "currentCompany",
+    "followersCount",
+    "connectionsCount",
+    "dataQuality",
+    "profileUrl",
+    "scrapedAt",
+    "summary",
+    "profilePicture",
+    "profileUrn",
+    "publicIdentifier",
+    "allTitles",
+    "skills",
+    "languages",
+    "certifications",
+    "publications",
+    "recommendations",
+    "courses",
+    "recentPosts",
+    "recentArticles",
+    "missingFields",
+    "inputUrl",
+    "order",
+    "pageVariant"
+  ]
+}

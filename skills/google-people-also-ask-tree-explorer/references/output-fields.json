@@ -1,0 +1,34 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-paa-tree",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "seed",
+      "label": "Seed"
+    },
+    {
+      "field": "question",
+      "label": "Question"
+    },
+    {
+      "field": "depth",
+      "label": "Depth"
+    },
+    {
+      "field": "parentQuestion",
+      "label": "Parent Question"
+    },
+    {
+      "field": "answerSourceDomain",
+      "label": "Answer Source Domain"
+    }
+  ],
+  "all": [
+    "seed",
+    "question",
+    "depth",
+    "parentQuestion",
+    "answerSourceDomain"
+  ]
+}

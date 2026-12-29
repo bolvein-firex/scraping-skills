@@ -1,0 +1,250 @@
+{
+  "title": "Kleinanzeigen Classifieds Scraper",
+  "description": "Collect Kleinanzeigen.de classified ads by keyword, category, location or saved search URL. Returns prices, locations, dates, images, seller details and category-specific attributes. No cookies, login or proxy needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchUrls": {
+      "title": "Search URLs",
+      "type": "array",
+      "description": "Kleinanzeigen search-result URLs. Paste any search, category or filtered search from the site. The actor adds its own filters and walks the pages.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.kleinanzeigen.de/s-autos/k0c216"
+      ],
+      "example": [
+        "https://www.kleinanzeigen.de/s-autos/k0c216",
+        "https://www.kleinanzeigen.de/s-berlin/autos/k0l3331c216"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "What to scrape",
+      "sectionDescription": "Use search URLs, a keyword search, or direct listing URLs. At least one source is required."
+    },
+    "searchKeywords": {
+      "title": "Search keywords",
+      "type": "string",
+      "description": "Search Kleinanzeigen by keyword, for example \"BMW E61\" or \"iPhone 15 Pro\". Combine with category, location and the filters below.",
+      "editor": "textfield"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Restrict a keyword search to one top-level Kleinanzeigen category.",
+      "editor": "select",
+      "default": "",
+      "enum": [
+        "",
+        "216",
+        "161",
+        "80",
+        "17",
+        "153",
+        "195",
+        "102",
+        "297",
+        "130",
+        "185",
+        "73",
+        "231",
+        "286"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Autos",
+        "Elektronik",
+        "Haus & Garten",
+        "Familie, Kind & Baby",
+        "Mode & Beauty",
+        "Immobilien",
+        "Jobs",
+        "Dienstleistungen",
+        "Haustiere",
+        "Freizeit, Hobby & Nachbarschaft",
+        "Musik, Filme & Bücher",
+        "Eintrittskarten & Tickets",
+        "Unterricht & Kurse"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "City, district or German postal code for a keyword search, for example \"Berlin\" or \"10115\".",
+      "editor": "textfield"
+    },
+    "radiusKm": {
+      "title": "Radius (km)",
+      "type": "string",
+      "description": "Search radius around the location. Only used when a location is set.",
+      "editor": "select",
+      "default": "0",
+      "enum": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "30",
+        "50",
+        "100",
+        "200"
+      ],
+      "enumTitles": [
+        "Exact location",
+        "5 km",
+        "10 km",
+        "20 km",
+        "30 km",
+        "50 km",
+        "100 km",
+        "200 km"
+      ]
+    },
+    "listingUrls": {
+      "title": "Direct listing URLs",
+      "type": "array",
+      "description": "Full Kleinanzeigen ad URLs to fetch individually without a search. Expired or removed ads are skipped.",
+      "editor": "stringList",
+      "example": [
+        "https://www.kleinanzeigen.de/s-anzeige/audi-80-tuev-technisch-top-wenige-kilometer-oldtimer/3572927701-216-7402"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "minPrice": {
+      "title": "Minimum price (EUR)",
+      "type": "integer",
+      "description": "Only return listings at or above this price. Applied on Kleinanzeigen and again on the returned records.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10000000,
+      "sectionCaption": "Filters",
+      "sectionDescription": "Narrow the result set by price, seller type, ad type or sort order."
+    },
+    "maxPrice": {
+      "title": "Maximum price (EUR)",
+      "type": "integer",
+      "description": "Only return listings at or below this price.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "sellerType": {
+      "title": "Seller type",
+      "type": "string",
+      "description": "Show only private sellers, only commercial sellers, or both.",
+      "editor": "select",
+      "default": "",
+      "enum": [
+        "",
+        "private",
+        "commercial"
+      ],
+      "enumTitles": [
+        "All sellers",
+        "Private sellers",
+        "Commercial sellers"
+      ]
+    },
+    "adType": {
+      "title": "Ad type",
+      "type": "string",
+      "description": "Show only sale offers, only wanted ads, or both.",
+      "editor": "select",
+      "default": "",
+      "enum": [
+        "",
+        "offer",
+        "want"
+      ],
+      "enumTitles": [
+        "All ads",
+        "Offers",
+        "Wanted ads"
+      ]
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Order used by Kleinanzeigen for the search results.",
+      "editor": "select",
+      "default": "",
+      "enum": [
+        "",
+        "recommended",
+        "newest",
+        "priceAsc",
+        "priceDesc"
+      ],
+      "enumTitles": [
+        "Site default",
+        "Recommended",
+        "Newest first",
+        "Lowest price first",
+        "Highest price first"
+      ]
+    },
+    "shipping": {
+      "title": "Shipping",
+      "type": "string",
+      "description": "Show only ads that can be shipped, only local pickup, or both.",
+      "editor": "select",
+      "default": "",
+      "enum": [
+        "",
+        "possible",
+        "pickup"
+      ],
+      "enumTitles": [
+        "All ads",
+        "Shipping possible",
+        "Pickup only"
+      ]
+    },
+    "buyNowOnly": {
+      "title": "Buy-now listings only",
+      "type": "boolean",
+      "description": "Keep only ads that can be bought directly through Kleinanzeigen.",
+      "default": false,
+      "prefill": false
+    },
+    "photosOnly": {
+      "title": "Only ads with photos",
+      "type": "boolean",
+      "description": "Skip ads without a photo.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum listings",
+      "type": "integer",
+      "description": "Stop after this many listings across all searches and direct URLs.",
+      "editor": "number",
+      "default": 100,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000,
+      "sectionCaption": "Run options",
+      "sectionDescription": "Control how many pages and listings the run collects."
+    },
+    "maxPages": {
+      "title": "Maximum pages per search",
+      "type": "integer",
+      "description": "Search-result pages to walk per search URL. Each page holds about 25 listings.",
+      "editor": "number",
+      "default": 10,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "scrapeDetails": {
+      "title": "Open each listing",
+      "type": "boolean",
+      "description": "Open every ad page for the full description, all images, seller details and category-specific attributes. Turn off for a faster, card-only export.",
+      "default": true,
+      "prefill": false
+    }
+  },
+  "required": []
+}

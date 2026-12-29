@@ -1,0 +1,106 @@
+{
+  "actor": "https://apify.com/xyrelith-data/stockx-market-price-and-sales-history-finder",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "siteName",
+      "label": "Site Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "sku",
+      "label": "Sku"
+    },
+    {
+      "field": "lowestAsk",
+      "label": "Lowest Ask"
+    },
+    {
+      "field": "lowestAskPrice",
+      "label": "Lowest Ask Price"
+    },
+    {
+      "field": "highestBid",
+      "label": "Highest Bid"
+    },
+    {
+      "field": "lastSale",
+      "label": "Last Sale"
+    },
+    {
+      "field": "salesLast72Hours",
+      "label": "Sales Last72 Hours"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "retailPrice",
+      "label": "Retail Price"
+    },
+    {
+      "field": "releaseDate",
+      "label": "Release Date"
+    },
+    {
+      "field": "styleCode",
+      "label": "Style Code"
+    },
+    {
+      "field": "colorway",
+      "label": "Colorway"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "productUrl",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "source",
+    "siteName",
+    "recordType",
+    "title",
+    "name",
+    "brand",
+    "category",
+    "sku",
+    "lowestAsk",
+    "lowestAskPrice",
+    "highestBid",
+    "lastSale",
+    "salesLast72Hours",
+    "price",
+    "retailPrice",
+    "releaseDate",
+    "styleCode",
+    "colorway",
+    "currency",
+    "productUrl",
+    "sourceUrl"
+  ]
+}

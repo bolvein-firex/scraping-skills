@@ -1,0 +1,166 @@
+{
+  "title": "TikTok Creator Finder Input",
+  "description": "Find TikTok creators for keywords, niches or brands. Collects account cards and matching-video authors, optionally expands through related searches and hashtags, enriches public profiles, and filters the shortlist.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search Queries",
+      "type": "array",
+      "description": "Keywords, niches or brands to find creators for. A TikTok search URL with a q parameter is also accepted. Each query is searched independently.",
+      "editor": "stringList",
+      "prefill": [
+        "fitness coach"
+      ],
+      "example": [
+        "fitness coach",
+        "vegan bakery",
+        "skincare routine"
+      ]
+    },
+    "maxCreatorsPerQuery": {
+      "title": "Max Creators Per Query",
+      "type": "integer",
+      "description": "Maximum creators to return for each query after filters. TikTok's search pool and the profile lookups limit how many can be collected from one keyword.",
+      "sectionCaption": "Search scope",
+      "default": 20,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxSearchVideosPerQuery": {
+      "title": "Max Matching Videos To Scan",
+      "type": "integer",
+      "description": "How many TikTok search videos to scan per query while collecting their authors. Account cards are always read from the first page. A larger scan can surface more creators but takes longer.",
+      "default": 100,
+      "prefill": 15,
+      "minimum": 15,
+      "maximum": 500
+    },
+    "includeAccountCards": {
+      "title": "Include Account Cards",
+      "type": "boolean",
+      "description": "Collect the account cards TikTok shows at the top of general search results. These are usually the strongest keyword matches.",
+      "default": true,
+      "prefill": true
+    },
+    "includeVideoAuthors": {
+      "title": "Include Video Authors",
+      "type": "boolean",
+      "description": "Collect the creators behind every matching search video, ranked by where their best video appeared.",
+      "default": true,
+      "prefill": true
+    },
+    "includeProfileDetails": {
+      "title": "Fetch Public Profile Details",
+      "type": "boolean",
+      "description": "Open each creator's public profile to fill exact follower, following, likes and video counts, bio link, language, join date and account flags. Turn this off for a faster, lighter run that keeps the counts TikTok shows in search.",
+      "sectionCaption": "Creator profile",
+      "default": true,
+      "prefill": true
+    },
+    "enableExpansion": {
+      "title": "Expand Beyond the Keyword",
+      "type": "boolean",
+      "description": "Run extra searches built from the keyword's own results: TikTok's related searches and the most-used hashtags. Widens the creator pool but takes longer.",
+      "sectionCaption": "Discovery expansion",
+      "default": true,
+      "prefill": false
+    },
+    "expandWithRelatedSearches": {
+      "title": "Use Related Searches",
+      "type": "boolean",
+      "description": "Expand with TikTok's suggestions for the keyword, such as longer or adjacent phrases.",
+      "default": true,
+      "prefill": false
+    },
+    "expandWithHashtags": {
+      "title": "Use Top Hashtags",
+      "type": "boolean",
+      "description": "Expand with the hashtags most reused across the keyword's matching videos.",
+      "default": true,
+      "prefill": false
+    },
+    "maxExpansionQueriesPerQuery": {
+      "title": "Max Expansion Searches Per Query",
+      "type": "integer",
+      "description": "Total extra searches per keyword, shared between related searches and hashtags. Set 0 to disable expansion.",
+      "default": 3,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 10
+    },
+    "minFollowers": {
+      "title": "Minimum Followers",
+      "type": "integer",
+      "description": "Keep creators with at least this many followers. Creators whose follower count cannot be read are dropped when this is set.",
+      "sectionCaption": "Creator filters",
+      "minimum": 0
+    },
+    "maxFollowers": {
+      "title": "Maximum Followers",
+      "type": "integer",
+      "description": "Keep creators with at most this many followers. Leave blank for no upper limit.",
+      "minimum": 0
+    },
+    "minHeartCount": {
+      "title": "Minimum Total Likes",
+      "type": "integer",
+      "description": "Keep creators whose videos have at least this many total likes. Requires exact profile details for creators whose search data has no like count.",
+      "minimum": 0
+    },
+    "minVideoCount": {
+      "title": "Minimum Video Count",
+      "type": "integer",
+      "description": "Keep creators who have published at least this many videos. Requires public profile details.",
+      "minimum": 0
+    },
+    "verifiedOnly": {
+      "title": "Verified Accounts Only",
+      "type": "boolean",
+      "description": "Keep only creators with TikTok's verified badge.",
+      "default": false,
+      "prefill": false
+    },
+    "hasBioLinkOnly": {
+      "title": "Require A Bio Link",
+      "type": "boolean",
+      "description": "Keep only creators whose public profile has a clickable bio link.",
+      "default": false,
+      "prefill": false
+    },
+    "bioKeyword": {
+      "title": "Bio Keyword",
+      "type": "string",
+      "description": "Keep only creators whose bio contains this text, case-insensitive. For example coach, vegan or miami.",
+      "editor": "textfield"
+    },
+    "excludePrivateAccounts": {
+      "title": "Exclude Private Accounts",
+      "type": "boolean",
+      "description": "Drop creators whose account is marked private.",
+      "default": false,
+      "prefill": false
+    },
+    "minMatchingVideos": {
+      "title": "Minimum Matching Videos",
+      "type": "integer",
+      "description": "Keep creators with at least this many matching search videos. Account-card-only creators have zero, so set this to 0 to include them.",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 500
+    },
+    "dedupeAcrossQueries": {
+      "title": "One Row Per Creator",
+      "type": "boolean",
+      "description": "When several keywords find the same creator, return one combined row with every query listed. Turn off to return one row per creator per query.",
+      "sectionCaption": "Output",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "queries"
+  ]
+}

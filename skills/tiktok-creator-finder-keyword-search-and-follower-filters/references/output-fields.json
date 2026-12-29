@@ -1,0 +1,62 @@
+{
+  "actor": "https://apify.com/xyrelith-data/tiktok-creator-search-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.16",
+  "shown": [
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "displayName",
+      "label": "Display Name"
+    },
+    {
+      "field": "verified",
+      "label": "Verified"
+    },
+    {
+      "field": "followerCount",
+      "label": "Followers"
+    },
+    {
+      "field": "heartCount",
+      "label": "Total Likes"
+    },
+    {
+      "field": "videoCount",
+      "label": "Videos"
+    },
+    {
+      "field": "matchingVideoCount",
+      "label": "Matching Videos"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile URL"
+    }
+  ],
+  "all": [
+    "rank",
+    "username",
+    "displayName",
+    "verified",
+    "followerCount",
+    "heartCount",
+    "videoCount",
+    "query",
+    "matchingVideoCount",
+    "profileUrl",
+    "bio",
+    "bioLink",
+    "bioEmails",
+    "language",
+    "createdAt",
+    "isSeller",
+    "privateAccount"
+  ]
+}

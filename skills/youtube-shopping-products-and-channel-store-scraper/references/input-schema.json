@@ -1,0 +1,276 @@
+{
+  "title": "YouTube Shopping Products & Channel Store Scraper Input",
+  "description": "Scrape YouTube Shopping products from channel store tabs, video merchandise shelves and tagged-product panels without cookies or an API key.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to scrape: a channel Store tab, products tagged in specific videos, a full channel scan (Store plus latest videos and Shorts), a YouTube search for shopping-badged videos, or a mix of all inputs.",
+      "editor": "select",
+      "enum": [
+        "channelStore",
+        "videoProducts",
+        "channelScan",
+        "search",
+        "mixed"
+      ],
+      "enumTitles": [
+        "Channel Store tab",
+        "Specific videos",
+        "Channel full scan (Store + latest videos)",
+        "Search for shopping videos",
+        "Mixed channels, videos and searches"
+      ],
+      "default": "channelStore",
+      "prefill": "channelStore"
+    },
+    "channels": {
+      "title": "Channels",
+      "type": "array",
+      "description": "Channel handles, URLs or IDs for the channel modes. Accepts @handle, /channel/UC..., /c/name, /user/name or a bare UC... ID. Example: @LofiGirl.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "@LofiGirl"
+      ]
+    },
+    "videos": {
+      "title": "Videos",
+      "type": "array",
+      "description": "Video URLs or 11-character IDs for the specific-videos mode, including live streams and Shorts links. Example: https://www.youtube.com/watch?v=jfKfPfyJRdk.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Keywords for search mode. YouTube results are filtered to videos that show a Shopping product badge, then their product cards are collected.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxVideosPerChannel": {
+      "title": "Videos per channel to scan",
+      "type": "integer",
+      "description": "Latest uploads to inspect for product tags in channel full scan mode. 0 scans the Store tab only.",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "editor": "number",
+      "prefill": 0
+    },
+    "maxVideosPerSearch": {
+      "title": "Videos per search",
+      "type": "integer",
+      "description": "Shopping-badged search results to open per query in search or mixed mode.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 50,
+      "editor": "number",
+      "prefill": 5
+    },
+    "includeShorts": {
+      "title": "Include Shorts in channel scans",
+      "type": "boolean",
+      "description": "Also scan the channel's Shorts tab for product cards in channelScan and mixed modes. Direct Shorts URLs are always supported.",
+      "default": true,
+      "prefill": false
+    },
+    "includeDescriptionLinks": {
+      "title": "Include description links",
+      "type": "boolean",
+      "description": "Add low-confidence external links found in video descriptions as separate rows. They may be sponsors or websites, not confirmed products, and get no invented title or price.",
+      "default": false,
+      "prefill": false
+    },
+    "maxProductsPerInput": {
+      "title": "Max products per channel or video",
+      "type": "integer",
+      "description": "Product rows to collect for each channel or video before moving to the next input.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000,
+      "editor": "number",
+      "prefill": 2
+    },
+    "maxItems": {
+      "title": "Max items total",
+      "type": "integer",
+      "description": "Dataset rows to collect across the whole run, including per-input status rows.",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 20000,
+      "editor": "number",
+      "prefill": 5
+    },
+    "deduplicate": {
+      "title": "Remove duplicate products",
+      "type": "boolean",
+      "description": "Keep one row per product, merging a product that appears in several shelves or on several inputs.",
+      "default": true,
+      "prefill": true
+    },
+    "includeInputStatus": {
+      "title": "Add a status row per input",
+      "type": "boolean",
+      "description": "Add one row per channel or video showing whether a store or product panel exists, plus counts. Useful for channels without a store.",
+      "default": true,
+      "prefill": true
+    },
+    "includeUnavailable": {
+      "title": "Include unavailable products",
+      "type": "boolean",
+      "description": "Keep products marked unavailable or limited in the current region. When off, only products with a working price are kept.",
+      "default": true,
+      "prefill": true
+    },
+    "region": {
+      "title": "Region",
+      "type": "string",
+      "description": "Two-letter region used for the request context. Prices and currency follow the region of the exit IP (the cloud default is the United States).",
+      "editor": "select",
+      "enum": [
+        "US",
+        "GB",
+        "CA",
+        "AU",
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "NL",
+        "SE",
+        "PL",
+        "PT",
+        "IE",
+        "BR",
+        "MX",
+        "AR",
+        "CL",
+        "CO",
+        "JP",
+        "KR",
+        "IN",
+        "ID",
+        "PH",
+        "SG",
+        "MY",
+        "TH",
+        "VN",
+        "TR",
+        "AE",
+        "SA",
+        "ZA",
+        "NG",
+        "EG",
+        "PK",
+        "BD",
+        "RU",
+        "UA"
+      ],
+      "enumTitles": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "Australia",
+        "Germany",
+        "France",
+        "Italy",
+        "Spain",
+        "Netherlands",
+        "Sweden",
+        "Poland",
+        "Portugal",
+        "Ireland",
+        "Brazil",
+        "Mexico",
+        "Argentina",
+        "Chile",
+        "Colombia",
+        "Japan",
+        "South Korea",
+        "India",
+        "Indonesia",
+        "Philippines",
+        "Singapore",
+        "Malaysia",
+        "Thailand",
+        "Vietnam",
+        "Turkey",
+        "United Arab Emirates",
+        "Saudi Arabia",
+        "South Africa",
+        "Nigeria",
+        "Egypt",
+        "Pakistan",
+        "Bangladesh",
+        "Russia",
+        "Ukraine"
+      ],
+      "default": "US",
+      "prefill": "US"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Interface language for YouTube's response. Product titles and descriptions stay in the creator's language.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "pt",
+        "de",
+        "fr",
+        "it",
+        "nl",
+        "pl",
+        "tr",
+        "ru",
+        "ar",
+        "hi",
+        "bn",
+        "id",
+        "ja",
+        "ko",
+        "th",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "Portuguese",
+        "German",
+        "French",
+        "Italian",
+        "Dutch",
+        "Polish",
+        "Turkish",
+        "Russian",
+        "Arabic",
+        "Hindi",
+        "Bengali",
+        "Indonesian",
+        "Japanese",
+        "Korean",
+        "Thai",
+        "Vietnamese",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)"
+      ],
+      "default": "en",
+      "prefill": "en"
+    }
+  }
+}

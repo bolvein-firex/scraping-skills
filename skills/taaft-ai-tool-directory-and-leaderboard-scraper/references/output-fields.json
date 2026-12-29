@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/taaft-ai-tool-directory-and-leaderboard-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "shortDescription",
+      "label": "Short Description"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "pricingSummary",
+      "label": "Pricing Summary"
+    },
+    {
+      "field": "viewsCount",
+      "label": "Views Count"
+    },
+    {
+      "field": "savesCount",
+      "label": "Saves Count"
+    },
+    {
+      "field": "averageRating",
+      "label": "Average Rating"
+    },
+    {
+      "field": "toolUrl",
+      "label": "Tool Url"
+    }
+  ],
+  "all": [
+    "name",
+    "shortDescription",
+    "category",
+    "pricingSummary",
+    "viewsCount",
+    "savesCount",
+    "averageRating",
+    "toolUrl"
+  ]
+}

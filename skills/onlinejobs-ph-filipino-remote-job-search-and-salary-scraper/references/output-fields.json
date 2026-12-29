@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/online-jobs-ph-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "employerName",
+      "label": "Employer Name"
+    },
+    {
+      "field": "employmentType",
+      "label": "Employment Type"
+    },
+    {
+      "field": "salaryText",
+      "label": "Salary Text"
+    },
+    {
+      "field": "salaryMonthlyMinPhp",
+      "label": "Salary Monthly Min Php"
+    },
+    {
+      "field": "salaryMonthlyMaxPhp",
+      "label": "Salary Monthly Max Php"
+    },
+    {
+      "field": "hoursPerWeek",
+      "label": "Hours Per Week"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "skills",
+      "label": "Skills"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "employerName",
+    "employmentType",
+    "salaryText",
+    "salaryMonthlyMinPhp",
+    "salaryMonthlyMaxPhp",
+    "hoursPerWeek",
+    "postedDate",
+    "skills",
+    "jobUrl"
+  ]
+}

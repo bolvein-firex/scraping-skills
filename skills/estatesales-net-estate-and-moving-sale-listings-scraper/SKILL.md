@@ -13,6 +13,9 @@ Scrape EstateSales.net estate and moving sales across the US. Search by state, c
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your local estate sale list in one sheet](https://www.youtube.com/shorts/l3UPeKSk00Y)
+
 ## When to use
 
 Use this skill when the user wants:

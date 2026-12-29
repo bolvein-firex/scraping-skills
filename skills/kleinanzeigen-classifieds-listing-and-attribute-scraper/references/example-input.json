@@ -1,0 +1,9 @@
+{
+  "searchUrls": [
+    "https://www.kleinanzeigen.de/s-autos/k0c216"
+  ],
+  "maxItems": 25,
+  "maxPages": 1,
+  "scrapeDetails": false,
+  "location": "New York, NY"
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "sellers",
+  "searchQueries": [
+    "iphone 13"
+  ],
+  "sellerUsernames": [
+    "musicmagpie"
+  ],
+  "includeStoreDetails": false,
+  "maxSellers": 1,
+  "maxListingsToScan": 25
+}

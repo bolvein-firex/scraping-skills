@@ -1,0 +1,143 @@
+{
+  "title": "LinkedIn Job Demand & Salary Index Input",
+  "description": "Choose labour-market cells (keyword x location) or companies to benchmark. The actor reports public LinkedIn open-role counts, new-posting windows, sample-based hiring shares, seniority/industry mix and disclosed salary percentiles.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "marketIndex builds one row per keyword x location cell; companyBenchmark builds one row per company with sample diffing against the previous run.",
+      "editor": "select",
+      "enum": [
+        "marketIndex",
+        "companyBenchmark"
+      ],
+      "enumTitles": [
+        "Keyword x location market index",
+        "Company hiring benchmark"
+      ],
+      "default": "marketIndex",
+      "prefill": "marketIndex"
+    },
+    "keywords": {
+      "title": "Role keywords",
+      "type": "array",
+      "description": "(mode=marketIndex) Role or skill keywords, one search per keyword x location. Example: \"data engineer\".",
+      "editor": "stringList",
+      "prefill": [
+        "data engineer"
+      ],
+      "default": []
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "(mode=marketIndex) Countries, regions or cities in any language or a LinkedIn geoId (e.g. \"Germany\", \"New York, NY\", \"geoId:103644278\"). An unrecognised location that LinkedIn silently replaces is re-resolved, or skipped with a warning.",
+      "editor": "stringList",
+      "prefill": [
+        "Germany"
+      ],
+      "default": []
+    },
+    "companies": {
+      "title": "Companies to benchmark",
+      "type": "array",
+      "description": "(mode=companyBenchmark) Company names, LinkedIn company URLs/slugs, or numeric company IDs. Example: \"Amazon\" or \"https://www.linkedin.com/company/microsoft\".",
+      "editor": "stringList",
+      "prefill": [
+        "Amazon"
+      ],
+      "default": []
+    },
+    "timePosted": {
+      "title": "Posted within",
+      "type": "string",
+      "description": "(mode=marketIndex) Base open-role count window. Company benchmarks always count all open roles and report 24-hour and 7-day counts separately. The actor always reports 24-hour and 7-day market counts separately.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "24h",
+        "3d",
+        "week",
+        "month"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Past 24 hours",
+        "Past 3 days",
+        "Past week",
+        "Past month"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "easyApply": {
+      "title": "Easy Apply only",
+      "type": "boolean",
+      "description": "Restrict counts and samples to postings accepting Easy Apply.",
+      "default": false,
+      "prefill": false
+    },
+    "under10Applicants": {
+      "title": "Under 10 applicants",
+      "type": "boolean",
+      "description": "Restrict counts and samples to postings with fewer than 10 applicants at query time.",
+      "default": false,
+      "prefill": false
+    },
+    "companyIds": {
+      "title": "Company ID filter",
+      "type": "array",
+      "description": "(mode=marketIndex) Optional numeric LinkedIn company IDs; every cell is then restricted to those employers.",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxCells": {
+      "title": "Maximum cells",
+      "type": "integer",
+      "description": "Hard cap on output rows (keyword x location cells, or companies).",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50,
+      "prefill": 1
+    },
+    "maxSampledJobsPerCell": {
+      "title": "Jobs sampled per cell",
+      "type": "integer",
+      "description": "How many search-result cards to collect per cell, from 10 to 200. They feed the company, location, workplace and posting-age shares.",
+      "minimum": 10,
+      "maximum": 200,
+      "default": 60,
+      "prefill": 20
+    },
+    "maxJobDetailsPerCell": {
+      "title": "Job details per cell",
+      "type": "integer",
+      "description": "How many sampled postings to open for seniority, employment type, industry and disclosed salary. 0 disables detail enrichment.",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 20,
+      "prefill": 5
+    },
+    "topCompaniesCount": {
+      "title": "Top employers per cell",
+      "type": "integer",
+      "description": "How many hiring companies to list per market cell.",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 10,
+      "prefill": 5
+    },
+    "includeSalaryStats": {
+      "title": "Salary statistics",
+      "type": "boolean",
+      "description": "Compute disclosed-salary percentiles from sampled postings. Turn off to skip salary parsing.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

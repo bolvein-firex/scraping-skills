@@ -1,0 +1,83 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/ebay-business-seller-directory",
+  "source": "dataset-schema",
+  "build": "1.0.11",
+  "shown": [
+    {
+      "field": "sellerUsername",
+      "label": "Seller Username"
+    },
+    {
+      "field": "businessName",
+      "label": "Business Name"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "postalCode",
+      "label": "Postal Code"
+    },
+    {
+      "field": "countryCode",
+      "label": "Country Code"
+    },
+    {
+      "field": "vatNumber",
+      "label": "Vat Number"
+    },
+    {
+      "field": "tradeRegisterNumber",
+      "label": "Trade Register Number"
+    },
+    {
+      "field": "email",
+      "label": "Email"
+    },
+    {
+      "field": "phone",
+      "label": "Phone"
+    },
+    {
+      "field": "matchingListingsCount",
+      "label": "Matching Listings Count"
+    },
+    {
+      "field": "marketplace",
+      "label": "Marketplace"
+    },
+    {
+      "field": "storeUrl",
+      "label": "Store Url"
+    }
+  ],
+  "all": [
+    "sellerUsername",
+    "businessName",
+    "companyName",
+    "city",
+    "postalCode",
+    "countryCode",
+    "vatNumber",
+    "tradeRegisterNumber",
+    "email",
+    "phone",
+    "matchingListingsCount",
+    "marketplace",
+    "storeUrl",
+    "sourceUrl",
+    "recordType",
+    "startedAt",
+    "listingsScanned",
+    "businessSellersFound",
+    "sellersSaved",
+    "privateSellersSkipped",
+    "sellersFilteredOut",
+    "failedFetches"
+  ]
+}

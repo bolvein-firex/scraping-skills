@@ -1,0 +1,8 @@
+{
+  "searchQueries": [
+    "python"
+  ],
+  "includeDetails": false,
+  "maxItems": 25,
+  "mode": "projectSearch"
+}

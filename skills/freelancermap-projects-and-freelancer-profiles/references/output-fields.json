@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/xyrelith-data/freelancermap-it-projects-and-freelancer-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "headline",
+      "label": "Headline"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "contractType",
+      "label": "Contract Type"
+    },
+    {
+      "field": "remoteType",
+      "label": "Remote Type"
+    },
+    {
+      "field": "rate",
+      "label": "Rate"
+    },
+    {
+      "field": "budgetAmount",
+      "label": "Budget Amount"
+    }
+  ],
+  "all": [
+    "title",
+    "name",
+    "headline",
+    "company",
+    "city",
+    "country",
+    "contractType",
+    "remoteType",
+    "rate",
+    "budgetAmount",
+    "sourceUrl"
+  ]
+}

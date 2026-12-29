@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/xyrelith-data/reddit-keyword-monitor-with-score-and-karma",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "dataType",
+      "label": "Data Type"
+    },
+    {
+      "field": "search_term",
+      "label": "Search term"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "subreddit_prefixed",
+      "label": "Subreddit prefixed"
+    },
+    {
+      "field": "score",
+      "label": "Score"
+    },
+    {
+      "field": "num_comments",
+      "label": "Num comments"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "created_at",
+      "label": "Created at"
+    }
+  ],
+  "all": [
+    "dataType",
+    "search_term",
+    "title",
+    "author",
+    "subreddit_prefixed",
+    "score",
+    "num_comments",
+    "url",
+    "created_at"
+  ]
+}

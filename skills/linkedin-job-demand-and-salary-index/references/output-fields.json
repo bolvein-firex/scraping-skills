@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/linkedin-job-demand-salary-index",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "keyword",
+      "label": "Keyword"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "companyName",
+      "label": "Company"
+    },
+    {
+      "field": "openRoles",
+      "label": "Open roles"
+    },
+    {
+      "field": "newRoles24h",
+      "label": "New 24h"
+    },
+    {
+      "field": "newRoles7d",
+      "label": "New 7d"
+    },
+    {
+      "field": "hiringVelocityScore",
+      "label": "Velocity"
+    }
+  ],
+  "all": [
+    "recordType",
+    "keyword",
+    "location",
+    "companyName",
+    "openRoles",
+    "newRoles24h",
+    "newRoles7d",
+    "hiringVelocityScore"
+  ]
+}

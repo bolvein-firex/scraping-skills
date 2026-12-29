@@ -1,0 +1,373 @@
+{
+  "title": "eBay Business Seller Contacts & VAT Directory Input",
+  "description": "Build a deduplicated B2B directory of eBay UK and EU business sellers from the legal trader details eBay publishes on listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to find sellers: search live listings by keyword or category, look up seller usernames, read item IDs/URLs, or route a mixed list of eBay URLs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "sellers",
+        "items",
+        "urls"
+      ],
+      "enumTitles": [
+        "Search listings by keyword or category",
+        "Look up seller usernames",
+        "Read item IDs or listing URLs",
+        "Route eBay URLs"
+      ],
+      "default": "search",
+      "prefill": "sellers"
+    },
+    "searchQueries": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "(mode=search) Keywords to search on each selected marketplace. Every keyword is searched separately and sellers are deduplicated across them.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "iphone 13"
+      ]
+    },
+    "categoryIds": {
+      "title": "Category IDs",
+      "type": "array",
+      "description": "(mode=search) eBay category IDs to browse instead of, or together with, keywords. Paste numeric IDs such as 9355 (mobile phones) or a category URL.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sellerUsernames": {
+      "title": "Seller usernames",
+      "type": "array",
+      "description": "(mode=sellers) eBay usernames or seller/store profile URLs. Each seller's feedback profile is checked, then one active listing is read for the legal contact block.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "musicmagpie"
+      ]
+    },
+    "itemIds": {
+      "title": "Item IDs or listing URLs",
+      "type": "array",
+      "description": "(mode=items) eBay item IDs or full listing URLs. Bare IDs are read on the first selected marketplace; a listing URL is read on its own marketplace. One row per unique business seller is returned.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "startUrls": {
+      "title": "eBay URLs",
+      "type": "array",
+      "description": "(mode=urls) Mixed eBay listing, seller, store, search or category URLs. Each URL is routed to the matching lookup path.",
+      "editor": "requestListSources",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "URL",
+            "description": "eBay listing, seller, store, search or category URL."
+          }
+        }
+      }
+    },
+    "marketplaces": {
+      "title": "Marketplaces",
+      "type": "array",
+      "description": "eBay sites to query (mode=search, sellers, items). EU and UK sites publish the business seller legal block; duplicates are kept once per marketplace.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ebay.co.uk",
+          "ebay.de",
+          "ebay.fr",
+          "ebay.it",
+          "ebay.es",
+          "ebay.ie",
+          "ebay.at",
+          "ebay.be",
+          "ebay.nl",
+          "ebay.pl"
+        ],
+        "enumTitles": [
+          "United Kingdom (ebay.co.uk)",
+          "Germany (ebay.de)",
+          "France (ebay.fr)",
+          "Italy (ebay.it)",
+          "Spain (ebay.es)",
+          "Ireland (ebay.ie)",
+          "Austria (ebay.at)",
+          "Belgium (ebay.be)",
+          "Netherlands (ebay.nl)",
+          "Poland (ebay.pl)"
+        ]
+      },
+      "default": [
+        "ebay.co.uk"
+      ],
+      "prefill": [
+        "ebay.co.uk"
+      ]
+    },
+    "condition": {
+      "title": "Item condition",
+      "type": "string",
+      "description": "(mode=search) Restrict discovered listings to a condition group using eBay's own condition filter.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "new",
+        "used",
+        "refurbished",
+        "forParts"
+      ],
+      "enumTitles": [
+        "Any condition",
+        "New (including open box)",
+        "Used",
+        "Refurbished",
+        "For parts or not working"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "minPrice": {
+      "title": "Minimum item price",
+      "type": "number",
+      "description": "(mode=search) Only discover listings at or above this price, in the marketplace currency. Leave empty for no minimum.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "maxPrice": {
+      "title": "Maximum item price",
+      "type": "number",
+      "description": "(mode=search) Only discover listings at or below this price, in the marketplace currency. Leave empty for no maximum.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "sortBy": {
+      "title": "Search result order",
+      "type": "string",
+      "description": "(mode=search) How eBay orders search results while discovering sellers.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "priceLow",
+        "priceHigh",
+        "newest"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Price: low to high",
+        "Price: high to low",
+        "Newest listings"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "sellerCountries": {
+      "title": "Seller registered countries",
+      "type": "array",
+      "description": "Keep only sellers whose registered business address is in these ISO country codes. Select from the list or type any code (for example GB, DE, FR, IT, ES, NL, PL, CN, US).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enumSuggestedValues": [
+          "GB",
+          "DE",
+          "FR",
+          "IT",
+          "ES",
+          "IE",
+          "AT",
+          "BE",
+          "NL",
+          "PL",
+          "PT",
+          "SE",
+          "DK",
+          "FI",
+          "NO",
+          "CH",
+          "CZ",
+          "HU",
+          "RO",
+          "BG",
+          "GR",
+          "SK",
+          "SI",
+          "HR",
+          "LT",
+          "LV",
+          "EE",
+          "LU",
+          "MT",
+          "CY",
+          "UA",
+          "US",
+          "CA",
+          "CN",
+          "HK",
+          "TR",
+          "IL",
+          "JP",
+          "KR",
+          "TW",
+          "SG",
+          "IN",
+          "AU",
+          "AE",
+          "MX",
+          "BR",
+          "ZA",
+          "NZ"
+        ],
+        "enumTitles": [
+          "United Kingdom",
+          "Germany",
+          "France",
+          "Italy",
+          "Spain",
+          "Ireland",
+          "Austria",
+          "Belgium",
+          "Netherlands",
+          "Poland",
+          "Portugal",
+          "Sweden",
+          "Denmark",
+          "Finland",
+          "Norway",
+          "Switzerland",
+          "Czechia",
+          "Hungary",
+          "Romania",
+          "Bulgaria",
+          "Greece",
+          "Slovakia",
+          "Slovenia",
+          "Croatia",
+          "Lithuania",
+          "Latvia",
+          "Estonia",
+          "Luxembourg",
+          "Malta",
+          "Cyprus",
+          "Ukraine",
+          "United States",
+          "Canada",
+          "China",
+          "Hong Kong",
+          "Turkey",
+          "Israel",
+          "Japan",
+          "South Korea",
+          "Taiwan",
+          "Singapore",
+          "India",
+          "Australia",
+          "United Arab Emirates",
+          "Mexico",
+          "Brazil",
+          "South Africa",
+          "New Zealand"
+        ]
+      }
+    },
+    "minFeedbackScore": {
+      "title": "Minimum feedback score",
+      "type": "integer",
+      "description": "Skip sellers whose eBay feedback score is below this number. Sellers without a readable feedback score are skipped when this is above 0.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "minMatchingListings": {
+      "title": "Minimum matching listings",
+      "type": "integer",
+      "description": "Keep only sellers with at least this many listings in the scanned results. Raise it to focus on high-volume sellers.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1,
+      "prefill": 1
+    },
+    "requireEmail": {
+      "title": "Require an email",
+      "type": "boolean",
+      "description": "Save only sellers whose legal block includes an email address.",
+      "default": false,
+      "prefill": false
+    },
+    "requirePhone": {
+      "title": "Require a phone number",
+      "type": "boolean",
+      "description": "Save only sellers whose legal block includes a phone number.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSellerStats": {
+      "title": "Add feedback and member details",
+      "type": "boolean",
+      "description": "Read each seller's feedback profile for exact feedback score, positive %, member-since date, top-rated and verified badges. Adds one request per seller.",
+      "default": true,
+      "prefill": true
+    },
+    "includeStoreDetails": {
+      "title": "Add store details",
+      "type": "boolean",
+      "description": "Read the seller's eBay Store page for exact items sold, follower count and store title. Adds one request per seller with a store.",
+      "default": true,
+      "prefill": false
+    },
+    "includeLegalText": {
+      "title": "Include terms and conditions",
+      "type": "boolean",
+      "description": "Include the seller's full terms and conditions text from the legal block. This can make records much larger.",
+      "default": false,
+      "prefill": false
+    },
+    "maxSellers": {
+      "title": "Maximum business sellers",
+      "type": "integer",
+      "description": "Stop after saving this many business sellers, split evenly across the selected marketplaces. Private sellers and filtered sellers do not count.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 20,
+      "prefill": 1
+    },
+    "maxListingsToScan": {
+      "title": "Maximum listings to scan",
+      "type": "integer",
+      "description": "Hard cap on listing pages opened while looking for business sellers. A run stops at the cap even if fewer sellers were found.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 60,
+      "prefill": 5
+    },
+    "maxSearchPages": {
+      "title": "Maximum search pages",
+      "type": "integer",
+      "description": "Pages of 60 search results to read per keyword or category. More pages find more distinct sellers.",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 1,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

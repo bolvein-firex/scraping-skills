@@ -1,0 +1,56 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-maps-sponsored-listings",
+  "source": "dataset-schema",
+  "build": "1.0.8",
+  "shown": [
+    {
+      "field": "advertiserName",
+      "label": "Advertiser Name"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "adPosition",
+      "label": "Ad Position"
+    },
+    {
+      "field": "callToAction",
+      "label": "Call To Action"
+    },
+    {
+      "field": "displayUrl",
+      "label": "Display Url"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "organicRank",
+      "label": "Organic Rank"
+    },
+    {
+      "field": "placeId",
+      "label": "Place Id"
+    }
+  ],
+  "all": [
+    "recordType",
+    "advertiserName",
+    "searchQuery",
+    "location",
+    "adPosition",
+    "callToAction",
+    "displayUrl",
+    "rating",
+    "reviewCount",
+    "organicRank",
+    "placeId"
+  ]
+}

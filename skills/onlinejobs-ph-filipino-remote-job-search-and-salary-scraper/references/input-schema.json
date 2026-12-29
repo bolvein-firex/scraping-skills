@@ -1,0 +1,252 @@
+{
+  "title": "OnlineJobs.ph Filipino Remote Job Scraper Input",
+  "description": "Search OnlineJobs.ph by keyword, browse a category, filter by pay or recency, fetch arbitrary search URLs, or look up job details.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose a keyword search, fetch saved search/category URLs, or look up individual job IDs.",
+      "editor": "select",
+      "sectionCaption": "Mode and input",
+      "enum": [
+        "search",
+        "url",
+        "detail"
+      ],
+      "enumTitles": [
+        "Keyword search",
+        "Search or category URLs",
+        "Job details by ID or URL"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQuery": {
+      "title": "Search keyword",
+      "type": "string",
+      "description": "Mode=search. Keyword matched against job titles and descriptions. Leave empty to browse all jobs (optionally inside a category).",
+      "editor": "textfield",
+      "sectionCaption": "What to fetch",
+      "default": "python",
+      "prefill": "python"
+    },
+    "searchUrls": {
+      "title": "Search or category URLs",
+      "type": "array",
+      "description": "Mode=url. OnlineJobs.ph job search or category URLs, e.g. https://www.onlinejobs.ph/jobseekers/jobsearch?jobkeyword=seo or https://www.onlinejobs.ph/jobseekers/search/c/software.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "jobIds": {
+      "title": "Job IDs or URLs",
+      "type": "array",
+      "description": "Mode=detail. Numeric job IDs or full job URLs, e.g. 1772726 or https://www.onlinejobs.ph/jobseekers/job/web-developer-1772726.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "category": {
+      "title": "Job category",
+      "type": "string",
+      "description": "Mode=search. Restrict the keyword search to one OnlineJobs.ph top-level category. Use All categories for no restriction.",
+      "editor": "select",
+      "sectionCaption": "Filters",
+      "enum": [
+        "all",
+        "web-programming",
+        "software",
+        "office-and-administration",
+        "marketing",
+        "professional-services",
+        "cloud-services",
+        "design",
+        "customer-support",
+        "e-commerce",
+        "accounting",
+        "real-estate",
+        "video-editing",
+        "advertising",
+        "website-builder",
+        "project-management",
+        "audio-editing",
+        "human-resources",
+        "coaching",
+        "seo",
+        "systems-administration",
+        "hosting-infrastructure-management",
+        "research",
+        "artificial-intelligence",
+        "virtual-assistant",
+        "web-development",
+        "loan-processing",
+        "patent-drafting",
+        "ai-video-creation",
+        "ai-video-generation",
+        "zoho-one-suite"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Web Programming",
+        "Software",
+        "Office and Administration",
+        "Marketing",
+        "Professional Services",
+        "Cloud Services",
+        "Design",
+        "Customer Support",
+        "E-Commerce",
+        "Accounting",
+        "Real Estate",
+        "Video Editing",
+        "Advertising",
+        "Website Builder",
+        "Project Management",
+        "Audio Editing",
+        "Human Resources",
+        "Coaching",
+        "SEO",
+        "Systems Administration",
+        "Hosting & Infrastructure Management",
+        "Research",
+        "Artificial Intelligence",
+        "Virtual Assistant",
+        "Web Development",
+        "Loan Processing",
+        "Patent Drafting",
+        "AI Video Creation",
+        "AI Video Generation",
+        "Zoho One Suite"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "employmentTypes": {
+      "title": "Employment types",
+      "type": "array",
+      "description": "Only keep jobs with these work types. Leave empty for every type. Jobs without a stated type are kept.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "full-time",
+          "part-time",
+          "gig",
+          "any"
+        ],
+        "enumTitles": [
+          "Full Time",
+          "Part Time",
+          "Gig",
+          "Any"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "skills": {
+      "title": "Skills",
+      "type": "array",
+      "description": "Only keep jobs requiring all of these skills. Accepts skill names, IDs or paths, e.g. Wordpress, 583, or Software > .Net. Matching uses OnlineJobs.ph skill tags.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "description": "Drop jobs whose title or description contains any of these words. Useful for filtering out roles you never want.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "postedWithinDays": {
+      "title": "Posted within",
+      "type": "string",
+      "description": "Only keep jobs posted within this many days. Jobs without a posting timestamp are kept.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "3",
+        "7",
+        "14",
+        "30"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last 24 hours",
+        "Last 3 days",
+        "Last 7 days",
+        "Last 14 days",
+        "Last 30 days"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "salaryMinMonthlyPhp": {
+      "title": "Minimum monthly pay (PHP)",
+      "type": "integer",
+      "description": "Only keep jobs whose parsed PHP pay reaches this monthly amount. Hourly, daily, weekly and yearly PHP pay is converted (160 hours, 22 days, 52/12 weeks per month). Jobs with pay in another currency or without a parseable amount are kept.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "salaryMaxMonthlyPhp": {
+      "title": "Maximum monthly pay (PHP)",
+      "type": "integer",
+      "description": "Only keep jobs whose parsed PHP pay starts at or below this monthly amount. Uses the same conversion as the minimum. Jobs with pay in another currency or without a parseable amount are kept.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "fetchDetails": {
+      "title": "Fetch full job details",
+      "type": "boolean",
+      "description": "Open each job page for the full description, hours per week, updated date, exact work type and required skills. Turn off for a faster list-only run.",
+      "editor": "checkbox",
+      "sectionCaption": "Output options",
+      "default": true,
+      "prefill": true
+    },
+    "onlyNewJobs": {
+      "title": "Only new jobs since last run",
+      "type": "boolean",
+      "description": "Emit only job IDs that were not emitted by an earlier incremental run. State is stored in the actor's key-value store and capped at 5,000 IDs.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "resetNewJobsState": {
+      "title": "Reset new-jobs state",
+      "type": "boolean",
+      "description": "Clear the saved job-ID history before an incremental run, so every current match is treated as new.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum jobs",
+      "type": "integer",
+      "description": "Hard cap on emitted job records.",
+      "minimum": 1,
+      "maximum": 1000,
+      "sectionCaption": "Limits",
+      "default": 50,
+      "prefill": 1
+    },
+    "maxPages": {
+      "title": "Maximum search pages per URL",
+      "type": "integer",
+      "description": "Stop after this many result pages for each search or category URL. Each page holds up to 30 jobs.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

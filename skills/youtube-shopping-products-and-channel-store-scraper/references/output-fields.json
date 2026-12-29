@@ -1,0 +1,83 @@
+{
+  "actor": "https://apify.com/xyrelith-data/youtube-shopping-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "productTitle",
+      "label": "Product"
+    },
+    {
+      "field": "priceText",
+      "label": "Price"
+    },
+    {
+      "field": "merchantName",
+      "label": "Merchant"
+    },
+    {
+      "field": "shelfTitle",
+      "label": "Shelf"
+    },
+    {
+      "field": "videoId",
+      "label": "Video"
+    },
+    {
+      "field": "channelName",
+      "label": "Channel"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product URL"
+    }
+  ],
+  "all": [
+    "sourceType",
+    "productTitle",
+    "priceText",
+    "merchantName",
+    "shelfTitle",
+    "videoId",
+    "channelName",
+    "productUrl",
+    "recordType",
+    "sourceTypes",
+    "occurrenceId",
+    "position",
+    "productDescription",
+    "priceAmount",
+    "priceCurrency",
+    "originalPriceText",
+    "originalPriceAmount",
+    "availabilityText",
+    "merchantLogoUrl",
+    "additionalFeesText",
+    "ctaText",
+    "productUrlRaw",
+    "finalProductUrl",
+    "productDomain",
+    "affiliateNetwork",
+    "asin",
+    "productId",
+    "imageUrl",
+    "tagSegments",
+    "channelId",
+    "channelHandle",
+    "channelUrl",
+    "channelAvatarUrl",
+    "subscriberCount",
+    "subscriberCountText",
+    "videoTitle",
+    "videoUrl",
+    "isShort",
+    "viewCount",
+    "viewCountText",
+    "publishedDate",
+    "region",
+    "language",
+    "sourceUrl",
+    "input",
+    "scrapedAt"
+  ]
+}

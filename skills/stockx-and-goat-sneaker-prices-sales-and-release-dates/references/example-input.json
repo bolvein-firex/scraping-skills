@@ -1,0 +1,7 @@
+{
+  "includeProductDetails": false,
+  "includeVariants": false,
+  "maxItems": 25,
+  "maxPages": 1,
+  "mode": "search"
+}

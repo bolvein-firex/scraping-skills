@@ -1,0 +1,11 @@
+{
+  "queries": [
+    "fitness coach"
+  ],
+  "maxCreatorsPerQuery": 25,
+  "maxSearchVideosPerQuery": 15,
+  "enableExpansion": false,
+  "expandWithRelatedSearches": false,
+  "expandWithHashtags": false,
+  "maxExpansionQueriesPerQuery": 0
+}

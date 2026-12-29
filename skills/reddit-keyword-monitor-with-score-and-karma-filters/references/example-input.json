@@ -1,0 +1,10 @@
+{
+  "keywords": [
+    "machine learning"
+  ],
+  "withinCommunity": "MachineLearning",
+  "resultLimit": 3,
+  "maxItems": 3,
+  "maxComments": 25,
+  "maxCommentsPerPost": 25
+}

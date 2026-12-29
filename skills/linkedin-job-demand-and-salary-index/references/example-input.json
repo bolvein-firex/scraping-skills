@@ -1,0 +1,16 @@
+{
+  "keywords": [
+    "data engineer"
+  ],
+  "locations": [
+    "Germany"
+  ],
+  "companies": [
+    "Amazon"
+  ],
+  "maxCells": 1,
+  "maxSampledJobsPerCell": 20,
+  "maxJobDetailsPerCell": 5,
+  "topCompaniesCount": 5,
+  "mode": "marketIndex"
+}

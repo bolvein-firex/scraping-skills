@@ -1,0 +1,10 @@
+{
+  "restaurantUrls": [
+    "https://www.foodpanda.sg/restaurant/m3jj/mcdonalds-ang-mo-kio"
+  ],
+  "maxItemsPerRestaurant": 25,
+  "maxRestaurants": 5,
+  "searchQueries": [
+    "restaurants in New York, NY"
+  ]
+}

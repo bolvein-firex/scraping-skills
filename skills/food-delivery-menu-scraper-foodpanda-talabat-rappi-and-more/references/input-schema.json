@@ -1,0 +1,441 @@
+{
+  "title": "Food Delivery Menu Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Platform",
+      "type": "string",
+      "description": "Which delivery platform to scrape. Leave on auto to detect the platform from pasted URLs (defaults to Foodpanda when no URL is given). Choose a platform explicitly for city or area discovery and ID lookups.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "foodpanda",
+        "talabat",
+        "rappi",
+        "chowdeck",
+        "glovo",
+        "swiggy"
+      ],
+      "enumTitles": [
+        "Auto-detect from URL (default Foodpanda)",
+        "Foodpanda (Asia)",
+        "Talabat (Middle East)",
+        "Rappi (Latin America)",
+        "Chowdeck (Nigeria and Ghana)",
+        "Glovo (Europe and Africa)",
+        "Swiggy (India)"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "sectionCaption": "Platform and targets"
+    },
+    "restaurantUrls": {
+      "title": "Restaurant or Vendor URLs",
+      "type": "array",
+      "description": "URL mode: one or more restaurant or vendor page URLs. Supported hosts are foodpanda.*, talabat.com, rappi.com.*, chowdeck.com, glovoapp.com and swiggy.com. The platform and country are detected from each URL.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "https://www.foodpanda.sg/restaurant/m3jj/mcdonalds-ang-mo-kio"
+      ]
+    },
+    "vendorIds": {
+      "title": "Vendor IDs",
+      "type": "array",
+      "description": "Menu or detail mode by ID: Foodpanda vendor codes are also accepted as URLs; Talabat branch IDs, Rappi store IDs, Chowdeck vendor IDs, Glovo or Swiggy IDs work when their platform is selected. Duplicate IDs are removed.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cityPageUrl": {
+      "title": "City Page URL (Foodpanda)",
+      "type": "string",
+      "description": "Foodpanda discovery mode: a Foodpanda city or listing URL (for example https://www.foodpanda.sg/restaurants/new/). Country and coordinates are extracted automatically.",
+      "editor": "textfield",
+      "nullable": true
+    },
+    "areas": {
+      "title": "Delivery Areas (Talabat)",
+      "type": "array",
+      "description": "Talabat discovery mode: delivery area IDs, slugs, names or Talabat area URLs. Example: jumeirah-lakes-towers-jlt, 1308 or https://www.talabat.com/uae/restaurants/1308/jumeirah-lakes-towers-jlt.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "searchQueries": {
+      "title": "Search Keywords",
+      "type": "array",
+      "description": "Keyword search: platform-specific search on Talabat, Swiggy, Rappi and Glovo; vendor-name and cuisine matching on Foodpanda and Chowdeck. Leave empty to browse without a keyword.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "city": {
+      "title": "City or Location",
+      "type": "string",
+      "description": "Discovery mode: city, locality or micro-zone name. Works with the selected platform (for example Singapore or Karachi for Foodpanda; Lima, Ciudad de Mexico or Sao Paulo for Rappi; Ikeja or East Legon for Chowdeck; Madrid, Milano or Lagos for Glovo; Mumbai or Bengaluru for Swiggy).",
+      "editor": "textfield",
+      "nullable": true,
+      "sectionCaption": "Location"
+    },
+    "country": {
+      "title": "Country or Market",
+      "type": "string",
+      "description": "Market code. Foodpanda: sg, bd, pk, hk, my, ph, tw, kh, mm, la. Talabat: uae, kuwait, ksa, qatar, bahrain, oman, jordan, egypt. Rappi: mx, pe, ar, cl, uy, ec, br, co, cr. Chowdeck: ng, gh. Glovo: es, it, pt, ke, ng, ug, ge, kz, md. Swiggy: in.",
+      "editor": "select",
+      "enum": [
+        "sg",
+        "bd",
+        "pk",
+        "hk",
+        "my",
+        "ph",
+        "tw",
+        "kh",
+        "mm",
+        "la",
+        "uae",
+        "kuwait",
+        "ksa",
+        "qatar",
+        "bahrain",
+        "oman",
+        "jordan",
+        "egypt",
+        "mx",
+        "pe",
+        "ar",
+        "cl",
+        "uy",
+        "ec",
+        "br",
+        "co",
+        "cr",
+        "ng",
+        "gh",
+        "es",
+        "it",
+        "pt",
+        "ke",
+        "ug",
+        "ge",
+        "kz",
+        "md",
+        "in"
+      ],
+      "enumTitles": [
+        "Singapore",
+        "Bangladesh",
+        "Pakistan",
+        "Hong Kong",
+        "Malaysia",
+        "Philippines",
+        "Taiwan",
+        "Cambodia",
+        "Myanmar",
+        "Laos",
+        "United Arab Emirates",
+        "Kuwait",
+        "Saudi Arabia",
+        "Qatar",
+        "Bahrain",
+        "Oman",
+        "Jordan",
+        "Egypt",
+        "Mexico",
+        "Peru",
+        "Argentina",
+        "Chile",
+        "Uruguay",
+        "Ecuador",
+        "Brazil",
+        "Colombia",
+        "Costa Rica",
+        "Nigeria",
+        "Ghana",
+        "Spain",
+        "Italy",
+        "Portugal",
+        "Kenya",
+        "Uganda",
+        "Georgia",
+        "Kazakhstan",
+        "Moldova",
+        "India"
+      ],
+      "nullable": true
+    },
+    "latitude": {
+      "title": "Latitude",
+      "type": "number",
+      "description": "Discovery mode: decimal latitude of the search centre for Foodpanda, Rappi or Swiggy. Use with longitude (and country for Foodpanda).",
+      "editor": "number",
+      "nullable": true,
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "title": "Longitude",
+      "type": "number",
+      "description": "Discovery mode: decimal longitude of the search centre for Foodpanda, Rappi or Swiggy. Use with latitude.",
+      "editor": "number",
+      "nullable": true,
+      "minimum": -180,
+      "maximum": 180
+    },
+    "radiusKm": {
+      "title": "Search Radius (km)",
+      "type": "number",
+      "description": "Foodpanda discovery mode: radius around the resolved location in kilometres.",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 0.5,
+      "maximum": 50,
+      "editor": "number"
+    },
+    "cuisines": {
+      "title": "Cuisines",
+      "type": "array",
+      "description": "Keep only vendors matching these cuisines. Accepts cuisine names, slugs or Foodpanda cuisine IDs; multiple values are matched against the vendor's cuisine list.",
+      "editor": "stringList",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Filters"
+    },
+    "minRating": {
+      "title": "Minimum Rating",
+      "type": "number",
+      "description": "Keep vendors rated at least this value on a 0-5 star scale. Leave empty for no rating threshold.",
+      "editor": "number",
+      "nullable": true,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "openNowOnly": {
+      "title": "Only Currently Open",
+      "type": "boolean",
+      "description": "Keep only vendors that are currently open for delivery.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "hasDiscount": {
+      "title": "Only With Discounts or Offers",
+      "type": "boolean",
+      "description": "Keep only vendors currently showing a promotion, discount badge or active offer.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "hasFreeDelivery": {
+      "title": "Only Free Delivery",
+      "type": "boolean",
+      "description": "Keep only vendors currently offering free delivery.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "isNew": {
+      "title": "Only New Vendors",
+      "type": "boolean",
+      "description": "Keep only vendors the platform marks as new or newly added.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "isSuperVendor": {
+      "title": "Only Super Vendors (Foodpanda)",
+      "type": "boolean",
+      "description": "Foodpanda discovery mode: keep only Foodpanda super vendors.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "fastDelivery": {
+      "title": "Fast Delivery (30 Minutes or Less)",
+      "type": "boolean",
+      "description": "Keep only vendors whose delivery estimate is 30 minutes or less.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "vegOnly": {
+      "title": "Vegetarian Only",
+      "type": "boolean",
+      "description": "Keep only vegetarian vendors where the platform reports a vegetarian tag, cuisine or badge.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "pickup": {
+      "title": "Pickup Available",
+      "type": "boolean",
+      "description": "Keep only vendors offering pickup or takeaway.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "onlyTopRated": {
+      "title": "Only Top Rated or Exceptional",
+      "type": "boolean",
+      "description": "Keep only top-rated vendors: Glovo top-rated flag and Talabat exceptional badge (4.5+).",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "deliveryProvider": {
+      "title": "Delivery Provider (Foodpanda)",
+      "type": "string",
+      "description": "Foodpanda discovery mode: keep vendors delivered by Foodpanda riders, by the vendor's own fleet, or both.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "platform",
+        "vendor"
+      ],
+      "enumTitles": [
+        "Any provider",
+        "Foodpanda riders",
+        "Vendor's own delivery"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "vendorTypes": {
+      "title": "Vendor Types",
+      "type": "array",
+      "description": "Filter by vendor type. Empty means every type; defaults to restaurants. Grocery and convenience map to Talabat grocery mode, Chowdeck supermarket and chowstore vendors and Foodpanda grocery or convenience vendors.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "restaurant",
+          "grocery",
+          "convenience",
+          "pharmacy",
+          "supermarket",
+          "chowstore"
+        ],
+        "enumTitles": [
+          "Restaurant",
+          "Grocery",
+          "Convenience Store",
+          "Pharmacy",
+          "Supermarket",
+          "Chowstore (grocery or convenience)"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [
+        "restaurant"
+      ],
+      "prefill": [
+        "restaurant"
+      ]
+    },
+    "language": {
+      "title": "Content Language",
+      "type": "string",
+      "description": "Language for vendor and menu text where Foodpanda offers a localised version (for example Traditional Chinese in Taiwan, Khmer in Cambodia). English is the safe default everywhere.",
+      "editor": "select",
+      "enum": [
+        "english",
+        "local"
+      ],
+      "enumTitles": [
+        "English",
+        "Local language"
+      ],
+      "default": "english",
+      "prefill": "english"
+    },
+    "sortBy": {
+      "title": "Sort Results By",
+      "type": "string",
+      "description": "Order in which vendors are returned. Some platforms apply the order server-side and the actor applies the same order to the rest.",
+      "editor": "select",
+      "enum": [
+        "recommended",
+        "rating",
+        "distance",
+        "delivery_time",
+        "min_order",
+        "delivery_fee",
+        "alphabetic"
+      ],
+      "enumTitles": [
+        "Recommended",
+        "Highest rating",
+        "Closest first",
+        "Fastest delivery",
+        "Lowest minimum order",
+        "Lowest delivery fee",
+        "Alphabetic"
+      ],
+      "default": "recommended",
+      "prefill": "recommended"
+    },
+    "includeMenu": {
+      "title": "Include Full Menu",
+      "type": "boolean",
+      "description": "Fetch and nest the full menu per vendor. Defaults to true for URL or menu-ID runs and false for discovery when left unset. Glovo listings do not expose menus.",
+      "editor": "checkbox",
+      "nullable": true,
+      "sectionCaption": "Menus and limits"
+    },
+    "maxItemsPerRestaurant": {
+      "title": "Max Menu Items Per Vendor",
+      "type": "integer",
+      "description": "Maximum number of menu items kept per vendor when a menu is fetched.",
+      "default": 200,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 2000,
+      "editor": "number"
+    },
+    "includeChoices": {
+      "title": "Include Item Choices (Talabat)",
+      "type": "boolean",
+      "description": "Fetch customization groups such as sizes, extras and add-ons for Talabat menu items that have choices. Implies Include Full Menu.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "maxRestaurants": {
+      "title": "Max Vendors",
+      "type": "integer",
+      "description": "Maximum number of vendors to scrape. The actor keeps paging through platform results until it reaches this number or runs out of matches.",
+      "default": 50,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "maxPages": {
+      "title": "Max Listing Pages",
+      "type": "integer",
+      "description": "Maximum listing pages requested per discovery query (used by Glovo and Rappi pagination).",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 45,
+      "editor": "number"
+    },
+    "fetchDetails": {
+      "title": "Fetch Store Detail Page Data",
+      "type": "boolean",
+      "description": "Visit the per-vendor detail endpoint for address, coordinates and extra fields. Defaults to true for Rappi and false for Swiggy when left unset.",
+      "editor": "checkbox",
+      "nullable": true
+    }
+  },
+  "required": []
+}

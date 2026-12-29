@@ -1,0 +1,87 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-lens-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.12",
+  "shown": [
+    {
+      "field": "matchType",
+      "label": "Match Type"
+    },
+    {
+      "field": "inputImageUrl",
+      "label": "Input Image Url"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "domain",
+      "label": "Domain"
+    },
+    {
+      "field": "pageUrl",
+      "label": "Page Url"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "inStock",
+      "label": "In Stock"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    },
+    {
+      "field": "imageUrlOriginal",
+      "label": "Image Url Original"
+    },
+    {
+      "field": "thumbnailUrl",
+      "label": "Thumbnail Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "matchType",
+    "position",
+    "inputImageUrl",
+    "title",
+    "source",
+    "domain",
+    "pageUrl",
+    "price",
+    "currency",
+    "rating",
+    "reviewCount",
+    "inStock",
+    "date",
+    "imageUrlOriginal",
+    "thumbnailUrl",
+    "mode",
+    "status",
+    "counts",
+    "knowledgeEntity",
+    "relatedSearches",
+    "ocr"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/xyrelith-data/fb-url-id-resolver",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "entityType",
+      "label": "Type"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "numericId",
+      "label": "ID"
+    },
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "canonicalUrl",
+      "label": "Canonical URL"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    }
+  ],
+  "all": [
+    "entityType",
+    "name",
+    "numericId",
+    "username",
+    "canonicalUrl",
+    "status"
+  ]
+}

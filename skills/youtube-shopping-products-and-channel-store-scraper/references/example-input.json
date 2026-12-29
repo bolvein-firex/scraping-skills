@@ -1,0 +1,11 @@
+{
+  "channels": [
+    "@LofiGirl"
+  ],
+  "maxVideosPerChannel": 0,
+  "maxVideosPerSearch": 5,
+  "includeShorts": false,
+  "maxProductsPerInput": 2,
+  "maxItems": 25,
+  "mode": "channelStore"
+}

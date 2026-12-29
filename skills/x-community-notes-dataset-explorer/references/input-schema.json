@@ -1,0 +1,266 @@
+{
+  "title": "X Community Notes Dataset Explorer Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to look up in X's public Community Notes snapshot. Every mode reads the official cumulative snapshot files; none needs a login.",
+      "sectionCaption": "Mode and lookup targets",
+      "sectionDescription": "Pick a mode and fill its lookup field. The snapshot is cumulative back to 2021 and refreshed daily.",
+      "editor": "select",
+      "enum": [
+        "noteLookup",
+        "postLookup",
+        "contributorLookup",
+        "keywordSearch",
+        "latestNotes"
+      ],
+      "enumTitles": [
+        "Note IDs — exact note lookup",
+        "Post IDs or URLs — every note on these posts",
+        "Contributor participant IDs — notes plus enrollment",
+        "Keyword — search note text",
+        "Latest notes — newest first"
+      ],
+      "default": "latestNotes",
+      "prefill": "noteLookup"
+    },
+    "noteIds": {
+      "title": "Note IDs",
+      "type": "array",
+      "description": "Numeric note IDs to look up (mode = noteLookup). Also accepts x.com/i/birdwatch/n/<id> links. Unmatched IDs appear as lookupMiss rows when Include not-found rows is on.",
+      "editor": "stringList",
+      "example": [
+        "2118196237887561774",
+        "2019355301393134027"
+      ],
+      "prefill": [
+        "2117433658881794049",
+        "2019355301393134027",
+        "2019781209187029053"
+      ],
+      "maxItems": 1000
+    },
+    "postIds": {
+      "title": "Post IDs or URLs",
+      "type": "array",
+      "description": "Post IDs or x.com / twitter.com status URLs to look up (mode = postLookup). Returns every note attached to each post, newest first within the post.",
+      "editor": "stringList",
+      "example": [
+        "https://x.com/i/status/2027744449128714315",
+        "2027722865877959062"
+      ],
+      "maxItems": 1000
+    },
+    "contributorIds": {
+      "title": "Contributor participant IDs",
+      "type": "array",
+      "description": "Pseudonymous Community Notes participant IDs (mode = contributorLookup). Returns the enrollment row and the contributor's notes. X does not publish contributor handles.",
+      "editor": "stringList",
+      "example": [
+        "F75B04680623CD9A452496D4AB69A20ED730CE93652C7113175BC7AA82AFEF23"
+      ],
+      "maxItems": 100
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Case-insensitive text to find in note summaries (mode = keywordSearch). It also filters noteLookup, postLookup and contributorLookup results when set.",
+      "editor": "textfield",
+      "example": "AI-generated"
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string",
+      "description": "Keep misleading notes, not-misleading notes, or both.",
+      "sectionCaption": "Filters",
+      "sectionDescription": "Combine any filters. Empty lists mean no filter; date bounds are inclusive and UTC.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "misleading",
+        "notMisleading"
+      ],
+      "enumTitles": [
+        "All notes",
+        "Misleading only",
+        "Not misleading only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "currentStatus": {
+      "title": "Current note status",
+      "type": "array",
+      "description": "Keep notes whose current status is one of these values. Multi-select; empty means any status. Needs Include status turned on.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "currentlyRatedHelpful",
+          "currentlyRatedNotHelpful",
+          "needsMoreRatings"
+        ],
+        "enumTitles": [
+          "Currently rated helpful (showing on X)",
+          "Currently rated not helpful",
+          "Needs more ratings"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "dateFrom": {
+      "title": "Note created from",
+      "type": "string",
+      "description": "Only notes created on or after this date (YYYY-MM-DD, UTC).",
+      "editor": "textfield",
+      "example": "2026-01-01"
+    },
+    "dateTo": {
+      "title": "Note created to",
+      "type": "string",
+      "description": "Only notes created on or before this date (YYYY-MM-DD, inclusive, UTC).",
+      "editor": "textfield",
+      "example": "2026-11-15"
+    },
+    "misleadingReasons": {
+      "title": "Misleading reasons",
+      "type": "array",
+      "description": "Keep notes with at least one selected misleading reason flag. Empty means no filter. 2026 collaborative notes carry no reason flags.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "other",
+          "factualError",
+          "manipulatedMedia",
+          "outdatedInformation",
+          "missingImportantContext",
+          "unverifiedClaimAsFact",
+          "satire"
+        ],
+        "enumTitles": [
+          "Other",
+          "Factual error",
+          "Manipulated media",
+          "Outdated information",
+          "Missing important context",
+          "Unverified claim as fact",
+          "Satire"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "notMisleadingReasons": {
+      "title": "Not-misleading reasons",
+      "type": "array",
+      "description": "Keep notes with at least one selected not-misleading reason flag. Empty means no filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "other",
+          "factuallyCorrect",
+          "outdatedButNotWhenWritten",
+          "clearlySatire",
+          "personalOpinion"
+        ],
+        "enumTitles": [
+          "Other",
+          "Factually correct",
+          "Outdated but not when written",
+          "Clearly satire",
+          "Personal opinion"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "mediaNotesOnly": {
+      "title": "Media notes only",
+      "type": "boolean",
+      "description": "Keep only notes attached to an image or video instead of post text.",
+      "default": false,
+      "prefill": false
+    },
+    "collaborativeNotesOnly": {
+      "title": "Collaborative notes only",
+      "type": "boolean",
+      "description": "Keep only notes written in the newer collaborative-note format.",
+      "default": false,
+      "prefill": false
+    },
+    "lockedOnly": {
+      "title": "Locked notes only",
+      "type": "boolean",
+      "description": "Keep only notes whose status is locked by the scoring system. Needs Include status turned on.",
+      "default": false,
+      "prefill": false
+    },
+    "trustworthySourcesOnly": {
+      "title": "Trustworthy sources only",
+      "type": "boolean",
+      "description": "Keep only notes that cite trustworthy sources, as classified by contributors.",
+      "default": false,
+      "prefill": false
+    },
+    "includeStatus": {
+      "title": "Include status fields",
+      "type": "boolean",
+      "description": "Join the note status history table to add current status, helpfulness, lock state, scoring model and status dates. Turn it off for the smallest, fastest run.",
+      "sectionCaption": "Output options",
+      "sectionDescription": "Control the status join, dataset size and fast recent-shard scope.",
+      "default": true,
+      "prefill": false
+    },
+    "includeNotFoundRows": {
+      "title": "Include not-found rows",
+      "type": "boolean",
+      "description": "For lookups, add one lookupMiss row per requested note, post or contributor that has no row. Useful for checking whether a post has a Community Note.",
+      "default": false,
+      "prefill": false
+    },
+    "detectLanguage": {
+      "title": "Detect note language",
+      "type": "boolean",
+      "description": "Add an estimated ISO language code for each note summary. It is a best-effort detection and is never used for filtering.",
+      "default": false,
+      "prefill": false
+    },
+    "searchScope": {
+      "title": "Search scope",
+      "type": "string",
+      "description": "Full scans every note shard back to 2021. Recent reads only the small recent-note shards and is much faster; it is not a complete archive search.",
+      "editor": "select",
+      "enum": [
+        "full",
+        "recent"
+      ],
+      "enumTitles": [
+        "Full archive (2021 to today)",
+        "Recent shards only (fastest)"
+      ],
+      "default": "full",
+      "prefill": "recent"
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Hard cap on dataset rows across notes, enrollment and not-found rows.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1000,
+      "prefill": 3
+    },
+    "snapshotDate": {
+      "title": "Snapshot date",
+      "type": "string",
+      "description": "Use a specific daily snapshot (YYYY-MM-DD). Leave empty for the newest complete snapshot. X keeps only recent dates.",
+      "sectionCaption": "Snapshot",
+      "sectionDescription": "Optional. The actor walks back up to 14 days when today's upload is missing or incomplete.",
+      "editor": "textfield",
+      "example": "2026-11-15"
+    }
+  }
+}

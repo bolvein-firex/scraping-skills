@@ -1,0 +1,509 @@
+{
+  "title": "Reddit Keywords Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "List of keywords to search for on Reddit. Each keyword is searched separately and every result is tagged with search_term. Supports exact phrases (\"machine learning\"), boolean (python AND rust, python OR django, python NOT snake, (python OR django) AND framework), exclusion (-javascript) and field operators (author:name, subreddit:name, flair:tag, selftext:\"phrase\", site:domain). Without withinCommunity the actor first discovers communities whose names match the keyword, then searches inside them.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "example": [
+        "python programming",
+        "machine learning",
+        "best laptops 2025"
+      ],
+      "prefill": [
+        "machine learning"
+      ]
+    },
+    "postUrls": {
+      "title": "Scrape these posts",
+      "type": "array",
+      "description": "Optional list of Reddit post or comment URLs (or bare post IDs). Each post is fetched from the archive, and its full comment thread is included when \"Include post comments\" is on. A comment URL returns that comment; enable \"Include post comments\" to return the whole thread. Works without keywords.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "https://www.reddit.com/r/MachineLearning/comments/1abcxyz/example_post/"
+      ]
+    },
+    "searchPosts": {
+      "title": "Search for posts",
+      "type": "boolean",
+      "description": "Include posts in the keyword search results. Unscoped searches read Reddit's live search page; scoped searches use the Arctic Shift archive.",
+      "default": true,
+      "prefill": true
+    },
+    "searchComments": {
+      "title": "Search for comments",
+      "type": "boolean",
+      "description": "Include comments in the keyword search results. Unscoped searches read Reddit's live comment search; scoped searches use the Arctic Shift archive.",
+      "default": false,
+      "prefill": false
+    },
+    "searchCommunities": {
+      "title": "Search for communities",
+      "type": "boolean",
+      "description": "Include subreddits in the keyword search results. Unscoped searches read Reddit's live community search and return full community data from the archive.",
+      "default": false,
+      "prefill": false
+    },
+    "searchUsers": {
+      "title": "Search for users",
+      "type": "boolean",
+      "description": "Include Reddit accounts that match the keyword in the username. Unscoped searches read Reddit's live people search and return karma breakdowns from the archive.",
+      "default": false,
+      "prefill": false
+    },
+    "autoDiscoverSubreddits": {
+      "title": "Auto-discover related communities",
+      "type": "boolean",
+      "description": "When no community scope is set, also find the communities most relevant to each keyword and search inside them. This is how requests larger than Reddit's roughly 300 global results per sort order are filled.",
+      "default": true,
+      "prefill": true
+    },
+    "maxSubreddits": {
+      "title": "Maximum communities to auto-discover",
+      "type": "integer",
+      "description": "How many related communities to search when auto-discovery is on (1-50).",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 50,
+      "example": 10
+    },
+    "withinCommunity": {
+      "title": "Limit search to one or more communities",
+      "type": "string",
+      "description": "Restrict the keyword search to specific subreddits. Accepts a bare name (developers), r/developers, a full subreddit URL, or a comma-separated list (developers,programming). Applies to posts and comments; community and account search use their own name matching. Leave empty to search all of Reddit and auto-discover related communities.",
+      "example": "r/technology,r/programming",
+      "editor": "textfield",
+      "prefill": "MachineLearning"
+    },
+    "sort": {
+      "title": "Sort search results by",
+      "type": "string",
+      "description": "How the matched results are ranked. Relevance keeps Reddit's search ranking; New is newest-first; Top, Hot and Comment count rank the retrieved matches. Community and account results are returned in Reddit search order for relevance, or by size/karma for other sorts.",
+      "enum": [
+        "relevance",
+        "hot",
+        "top",
+        "new",
+        "comments"
+      ],
+      "default": "relevance",
+      "prefill": "relevance",
+      "enumTitles": [
+        "Relevance",
+        "Hot",
+        "Top",
+        "New",
+        "Comment count"
+      ]
+    },
+    "timeFilter": {
+      "title": "Time range",
+      "type": "string",
+      "description": "Limit results to a recent creation window. Applied to every sort, unlike Reddit's own UI where it only affects Top.",
+      "enum": [
+        "hour",
+        "day",
+        "week",
+        "month",
+        "year",
+        "all"
+      ],
+      "default": "all",
+      "prefill": "all",
+      "enumTitles": [
+        "Past Hour",
+        "Past Day",
+        "Past Week",
+        "Past Month",
+        "Past Year",
+        "All Time"
+      ]
+    },
+    "resultLimit": {
+      "title": "Maximum posts per keyword",
+      "type": "integer",
+      "description": "Maximum number of posts to return for each keyword (1-1000). Reddit's global search exposes roughly 300 matches per sort order; auto-discovered communities fill larger requests. Scoped archive searches page through creation windows.",
+      "default": 100,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000,
+      "example": 100
+    },
+    "maxComments": {
+      "title": "Maximum comments per keyword",
+      "type": "integer",
+      "description": "Maximum number of search-match comments to return per keyword (when 'Search for comments' is enabled). Thread comments added by 'Include full comment threads' use 'Maximum comments per post' instead.",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 0,
+      "maximum": 100000,
+      "example": 100
+    },
+    "maxCommunities": {
+      "title": "Maximum communities per keyword",
+      "type": "integer",
+      "description": "Maximum number of communities (subreddits) to return per keyword (when 'Search for communities' is enabled).",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 0,
+      "maximum": 1000,
+      "example": 10
+    },
+    "maxUsers": {
+      "title": "Maximum users per keyword",
+      "type": "integer",
+      "description": "Maximum number of Reddit accounts to return per keyword (when 'Search for users' is enabled).",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 0,
+      "maximum": 1000,
+      "example": 25
+    },
+    "maxItems": {
+      "title": "Maximum total results",
+      "type": "integer",
+      "description": "Hard cap on the total number of records returned for the whole run (all keywords, all result types combined). The run stops as soon as this budget is spent.",
+      "default": 100000,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000000,
+      "example": 100000
+    },
+    "includePostComments": {
+      "title": "Include full comment threads for matched posts",
+      "type": "boolean",
+      "description": "When enabled, every matched post (and every post in \"Scrape these posts\") also returns its comments as separate records with depth and parent IDs. Comment records count toward \"Maximum total results\".",
+      "default": false,
+      "prefill": false
+    },
+    "maxCommentsPerPost": {
+      "title": "Maximum comments per post thread",
+      "type": "integer",
+      "description": "Cap on comments returned for each expanded post thread (0-1000). Applies only when \"Include full comment threads\" is on or when a post URL is supplied.",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 0,
+      "maximum": 1000,
+      "example": 100
+    },
+    "maxCommentDepth": {
+      "title": "Maximum comment nesting depth",
+      "type": "integer",
+      "description": "Drop replies deeper than this level when expanding threads (0 = top-level comments only; leave empty for all depths).",
+      "minimum": 0,
+      "maximum": 50,
+      "example": 3
+    },
+    "requireQueryTerms": {
+      "title": "Require every result to match the query",
+      "type": "boolean",
+      "description": "When enabled, keep only results whose own text matches the keyword query. Off by default so Reddit's ranked search results are returned even when the match is in a field the actor cannot read before enrichment. Every record carries matches_query_terms.",
+      "default": false,
+      "prefill": false
+    },
+    "includeNSFW": {
+      "title": "Include NSFW (18+) content",
+      "type": "boolean",
+      "description": "Include NSFW posts in the results.",
+      "default": false,
+      "prefill": false
+    },
+    "onlyWithFlair": {
+      "title": "Only posts with a link flair",
+      "type": "boolean",
+      "description": "Keep only posts that have a link flair set (e.g. 'Discussion', 'News'). Posts without any flair are dropped.",
+      "default": false,
+      "prefill": false
+    },
+    "postType": {
+      "title": "Only posts of this type",
+      "type": "string",
+      "description": "Keep only posts of the selected content type. Leave unset to keep all types.",
+      "enum": [
+        "self",
+        "link",
+        "image",
+        "video",
+        "gallery",
+        "poll"
+      ],
+      "enumTitles": [
+        "Text (self post)",
+        "Link",
+        "Image",
+        "Video",
+        "Gallery",
+        "Poll"
+      ]
+    },
+    "minScore": {
+      "title": "Minimum score (upvotes minus downvotes)",
+      "type": "integer",
+      "description": "Only keep posts with a score (upvotes minus downvotes) at or above this value. Scores are the archive snapshot at the time shown in archive_retrieved_at.",
+      "minimum": -100000,
+      "maximum": 1000000,
+      "example": 10
+    },
+    "minComments": {
+      "title": "Minimum number of comments",
+      "type": "integer",
+      "description": "Only keep posts with at least this many comments. Leave unset to keep all posts.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 5
+    },
+    "maxScore": {
+      "title": "Maximum score (upvotes minus downvotes)",
+      "type": "integer",
+      "description": "Only keep posts with a score at or below this value. Useful for finding overlooked/low-visibility posts. Leave unset to keep all scores.",
+      "minimum": -100000,
+      "maximum": 1000000,
+      "example": 1000
+    },
+    "minAwards": {
+      "title": "Minimum awards received",
+      "type": "integer",
+      "description": "Only keep posts (and comments, when 'Search for comments' is enabled) with at least this many total awards. Leave unset to keep all.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 1
+    },
+    "titleContains": {
+      "title": "Title contains keyword",
+      "type": "string",
+      "description": "Only keep posts whose title contains this text (case-insensitive substring match). Applies on top of the keyword search. Leave empty to keep all titles.",
+      "editor": "textfield",
+      "example": "launch"
+    },
+    "contentContains": {
+      "title": "Post text contains keyword",
+      "type": "string",
+      "description": "Only keep self (text) posts whose body contains this text (case-insensitive substring match). Link/image/video posts have no body text and are excluded when this is set. Leave empty to keep all posts.",
+      "editor": "textfield",
+      "example": "tutorial"
+    },
+    "flairContains": {
+      "title": "Flair contains keyword",
+      "type": "string",
+      "description": "Only keep posts whose flair text contains this text (case-insensitive substring match). Leave empty to keep all flairs.",
+      "editor": "textfield",
+      "example": "Discussion"
+    },
+    "authorFlairContains": {
+      "title": "Author flair contains keyword",
+      "type": "string",
+      "description": "Only keep posts (and comments, when 'Search for comments' is enabled) whose author flair text contains this text (case-insensitive substring match). Leave empty to keep all.",
+      "editor": "textfield",
+      "example": "Moderator"
+    },
+    "authors": {
+      "title": "Only results by these authors",
+      "type": "array",
+      "description": "Only keep posts (and comments, when 'Search for comments' is enabled) submitted by one of these usernames (bare name or u/-prefixed, case-insensitive). Leave empty to keep results from all authors.",
+      "editor": "stringList",
+      "example": [
+        "spez"
+      ]
+    },
+    "domain": {
+      "title": "Domain contains",
+      "type": "string",
+      "description": "Only keep posts whose link domain contains this text (case-insensitive, e.g. 'youtube.com' or 'self.python'). Leave empty to keep all domains.",
+      "editor": "textfield",
+      "example": "youtube.com"
+    },
+    "distinguished": {
+      "title": "Distinguished (official) posts/comments only",
+      "type": "string",
+      "description": "Only keep posts (and comments, when 'Search for comments' is enabled) distinguished by Reddit as moderator, admin or special (e.g. Reddit-team), or only regular (non-distinguished) results. Leave unset to keep all.",
+      "enum": [
+        "moderator",
+        "admin",
+        "special",
+        "none"
+      ],
+      "enumTitles": [
+        "Moderator posts only",
+        "Admin posts only",
+        "Special (official) posts only",
+        "Regular posts only (exclude all distinguished)"
+      ]
+    },
+    "excludeSpoilers": {
+      "title": "Exclude spoiler-tagged posts",
+      "type": "boolean",
+      "description": "When enabled, posts marked as a spoiler by their author are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "onlyOriginalContent": {
+      "title": "Only original content (OC) posts",
+      "type": "boolean",
+      "description": "When enabled, only posts the author tagged as original content are kept.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeStickied": {
+      "title": "Exclude stickied/pinned posts",
+      "type": "boolean",
+      "description": "When enabled, posts pinned/stickied by moderators (and, when 'Search for comments' is enabled, comments stickied by a moderator) are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeCrossposts": {
+      "title": "Exclude crossposts",
+      "type": "boolean",
+      "description": "When enabled, posts that are crossposted from another subreddit are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeArchived": {
+      "title": "Exclude archived posts",
+      "type": "boolean",
+      "description": "When enabled, posts (and, when 'Search for comments' is enabled, comments) that Reddit has archived (locked from further voting/commenting after 6 months) are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeLocked": {
+      "title": "Exclude locked posts",
+      "type": "boolean",
+      "description": "When enabled, posts that a moderator has locked from further comments (and, when 'Search for comments' is enabled, comments a moderator has locked from further replies) are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeDeleted": {
+      "title": "Exclude deleted/removed content",
+      "type": "boolean",
+      "description": "Drop posts and comments whose author account was deleted or whose content was removed by a moderator/admin (Reddit marks these with the literal '[deleted]' or '[removed]' placeholders).",
+      "default": false,
+      "prefill": false
+    },
+    "minUpvoteRatio": {
+      "title": "Minimum upvote ratio",
+      "type": "number",
+      "description": "Only keep posts whose upvote ratio (fraction of upvotes among all votes) is at or above this value. Leave unset to keep all ratios.",
+      "minimum": 0,
+      "maximum": 1,
+      "example": 0.8
+    },
+    "minCommentScore": {
+      "title": "Minimum comment score (upvotes minus downvotes)",
+      "type": "integer",
+      "description": "Only keep comments with a score at or above this value. Applies when 'Search for comments' is enabled; ignored otherwise. Leave unset to keep all scores.",
+      "minimum": -100000,
+      "maximum": 1000000,
+      "example": 5
+    },
+    "commentContains": {
+      "title": "Comment text contains keyword",
+      "type": "string",
+      "description": "Only keep comments whose body contains this text (case-insensitive substring match). Applies when 'Search for comments' is enabled; ignored otherwise. Leave empty to keep all comments.",
+      "editor": "textfield",
+      "example": "agree"
+    },
+    "onlyOPComments": {
+      "title": "Only comments by the original poster",
+      "type": "boolean",
+      "description": "When enabled, keep only comments written by the post's original poster (self-replies). Applies when 'Search for comments' is enabled; ignored otherwise.",
+      "default": false,
+      "prefill": false
+    },
+    "minCommunitySubscribers": {
+      "title": "Minimum community subscribers",
+      "type": "integer",
+      "description": "Only keep communities (subreddits) with at least this many subscribers. Applies when 'Search for communities' is enabled; ignored otherwise. Leave unset to keep all sizes.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "example": 1000
+    },
+    "subredditType": {
+      "title": "Community access type",
+      "type": "string",
+      "description": "Only keep results whose community has this access type (e.g. 'public' to exclude results from private/restricted/gold-only/archived subs you can't freely join, post or comment in). Applies to posts, comments and communities alike. Leave unset to keep all types.",
+      "enum": [
+        "public",
+        "restricted",
+        "private",
+        "gold_only",
+        "archived",
+        "user"
+      ],
+      "enumTitles": [
+        "Public",
+        "Restricted (posting requires approval)",
+        "Private (invite-only)",
+        "Gold only",
+        "Archived (read-only)",
+        "User profile subreddit"
+      ]
+    },
+    "minUserKarma": {
+      "title": "Minimum total karma",
+      "type": "integer",
+      "description": "Only keep Reddit accounts with at least this much total karma. Applies when 'Search for users' is enabled; ignored otherwise. Archive aggregates may lag.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "example": 1000
+    },
+    "minPostKarma": {
+      "title": "Minimum post karma",
+      "type": "integer",
+      "description": "Only keep Reddit accounts with at least this much post (link) karma. Applies when 'Search for users' is enabled; ignored otherwise. Leave unset to keep all accounts.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "example": 100
+    },
+    "minCommentKarma": {
+      "title": "Minimum comment karma",
+      "type": "integer",
+      "description": "Only keep Reddit accounts with at least this much comment karma. Applies when 'Search for users' is enabled; ignored otherwise. Leave unset to keep all accounts.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "example": 100
+    },
+    "postedAfter": {
+      "title": "Created on or after (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only keep results created on or after this date (UTC). Applies to posts, comments and communities (subreddit creation date). Reddit's cookieless account data exposes no account creation date, so account records are not date-filtered. Arctic Shift is a historical snapshot that can lag live Reddit by several hours; records carry archive_retrieved_at and archive_lag_hours when the archive supplied them.",
+      "editor": "datepicker",
+      "example": "2025-01-01"
+    },
+    "postedBefore": {
+      "title": "Created on or before (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only keep results created on or before this date (interpreted as the end of that day, UTC). Applies to posts, comments and communities; account records are not date-filtered.",
+      "editor": "datepicker",
+      "example": "2025-12-31"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "The actor uses Apify's built-in proxy automatically when Reddit blocks the direct cloud connection. Leave the default.",
+      "editor": "hidden",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "AUTO"
+        ]
+      },
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "AUTO"
+        ]
+      }
+    }
+  },
+  "required": []
+}
