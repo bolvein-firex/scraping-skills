@@ -1,0 +1,9 @@
+{
+  "competitorCount": 1,
+  "maxReviewsPerBusiness": 50,
+  "maxPostsPerBusiness": 2,
+  "includeMediaBreakdown": false,
+  "includePhotoOwnerSplit": false,
+  "maxItems": 25,
+  "mode": "business"
+}

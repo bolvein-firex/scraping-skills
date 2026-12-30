@@ -1,0 +1,57 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-forums-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Thread"
+    },
+    {
+      "field": "platform",
+      "label": "Platform"
+    },
+    {
+      "field": "community",
+      "label": "Community"
+    },
+    {
+      "field": "commentCount",
+      "label": "Comments"
+    },
+    {
+      "field": "answerCount",
+      "label": "Answers"
+    },
+    {
+      "field": "dateText",
+      "label": "Date"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    },
+    {
+      "field": "forum",
+      "label": "Forum"
+    }
+  ],
+  "all": [
+    "source",
+    "searchQuery",
+    "position",
+    "title",
+    "platform",
+    "community",
+    "commentCount",
+    "answerCount",
+    "dateText",
+    "url",
+    "forum",
+    "sourceUrl"
+  ]
+}

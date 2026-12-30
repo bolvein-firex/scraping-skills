@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail",
   "source": "dataset-schema",
-  "build": "1.0.5",
+  "build": "1.0.6",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Product Title"
@@ -37,6 +41,7 @@
     }
   ],
   "all": [
+    "source",
     "recordType",
     "title",
     "asin",

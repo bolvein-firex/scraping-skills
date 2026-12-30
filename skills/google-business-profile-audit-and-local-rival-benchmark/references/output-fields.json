@@ -1,0 +1,85 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/google-business-profile-audit",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Business"
+    },
+    {
+      "field": "primaryKeyword",
+      "label": "Keyword"
+    },
+    {
+      "field": "keywordRank",
+      "label": "Rank"
+    },
+    {
+      "field": "score",
+      "label": "Score"
+    },
+    {
+      "field": "grade",
+      "label": "Grade"
+    },
+    {
+      "field": "coverage",
+      "label": "Coverage"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewsCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "reviewVelocity30d",
+      "label": "Reviews / 30d"
+    },
+    {
+      "field": "ownerReplyRate",
+      "label": "Reply rate"
+    },
+    {
+      "field": "photoCount",
+      "label": "Photos"
+    },
+    {
+      "field": "latestPostAt",
+      "label": "Latest Post At"
+    },
+    {
+      "field": "benchmark.competitorMedianScore",
+      "label": "Peer median score"
+    },
+    {
+      "field": "mapsUrl",
+      "label": "Maps URL"
+    }
+  ],
+  "all": [
+    "recordType",
+    "name",
+    "primaryKeyword",
+    "keywordRank",
+    "score",
+    "grade",
+    "coverage",
+    "rating",
+    "reviewsCount",
+    "reviewVelocity30d",
+    "ownerReplyRate",
+    "photoCount",
+    "latestPostAt",
+    "benchmark.competitorMedianScore",
+    "mapsUrl",
+    "scrapedAt",
+    "isTarget",
+    "primaryCategory",
+    "reviewVelocity90d",
+    "latestPostDaysAgo"
+  ]
+}

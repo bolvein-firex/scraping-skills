@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/xyrelith-data/new-york-dos-business-entity-registry-lookup",
+  "source": "dataset-schema",
+  "build": "1.1.2",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "entityName",
+      "label": "Entity Name"
+    },
+    {
+      "field": "businessName",
+      "label": "Business Name"
+    },
+    {
+      "field": "entityType",
+      "label": "Entity Type"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "formationDate",
+      "label": "Formation Date"
+    }
+  ],
+  "all": [
+    "source",
+    "entityName",
+    "businessName",
+    "entityType",
+    "status",
+    "formationDate"
+  ]
+}

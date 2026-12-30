@@ -1,0 +1,8 @@
+{
+  "searchQueries": [
+    "London"
+  ],
+  "includeDetails": false,
+  "maxItems": 25,
+  "mode": "search"
+}

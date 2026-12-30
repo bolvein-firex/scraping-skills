@@ -1,0 +1,74 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-jobs-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "jobId",
+      "label": "Job ID"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "employerName",
+      "label": "Employer"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "salary",
+      "label": "Salary as shown"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Max"
+    },
+    {
+      "field": "salaryPeriod",
+      "label": "Period"
+    },
+    {
+      "field": "postedAt",
+      "label": "Posted (approx.)"
+    },
+    {
+      "field": "source",
+      "label": "Via"
+    },
+    {
+      "field": "remote",
+      "label": "Remote"
+    },
+    {
+      "field": "applyUrl",
+      "label": "Apply URL"
+    }
+  ],
+  "all": [
+    "jobId",
+    "title",
+    "employerName",
+    "location",
+    "salary",
+    "salaryMin",
+    "salaryMax",
+    "salaryPeriod",
+    "postedAt",
+    "source",
+    "remote",
+    "applyUrl",
+    "salaryCurrency",
+    "salaryCurrencyCode",
+    "applyOptionsCount",
+    "applyLinks",
+    "shareLink"
+  ]
+}

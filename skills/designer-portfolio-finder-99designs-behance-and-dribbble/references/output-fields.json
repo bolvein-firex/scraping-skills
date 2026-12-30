@@ -1,0 +1,85 @@
+{
+  "actor": "https://apify.com/xyrelith-data/99designs-designer-portfolio-and-stats-finder",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "displayName",
+      "label": "Display Name"
+    },
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "level",
+      "label": "Level"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewRating",
+      "label": "Review Rating"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "followersCount",
+      "label": "Followers Count"
+    },
+    {
+      "field": "projectsCompleted",
+      "label": "Projects Completed"
+    },
+    {
+      "field": "contestsWon",
+      "label": "Contests Won"
+    },
+    {
+      "field": "earningsUsd",
+      "label": "Earnings Usd"
+    },
+    {
+      "field": "isAvailable",
+      "label": "Is Available"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "name",
+    "displayName",
+    "username",
+    "level",
+    "country",
+    "rating",
+    "reviewRating",
+    "reviewCount",
+    "followersCount",
+    "projectsCompleted",
+    "contestsWon",
+    "earningsUsd",
+    "isAvailable",
+    "url"
+  ]
+}

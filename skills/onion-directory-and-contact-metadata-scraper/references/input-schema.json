@@ -1,0 +1,165 @@
+{
+  "title": "Onion Directory Metadata Input",
+  "description": "Collect public onion directory entries and contact metadata from OnionTree, dark.fail and tor.taxi, or read Ahmia index results. Metadata only: no page bodies, credentials or marketplace listings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. `directories` aggregates public onion directory entries; `search` returns Ahmia index-result metadata; `byUrls` reads directory pages you supply. Legacy `crawl` and `searchAndCrawl` values are accepted and mapped in code.",
+      "editor": "select",
+      "enum": [
+        "directories",
+        "search",
+        "byUrls",
+        "crawl",
+        "searchAndCrawl"
+      ],
+      "enumTitles": [
+        "Aggregate onion directories",
+        "Search the Ahmia index",
+        "Read my directory page URLs",
+        "Legacy: read start URLs as directory pages",
+        "Legacy: aggregate directories"
+      ],
+      "default": "directories",
+      "prefill": "directories"
+    },
+    "source": {
+      "title": "Directory source",
+      "type": "string",
+      "description": "Directory aggregation source (mode=directories). `all` merges OnionTree, dark.fail and tor.taxi.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "onionTree",
+        "darkFail",
+        "torTaxi"
+      ],
+      "enumTitles": [
+        "All three directories",
+        "OnionTree (categories, descriptions, PGP contacts)",
+        "dark.fail (status claims)",
+        "tor.taxi (link table)"
+      ],
+      "default": "onionTree",
+      "prefill": "onionTree"
+    },
+    "categories": {
+      "title": "OnionTree categories",
+      "type": "array",
+      "description": "Keep OnionTree entries matching any selected category (mode=directories). Allowed values: archive, blockchain, blog, chat, dead, defcon, ebook, etherpad, forum, git, hacking, hosting, imageboard, jabber, journalism, keyserver, leaks, library, link-list, linux, mail, news, operating-system, pastebin, pgp, publishing, riseup, search, securedrop, security, social-media, tor, upload, video, vpn, vps, whistleblowing, wiki, xmpp. Empty means all neutral categories. This filter is ignored for dark.fail and tor.taxi rows because they carry no tags.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "searchQueries": {
+      "title": "Ahmia search queries",
+      "type": "array",
+      "description": "One or more keywords to query against the Ahmia index (mode=search). Each query is one request; result pages are never opened.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxResultsPerQuery": {
+      "title": "Max results per query",
+      "type": "integer",
+      "description": "Cap on Ahmia rows per query (mode=search). The global maxItems cap still applies.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 20,
+      "prefill": 3
+    },
+    "startUrls": {
+      "title": "Directory page URLs",
+      "type": "array",
+      "description": "Clearnet or v3 onion directory/index pages to read (mode=byUrls). Only entry links and adjacent structured contact links are parsed; linked onion pages are not opened.",
+      "editor": "requestListSources",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Directory page URL",
+            "description": "Clearnet URL or valid v3 .onion directory/index page."
+          }
+        }
+      },
+      "default": [],
+      "prefill": []
+    },
+    "maxItems": {
+      "title": "Max output items",
+      "type": "integer",
+      "description": "Hard cap on records emitted to the dataset.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 3
+    },
+    "maxPages": {
+      "title": "Max directory pages",
+      "type": "integer",
+      "description": "Maximum directory pages fetched in mode=byUrls.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 5,
+      "prefill": 1
+    },
+    "verifyLiveness": {
+      "title": "Verify onion liveness through Tor",
+      "type": "boolean",
+      "description": "Fetch each unique onion domain once through Tor and fill measured status, HTTP code, page title and check time. Applies to directories and byUrls; search mode never opens result pages.",
+      "default": true,
+      "prefill": false
+    },
+    "livenessTimeoutSecs": {
+      "title": "Liveness timeout (seconds)",
+      "type": "integer",
+      "description": "Per-domain timeout for the optional Tor liveness check.",
+      "minimum": 5,
+      "maximum": 60,
+      "default": 12,
+      "prefill": 8
+    },
+    "includeUnreachable": {
+      "title": "Include unreachable entries",
+      "type": "boolean",
+      "description": "When liveness is enabled, keep entries measured as timeout or unreachable. Applies only when verifyLiveness is true.",
+      "default": true,
+      "prefill": true
+    },
+    "extractEmails": {
+      "title": "Include contact emails",
+      "type": "boolean",
+      "description": "Include structured emails from OnionTree PGP user IDs and explicit mailto: links on directory pages. No free-text email mining.",
+      "default": true,
+      "prefill": false
+    },
+    "extractPhones": {
+      "title": "Include phone numbers",
+      "type": "boolean",
+      "description": "Include phone numbers from explicit tel: links on directory pages only. No free-text phone mining.",
+      "default": true,
+      "prefill": false
+    },
+    "extractSocialHandles": {
+      "title": "Include social profiles",
+      "type": "boolean",
+      "description": "Include handles from explicit X/Twitter, Instagram and Telegram profile links on directory pages only.",
+      "default": true,
+      "prefill": false
+    },
+    "extractPgpContacts": {
+      "title": "Include PGP contact metadata",
+      "type": "boolean",
+      "description": "Include OnionTree PGP fingerprint, key ID and contact email. The public key block itself is never stored.",
+      "default": true,
+      "prefill": false
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

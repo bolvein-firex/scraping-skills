@@ -1,0 +1,12 @@
+{
+  "maxResultsPerQuery": 3,
+  "maxItems": 25,
+  "maxPages": 1,
+  "verifyLiveness": false,
+  "livenessTimeoutSecs": 8,
+  "extractEmails": false,
+  "extractPhones": false,
+  "extractSocialHandles": false,
+  "extractPgpContacts": false,
+  "mode": "directories"
+}

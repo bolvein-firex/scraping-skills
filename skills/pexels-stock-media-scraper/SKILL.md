@@ -1,6 +1,6 @@
 ---
 name: pexels-stock-media-scraper
-description: "Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more. Output fields: title, photographerName, width, height, orientation and more, as JSON rows. Use it for requests like \"Pexels stock media scraper\", or a CSV/JSON export of public Pexels data."
+description: "Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more. Output fields: source, prefix, packSlug, title, name and more, as JSON rows. Use it for requests like \"Pexels stock media scraper\", or a CSV/JSON export of public Pexels data."
 ---
 
 # Pexels Stock Media Scraper
@@ -29,20 +29,28 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `photoId`: Photo Id
 - `videoId`: Video Id
+- `imageId`: Image Id
+- `assetId`: Asset Id
+- `prefix`: Prefix
+- `packSlug`: Pack Slug
+- `memeId`: Meme Id
 - `title`: Title
+- `name`: Name
 - `photographerName`: Photographer Name
+- `authorName`: Author Name
 - `width`: Width
 - `height`: Height
 - `orientation`: Orientation
 - `durationSeconds`: Duration Seconds
 - `license`: License
+- `licenseUrl`: License Url
 - `attribution`: Attribution
 - `downloadUrl`: Download Url
-- `pageUrl`: Page Url
 
-All 13 declared fields: `references/output-fields.json`.
+All 25 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

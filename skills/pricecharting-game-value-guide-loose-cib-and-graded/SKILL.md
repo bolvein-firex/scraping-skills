@@ -1,6 +1,6 @@
 ---
 name: pricecharting-game-value-guide-loose-cib-and-graded
-description: "Search, browse consoles or sets, or look up products by URL or ID across video games, trading cards, comics, coins, Funko Pop and LEGO. Get every condition and grade, price changes, sales volume, variants, monthly history and recent sales in USD. Output fields: title, consoleName, loosePrice, cibPrice, newPrice and more, as JSON rows. Use it for requests like \"PriceCharting collector value guide\", or a CSV/JSON export of public PriceCharting data."
+description: "Search, browse consoles or sets, or look up products by URL or ID across video games, trading cards, comics, coins, Funko Pop and LEGO. Get every condition and grade, price changes, sales volume, variants, monthly history and recent sales in USD. Output fields: source, title, marketPrice, loosePrice, priceCurrency and more, as JSON rows. Use it for requests like \"PriceCharting collector value guide\", or a CSV/JSON export of public PriceCharting data."
 ---
 
 # PriceCharting Collector Value Guide: Games, Cards & Comics
@@ -29,16 +29,13 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `title`: Title
-- `consoleName`: Console Name
-- `category`: Category
+- `marketPrice`: Market Price
 - `loosePrice`: Loose Price
-- `cibPrice`: Cib Price
-- `newPrice`: New Price
-- `gradedPrice`: Graded Price
-- `gameUrl`: Game Url
+- `priceCurrency`: Price Currency
 
-All 9 declared fields: `references/output-fields.json`.
+All 7 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

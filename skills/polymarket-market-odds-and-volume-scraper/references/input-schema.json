@@ -1,0 +1,197 @@
+{
+  "title": "Polymarket Markets, Odds & Volume Scraper Input",
+  "description": "Choose how to discover Polymarket prediction markets, then filter by category, volume, liquidity and status. All data comes from Polymarket's public market API with no wallet, login, API key or proxy.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to find markets. Search by keyword, browse the highest-volume markets, open one event, look up exact IDs, open market/event URLs, or list recently resolved markets.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "trending",
+        "byEvent",
+        "byConditionId",
+        "bySlug",
+        "resolved"
+      ],
+      "enumTitles": [
+        "Search markets by keyword",
+        "Trending markets by volume, liquidity or closing time",
+        "Markets in an event (name or slug)",
+        "Exact markets by condition ID",
+        "Markets from Polymarket URLs or slugs",
+        "Recently resolved markets"
+      ],
+      "default": "trending",
+      "prefill": "trending",
+      "sectionCaption": "What to scrape"
+    },
+    "query": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Keyword for mode=search, or an event name for mode=byEvent. Examples: bitcoin, federal reserve, champions league.",
+      "editor": "textfield"
+    },
+    "conditionId": {
+      "title": "Condition ID",
+      "type": "string",
+      "description": "One Polymarket condition ID (0x...) for mode=byConditionId. Read it from any market record or the Polymarket URL.",
+      "editor": "textfield",
+      "sectionCaption": "Exact lookups"
+    },
+    "conditionIds": {
+      "title": "Condition IDs",
+      "type": "array",
+      "description": "Several condition IDs at once for mode=byConditionId. Each is fetched in batches of 20.",
+      "editor": "stringList"
+    },
+    "eventSlugs": {
+      "title": "Event slugs",
+      "type": "array",
+      "description": "Polymarket event slugs (the last part of polymarket.com/event/...) for mode=byEvent or mode=bySlug.",
+      "editor": "stringList"
+    },
+    "marketSlugs": {
+      "title": "Market slugs",
+      "type": "array",
+      "description": "Polymarket market slugs for mode=bySlug. Full URLs are also accepted.",
+      "editor": "stringList"
+    },
+    "startUrls": {
+      "title": "Polymarket URLs",
+      "type": "array",
+      "description": "Full market or event URLs for mode=bySlug, e.g. https://polymarket.com/event/fed-decision-in-december.",
+      "editor": "stringList"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Filter discovery by Polymarket's top-level category tag. The tag is applied server-side before pagination.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "Sports",
+        "Politics",
+        "Crypto",
+        "Science",
+        "Business",
+        "Entertainment",
+        "Pop Culture"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Sports",
+        "Politics",
+        "Crypto",
+        "Science",
+        "Business",
+        "Entertainment",
+        "Pop Culture"
+      ],
+      "default": "all",
+      "prefill": "all",
+      "sectionCaption": "Filters"
+    },
+    "minVolume": {
+      "title": "Min total volume (USD)",
+      "type": "number",
+      "description": "Drop markets whose all-time traded volume is below this amount.",
+      "minimum": 0
+    },
+    "minVolume24hr": {
+      "title": "Min 24h volume (USD)",
+      "type": "number",
+      "description": "Drop markets that traded less than this in the last 24 hours. Useful for finding live markets only.",
+      "minimum": 0
+    },
+    "minLiquidity": {
+      "title": "Min liquidity (USD)",
+      "type": "number",
+      "description": "Drop markets with less than this much liquidity available.",
+      "minimum": 0
+    },
+    "resolvedOnly": {
+      "title": "Resolved only",
+      "type": "boolean",
+      "description": "Keep only markets with a final UMA resolution. In mode=resolved this is on by default.",
+      "default": false,
+      "prefill": false
+    },
+    "activeOnly": {
+      "title": "Active only",
+      "type": "boolean",
+      "description": "Keep only markets that are open for trading. Turn off to include closed markets.",
+      "default": true,
+      "prefill": true
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Ordering for browse and lookup modes. Search defaults to relevance; resolved markets default to newest end date.",
+      "editor": "select",
+      "enum": [
+        "volume24hr",
+        "volume",
+        "liquidity",
+        "competitive",
+        "endDate",
+        "startDate",
+        "createdAt",
+        "relevance"
+      ],
+      "enumTitles": [
+        "24-hour volume",
+        "Total volume",
+        "Liquidity",
+        "Competitiveness",
+        "End date",
+        "Start date",
+        "Creation date",
+        "Search relevance"
+      ],
+      "default": "volume24hr",
+      "prefill": "volume24hr"
+    },
+    "sortDirection": {
+      "title": "Sort direction",
+      "type": "string",
+      "description": "Descending shows the biggest or newest first; ascending shows the smallest or oldest first.",
+      "editor": "select",
+      "enum": [
+        "desc",
+        "asc"
+      ],
+      "enumTitles": [
+        "Descending (biggest/newest first)",
+        "Ascending (smallest/oldest first)"
+      ],
+      "default": "desc",
+      "prefill": "desc"
+    },
+    "maxItems": {
+      "title": "Max markets",
+      "type": "integer",
+      "description": "Maximum number of market records to save to the dataset.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 50,
+      "prefill": 3,
+      "sectionCaption": "Output"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Safety cap on 100-market API pages (or 50-event search pages). Raise it only when you need thousands of rows.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

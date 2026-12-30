@@ -1,50 +1,36 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "2.0.2",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "title",
       "label": "Title"
     },
     {
-      "field": "consoleName",
-      "label": "Console Name"
-    },
-    {
-      "field": "category",
-      "label": "Category"
+      "field": "marketPrice",
+      "label": "Market Price"
     },
     {
       "field": "loosePrice",
       "label": "Loose Price"
     },
     {
-      "field": "cibPrice",
-      "label": "Cib Price"
-    },
-    {
-      "field": "newPrice",
-      "label": "New Price"
-    },
-    {
-      "field": "gradedPrice",
-      "label": "Graded Price"
-    },
-    {
-      "field": "gameUrl",
-      "label": "Game Url"
+      "field": "priceCurrency",
+      "label": "Price Currency"
     }
   ],
   "all": [
+    "source",
     "recordType",
     "title",
-    "consoleName",
-    "category",
+    "marketPrice",
     "loosePrice",
-    "cibPrice",
-    "newPrice",
-    "gradedPrice",
-    "gameUrl"
+    "priceCurrency",
+    "sourceUrl"
   ]
 }

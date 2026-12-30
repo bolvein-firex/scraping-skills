@@ -1,0 +1,291 @@
+{
+  "title": "Amazon Seller Forums & Seller News Input",
+  "description": "Read public Amazon Seller Forums discussions and official Seller News announcements. No cookies or Amazon account required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to find threads: browse a board or feed, full-text search, follow a tag, read exact thread URLs/IDs, or read the official Seller News board.",
+      "editor": "select",
+      "enum": [
+        "browse",
+        "search",
+        "tag",
+        "threadUrls",
+        "sellerNews"
+      ],
+      "enumTitles": [
+        "Browse board / feed",
+        "Keyword search",
+        "Browse by tag",
+        "Exact thread URLs or IDs",
+        "Seller News announcements"
+      ],
+      "default": "browse",
+      "prefill": "browse",
+      "sectionCaption": "Mode & scope"
+    },
+    "region": {
+      "title": "Marketplace",
+      "type": "string",
+      "description": "Amazon marketplace whose Seller Forums to read. Thread URLs in mode=threadUrls override this per URL.",
+      "editor": "select",
+      "enum": [
+        "US",
+        "UK",
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "NL",
+        "SE",
+        "PL",
+        "BE",
+        "TR",
+        "AE",
+        "SA",
+        "EG",
+        "IN",
+        "JP",
+        "AU",
+        "CA",
+        "MX",
+        "SG",
+        "BR"
+      ],
+      "enumTitles": [
+        "United States",
+        "United Kingdom",
+        "Germany",
+        "France",
+        "Italy",
+        "Spain",
+        "Netherlands",
+        "Sweden",
+        "Poland",
+        "Belgium",
+        "Turkey",
+        "United Arab Emirates",
+        "Saudi Arabia",
+        "Egypt",
+        "India",
+        "Japan",
+        "Australia",
+        "Canada",
+        "Mexico",
+        "Singapore",
+        "Brazil"
+      ],
+      "default": "US",
+      "prefill": "US"
+    },
+    "board": {
+      "title": "Board",
+      "type": "string",
+      "description": "Forum category to browse or to narrow a search/tag query. Ignored by mode=sellerNews.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "account_setup",
+        "create_and_manage_listings",
+        "fulfill_orders",
+        "manage_inventory",
+        "product_safety_and_compliance",
+        "manage_your_brand",
+        "grow_your_business",
+        "manage_buyer_experience",
+        "account_health",
+        "news_and_announcements",
+        "community_connections"
+      ],
+      "enumTitles": [
+        "All boards",
+        "Account Setup",
+        "Create and Manage Listings",
+        "Fulfill Orders",
+        "Manage Inventory",
+        "Product Safety and Compliance",
+        "Manage Your Brand",
+        "Grow Your Business",
+        "Manage Buyer Experience",
+        "Account Health",
+        "News and Announcements",
+        "Community Connections"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Keywords for mode=search, at least 3 characters (e.g. `suspension appeal`, `FBA inbound`, `referral fee`).",
+      "editor": "textfield"
+    },
+    "threadUrls": {
+      "title": "Thread URLs or IDs",
+      "type": "array",
+      "description": "Exact threads for mode=threadUrls. Accepts full sellercentral.amazon.* forum URLs or bare thread UUIDs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "description": "Tags for mode=tag. Accepts localized tag names (e.g. `FBA`, `Fees`, `Suspension`) or amzn1.spce.tag.* IDs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "sortBy": {
+      "title": "Sort feed by",
+      "type": "string",
+      "description": "Order of the browse/search/tag feed.",
+      "editor": "select",
+      "enum": [
+        "lastActivityTime",
+        "createdAt",
+        "totalViews",
+        "totalVotes",
+        "relevance"
+      ],
+      "enumTitles": [
+        "Latest activity",
+        "Recently created",
+        "Most viewed",
+        "Most voted",
+        "Relevance (search)"
+      ],
+      "default": "lastActivityTime",
+      "prefill": "lastActivityTime",
+      "sectionCaption": "Feed & filters"
+    },
+    "dateRange": {
+      "title": "Date window",
+      "type": "string",
+      "description": "Server-side window on thread activity. Custom createdAfter/createdBefore bounds override it.",
+      "editor": "select",
+      "enum": [
+        "allTime",
+        "pastDay",
+        "pastWeek",
+        "pastMonth",
+        "threeMonths",
+        "pastYear"
+      ],
+      "enumTitles": [
+        "All time",
+        "Past 24 hours",
+        "Past week",
+        "Past month",
+        "Past 3 months",
+        "Past year"
+      ],
+      "default": "pastMonth",
+      "prefill": "pastMonth"
+    },
+    "createdAfter": {
+      "title": "Created after",
+      "type": "string",
+      "description": "Optional lower bound on thread creation date. ISO format, e.g. `2026-01-01` or `2026-01-01T00:00:00Z`.",
+      "editor": "textfield"
+    },
+    "createdBefore": {
+      "title": "Created before",
+      "type": "string",
+      "description": "Optional upper bound on thread creation date. ISO format, e.g. `2026-06-30`.",
+      "editor": "textfield"
+    },
+    "minReplies": {
+      "title": "Minimum replies",
+      "type": "integer",
+      "description": "Drop threads with fewer replies than this.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "minVotes": {
+      "title": "Minimum votes",
+      "type": "integer",
+      "description": "Drop threads with a lower vote count than this.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "pinnedOnly": {
+      "title": "Pinned threads only",
+      "type": "boolean",
+      "description": "Return only threads pinned by Amazon or the community team.",
+      "default": false,
+      "prefill": false
+    },
+    "answeredOnly": {
+      "title": "Accepted answer only",
+      "type": "boolean",
+      "description": "Return only threads with an accepted solution.",
+      "default": false,
+      "prefill": false
+    },
+    "amazonStaffOnly": {
+      "title": "Amazon staff replied only",
+      "type": "boolean",
+      "description": "Return only threads where an Amazon staff member replied.",
+      "default": false,
+      "prefill": false
+    },
+    "repliesFilter": {
+      "title": "Reply status",
+      "type": "string",
+      "description": "Server-side reply filter for browse/search/tag feeds.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "withReplies",
+        "withoutReplies"
+      ],
+      "enumTitles": [
+        "All threads",
+        "With replies",
+        "Without replies"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "includeReplies": {
+      "title": "Include reply rows",
+      "type": "boolean",
+      "description": "Fetch every thread's replies (including nested replies) and attach them as a `replies` array. Adds one or more requests per thread.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Replies & output"
+    },
+    "maxRepliesPerThread": {
+      "title": "Max replies per thread",
+      "type": "integer",
+      "description": "Cap on reply rows attached to each thread when includeReplies is on.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 10,
+      "prefill": 10
+    },
+    "includeBodyHtml": {
+      "title": "Include HTML bodies",
+      "type": "boolean",
+      "description": "Keep the original HTML of the first post and replies alongside the plain text.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted thread/news records.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 5
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

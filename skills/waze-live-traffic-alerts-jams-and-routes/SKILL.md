@@ -13,6 +13,9 @@ Live Waze map intelligence: road-closure alerts and traffic jams for any boundin
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [See road closures before dispatch](https://www.youtube.com/shorts/yZfbt6_Wk3E)
+
 ## When to use
 
 Use this skill when the user wants:

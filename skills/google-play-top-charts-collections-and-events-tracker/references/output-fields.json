@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-play-charts",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "developer",
+      "label": "Developer"
+    },
+    {
+      "field": "categoryName",
+      "label": "Category Name"
+    },
+    {
+      "field": "chart",
+      "label": "Chart"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    }
+  ],
+  "all": [
+    "rank",
+    "title",
+    "developer",
+    "categoryName",
+    "chart",
+    "country",
+    "rating",
+    "price"
+  ]
+}

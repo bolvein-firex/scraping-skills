@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/xyrelith-data/hostelworld-property-ratings-and-price-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "pricePerNight",
+      "label": "Price Per Night"
+    },
+    {
+      "field": "currencyCode",
+      "label": "Currency Code"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "checkInDate",
+      "label": "Check In Date"
+    },
+    {
+      "field": "roomName",
+      "label": "Room Name"
+    },
+    {
+      "field": "reviewDate",
+      "label": "Review Date"
+    },
+    {
+      "field": "hostelworldUrl",
+      "label": "Hostelworld Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "name",
+    "rating",
+    "pricePerNight",
+    "currencyCode",
+    "city",
+    "country",
+    "checkInDate",
+    "roomName",
+    "reviewDate",
+    "hostelworldUrl"
+  ]
+}

@@ -13,6 +13,9 @@ Decode VINs and look up NHTSA models, recalls, complaints and crash ratings plus
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Match car reviews to the right model year](https://www.youtube.com/shorts/ho0CJbNfHIE)
+
 ## When to use
 
 Use this skill when the user wants:

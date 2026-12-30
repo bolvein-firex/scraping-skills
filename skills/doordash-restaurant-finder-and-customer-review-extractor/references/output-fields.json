@@ -1,0 +1,80 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/doordash-restaurant-finder-customer-reviews",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "storeName",
+      "label": "Store Name"
+    },
+    {
+      "field": "averageRating",
+      "label": "Average Rating"
+    },
+    {
+      "field": "ratingCount",
+      "label": "Rating Count"
+    },
+    {
+      "field": "cuisines",
+      "label": "Cuisines"
+    },
+    {
+      "field": "priceRange",
+      "label": "Price Range"
+    },
+    {
+      "field": "deliveryFee",
+      "label": "Delivery Fee"
+    },
+    {
+      "field": "etaMinutes",
+      "label": "Eta Minutes"
+    },
+    {
+      "field": "distance",
+      "label": "Distance"
+    },
+    {
+      "field": "isDashPass",
+      "label": "Is Dash Pass"
+    },
+    {
+      "field": "isOpenNow",
+      "label": "Is Open Now"
+    },
+    {
+      "field": "reviewerName",
+      "label": "Reviewer Name"
+    },
+    {
+      "field": "starRating",
+      "label": "Star Rating"
+    },
+    {
+      "field": "reviewDate",
+      "label": "Review Date"
+    },
+    {
+      "field": "reviewText",
+      "label": "Review Text"
+    }
+  ],
+  "all": [
+    "recordType",
+    "storeName",
+    "averageRating",
+    "ratingCount",
+    "cuisines",
+    "priceRange",
+    "deliveryFee",
+    "etaMinutes",
+    "distance",
+    "isDashPass",
+    "isOpenNow",
+    "reviewerName",
+    "starRating",
+    "reviewDate",
+    "reviewText"
+  ]
+}

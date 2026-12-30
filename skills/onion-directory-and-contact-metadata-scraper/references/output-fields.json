@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/xyrelith-data/tor-hidden-service-crawler-and-contact-extractor",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "onionUrl",
+      "label": "Onion URL"
+    },
+    {
+      "field": "categories",
+      "label": "Categories"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "status",
+      "label": "Measured status"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    }
+  ],
+  "all": [
+    "name",
+    "onionUrl",
+    "categories",
+    "source",
+    "status",
+    "description"
+  ]
+}

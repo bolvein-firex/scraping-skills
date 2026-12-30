@@ -1,0 +1,61 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/sam-gov-federal-contract-and-award-notice-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "noticeId",
+      "label": "Notice Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "department",
+      "label": "Department"
+    },
+    {
+      "field": "agency",
+      "label": "Agency"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "responseDeadline",
+      "label": "Response Deadline"
+    },
+    {
+      "field": "naicsCode",
+      "label": "Naics Code"
+    },
+    {
+      "field": "setAside",
+      "label": "Set Aside"
+    },
+    {
+      "field": "awardAmount",
+      "label": "Award Amount"
+    },
+    {
+      "field": "awardeeName",
+      "label": "Awardee Name"
+    }
+  ],
+  "all": [
+    "noticeId",
+    "title",
+    "type",
+    "department",
+    "agency",
+    "postedDate",
+    "responseDeadline",
+    "naicsCode",
+    "setAside",
+    "awardAmount",
+    "awardeeName",
+    "sourceUrl"
+  ]
+}

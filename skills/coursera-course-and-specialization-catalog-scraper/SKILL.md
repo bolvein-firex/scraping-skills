@@ -1,6 +1,6 @@
 ---
 name: coursera-course-and-specialization-catalog-scraper
-description: "Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links. Output fields: name, partnerName, difficultyLevel, avgRating, learnerCount and more, as JSON rows. Use it for requests like \"Coursera course scraper\", or a CSV/JSON export of public Coursera data."
+description: "Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links. Output fields: source, title, rating, avgRating, price and more, as JSON rows. Use it for requests like \"Coursera course scraper\", or a CSV/JSON export of public Coursera data."
 ---
 
 # Coursera Course & Specialization Catalog Scraper
@@ -29,14 +29,15 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
+- `title`: Title
 - `name`: Name
-- `partnerName`: Partner Name
-- `difficultyLevel`: Difficulty Level
+- `rating`: Rating
 - `avgRating`: Avg Rating
-- `learnerCount`: Learner Count
-- `courseUrl`: Course Url
+- `duration`: Duration
+- `price`: Price
 
-All 7 declared fields: `references/output-fields.json`.
+All 9 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

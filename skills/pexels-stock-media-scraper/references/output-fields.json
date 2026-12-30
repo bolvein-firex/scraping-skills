@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "photoId",
       "label": "Photo Id"
@@ -12,12 +16,40 @@
       "label": "Video Id"
     },
     {
+      "field": "imageId",
+      "label": "Image Id"
+    },
+    {
+      "field": "assetId",
+      "label": "Asset Id"
+    },
+    {
+      "field": "prefix",
+      "label": "Prefix"
+    },
+    {
+      "field": "packSlug",
+      "label": "Pack Slug"
+    },
+    {
+      "field": "memeId",
+      "label": "Meme Id"
+    },
+    {
       "field": "title",
       "label": "Title"
     },
     {
+      "field": "name",
+      "label": "Name"
+    },
+    {
       "field": "photographerName",
       "label": "Photographer Name"
+    },
+    {
+      "field": "authorName",
+      "label": "Author Name"
     },
     {
       "field": "width",
@@ -40,6 +72,10 @@
       "label": "License"
     },
     {
+      "field": "licenseUrl",
+      "label": "License Url"
+    },
+    {
       "field": "attribution",
       "label": "Attribution"
     },
@@ -48,23 +84,43 @@
       "label": "Download Url"
     },
     {
+      "field": "svgUrl",
+      "label": "Svg Url"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image Url"
+    },
+    {
       "field": "pageUrl",
       "label": "Page Url"
     }
   ],
   "all": [
+    "source",
     "recordType",
     "photoId",
     "videoId",
+    "imageId",
+    "assetId",
+    "prefix",
+    "packSlug",
+    "memeId",
     "title",
+    "name",
     "photographerName",
+    "authorName",
     "width",
     "height",
     "orientation",
     "durationSeconds",
     "license",
+    "licenseUrl",
     "attribution",
     "downloadUrl",
-    "pageUrl"
+    "svgUrl",
+    "imageUrl",
+    "pageUrl",
+    "sourceUrl"
   ]
 }

@@ -1,11 +1,11 @@
 ---
 name: shein-homepage-featured-products-scraper
-description: "Collect featured products from SHEIN storefront homepages and the richer home feed: local prices, discounts, rating, reviews, sold counts, brand, SKU and images across 32 markets. No login, no proxy. Output fields: title, url, salePrice, salePriceText, retailPrice and more, as JSON rows. Use it for requests like \"Shein homepage scraper\", or a CSV/JSON export of public Shein data."
+description: "Collect featured products from SHEIN homepages and home feeds across markets, plus search, category and product pages from ROMWE, DAZY and LUVLETTE: prices, discounts, ratings, reviews, sold counts, variants, stock and images. Output fields: source, title, salePrice, salePriceText, retailPrice and more, as JSON rows. Use it for requests like \"Shein home feed scraper\", or a CSV/JSON export of public Shein data."
 ---
 
-# Shein Homepage & Home Feed Scraper
+# Shein Home Feed & ROMWE Fashion Product Scraper
 
-Collect featured products from SHEIN storefront homepages and the richer home feed: local prices, discounts, rating, reviews, sold counts, brand, SKU and images across 32 markets. No login, no proxy.
+Collect featured products from SHEIN homepages and home feeds across markets, plus search, category and product pages from ROMWE, DAZY and LUVLETTE: prices, discounts, ratings, reviews, sold counts, variants, stock and images.
 
 - Actor: https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper (ID `vexaloom-labs~shein-homepage-featured-products-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/shein-homepage-featured-products-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Shein homepage scraper
+- Shein home feed scraper
 - a repeatable export of public Shein data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
@@ -29,13 +29,19 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `productId`: Product Id
 - `title`: Title
 - `url`: Url
+- `productUrl`: Product Url
 - `countryCode`: Country Code
 - `currency`: Currency
+- `currencySymbol`: Currency Symbol
 - `mainImage`: Main Image
 - `images`: Images
+- `imageUrl`: Image Url
+- `imageUrls`: Image Urls
+- `thumbnailUrl`: Thumbnail Url
 - `salePrice`: Sale Price
 - `salePriceText`: Sale Price Text
 - `retailPrice`: Retail Price
@@ -43,14 +49,8 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `priceUsd`: Price Usd
 - `retailPriceUsd`: Retail Price Usd
 - `discountPercentage`: Discount Percentage
-- `catId`: Cat Id
-- `brand`: Brand
-- `productSku`: Product Sku
-- `spu`: Spu
-- `rating`: Rating
-- `reviewCount`: Review Count
 
-All 27 declared fields: `references/output-fields.json`.
+All 48 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

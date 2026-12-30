@@ -1,0 +1,237 @@
+{
+  "title": "DoorDash Restaurant Finder & Customer Review Extractor",
+  "description": "Find stores by city, address or keyword, export city restaurant directories, or pull store details and public customer reviews from store URLs and IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Discover searches around a city or delivery address. City directory lists every store DoorDash shows for a city. Stores returns full detail for the URLs/IDs you paste. Reviews returns public customer reviews for those stores.",
+      "editor": "select",
+      "default": "discover",
+      "enum": [
+        "discover",
+        "cityDirectory",
+        "stores",
+        "reviews"
+      ],
+      "enumTitles": [
+        "Discover stores around a city or address",
+        "City directory (one city)",
+        "Store details by URL or ID",
+        "Customer reviews by store URL or ID"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "City or full delivery address for discover mode, for example 'New York, NY 10001' or '350 5th Ave, New York, NY 10118'. DoorDash localizes ratings, delivery fees, ETAs and availability to this location.",
+      "editor": "textfield",
+      "default": "New York, NY 10001",
+      "prefill": "New York, NY 10001"
+    },
+    "city": {
+      "title": "City directory",
+      "type": "string",
+      "description": "City name, DoorDash city slug or city page URL for cityDirectory mode, for example 'new-york-ny-restaurants', 'New York, NY', or 'https://www.doordash.com/food-delivery/new-york-ny-restaurants/'.",
+      "editor": "textfield",
+      "default": "new-york-ny-restaurants",
+      "prefill": "new-york-ny-restaurants"
+    },
+    "searchQuery": {
+      "title": "Keyword or dish",
+      "type": "string",
+      "description": "Optional keyword for discover mode, for example 'pizza', 'sushi' or 'McDonald's'. Leave empty to list every store around the location.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "cuisine": {
+      "title": "Cuisine",
+      "type": "string",
+      "description": "Optional cuisine filter using one of DoorDash's common cuisine labels. Leave on Any cuisine to use only the keyword above.",
+      "editor": "select",
+      "default": "",
+      "enum": [
+        "",
+        "American",
+        "Bakery",
+        "BBQ",
+        "Breakfast",
+        "Bubble Tea",
+        "Burgers",
+        "Caribbean",
+        "Chicken",
+        "Chinese",
+        "Coffee",
+        "Colombian",
+        "Convenience",
+        "Desserts",
+        "Empanadas",
+        "French",
+        "Greek",
+        "Grocery",
+        "Healthy",
+        "Indian",
+        "Italian",
+        "Japanese",
+        "Korean",
+        "Mediterranean",
+        "Mexican",
+        "Middle Eastern",
+        "Noodles",
+        "Peruvian",
+        "Pizza",
+        "Poke",
+        "Ramen",
+        "Salads",
+        "Sandwiches",
+        "Seafood",
+        "Soul Food",
+        "Sushi",
+        "Tacos",
+        "Thai",
+        "Vegan",
+        "Vegetarian",
+        "Vietnamese",
+        "Wings"
+      ],
+      "enumTitles": [
+        "Any cuisine",
+        "American",
+        "Bakery",
+        "BBQ",
+        "Breakfast",
+        "Bubble Tea",
+        "Burgers",
+        "Caribbean",
+        "Chicken",
+        "Chinese",
+        "Coffee",
+        "Colombian",
+        "Convenience",
+        "Desserts",
+        "Empanadas",
+        "French",
+        "Greek",
+        "Grocery",
+        "Healthy",
+        "Indian",
+        "Italian",
+        "Japanese",
+        "Korean",
+        "Mediterranean",
+        "Mexican",
+        "Middle Eastern",
+        "Noodles",
+        "Peruvian",
+        "Pizza",
+        "Poke",
+        "Ramen",
+        "Salads",
+        "Sandwiches",
+        "Seafood",
+        "Soul Food",
+        "Sushi",
+        "Tacos",
+        "Thai",
+        "Vegan",
+        "Vegetarian",
+        "Vietnamese",
+        "Wings"
+      ]
+    },
+    "storeUrls": {
+      "title": "Store URLs or IDs",
+      "type": "array",
+      "description": "DoorDash store links or numeric store IDs for stores/reviews mode. Accepts https://www.doordash.com/store/<slug>-<id>/, bare store URLs, /reviews/store/<id>/ links, locale-prefixed links and bare numeric IDs. Duplicates are removed.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxStores": {
+      "title": "Max stores",
+      "type": "integer",
+      "description": "Maximum store records to return in discover/cityDirectory/stores mode. In reviews mode it is the maximum number of stores whose reviews are read. Lower values are faster and cheaper.",
+      "editor": "number",
+      "default": 20,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxReviewsPerStore": {
+      "title": "Max reviews per store",
+      "type": "integer",
+      "description": "Maximum public reviews to keep per store. DoorDash shows about five recent public reviews to a signed-out visitor; the full written review history is only available after signing in, so values above five keep everything the public page serves.",
+      "editor": "number",
+      "default": 5,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Keep stores rated at least this many stars (0 means no minimum). Stores without a published rating pass through unless 'Rated stores only' is on.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "ratedOnly": {
+      "title": "Rated stores only",
+      "type": "boolean",
+      "description": "Drop stores that do not publish an average rating.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "dashPassOnly": {
+      "title": "DashPass only",
+      "type": "boolean",
+      "description": "Keep only stores marked as DashPass partners. Store details are fetched automatically when this is on.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "openNowOnly": {
+      "title": "Open now only",
+      "type": "boolean",
+      "description": "Keep only stores DoorDash currently shows as open/available.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "includeRetail": {
+      "title": "Include grocery & retail",
+      "type": "boolean",
+      "description": "Include convenience, grocery and retail stores in discover/cityDirectory results. Off by default so the actor stays a restaurant finder.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "reviewsSince": {
+      "title": "Reviews since",
+      "type": "string",
+      "description": "Optional date (YYYY-MM-DD). Only reviews written on or after this date are kept. Reviews are returned in DoorDash's own display order, which is roughly newest first.",
+      "editor": "datepicker"
+    },
+    "enrichStores": {
+      "title": "Fetch full store details",
+      "type": "boolean",
+      "description": "For discover and cityDirectory: also read each store's detail page to fill exact rating counts, rating distribution, address, geo, DashPass flag and delivery/pickup ETAs. Turn off for faster, leaner lead lists with search-card fields only.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    },
+    "includeReviews": {
+      "title": "Include review previews",
+      "type": "boolean",
+      "description": "For discover, cityDirectory and stores: attach the public review preview and review summary to each store record. Reviews mode always returns review records.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    }
+  }
+}

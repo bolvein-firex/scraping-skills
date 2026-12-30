@@ -38,7 +38,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `didYouMean`: Did You Mean
 - `reason`: Reason
 
-All 25 declared fields: `references/output-fields.json`.
+All 33 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

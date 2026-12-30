@@ -1,0 +1,51 @@
+{
+  "actor": "https://apify.com/xyrelith-data/czech-jobs-cz-postings-salary-and-brigady-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "salaryText",
+      "label": "Salary Text"
+    },
+    {
+      "field": "employmentTypes",
+      "label": "Employment Types"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "title",
+    "company",
+    "location",
+    "salaryText",
+    "employmentTypes",
+    "postedDate",
+    "url",
+    "salary",
+    "contractType",
+    "education",
+    "languages",
+    "workLocationType",
+    "validThrough",
+    "description"
+  ]
+}

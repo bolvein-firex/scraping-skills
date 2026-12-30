@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor",
   "source": "dataset-schema",
-  "build": "2.0.2",
+  "build": "2.1.1",
   "shown": [
     {
       "field": "title",
@@ -38,6 +38,18 @@
     {
       "field": "url",
       "label": "Product URL"
+    },
+    {
+      "field": "site",
+      "label": "Site"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "sku",
+      "label": "SKU"
     }
   ],
   "all": [
@@ -51,14 +63,22 @@
     "productType",
     "storeUrl",
     "url",
-    "productTitle",
+    "site",
+    "brand",
     "sku",
+    "productTitle",
     "barcode",
     "inventoryQuantity",
     "productUrl",
+    "color",
+    "size",
+    "condition",
+    "inStock",
     "handle",
     "productsCount",
     "scrapedAt",
+    "collectionUrl",
+    "imageUrl",
     "productId",
     "id",
     "tags",
@@ -82,6 +102,34 @@
     "collectionHandle",
     "store",
     "source",
-    "sourceUrl"
+    "sourceUrl",
+    "name",
+    "skus",
+    "imageUrls",
+    "image",
+    "colors",
+    "availableColors",
+    "sizes",
+    "availableSizes",
+    "category",
+    "subCategory",
+    "gender",
+    "ageRange",
+    "colour",
+    "caseDiameter",
+    "modelNumber",
+    "collection",
+    "wasPrice",
+    "retailPrice",
+    "isOnSale",
+    "isNewArrival",
+    "badges",
+    "fit",
+    "optionNames",
+    "offerCount",
+    "matchedQuery",
+    "relatedToHandle",
+    "keyword",
+    "sourceMode"
   ]
 }

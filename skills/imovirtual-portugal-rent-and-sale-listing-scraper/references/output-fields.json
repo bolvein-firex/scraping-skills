@@ -1,0 +1,79 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/imovirtual-portugal-rent-and-sale-listing-scraper",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "area",
+      "label": "Area"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Bedrooms"
+    },
+    {
+      "field": "typology",
+      "label": "Typology"
+    },
+    {
+      "field": "rooms",
+      "label": "Rooms"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "transactionType",
+      "label": "Transaction Type"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "parish",
+      "label": "Parish"
+    },
+    {
+      "field": "agencyName",
+      "label": "Agency Name"
+    },
+    {
+      "field": "dateCreated",
+      "label": "Date Created"
+    },
+    {
+      "field": "listingUrl",
+      "label": "Listing Url"
+    }
+  ],
+  "all": [
+    "title",
+    "price",
+    "currency",
+    "area",
+    "bedrooms",
+    "typology",
+    "rooms",
+    "propertyType",
+    "transactionType",
+    "city",
+    "parish",
+    "agencyName",
+    "dateCreated",
+    "listingUrl"
+  ]
+}

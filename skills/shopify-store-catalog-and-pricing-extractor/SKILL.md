@@ -40,8 +40,11 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `productType`: Type
 - `storeUrl`: Store
 - `url`: Product URL
+- `site`: Site
+- `brand`: Brand
+- `sku`: SKU
 
-All 42 declared fields: `references/output-fields.json`.
+All 78 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

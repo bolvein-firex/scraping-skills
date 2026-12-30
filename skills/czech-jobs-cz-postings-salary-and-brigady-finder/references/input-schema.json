@@ -1,0 +1,463 @@
+{
+  "title": "Jobs.cz Scraper Input",
+  "description": "Search jobs.cz by keyword, browse a city/region or profession, browse part-time brigady gigs, or scrape pasted URLs. Add salary, date, contract, education, language, remote-work and employer filters.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch. Search by keyword, browse a city/region, browse a profession, browse the separate part-time brigady board, or scrape specific jobs.cz search and job URLs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byLocation",
+        "byCategory",
+        "brigady",
+        "byUrls"
+      ],
+      "enumTitles": [
+        "Keyword search",
+        "Browse by region/city",
+        "Browse by category/profession",
+        "Part-time / temp gigs (brigády)",
+        "Scrape these URLs"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQueries": {
+      "title": "Search keywords (mode=search)",
+      "type": "array",
+      "description": "One or more free-text keywords, e.g. `python`, `účetní`, `řidič`. Each query is paginated and results are de-duplicated. The old `searchQuery` key is still accepted for saved tasks.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "python"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs (mode=byUrls)",
+      "type": "array",
+      "description": "jobs.cz search pages, job detail pages, brigady pages, or employer-branded job URLs. Job URLs return full detail when the page publishes it; employer pages return title, company and URL.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "location": {
+      "title": "Region/city",
+      "type": "string",
+      "description": "Curated city/region. Required for mode=byLocation; narrows keyword and category searches; limits brigady to a 10-50 km radius. Pick `(none)` for no restriction.",
+      "editor": "select",
+      "enum": [
+        "",
+        "praha",
+        "brno",
+        "ostrava",
+        "plzen",
+        "liberec",
+        "olomouc",
+        "ceske-budejovice",
+        "hradec-kralove",
+        "pardubice",
+        "zlin",
+        "karlovy-vary",
+        "jihlava",
+        "usti-nad-labem",
+        "kladno",
+        "most",
+        "opava",
+        "frydek-mistek",
+        "decin",
+        "teplice",
+        "karvina",
+        "chomutov",
+        "jablonec-nad-nisou",
+        "mlada-boleslav",
+        "prostejov",
+        "prerov",
+        "ceska-lipa",
+        "trebic",
+        "tabor",
+        "znojmo",
+        "kolin"
+      ],
+      "enumTitles": [
+        "(none)",
+        "Praha",
+        "Brno",
+        "Ostrava",
+        "Plzeň",
+        "Liberec",
+        "Olomouc",
+        "České Budějovice",
+        "Hradec Králové",
+        "Pardubice",
+        "Zlín",
+        "Karlovy Vary",
+        "Jihlava",
+        "Ústí nad Labem",
+        "Kladno",
+        "Most",
+        "Opava",
+        "Frýdek-Místek",
+        "Děčín",
+        "Teplice",
+        "Karviná",
+        "Chomutov",
+        "Jablonec nad Nisou",
+        "Mladá Boleslav",
+        "Prostějov",
+        "Přerov",
+        "Česká Lípa",
+        "Třebíč",
+        "Tábor",
+        "Znojmo",
+        "Kolín"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "locationSlugCustom": {
+      "title": "Custom region/city slug (advanced)",
+      "type": "string",
+      "description": "jobs.cz URL slug for a city not in the dropdown, e.g. `vsetin` or `havirov`. Overrides `location`. Use lowercase, no diacritics, hyphens for spaces. Not supported in mode=brigady.",
+      "editor": "textfield"
+    },
+    "category": {
+      "title": "Category/profession",
+      "type": "string",
+      "description": "Curated profession/category. Required for mode=byCategory; narrows a city browse. Pick `(none)` for no restriction. Not applied in mode=brigady.",
+      "editor": "select",
+      "enum": [
+        "",
+        "programator",
+        "tester",
+        "webdesigner",
+        "grafik",
+        "designer",
+        "copywriter",
+        "marketing",
+        "obchodni-zastupce",
+        "personalista",
+        "hr-specialista",
+        "ucetni",
+        "pravnik",
+        "reditel",
+        "technik",
+        "mechanik",
+        "elektrikar",
+        "svarec",
+        "operator-vyroby",
+        "skladnik",
+        "ridic",
+        "kuchar",
+        "recepcni",
+        "prodavac",
+        "administrativa",
+        "zdravotni-sestra"
+      ],
+      "enumTitles": [
+        "(none)",
+        "Programátor / Developer",
+        "Tester",
+        "Webdesignér",
+        "Grafik",
+        "Designér",
+        "Copywriter",
+        "Marketing",
+        "Obchodní zástupce",
+        "Personalista",
+        "HR specialista",
+        "Účetní",
+        "Právník",
+        "Ředitel",
+        "Technik",
+        "Mechanik",
+        "Elektrikář",
+        "Svářeč",
+        "Operátor výroby",
+        "Skladník",
+        "Řidič",
+        "Kuchař",
+        "Recepční",
+        "Prodavač",
+        "Administrativa",
+        "Zdravotní sestra"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "categorySlugCustom": {
+      "title": "Custom category slug (advanced)",
+      "type": "string",
+      "description": "jobs.cz URL slug for a profession not in the dropdown, e.g. `architekt` or `ucitel`. Overrides `category`. Use the slug exactly as jobs.cz shows it. Not applied in mode=brigady.",
+      "editor": "textfield"
+    },
+    "salaryMinCzk": {
+      "title": "Minimum monthly salary (Kč)",
+      "type": "integer",
+      "description": "Only return main-board jobs at or above this gross monthly salary in Czech crowns. jobs.cz filters on each ad's internal salary data, so non-disclosing ads are not excluded and can still match. Ignored in mode=brigady.",
+      "minimum": 0,
+      "maximum": 200000,
+      "default": 0,
+      "prefill": 0
+    },
+    "hourlyRateMin": {
+      "title": "Minimum hourly rate (Kč/h; brigady only)",
+      "type": "string",
+      "description": "Only return brigady gigs at or above this hourly rate. jobs.cz offers exactly these five fixed thresholds. Ignored in every other mode; use `salaryMinCzk` there.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "enumTitles": [
+        "Any",
+        "From 100 Kč/h",
+        "From 200 Kč/h",
+        "From 300 Kč/h",
+        "From 400 Kč/h",
+        "From 500 Kč/h"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "radiusKm": {
+      "title": "Search radius around location (km)",
+      "type": "string",
+      "description": "Widen or narrow the distance match around a location. Has no effect without a location. The current jobs.cz search app ignores radius, so these runs use the legacy jobs.cz pages.",
+      "editor": "select",
+      "enum": [
+        "",
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "enumTitles": [
+        "(jobs.cz default)",
+        "0 km (city only)",
+        "10 km",
+        "20 km",
+        "30 km",
+        "40 km",
+        "50 km"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "datePosted": {
+      "title": "Posted within",
+      "type": "string",
+      "description": "Restrict results to jobs posted or updated within this window. Works in every mode, including brigady.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "24h",
+        "3d",
+        "7d"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last 24 hours",
+        "Last 3 days",
+        "Last 7 days"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "employmentTypes": {
+      "title": "Employment type",
+      "type": "array",
+      "description": "Full-time, part-time, internship/trainee or temporary work. Leave empty for any. Ignored in mode=brigady.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "full",
+          "part",
+          "internships",
+          "temporary"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Part-time",
+          "Internships / trainee programs",
+          "Temporary / seasonal"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "contractTypes": {
+      "title": "Contract type",
+      "type": "array",
+      "description": "Type of legal working relationship. Leave empty for any. Ignored in mode=brigady.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "employment_contract",
+          "identification_number",
+          "agreement"
+        ],
+        "enumTitles": [
+          "Employment contract (HPP/VPP)",
+          "Trade license (freelance)",
+          "Agreement (DPP/DPČ)"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "education": {
+      "title": "Minimum education",
+      "type": "string",
+      "description": "Required education level. Ignored in mode=brigady.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "primary",
+        "high",
+        "uni"
+      ],
+      "enumTitles": [
+        "Any",
+        "No high-school diploma required",
+        "High-school diploma (maturita)",
+        "University degree"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "languageSkills": {
+      "title": "Required language skills",
+      "type": "array",
+      "description": "Only return jobs requiring these languages. Leave empty for any. Ignored in mode=brigady.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "cs",
+          "en",
+          "de",
+          "fr",
+          "ru",
+          "pl",
+          "it",
+          "es"
+        ],
+        "enumTitles": [
+          "Czech only",
+          "English",
+          "German",
+          "French",
+          "Russian",
+          "Polish",
+          "Italian",
+          "Spanish"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "homeOffice": {
+      "title": "Home office / arrangement",
+      "type": "string",
+      "description": "Remote-work arrangement. `Flexible hours` is only available on legacy jobs.cz pages, so selecting it switches the run to those pages. Ignored in mode=brigady.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "partial-work-from-home",
+        "work-mostly-from-home",
+        "flexible-hours"
+      ],
+      "enumTitles": [
+        "Any",
+        "Occasional home office possible",
+        "Mostly remote",
+        "Flexible hours"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "suitableFor": {
+      "title": "Suitable for",
+      "type": "string",
+      "description": "Only return jobs explicitly marked suitable for this group. Ignored in mode=brigady.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "graduates",
+        "students",
+        "retired",
+        "maternity",
+        "disabled",
+        "ukraine_refugees"
+      ],
+      "enumTitles": [
+        "Any",
+        "Graduates",
+        "Students",
+        "Retirees",
+        "Parental leave",
+        "People with disabilities",
+        "Refugees from Ukraine"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "employerType": {
+      "title": "Employer type",
+      "type": "string",
+      "description": "Whether the ad was posted by the direct employer or a recruitment agency/NGO. Ignored in mode=brigady.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "direct",
+        "agency",
+        "ngo"
+      ],
+      "enumTitles": [
+        "Any",
+        "Direct employer",
+        "Recruitment agency",
+        "Non-profit organization"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "includeDetails": {
+      "title": "Include full job details",
+      "type": "boolean",
+      "description": "Open each job page for description, structured salary, education, languages, contract, benefits and public contact details. Turn off for faster list-only runs.",
+      "default": true,
+      "prefill": true
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records (1-10,000). Above 9,990 the run is split by location or category to pass jobs.cz's per-query ceiling; duplicates are removed.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 30,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

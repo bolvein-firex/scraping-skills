@@ -1,0 +1,156 @@
+{
+  "title": "Falabella Chile Product & CMR Price Scraper",
+  "description": "Scrape products from Falabella.com (Chile) by search keyword, category, or exact product ID/URL.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "search = keyword search. category = browse a category listing page. productDetails = fetch full detail for specific product IDs/URLs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "category",
+        "productDetails"
+      ],
+      "enumTitles": [
+        "Search by keyword",
+        "Browse a category",
+        "Get product details by ID/URL"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQuery": {
+      "title": "Search query (mode=search)",
+      "type": "string",
+      "description": "Keyword to search for on Falabella.com, e.g. 'laptop' or 'zapatillas'.",
+      "editor": "textfield",
+      "default": "laptop",
+      "prefill": "laptop"
+    },
+    "categoryId": {
+      "title": "Category ID (mode=category)",
+      "type": "string",
+      "description": "Falabella category ID or full category URL, e.g. 'cat70057' (Notebooks) or https://www.falabella.com/falabella-cl/category/cat70057/Notebooks.",
+      "editor": "textfield",
+      "default": "cat70057",
+      "prefill": "cat70057"
+    },
+    "productIds": {
+      "title": "Product IDs (mode=productDetails)",
+      "type": "array",
+      "description": "Falabella numeric product IDs or full product URLs to fetch full detail for.",
+      "editor": "stringList",
+      "default": [
+        "152414961"
+      ],
+      "prefill": [
+        "152414961"
+      ]
+    },
+    "productUrls": {
+      "title": "Product URLs (mode=productDetails)",
+      "type": "array",
+      "description": "Full Falabella product URLs to fetch full detail for (alternative to productIds).",
+      "editor": "stringList"
+    },
+    "sortBy": {
+      "title": "Sort order (mode=search / category)",
+      "type": "string",
+      "description": "How results are ordered by Falabella before client-side filters are applied.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "priceAsc",
+        "priceDesc",
+        "rating"
+      ],
+      "enumTitles": [
+        "Relevance (recommended)",
+        "Price: low to high",
+        "Price: high to low",
+        "Best rated"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "minPrice": {
+      "title": "Minimum price (CLP)",
+      "type": "integer",
+      "description": "Only include products priced at or above this amount, in Chilean pesos (CLP).",
+      "minimum": 0,
+      "maximum": 500000000
+    },
+    "maxPrice": {
+      "title": "Maximum price (CLP)",
+      "type": "integer",
+      "description": "Only include products priced at or below this amount, in Chilean pesos (CLP).",
+      "minimum": 0,
+      "maximum": 500000000
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Only include products with a customer rating at or above this value (0-5). Products with no rating data are always included.",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minDiscountPercent": {
+      "title": "Minimum discount %",
+      "type": "integer",
+      "description": "Only include products discounted by at least this percentage. Products with no discount data are always included.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "brand": {
+      "title": "Brand contains",
+      "type": "string",
+      "description": "Only include products whose brand name contains this text (case-insensitive), e.g. 'samsung'.",
+      "editor": "textfield"
+    },
+    "onlyBestSeller": {
+      "title": "Only best-sellers",
+      "type": "boolean",
+      "description": "Only include products flagged as best-sellers by Falabella.",
+      "default": false,
+      "prefill": false
+    },
+    "freeShippingOnly": {
+      "title": "Only free-shipping products",
+      "type": "boolean",
+      "description": "Only include products tagged with free app shipping.",
+      "default": false,
+      "prefill": false
+    },
+    "newOnly": {
+      "title": "Only new (exclude refurbished/open-box)",
+      "type": "boolean",
+      "description": "Exclude listings tagged by Falabella as refurbished ('Reacondicionado') or open-box. Most listings have no condition tag at all, which means standard/new -- those are always included.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum number of records to return.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 50,
+      "prefill": 5
+    },
+    "maxPages": {
+      "title": "Max pages to scan (mode=search / category)",
+      "type": "integer",
+      "description": "Maximum number of result pages (48 products/page) to walk before stopping.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 30,
+      "prefill": 30
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

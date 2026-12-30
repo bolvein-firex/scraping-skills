@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "2.0.2",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "productId",
       "label": "Product Id"
@@ -16,6 +20,10 @@
       "label": "Url"
     },
     {
+      "field": "productUrl",
+      "label": "Product Url"
+    },
+    {
       "field": "countryCode",
       "label": "Country Code"
     },
@@ -24,12 +32,28 @@
       "label": "Currency"
     },
     {
+      "field": "currencySymbol",
+      "label": "Currency Symbol"
+    },
+    {
       "field": "mainImage",
       "label": "Main Image"
     },
     {
       "field": "images",
       "label": "Images"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image Url"
+    },
+    {
+      "field": "imageUrls",
+      "label": "Image Urls"
+    },
+    {
+      "field": "thumbnailUrl",
+      "label": "Thumbnail Url"
     },
     {
       "field": "salePrice",
@@ -60,8 +84,8 @@
       "label": "Discount Percentage"
     },
     {
-      "field": "catId",
-      "label": "Cat Id"
+      "field": "discountPercent",
+      "label": "Discount Percent"
     },
     {
       "field": "brand",
@@ -72,8 +96,28 @@
       "label": "Product Sku"
     },
     {
+      "field": "sku",
+      "label": "Sku"
+    },
+    {
       "field": "spu",
       "label": "Spu"
+    },
+    {
+      "field": "catId",
+      "label": "Cat Id"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "categoryId",
+      "label": "Category Id"
+    },
+    {
+      "field": "categoryPath",
+      "label": "Category Path"
     },
     {
       "field": "rating",
@@ -82,6 +126,10 @@
     {
       "field": "reviewCount",
       "label": "Review Count"
+    },
+    {
+      "field": "reviews",
+      "label": "Reviews"
     },
     {
       "field": "soldCount",
@@ -96,18 +144,57 @@
       "label": "Is On Sale"
     },
     {
+      "field": "inStock",
+      "label": "In Stock"
+    },
+    {
+      "field": "freeReturnEligible",
+      "label": "Free Return Eligible"
+    },
+    {
       "field": "badges",
       "label": "Badges"
+    },
+    {
+      "field": "attributes",
+      "label": "Attributes"
+    },
+    {
+      "field": "availableColors",
+      "label": "Available Colors"
+    },
+    {
+      "field": "availableSizes",
+      "label": "Available Sizes"
+    },
+    {
+      "field": "sizeChart",
+      "label": "Size Chart"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    },
+    {
+      "field": "rewardPoints",
+      "label": "Reward Points"
     }
   ],
   "all": [
+    "source",
     "productId",
     "title",
     "url",
+    "sourceUrl",
+    "productUrl",
     "countryCode",
     "currency",
+    "currencySymbol",
     "mainImage",
     "images",
+    "imageUrl",
+    "imageUrls",
+    "thumbnailUrl",
     "salePrice",
     "salePriceText",
     "retailPrice",
@@ -115,16 +202,30 @@
     "priceUsd",
     "retailPriceUsd",
     "discountPercentage",
-    "catId",
+    "discountPercent",
     "brand",
     "productSku",
+    "sku",
     "spu",
+    "catId",
+    "category",
+    "categoryId",
+    "categoryPath",
     "rating",
     "reviewCount",
+    "reviews",
     "soldCount",
     "salesLabel",
     "isOnSale",
+    "inStock",
+    "freeReturnEligible",
     "badges",
+    "attributes",
+    "availableColors",
+    "availableSizes",
+    "sizeChart",
+    "description",
+    "rewardPoints",
     "recordType",
     "position",
     "scrapedAt"

@@ -13,6 +13,9 @@ Scrape Rozee.pk jobs by keyword, city, category, company or URL. Filter by exper
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your job market sheet needs a refresh](https://www.youtube.com/shorts/3_rjYChQsM4)
+
 ## When to use
 
 Use this skill when the user wants:

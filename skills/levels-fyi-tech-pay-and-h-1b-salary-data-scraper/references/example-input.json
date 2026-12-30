@@ -1,0 +1,8 @@
+{
+  "includeSamples": false,
+  "includeRedactedSamples": false,
+  "maxItems": 10,
+  "mode": "byCompanyByRole",
+  "search": "New York, NY",
+  "maxTotalCompensation": 25
+}

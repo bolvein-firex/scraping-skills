@@ -1,6 +1,6 @@
 ---
 name: zillow-for-sale-rent-and-sold-listing-extractor
-description: "Search Zillow by city, ZIP, URL, ZPID or address for active, rental or sold listings. Filter by price, beds, baths, size, type, days and amenities; enrich homes and buildings with tax, MLS, open-house, floor-plan and school data. Output fields: address, price, soldPrice, beds, baths and more, as JSON rows. Use it for requests like \"Zillow for-sale, rental and sold listings\", \"Zillow scraper\", \"real estate comps\", or a CSV/JSON export of public Zillow data."
+description: "Search Zillow by city, ZIP, URL, ZPID or address for active, rental or sold listings. Filter by price, beds, baths, size, type, days and amenities; enrich homes and buildings with tax, MLS, open-house, floor-plan and school data. Output fields: source, address, price, soldPrice, beds and more, as JSON rows. Use it for requests like \"Zillow for-sale, rental and sold listings\", \"Zillow scraper\", \"real estate comps\", or a CSV/JSON export of public Zillow data."
 ---
 
 # Zillow For-Sale, Rent & Sold Listing Extractor
@@ -31,6 +31,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `address`: Address
 - `price`: Price
 - `soldPrice`: Sold Price
@@ -42,7 +43,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `daysOnZillow`: Days
 - `url`: URL
 
-All 58 declared fields: `references/output-fields.json`.
+All 238 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

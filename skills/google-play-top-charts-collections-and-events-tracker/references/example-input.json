@@ -1,0 +1,11 @@
+{
+  "maxRank": 1,
+  "includeDetails": false,
+  "maxClusters": 3,
+  "maxAppsPerCluster": 10,
+  "appIds": [
+    "com.supercell.clashofclans"
+  ],
+  "maxEventsPerApp": 3,
+  "mode": "charts"
+}

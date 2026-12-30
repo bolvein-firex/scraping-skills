@@ -1,0 +1,27 @@
+{
+  "entityName": "AMAZON",
+  "idNumbers": [
+    "4087072"
+  ],
+  "county": "New York",
+  "entityType": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "jurisdiction": "Delaware",
+  "city": "BROOKLYN",
+  "zipCode": "10001",
+  "state": "NY",
+  "entityStatus": "Active",
+  "includeDetails": false,
+  "maxItems": 25,
+  "includeNameHistory": false,
+  "includeAgentHistory": false,
+  "includeOfficers": false,
+  "includePrincipals": false,
+  "includeAgents": false,
+  "includeCountyDetails": false,
+  "includeNonprofitDetails": false,
+  "includeBenefitCompanyDetails": false,
+  "mode": "byEntityName",
+  "searchTerms": [
+    "wireless earbuds"
+  ]
+}

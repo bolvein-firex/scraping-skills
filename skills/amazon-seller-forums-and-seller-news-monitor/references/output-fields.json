@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/amazon-seller-forums-news-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.8",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "board",
+      "label": "Board"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "authorRole",
+      "label": "Author Role"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    },
+    {
+      "field": "replyCount",
+      "label": "Reply Count"
+    },
+    {
+      "field": "viewCount",
+      "label": "View Count"
+    },
+    {
+      "field": "voteCount",
+      "label": "Vote Count"
+    },
+    {
+      "field": "hasAcceptedAnswer",
+      "label": "Has Accepted Answer"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "title",
+    "board",
+    "author",
+    "authorRole",
+    "createdAt",
+    "replyCount",
+    "viewCount",
+    "voteCount",
+    "hasAcceptedAnswer",
+    "url"
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: amazon-multi-domain-product-price-and-detail-scraper
-description: "Scrape Amazon products and discovery lists across 21 marketplaces: price, coupon, deal, rating, BSR, seller/buybox, offers, variants, specs, media, and top review snippets by URL, ASIN, keyword, search URL, or bestseller list. Output fields: title, asin, price, stars, reviewsCount and more, as JSON rows. Use it for requests like \"Amazon price tracking\", \"Amazon product scraper\", \"ASIN price lookup\", or a CSV/JSON export of public Amazon data."
+description: "Scrape Amazon products and discovery lists across 21 marketplaces: price, coupon, deal, rating, BSR, seller/buybox, offers, variants, specs, media, and top review snippets by URL, ASIN, keyword, search URL, or bestseller list. Output fields: source, title, asin, price, reviewsCount and more, as JSON rows. Use it for requests like \"Amazon price tracking\", \"Amazon product scraper\", \"ASIN price lookup\", or a CSV/JSON export of public Amazon data."
 ---
 
 # Amazon Multi-Domain Product Price & Detail Scraper
@@ -31,6 +31,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `title`: Product Title
 - `asin`: ASIN
 - `price`: Price
@@ -40,7 +41,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `brand`: Brand
 - `url`: URL
 
-All 9 declared fields: `references/output-fields.json`.
+All 10 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

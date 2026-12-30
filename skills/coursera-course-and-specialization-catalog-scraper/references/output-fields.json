@@ -1,40 +1,46 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper",
   "source": "dataset-schema",
-  "build": "1.1.1",
+  "build": "1.1.2",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
     {
       "field": "name",
       "label": "Name"
     },
     {
-      "field": "partnerName",
-      "label": "Partner Name"
-    },
-    {
-      "field": "difficultyLevel",
-      "label": "Difficulty Level"
+      "field": "rating",
+      "label": "Rating"
     },
     {
       "field": "avgRating",
       "label": "Avg Rating"
     },
     {
-      "field": "learnerCount",
-      "label": "Learner Count"
+      "field": "duration",
+      "label": "Duration"
     },
     {
-      "field": "courseUrl",
-      "label": "Course Url"
+      "field": "price",
+      "label": "Price"
     }
   ],
   "all": [
+    "source",
     "recordType",
+    "title",
     "name",
-    "partnerName",
-    "difficultyLevel",
+    "rating",
     "avgRating",
-    "learnerCount",
-    "courseUrl"
+    "duration",
+    "price",
+    "sourceUrl"
   ]
 }

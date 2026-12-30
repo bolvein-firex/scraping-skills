@@ -1,0 +1,84 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/polymarket-market-odds-and-volume-scraper",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "question",
+      "label": "Question"
+    },
+    {
+      "field": "eventTitle",
+      "label": "Event Title"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "outcomePrices",
+      "label": "Outcome Prices"
+    },
+    {
+      "field": "bestBid",
+      "label": "Best Bid"
+    },
+    {
+      "field": "bestAsk",
+      "label": "Best Ask"
+    },
+    {
+      "field": "spread",
+      "label": "Spread"
+    },
+    {
+      "field": "volume",
+      "label": "Volume"
+    },
+    {
+      "field": "volume24hr",
+      "label": "Volume24hr"
+    },
+    {
+      "field": "volume1wk",
+      "label": "Volume1wk"
+    },
+    {
+      "field": "liquidity",
+      "label": "Liquidity"
+    },
+    {
+      "field": "endDate",
+      "label": "End Date"
+    },
+    {
+      "field": "resolved",
+      "label": "Resolved"
+    },
+    {
+      "field": "winningOutcome",
+      "label": "Winning Outcome"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "question",
+    "eventTitle",
+    "category",
+    "outcomePrices",
+    "bestBid",
+    "bestAsk",
+    "spread",
+    "volume",
+    "volume24hr",
+    "volume1wk",
+    "liquidity",
+    "endDate",
+    "resolved",
+    "winningOutcome",
+    "url"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/levels-fyi-pay-leveling-and-leaderboard-scraper",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "jobFamily",
+      "label": "Job Family"
+    },
+    {
+      "field": "level",
+      "label": "Level"
+    },
+    {
+      "field": "jobTitle",
+      "label": "Job Title"
+    },
+    {
+      "field": "baseSalary",
+      "label": "Base Salary"
+    },
+    {
+      "field": "totalCompensation",
+      "label": "Total Compensation"
+    },
+    {
+      "field": "medianTotalCompensation",
+      "label": "Median Total Compensation"
+    },
+    {
+      "field": "worksiteCity",
+      "label": "Worksite City"
+    },
+    {
+      "field": "worksiteState",
+      "label": "Worksite State"
+    },
+    {
+      "field": "filingYear",
+      "label": "Filing Year"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "company",
+    "jobFamily",
+    "level",
+    "jobTitle",
+    "baseSalary",
+    "totalCompensation",
+    "medianTotalCompensation",
+    "worksiteCity",
+    "worksiteState",
+    "filingYear",
+    "url",
+    "filingCount",
+    "averageBaseSalary",
+    "rank",
+    "employerName",
+    "socTitle",
+    "wageRateFrom",
+    "prevailingWage",
+    "pwWageLevel",
+    "caseStatus",
+    "decisionDate"
+  ]
+}

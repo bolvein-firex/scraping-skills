@@ -1,0 +1,67 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/imdb-title-extras-trivia-goofs-quotes",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "imdbId",
+      "label": "Imdb Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "releaseYear",
+      "label": "Release Year"
+    },
+    {
+      "field": "section",
+      "label": "Section"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "ratingAuthority",
+      "label": "Rating Authority"
+    },
+    {
+      "field": "ageRating",
+      "label": "Age Rating"
+    },
+    {
+      "field": "contentType",
+      "label": "Content Type"
+    },
+    {
+      "field": "text",
+      "label": "Text"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "imdbId",
+    "title",
+    "year",
+    "releaseYear",
+    "section",
+    "rating",
+    "ratingAuthority",
+    "ageRating",
+    "contentType",
+    "text",
+    "sourceUrl",
+    "scrapedAt"
+  ]
+}
