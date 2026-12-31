@@ -1,11 +1,11 @@
 ---
 name: x-community-notes-dataset-explorer
-description: "Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, and export status, cited sources, reason flags and contributor enrollment rows. Output fields: classification, currentStatus, createdAt, citedUrlCount, summary and more, as JSON rows. Use it for requests like \"X community notes dataset explorer\", or a CSV/JSON export of public X data."
+description: "Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, export note ratings and aggregates, and read live post text plus status, cited sources, reason flags and contributor enrollment rows. Output fields: classification, currentStatus, createdAt, citedUrlCount, summary and more, as JSON rows. Use it for requests like \"X community notes dataset explorer\", or a CSV/JSON export of public X data."
 ---
 
 # X Community Notes Dataset Explorer
 
-Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, and export status, cited sources, reason flags and contributor enrollment rows.
+Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, export note ratings and aggregates, and read live post text plus status, cited sources, reason flags and contributor enrollment rows.
 
 - Actor: https://apify.com/xyrelith-data/twitter-community-notes (ID `xyrelith-data~twitter-community-notes`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/x-community-notes-dataset-explorer/

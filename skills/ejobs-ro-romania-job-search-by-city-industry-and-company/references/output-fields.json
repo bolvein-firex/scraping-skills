@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/ejobs-ro-romania-job-search-by-city-industry",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "contractTypes",
+      "label": "Contract Types"
+    },
+    {
+      "field": "postedDate",
+      "label": "Posted Date"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "location",
+    "contractTypes",
+    "postedDate",
+    "url"
+  ]
+}

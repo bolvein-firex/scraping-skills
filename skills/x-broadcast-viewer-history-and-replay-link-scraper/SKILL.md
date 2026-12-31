@@ -1,11 +1,11 @@
 ---
 name: x-broadcast-viewer-history-and-replay-link-scraper
-description: "Get a public X broadcast's metadata, viewer counts and history, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login. Output fields: title, state, broadcaster.username, viewersNow, viewersTotal and more, as JSON rows. Use it for requests like \"X broadcast viewer history scraper\", or a CSV/JSON export of public X data."
+description: "Get a public X broadcast's metadata, viewer counts, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login. Output fields: title, state, broadcaster.username, viewersNow, viewersTotal and more, as JSON rows. Use it for requests like \"X broadcast viewer history scraper\", or a CSV/JSON export of public X data."
 ---
 
 # X Broadcast Viewer History & Replay Link Scraper
 
-Get a public X broadcast's metadata, viewer counts and history, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login.
+Get a public X broadcast's metadata, viewer counts, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login.
 
 - Actor: https://apify.com/dataspryva/x-broadcast-viewer-history-and-replay-link-scraper (ID `dataspryva~x-broadcast-viewer-history-and-replay-link-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/x-broadcast-viewer-history-and-replay-link-scraper/

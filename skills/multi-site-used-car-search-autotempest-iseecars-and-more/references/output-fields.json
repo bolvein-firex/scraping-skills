@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/autotempest-multi-site-used-car-search-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "make",
+      "label": "Make"
+    },
+    {
+      "field": "model",
+      "label": "Model"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "mileage",
+      "label": "Mileage"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Price Currency"
+    },
+    {
+      "field": "sourceSite",
+      "label": "Source Site"
+    },
+    {
+      "field": "listingUrl",
+      "label": "Listing Url"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "year",
+    "make",
+    "model",
+    "price",
+    "mileage",
+    "priceCurrency",
+    "sourceSite",
+    "listingUrl"
+  ]
+}

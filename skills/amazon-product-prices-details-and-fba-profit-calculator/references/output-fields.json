@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Product Title"
+    },
+    {
+      "field": "asin",
+      "label": "ASIN"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "stars",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewsCount",
+      "label": "Reviews"
+    },
+    {
+      "field": "inStock",
+      "label": "In Stock"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "title",
+    "asin",
+    "price",
+    "stars",
+    "reviewsCount",
+    "inStock",
+    "brand",
+    "url"
+  ]
+}

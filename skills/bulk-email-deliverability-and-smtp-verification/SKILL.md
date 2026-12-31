@@ -1,11 +1,11 @@
 ---
 name: bulk-email-deliverability-and-smtp-verification
-description: "Verify email lists with syntax, MX and A/AAAA fallback, disposable and role-based detection, typo suggestions, SPF/DMARC/DKIM domain health, best-effort SMTP mailbox probes, catch-all detection, risk scoring and a recommended action per address. Output fields: email, verdict, confidence, riskLevel, recommendedAction and more, as JSON rows. Use it for requests like \"Bulk email deliverability\", or a CSV/JSON export of public Bulk data."
+description: "Verify email lists with syntax, MX, disposable, role-based and catch-all checks, SMTP mailbox probes and SPF, DMARC and DKIM health, and validate phone numbers with E.164 formatting, country, carrier and line type for cleaner contact lists. Output fields: email, verdict, confidence, riskLevel, recommendedAction and more, as JSON rows. Use it for requests like \"Bulk email verifier\", or a CSV/JSON export of public Bulk data."
 ---
 
-# Bulk Email Deliverability & SMTP Verification
+# Bulk Email Verifier & Phone Number Validator
 
-Verify email lists with syntax, MX and A/AAAA fallback, disposable and role-based detection, typo suggestions, SPF/DMARC/DKIM domain health, best-effort SMTP mailbox probes, catch-all detection, risk scoring and a recommended action per address.
+Verify email lists with syntax, MX, disposable, role-based and catch-all checks, SMTP mailbox probes and SPF, DMARC and DKIM health, and validate phone numbers with E.164 formatting, country, carrier and line type for cleaner contact lists.
 
 - Actor: https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification (ID `nimbryxo-studio~bulk-email-deliverability-and-smtp-verification`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/bulk-email-deliverability-and-smtp-verification/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Bulk email deliverability
+- Bulk email verifier
 - a repeatable export of public Bulk data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

@@ -1,0 +1,6 @@
+{
+  "maxStories": 1,
+  "maxArticlesPerStory": 2,
+  "maxItems": 25,
+  "mode": "sections"
+}

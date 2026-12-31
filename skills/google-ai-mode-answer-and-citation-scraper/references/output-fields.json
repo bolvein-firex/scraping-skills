@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-ai-mode-scraper",
+  "source": "dataset-schema",
+  "build": "0.1.7",
+  "shown": [
+    {
+      "field": "prompt",
+      "label": "Prompt"
+    },
+    {
+      "field": "countryCode",
+      "label": "Country"
+    },
+    {
+      "field": "languageCode",
+      "label": "Language"
+    },
+    {
+      "field": "answerText",
+      "label": "Answer"
+    },
+    {
+      "field": "citations",
+      "label": "Citations"
+    },
+    {
+      "field": "citationGroups",
+      "label": "Citation groups"
+    },
+    {
+      "field": "products",
+      "label": "Product cards"
+    },
+    {
+      "field": "followUpQuestions",
+      "label": "Follow-ups"
+    }
+  ],
+  "all": [
+    "prompt",
+    "countryCode",
+    "languageCode",
+    "answerText",
+    "citations",
+    "citationGroups",
+    "products",
+    "followUpQuestions"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-hotels-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "guestRating",
+      "label": "Guest Rating"
+    },
+    {
+      "field": "nightlyPrice",
+      "label": "Nightly Price"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Price Currency"
+    }
+  ],
+  "all": [
+    "source",
+    "name",
+    "propertyType",
+    "guestRating",
+    "nightlyPrice",
+    "priceCurrency",
+    "sourceUrl"
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 name: shopify-store-catalog-and-pricing-extractor
-description: "Export products, variants, collections, and prices from any public Shopify store. Multi-store catalog, collection, product, search, and collections modes; optional barcode, weight, and inventory enrichment. No login or API key required. Output fields: title, price, compareAtPrice, available, vendor and more, as JSON rows. Use it for requests like \"Scrape a Shopify store's products and prices\", \"Shopify product scraper\", \"competitor catalog export\", or a CSV/JSON export of public Shopify data."
+description: "Export products, variants, collections and prices from any public Shopify store, with ready presets for brands like Fashion Nova, Patagonia, Seiko, Nixon and Zulily: sizes, colours, stock, sale prices and discounts. Output fields: title, price, compareAtPrice, available, vendor and more, as JSON rows. Use it for requests like \"Scrape a Shopify store's products and prices\", \"Shopify product scraper\", \"competitor catalog export\", or a CSV/JSON export of public Shopify data."
 ---
 
-# Shopify Store Catalog & Pricing Extractor
+# Shopify Store Product & Price Extractor for Any Brand
 
-Export products, variants, collections, and prices from any public Shopify store. Multi-store catalog, collection, product, search, and collections modes; optional barcode, weight, and inventory enrichment. No login or API key required.
+Export products, variants, collections and prices from any public Shopify store, with ready presets for brands like Fashion Nova, Patagonia, Seiko, Nixon and Zulily: sizes, colours, stock, sale prices and discounts.
 
 - Actor: https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor (ID `nimbryxo-studio~shopify-store-catalog-and-pricing-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/shopify-store-catalog-and-pricing-extractor/

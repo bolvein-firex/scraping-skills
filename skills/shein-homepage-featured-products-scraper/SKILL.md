@@ -56,14 +56,28 @@ All 48 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | no | featured | Which server-rendered SHEIN feed to collect. The home feed is richer (20 products with SKU, SPU, brand, rating, sold count) and is available for US, UK, AU, BR, CA, MX, PH, SG… |
-| `countries` | array | no | ["US"] | One or more SHEIN storefronts to read. Each storefront returns its own products, local currency and USD comparison prices. |
-| `maxItems` | integer | no | 100 | Hard cap on records across all selected storefronts. A root homepage carries 6-14 products and a home feed carries 20; the cap trims records after each storefront is read and… |
+| `source` | string | no | auto | Which site to collect from. Auto picks SHEIN for the feed modes (featured/homeFeed/all), ROMWE for legacy search/byCategory/byUrl tasks, or the site named in pasted URLs. |
+| `mode` | string | no | featured | SHEIN supports featured (root homepage), homeFeed (richer /home feed, available for US, UK, AU, BR, CA, MX, PH, SG, MY, NZ and ZA; other markets fall back to their root homepage)… |
+| `countries` | array | no | ["US"] | SHEIN storefronts to read (32 markets, each with local currency and USD comparison prices). ROMWE, DAZY and LUVLETTE currently support the US storefront only. |
+| `searchQuery` | string | no | phone case | Keyword for mode=search on ROMWE, DAZY or LUVLETTE (for example `summer dress`, `phone case`). Not used by SHEIN feed modes. |
+| `sortBy` | string | no | recommend | Ordering for ROMWE search and category results. Other sources keep their default listing order. |
+| `categoryUrl` | string | no |  | Pick a curated category/collection for mode=byCategory. Leave as "Custom URL(s) below" and use `categoryUrls` for any other category page. |
+| `categoryUrls` | array | no | [] | Any ROMWE `...-c-.html` category URL or DAZY/LUVLETTE `/category/...` / `/collection/...` URL. Combined with `categoryUrl` when both are set. |
+| `productUrls` | array | no | [] | ROMWE, DAZY or LUVLETTE product page URLs to fetch in mode=byUrl (for example `https://us.romwe.com/Some-Product-p-123.html`). |
+| `enrichWithPrice` | boolean | no | true | When on, ROMWE/DAZY/LUVLETTE search and category results get a product-page fetch for full details (description, attributes, all variants, size chart, reviews and stock). |
+| `minPrice` | number | no |  | Only emit products whose sale price in USD is at least this value. Works across all sources (SHEIN uses its USD equivalent). |
+| `maxPrice` | number | no |  | Only emit products whose sale price in USD is at most this value. |
+| `minRating` | number | no |  | Only emit products rated at least this value (0-5). Products without a rating yet are always kept. |
+| `inStockOnly` | boolean | no | false | Only emit products proven in stock. Requires stock data (ROMWE/DAZY/LUVLETTE product detail; SHEIN feeds do not expose stock). |
+| `onSaleOnly` | boolean | no | false | Only emit products explicitly marked as on sale / discounted. |
+
+2 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
 ```json
 {
+  "enrichWithPrice": false,
   "maxItems": 25
 }
 ```

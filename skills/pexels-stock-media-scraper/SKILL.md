@@ -1,11 +1,11 @@
 ---
 name: pexels-stock-media-scraper
-description: "Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more. Output fields: source, prefix, packSlug, title, name and more, as JSON rows. Use it for requests like \"Pexels stock media scraper\", or a CSV/JSON export of public Pexels data."
+description: "Search free stock photos, videos, vectors, music and icons from Pexels, Vecteezy, Mixkit, StockSnap, Burst, Iconify and IconArchive, plus Imgflip meme templates: direct media links, sizes, photographers, licenses, tags and SVG icon data. Output fields: source, prefix, packSlug, title, name and more, as JSON rows. Use it for requests like \"Pexels, vecteezy\", or a CSV/JSON export of public Pexels, data."
 ---
 
-# Pexels Stock Media Scraper
+# Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons
 
-Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more.
+Search free stock photos, videos, vectors, music and icons from Pexels, Vecteezy, Mixkit, StockSnap, Burst, Iconify and IconArchive, plus Imgflip meme templates: direct media links, sizes, photographers, licenses, tags and SVG icon data.
 
 - Actor: https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2 (ID `nimbryxo-studio~pexels-stock-media-scraper-2`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/pexels-stock-media-scraper/
@@ -20,8 +20,8 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Pexels stock media scraper
-- a repeatable export of public Pexels data as CSV or JSON
+- Pexels, vecteezy
+- a repeatable export of public Pexels, data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 

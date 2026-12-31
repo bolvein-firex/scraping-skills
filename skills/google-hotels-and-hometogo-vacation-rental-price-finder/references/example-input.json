@@ -1,0 +1,5 @@
+{
+  "propertyType": "hotels",
+  "maxItems": 25,
+  "mode": "search"
+}

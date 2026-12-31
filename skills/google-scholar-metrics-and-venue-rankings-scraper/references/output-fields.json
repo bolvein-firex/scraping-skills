@@ -1,0 +1,76 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-scholar-caselaw-metrics",
+  "source": "dataset-schema",
+  "build": "1.0.7",
+  "shown": [
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "venue",
+      "label": "Venue"
+    },
+    {
+      "field": "title",
+      "label": "Article"
+    },
+    {
+      "field": "h5Index",
+      "label": "h5-index"
+    },
+    {
+      "field": "h5Median",
+      "label": "h5-median"
+    },
+    {
+      "field": "citations",
+      "label": "Citations"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "authors",
+      "label": "Authors"
+    },
+    {
+      "field": "metricsPeriod",
+      "label": "Metrics Period"
+    },
+    {
+      "field": "editionYear",
+      "label": "Edition"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "subcategory",
+      "label": "Subcategory"
+    },
+    {
+      "field": "articleUrl",
+      "label": "Article Link"
+    }
+  ],
+  "all": [
+    "recordType",
+    "rank",
+    "venue",
+    "title",
+    "h5Index",
+    "h5Median",
+    "citations",
+    "year",
+    "authors",
+    "metricsPeriod",
+    "editionYear",
+    "searchQuery",
+    "category",
+    "subcategory",
+    "articleUrl"
+  ]
+}

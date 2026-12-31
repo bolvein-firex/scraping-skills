@@ -1,0 +1,305 @@
+{
+  "title": "YouTube Frame & Storyboard Extractor Input",
+  "description": "Paste YouTube video, Shorts, playlist or channel links, then choose how frames are selected. Storyboard mode is fast and needs no video download; full-resolution mode cuts real video frames.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "videoUrls": {
+      "title": "Video, Shorts, playlist or channel URLs",
+      "type": "array",
+      "description": "YouTube links or bare 11-character video IDs. Watch, youtu.be, Shorts, embed, live, playlist and channel URLs are accepted. Playlists and channels expand to their most recent videos.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      ]
+    },
+    "mode": {
+      "title": "Frame selection mode",
+      "type": "string",
+      "description": "How timestamps are chosen. Storyboard mode samples every native preview interval; timestamps mode uses the exact times below.",
+      "editor": "select",
+      "enum": [
+        "storyboard",
+        "timestamps",
+        "everyNSeconds",
+        "evenlySpaced",
+        "sceneChanges",
+        "chapterStarts"
+      ],
+      "enumTitles": [
+        "Storyboard intervals (fast, no video download)",
+        "Exact timestamp list",
+        "Every N seconds",
+        "N evenly spaced frames",
+        "Scene changes",
+        "Chapter starts"
+      ],
+      "default": "storyboard",
+      "prefill": "storyboard",
+      "sectionCaption": "Frame selection"
+    },
+    "timestamps": {
+      "title": "Exact timestamps",
+      "type": "array",
+      "description": "(mode=timestamps) Times such as 83, 1:23, 01:02:03 or 1:23.5. One frame is returned at each time.",
+      "editor": "stringList"
+    },
+    "intervalSeconds": {
+      "title": "Interval seconds",
+      "type": "integer",
+      "description": "(mode=everyNSeconds) One frame every this many seconds.",
+      "minimum": 1,
+      "maximum": 3600,
+      "default": 10
+    },
+    "frameCount": {
+      "title": "Number of evenly spaced frames",
+      "type": "integer",
+      "description": "(mode=evenlySpaced) How many frames to spread across each video.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 10
+    },
+    "sceneThreshold": {
+      "title": "Scene change threshold",
+      "type": "integer",
+      "description": "(mode=sceneChanges) Pixel-difference score from 1 (very sensitive) to 100 (only hard cuts).",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 28
+    },
+    "minSceneGapSeconds": {
+      "title": "Minimum gap between scene frames",
+      "type": "integer",
+      "description": "(mode=sceneChanges) Do not return two scene frames closer than this many seconds.",
+      "minimum": 1,
+      "maximum": 600,
+      "default": 2
+    },
+    "quality": {
+      "title": "Frame quality",
+      "type": "string",
+      "description": "Storyboard slices official preview sprites without downloading the video. Full resolution cuts real video frames with ffmpeg and may fall back to a storyboard frame when a stream cannot be cut.",
+      "editor": "select",
+      "enum": [
+        "storyboard",
+        "fullResolution"
+      ],
+      "enumTitles": [
+        "Storyboard preview (fast)",
+        "Full-resolution video frame"
+      ],
+      "default": "storyboard",
+      "prefill": "storyboard",
+      "sectionCaption": "Quality and output"
+    },
+    "storyboardLevel": {
+      "title": "Storyboard level",
+      "type": "string",
+      "description": "Preview sprite resolution. Auto uses the highest level available for the video; max prefers the 320x180 level when present.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "enumTitles": [
+        "Auto (highest available)",
+        "Low (48x27)",
+        "Medium (80x45)",
+        "High (160x90)",
+        "Max (up to 320x180)"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "maxResolution": {
+      "title": "Maximum full-resolution height",
+      "type": "string",
+      "description": "(quality=fullResolution) Upper bound for the source video stream.",
+      "editor": "select",
+      "enum": [
+        "360",
+        "480",
+        "720",
+        "1080",
+        "1440",
+        "2160",
+        "best"
+      ],
+      "enumTitles": [
+        "360p",
+        "480p",
+        "720p",
+        "1080p",
+        "1440p",
+        "2160p",
+        "Best available"
+      ],
+      "default": "720"
+    },
+    "imageFormat": {
+      "title": "Image format",
+      "type": "string",
+      "description": "Format of the frame files saved to the key-value store.",
+      "editor": "select",
+      "enum": [
+        "jpg",
+        "png",
+        "webp"
+      ],
+      "enumTitles": [
+        "JPEG",
+        "PNG",
+        "WebP"
+      ],
+      "default": "jpg",
+      "prefill": "jpg"
+    },
+    "imageQuality": {
+      "title": "Image quality",
+      "type": "integer",
+      "description": "Compression quality for JPEG and WebP frames.",
+      "minimum": 40,
+      "maximum": 100,
+      "default": 90
+    },
+    "maxItems": {
+      "title": "Maximum frames",
+      "type": "integer",
+      "description": "Hard cap on frames across all videos in the run.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 2
+    },
+    "maxVideosPerSource": {
+      "title": "Maximum videos per playlist or channel",
+      "type": "integer",
+      "description": "How many recent videos to expand from each playlist or channel URL.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10
+    },
+    "includeTranscript": {
+      "title": "Include transcript line",
+      "type": "boolean",
+      "description": "Add the caption line spoken at each frame when a caption track exists.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Enrichment"
+    },
+    "transcriptLanguage": {
+      "title": "Transcript language",
+      "type": "string",
+      "description": "Preferred caption language. Falls back to another available track when the exact language is missing.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "tr",
+        "ru",
+        "uk",
+        "ar",
+        "hi",
+        "bn",
+        "id",
+        "vi",
+        "th",
+        "ja",
+        "ko",
+        "zh",
+        "zh-Hant",
+        "he",
+        "fa",
+        "sv",
+        "no",
+        "da",
+        "fi",
+        "cs",
+        "sk",
+        "ro",
+        "hu",
+        "el",
+        "bg",
+        "hr",
+        "sr",
+        "ml",
+        "ta",
+        "te",
+        "mr",
+        "gu",
+        "ur"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "Portuguese",
+        "French",
+        "German",
+        "Italian",
+        "Dutch",
+        "Polish",
+        "Turkish",
+        "Russian",
+        "Ukrainian",
+        "Arabic",
+        "Hindi",
+        "Bangla",
+        "Indonesian",
+        "Vietnamese",
+        "Thai",
+        "Japanese",
+        "Korean",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)",
+        "Hebrew",
+        "Persian",
+        "Swedish",
+        "Norwegian",
+        "Danish",
+        "Finnish",
+        "Czech",
+        "Slovak",
+        "Romanian",
+        "Hungarian",
+        "Greek",
+        "Bulgarian",
+        "Croatian",
+        "Serbian",
+        "Malayalam",
+        "Tamil",
+        "Telugu",
+        "Marathi",
+        "Gujarati",
+        "Urdu"
+      ],
+      "default": "en"
+    },
+    "includeAutoGeneratedCaptions": {
+      "title": "Allow auto-generated captions",
+      "type": "boolean",
+      "description": "Use automatic speech-recognition tracks when a human caption track is unavailable.",
+      "default": true,
+      "prefill": false
+    },
+    "includeThumbnails": {
+      "title": "Include official thumbnails",
+      "type": "boolean",
+      "description": "Add every available official YouTube thumbnail size to each frame (maxres, sd, hq720, hq, mq, default and hq1-3).",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "videoUrls"
+  ]
+}

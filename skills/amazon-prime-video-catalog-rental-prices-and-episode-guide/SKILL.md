@@ -13,6 +13,9 @@ Structured Prime Video catalog data: search titles, browse storefront collection
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your Prime Video catalog checks in one sheet](https://www.youtube.com/shorts/J8Ni6HzER2k)
+
 ## When to use
 
 Use this skill when the user wants:

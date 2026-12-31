@@ -45,13 +45,18 @@ All 13 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `trackingNumbers` | array | yes | [] | Container numbers (11 characters, e.g. `MEDU1234562`), master bill-of-lading numbers (e.g. `MEDUUG990010`, `261048375`, `NB6BS4513400`, `149611057930`) or booking references. |
-| `carrier` | string | no | auto | Leave on Auto-detect to resolve the line from the number. Force a carrier when a leased container or an ambiguous reference needs it. |
-| `referenceType` | string | no | auto | How to read each number. Auto-detect handles 11-character container numbers, carrier prefixes and standard bill-of-lading formats. |
-| `includeEvents` | boolean | no | true | Add every movement the carrier reports to each record. Turn off for a compact status-only dataset. |
-| `maxEvents` | integer | no | 0 | Keep only the latest N movements per container. 0 keeps every movement the carrier reports. |
-| `onlyChanged` | boolean | no | false | Scheduling mode: store a snapshot in the actor's named key-value store and emit only containers whose status, latest movement, event count, estimated arrival or actual arrival… |
-| `maxItems` | integer | no | 100 | Hard cap on emitted container records. A bill of lading with several containers emits one record per container. |
+| `source` | string | no | auto | Where to read from: auto resolves carrier, vessel or freight source from the inputs and pasted URLs; carriers are msc, maersk, one, evergreen, cosco and zim; vessel lookups use… |
+| `mode` | string | no | auto | What to fetch: auto detects the mode; track looks up containers, bills of lading or bookings; search finds vessels by name; byIMO, byMmsi and byPort look up AIS vessel records… |
+| `trackingNumbers` | array | no | [] | Container numbers (11 characters, e.g. MEDU1234562), master bill-of-lading numbers (e.g. MEDUUG990010, 261048375, 6366885830), booking references or pasted carrier/vessel tracking… |
+| `referenceType` | string | no | auto | How to read each tracking number. Auto detects container numbers, carrier prefixes and standard bill-of-lading formats. |
+| `includeEvents` | boolean | no | true | Add every movement the carrier (or public ZIM tracking API) reports to each container record. Turn off for a compact status-only dataset. |
+| `maxEvents` | integer | no | 0 | Keep only the latest N movements per container. 0 keeps every movement the source reports. |
+| `onlyChanged` | boolean | no | false | Scheduling mode: store a snapshot in the actor's named key-value store and emit only records whose status, latest event, event count, arrival, vessel or rate changed since the… |
+| `searchQuery` | string | no |  | Vessel name or partial name to search (e.g. MSC, EVER GIVEN, MAERSK), a vessel URL, or a VesselFinder/MyShipTracking ship name. Used by vessel search. |
+| `imoNumbers` | array | no | [] | Vessel IMO numbers to look up directly, e.g. 9811000 or 9927263. |
+| `mmsiNumbers` | array | no | [] | Vessel MMSI radio identifiers to look up directly, e.g. 636021770. |
+| `portName` | string | no |  | Port to list vessels for, e.g. Rotterdam, Singapore or NLRTM. Uses MyShipTracking public port pages. |
+| `maxItems` | integer | no | 100 | Hard cap on emitted records (container, vessel or freight index rows). |
 
 Example (`references/example-input.json`):
 
@@ -60,7 +65,8 @@ Example (`references/example-input.json`):
   "trackingNumbers": [
     "MEDU1234562"
   ],
-  "maxItems": 25
+  "maxItems": 25,
+  "searchQuery": "head of growth"
 }
 ```
 

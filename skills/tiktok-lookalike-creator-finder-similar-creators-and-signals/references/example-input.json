@@ -1,0 +1,14 @@
+{
+  "seedCreators": [
+    "https://www.tiktok.com/@brynn_ann/video/7715903247201996045"
+  ],
+  "maxCreators": 3,
+  "videosPerSeed": 1,
+  "secondHopCandidates": 1,
+  "includeRelatedVideos": false,
+  "hashtagsPerSeed": 1,
+  "includeSoundSignals": false,
+  "soundsPerSeed": 1,
+  "includeCreatorProfiles": false,
+  "maxProfileEnrichments": 0
+}

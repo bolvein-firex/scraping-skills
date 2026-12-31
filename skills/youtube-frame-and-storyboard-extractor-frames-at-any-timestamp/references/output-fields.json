@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/xyrelith-data/youtube-frame-storyboard-extractor",
+  "source": "dataset-schema",
+  "build": "1.0.8",
+  "shown": [
+    {
+      "field": "videoId",
+      "label": "Video Id"
+    },
+    {
+      "field": "videoTitle",
+      "label": "Video Title"
+    },
+    {
+      "field": "timestampHms",
+      "label": "Timestamp Hms"
+    },
+    {
+      "field": "chapterTitle",
+      "label": "Chapter Title"
+    },
+    {
+      "field": "frameWidth",
+      "label": "Frame Width"
+    },
+    {
+      "field": "frameHeight",
+      "label": "Frame Height"
+    },
+    {
+      "field": "quality",
+      "label": "Quality"
+    },
+    {
+      "field": "frameUrl",
+      "label": "Frame Url"
+    },
+    {
+      "field": "transcriptText",
+      "label": "Transcript Text"
+    }
+  ],
+  "all": [
+    "videoId",
+    "videoTitle",
+    "timestampHms",
+    "chapterTitle",
+    "frameWidth",
+    "frameHeight",
+    "quality",
+    "frameUrl",
+    "transcriptText"
+  ]
+}

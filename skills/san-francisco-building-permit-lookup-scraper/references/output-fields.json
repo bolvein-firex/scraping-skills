@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/san-francisco-building-permit-lookup-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "permitNumber",
+      "label": "Permit Number"
+    },
+    {
+      "field": "permitTypeDefinition",
+      "label": "Permit Type Definition"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "fullAddress",
+      "label": "Full Address"
+    },
+    {
+      "field": "neighborhood",
+      "label": "Neighborhood"
+    },
+    {
+      "field": "filedDate",
+      "label": "Filed Date"
+    },
+    {
+      "field": "issuedDate",
+      "label": "Issued Date"
+    },
+    {
+      "field": "estimatedCost",
+      "label": "Estimated Cost"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    }
+  ],
+  "all": [
+    "permitNumber",
+    "permitTypeDefinition",
+    "status",
+    "fullAddress",
+    "neighborhood",
+    "filedDate",
+    "issuedDate",
+    "estimatedCost",
+    "description",
+    "sourceUrl"
+  ]
+}

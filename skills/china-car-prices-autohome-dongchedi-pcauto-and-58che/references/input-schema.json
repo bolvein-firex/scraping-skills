@@ -1,0 +1,431 @@
+{
+  "title": "China Car Prices & Launches Input",
+  "description": "Read car catalogues, series, trims, specs, launches, hot lists, rankings, brands and news from Autohome, Dongchedi, PCauto and 58che without login or API keys.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Source",
+      "type": "string",
+      "description": "Which car site to read. `auto` detects Autohome/Dongchedi/PCauto/58che from the mode and any pasted URLs (numeric series IDs default to Autohome unless you pick a source).",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "autohome",
+        "dongchedi",
+        "pcauto",
+        "58che"
+      ],
+      "enumTitles": [
+        "Auto-detect from mode / URL",
+        "Autohome (汽车之家)",
+        "Dongchedi (懂车帝)",
+        "PCauto (太平洋汽车)",
+        "58che (58汽车)"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch. `byBrand` and `bySeriesId` work on every source; `hotCars`/`newCars`/`byCarModel`/`brands`/`rank`/`news`/`videos` are Dongchedi homepage/API modes; `catalog` browses Dongchedi, PCauto or 58che.",
+      "editor": "select",
+      "enum": [
+        "byBrand",
+        "bySeriesId",
+        "catalog",
+        "hotCars",
+        "newCars",
+        "byCarModel",
+        "brands",
+        "rank",
+        "news",
+        "videos"
+      ],
+      "enumTitles": [
+        "Browse brands (Autohome letter / Dongchedi hot brand)",
+        "Series detail or trims by ID/URL",
+        "Catalog browse (Dongchedi, PCauto, 58che)",
+        "Dongchedi hot-car lists",
+        "Dongchedi new-car launches",
+        "Dongchedi lookup by car name",
+        "Dongchedi brand directory",
+        "Dongchedi sales ranking",
+        "Dongchedi homepage news",
+        "Dongchedi homepage videos"
+      ],
+      "default": "byBrand",
+      "prefill": "byBrand"
+    },
+    "brand": {
+      "title": "Brand letter (Autohome byBrand)",
+      "type": "string",
+      "description": "First letter of the Autohome brand index (A-Z), e.g. `A` for Audi or `B` for BMW. Defaults to `A` when omitted. Ignored by the other sources.",
+      "editor": "select",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "enumTitles": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "prefill": "A"
+    },
+    "seriesIds": {
+      "title": "Series IDs or URLs",
+      "type": "array",
+      "description": "Series IDs or page URLs to detail (mode=bySeriesId): Autohome IDs/URLs, Dongchedi IDs/URLs, PCauto `sg` IDs/URLs or 58che numeric IDs/URLs. Pasted URLs auto-detect the source.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "brandFilter": {
+      "title": "Brand filter (mode=catalog)",
+      "type": "string",
+      "description": "Brand to browse in catalog mode. Dongchedi: brand ID or name (e.g. `858`, `吉利汽车`). PCauto: page segment or name (e.g. `nb2`, `b128`, `大众`). 58che: brand slug or name (e.g. `geely`, `吉利汽车`).",
+      "editor": "textfield"
+    },
+    "carCategory": {
+      "title": "Hot-car category (Dongchedi mode=hotCars)",
+      "type": "string",
+      "description": "Which homepage hot-car list to emit in mode=hotCars.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "轿车",
+        "SUV",
+        "其他"
+      ],
+      "enumTitles": [
+        "All categories",
+        "轿车 (Sedans)",
+        "SUV",
+        "其他 (MPV / sports / van...)"
+      ],
+      "default": "all"
+    },
+    "carModel": {
+      "title": "Car model name (Dongchedi mode=byCarModel)",
+      "type": "string",
+      "description": "Car name to look up on the Dongchedi homepage lists, e.g. `凯美瑞`, `Model Y`, `奥迪A6L`.",
+      "editor": "textfield"
+    },
+    "brandId": {
+      "title": "Hot brand ID (Dongchedi mode=byBrand)",
+      "type": "string",
+      "description": "Dongchedi hot-brand ID to emit in mode=byBrand. Defaults to `3` (Mercedes-Benz) when omitted. Also accepted as a catalog brand ID if `brandFilter` is empty.",
+      "editor": "select",
+      "enum": [
+        "3",
+        "4",
+        "1",
+        "2",
+        "535",
+        "63",
+        "9",
+        "5",
+        "73",
+        "425",
+        "19",
+        "16",
+        "59",
+        "202",
+        "22",
+        "30",
+        "20",
+        "112",
+        "426",
+        "195",
+        "11",
+        "24",
+        "7",
+        "10",
+        "40",
+        "12",
+        "35",
+        "159",
+        "18",
+        "52",
+        "861",
+        "17",
+        "207"
+      ],
+      "enumTitles": [
+        "奔驰 Mercedes-Benz",
+        "宝马 BMW",
+        "大众 Volkswagen",
+        "奥迪 Audi",
+        "小米汽车 Xiaomi Auto",
+        "特斯拉 Tesla",
+        "本田 Honda",
+        "丰田 Toyota",
+        "吉利汽车 Geely",
+        "坦克 Tank",
+        "路虎 Land Rover",
+        "比亚迪 BYD",
+        "红旗 Hongqi",
+        "理想汽车 Li Auto",
+        "雷克萨斯 Lexus",
+        "凯迪拉克 Cadillac",
+        "保时捷 Porsche",
+        "蔚来 NIO",
+        "极氪 Zeekr",
+        "小鹏汽车 Xpeng",
+        "现代 Hyundai",
+        "沃尔沃 Volvo",
+        "福特 Ford",
+        "日产 Nissan",
+        "广汽传祺 GAC Trumpchi",
+        "别克 Buick",
+        "长安 Changan",
+        "腾势 Denza",
+        "奇瑞 Chery",
+        "北京越野 Beijing Offroad",
+        "方程豹 Fangchengbao",
+        "哈弗 Haval",
+        "零跑汽车 Leapmotor"
+      ]
+    },
+    "rankType": {
+      "title": "Ranking type (Dongchedi mode=rank)",
+      "type": "string",
+      "description": "Which Dongchedi sales ranking to fetch: national retail volume, wholesale volume or local city registrations (local needs `cityName`).",
+      "editor": "select",
+      "enum": [
+        "retail",
+        "wholesale",
+        "local"
+      ],
+      "enumTitles": [
+        "National retail sales",
+        "Wholesale sales",
+        "City registrations (local)"
+      ],
+      "default": "retail"
+    },
+    "cityName": {
+      "title": "City (Dongchedi rankType=local)",
+      "type": "string",
+      "description": "Chinese city name for local registration rankings, e.g. `杭州`, `北京`, `上海`. Also passed to national ranking queries when set.",
+      "editor": "textfield"
+    },
+    "fuelType": {
+      "title": "Fuel type (Dongchedi mode=catalog)",
+      "type": "string",
+      "description": "Only return Dongchedi catalog series with this energy type.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "新能源",
+        "汽油",
+        "柴油",
+        "油电混合",
+        "纯电",
+        "增程",
+        "插混",
+        "轻混"
+      ],
+      "enumTitles": [
+        "Any fuel type",
+        "新能源 (NEV)",
+        "汽油 (Petrol)",
+        "柴油 (Diesel)",
+        "油电混合 (HEV)",
+        "纯电 (BEV)",
+        "增程 (EREV)",
+        "插混 (PHEV)",
+        "轻混 (MHEV)"
+      ],
+      "default": "any"
+    },
+    "bodyType": {
+      "title": "Body type (Dongchedi mode=catalog)",
+      "type": "string",
+      "description": "Only return Dongchedi catalog series in this body/class category.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "轿车",
+        "SUV",
+        "MPV",
+        "跑车",
+        "轻客",
+        "微面",
+        "卡车",
+        "轻卡",
+        "微卡",
+        "皮卡",
+        "微型车",
+        "小型车",
+        "紧凑型车",
+        "中型车",
+        "中大型车",
+        "大型车",
+        "小型SUV",
+        "紧凑型SUV",
+        "中型SUV",
+        "中大型SUV",
+        "大型SUV",
+        "小型MPV",
+        "紧凑型MPV",
+        "中型MPV",
+        "中大型MPV",
+        "大型MPV"
+      ],
+      "enumTitles": [
+        "All body types",
+        "轿车 (Sedan)",
+        "SUV",
+        "MPV",
+        "跑车 (Sports car)",
+        "轻客 (Light bus)",
+        "微面 (Microvan)",
+        "卡车 (Truck)",
+        "轻卡 (Light truck)",
+        "微卡 (Micro truck)",
+        "皮卡 (Pickup)",
+        "微型车 (Mini car)",
+        "小型车 (Small car)",
+        "紧凑型车 (Compact car)",
+        "中型车 (Mid-size car)",
+        "中大型车 (Upper mid-size car)",
+        "大型车 (Full-size car)",
+        "小型SUV (Small SUV)",
+        "紧凑型SUV (Compact SUV)",
+        "中型SUV (Mid-size SUV)",
+        "中大型SUV (Upper mid-size SUV)",
+        "大型SUV (Full-size SUV)",
+        "小型MPV (Small MPV)",
+        "紧凑型MPV (Compact MPV)",
+        "中型MPV (Mid-size MPV)",
+        "中大型MPV (Upper mid-size MPV)",
+        "大型MPV (Full-size MPV)"
+      ],
+      "default": "any"
+    },
+    "sortBy": {
+      "title": "Sort order (byBrand, catalog)",
+      "type": "string",
+      "description": "Result ordering. Autohome byBrand supports `popular` and `priceAsc`; PCauto catalog supports `popular`, `priceAsc` and `priceDesc`; Dongchedi catalog supports all five; 58che catalog keeps page order.",
+      "editor": "select",
+      "enum": [
+        "popular",
+        "priceAsc",
+        "priceDesc",
+        "ratingDesc",
+        "salesDesc"
+      ],
+      "enumTitles": [
+        "Most popular (default)",
+        "Price: low to high",
+        "Price: high to low",
+        "Dongchedi rating: high to low",
+        "Sales: high to low"
+      ],
+      "default": "popular"
+    },
+    "minPrice": {
+      "title": "Min price (万 / 10k CNY)",
+      "type": "number",
+      "description": "Drop records whose starting guidance price (万) is below this. Strict: records without a published price are excluded when set.",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "maxPrice": {
+      "title": "Max price (万 / 10k CNY)",
+      "type": "number",
+      "description": "Drop records whose starting guidance price (万) is above this. Strict: records without a published price are excluded when set.",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "minRating": {
+      "title": "Minimum rating (0-5)",
+      "type": "number",
+      "description": "Only emit Autohome series or Dongchedi catalog/series records whose published rating is at least this. Records without a rating are excluded when set.",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "containsKeyword": {
+      "title": "Name contains keyword",
+      "type": "string",
+      "description": "Only emit records whose name, brand or title contains this text (case-insensitive).",
+      "editor": "textfield"
+    },
+    "includeDiscontinued": {
+      "title": "Include discontinued series (Autohome)",
+      "type": "boolean",
+      "description": "Autohome brand pages keep discontinued (停售) series in the directory. Disable to emit only series still on sale.",
+      "default": true,
+      "prefill": true
+    },
+    "includeSpecs": {
+      "title": "Include full spec tables (bySeriesId)",
+      "type": "boolean",
+      "description": "When on, bySeriesId records for Dongchedi, PCauto and 58che carry each trim's full specification table. Off by default to keep records compact.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records. Defaults to 10 for Autohome and 50 for Dongchedi, PCauto and 58che.",
+      "minimum": 1,
+      "maximum": 500,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

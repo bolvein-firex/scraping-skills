@@ -1,11 +1,11 @@
 ---
 name: coursera-course-and-specialization-catalog-scraper
-description: "Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links. Output fields: source, title, rating, avgRating, price and more, as JSON rows. Use it for requests like \"Coursera course scraper\", or a CSV/JSON export of public Coursera data."
+description: "Search 18 online course platforms including Coursera, Udacity, DataCamp, Pluralsight, edX, Skillshare, Stepik, Class Central, Khan Academy and MIT OpenCourseWare. Get ratings, enrollments, levels, durations, prices, instructors, skills, syllabi and certificates. Output fields: source, title, rating, avgRating, price and more, as JSON rows. Use it for requests like \"Coursera, udacity, DataCamp\", or a CSV/JSON export of public Coursera, data."
 ---
 
-# Coursera Course & Specialization Catalog Scraper
+# Coursera, Udacity, DataCamp & More Online Course Catalog
 
-Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links.
+Search 18 online course platforms including Coursera, Udacity, DataCamp, Pluralsight, edX, Skillshare, Stepik, Class Central, Khan Academy and MIT OpenCourseWare. Get ratings, enrollments, levels, durations, prices, instructors, skills, syllabi and certificates.
 
 - Actor: https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper (ID `nimbryxo-studio~coursera-course-and-specialization-catalog-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/
@@ -20,8 +20,8 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Coursera course scraper
-- a repeatable export of public Coursera data as CSV or JSON
+- Coursera, udacity, DataCamp
+- a repeatable export of public Coursera, data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 

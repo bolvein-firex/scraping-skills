@@ -1,0 +1,66 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/tiktok-stories-live-archiver",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "contentType",
+      "label": "Content Type"
+    },
+    {
+      "field": "recordStatus",
+      "label": "Record Status"
+    },
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "storyType",
+      "label": "Story Type"
+    },
+    {
+      "field": "storyId",
+      "label": "Story Id"
+    },
+    {
+      "field": "roomTitle",
+      "label": "Room Title"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    },
+    {
+      "field": "expiresAt",
+      "label": "Expires At"
+    },
+    {
+      "field": "archivedAt",
+      "label": "Archived At"
+    },
+    {
+      "field": "peakViewers",
+      "label": "Peak Viewers"
+    }
+  ],
+  "all": [
+    "contentType",
+    "recordStatus",
+    "username",
+    "storyType",
+    "storyId",
+    "roomTitle",
+    "createdAt",
+    "expiresAt",
+    "archivedAt",
+    "peakViewers",
+    "caption",
+    "stickerTexts",
+    "viewCount",
+    "likeCount",
+    "archiveStatus",
+    "liveStatus",
+    "startedAt"
+  ]
+}

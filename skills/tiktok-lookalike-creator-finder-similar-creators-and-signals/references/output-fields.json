@@ -1,0 +1,64 @@
+{
+  "actor": "https://apify.com/xyrelith-data/tiktok-lookalike-creator-finder",
+  "source": "dataset-schema",
+  "build": "1.0.12",
+  "shown": [
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "username",
+      "label": "Username"
+    },
+    {
+      "field": "nickname",
+      "label": "Name"
+    },
+    {
+      "field": "similarityScore",
+      "label": "Score"
+    },
+    {
+      "field": "followers",
+      "label": "Followers"
+    },
+    {
+      "field": "videoCount",
+      "label": "Videos"
+    },
+    {
+      "field": "language",
+      "label": "Language"
+    },
+    {
+      "field": "region",
+      "label": "Region"
+    },
+    {
+      "field": "lastUploadAt",
+      "label": "Last upload"
+    },
+    {
+      "field": "matchReason",
+      "label": "Why it matched"
+    },
+    {
+      "field": "profileUrl",
+      "label": "Profile"
+    }
+  ],
+  "all": [
+    "rank",
+    "username",
+    "nickname",
+    "similarityScore",
+    "followers",
+    "videoCount",
+    "language",
+    "region",
+    "lastUploadAt",
+    "matchReason",
+    "profileUrl"
+  ]
+}

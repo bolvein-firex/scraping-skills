@@ -42,11 +42,13 @@ All 11 declared fields: `references/output-fields.json`.
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | yes | category | Which listing / lookup to run. |
+| `mode` | string | yes | category | Which listing or lookup to run. Not every mode applies to every source; see each field's description. |
+| `source` | string | no | auto | Which site/catalog to scrape. `auto` uses the legacy TAAFT key when present, detects the source from pasted `urls`, or otherwise defaults to TAAFT. |
+| `searchQuery` | string | no | image generator | Keyword or phrase to search for. Used by mode=search across every source (TAAFT, Replicate, Hugging Face, OpenRouter, Ollama, Future Tools); legacy keys `query`, `searchQueries`… |
+| `urls` | array | no |  | One or more page URLs to look up directly: TAAFT `/ai//`, Replicate `owner/model`, Hugging Face repo pages, OpenRouter model pages, Ollama `/library/`, or Future Tools `/tools/`. |
 | `categorySlug` | string | no | writing | AI tool category/task to browse. Pick `Custom / other category slug` and fill `customCategorySlug` below to use any of the site's 1000+ granular task slugs not listed here. |
 | `customCategorySlug` | string | no |  | Exact category slug from a theresanaiforthat.com URL, e.g. `text-to-speech` from `theresanaiforthat.com/task/text-to-speech/`. |
 | `sortBy` | string | no | default | How to order tools within the chosen category. Only applies to mode=category. |
-| `searchQuery` | string | no | image generator | Keyword or phrase to search the AI tool directory for, e.g. `image generator`, `seo`, `meeting notes`. Results are paginated automatically up to `maxItems`. |
 | `searchSort` | string | no | default | How to order keyword search results. `sota` is TAAFT's state-of-the-art ranking. |
 | `companySlug` | string | no | nvidia | Maker/company slug from a theresanaiforthat.com URL, e.g. `nvidia` from `theresanaiforthat.com/company/nvidia/`. |
 | `listUrl` | string | no | `https://theresanaiforthat.com/@ytdescriptionextractor/saved-for-later/` | URL of a user-curated tool list/collection page, e.g. `https://theresanaiforthat.com/@ytdescriptionextractor/saved-for-later/` (a bare `@user/list-slug` path also works). |
@@ -54,18 +56,23 @@ All 11 declared fields: `references/output-fields.json`.
 | `miniToolsSort` | string | no | all | Which ranking of the free, embedded Mini Tools (in-site AI generators under `/@user//`) to browse. |
 | `featureSlug` | string | no | api | Cross-category feature/capability to browse, e.g. tools with an API, MCP support, or no-signup access. Cards can belong to any task category. |
 | `toolSlugs` | array | no | ["canva-magic-write"] | AI tool slugs from theresanaiforthat.com/ai// URLs, e.g. `canva-magic-write`. |
-| `characterCategory` | string | no | all | Quick-filter mood tab for browsing AI Characters. `all` browses every character. |
-| `maxItems` | integer | no | 30 | Hard cap on emitted records (1-500; ignored for mode=toolDetail, which is capped by the number of tool slugs given). |
+
+30 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 
 ```json
 {
+  "ownerName": "black-forest-labs",
+  "modelIds": [
+    "black-forest-labs/flux-dev"
+  ],
+  "maxItems": 25,
   "mode": "category"
 }
 ```
 
-The input passes the Actor's input schema (checked at every publish). First run: `maxItems` = 30, small enough for the 300-second sync wait; raise it once the rows look right.
+The input passes the Actor's input schema (checked at every publish). First run: `maxItems` = 25, small enough for the 300-second sync wait; raise it once the rows look right.
 
 ## Run it
 

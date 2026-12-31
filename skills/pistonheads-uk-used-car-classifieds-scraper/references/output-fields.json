@@ -1,0 +1,80 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/pistonheads-uk-used-car-classifieds-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "make",
+      "label": "Make"
+    },
+    {
+      "field": "model",
+      "label": "Model"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "mileage",
+      "label": "Mileage"
+    },
+    {
+      "field": "fuelType",
+      "label": "Fuel Type"
+    },
+    {
+      "field": "transmission",
+      "label": "Transmission"
+    },
+    {
+      "field": "sellerName",
+      "label": "Seller Name"
+    },
+    {
+      "field": "sellerType",
+      "label": "Seller Type"
+    },
+    {
+      "field": "sellerLocation",
+      "label": "Seller Location"
+    },
+    {
+      "field": "listedAt",
+      "label": "Listed At"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image Url"
+    },
+    {
+      "field": "listingUrl",
+      "label": "Listing Url"
+    }
+  ],
+  "all": [
+    "title",
+    "make",
+    "model",
+    "year",
+    "price",
+    "mileage",
+    "fuelType",
+    "transmission",
+    "sellerName",
+    "sellerType",
+    "sellerLocation",
+    "listedAt",
+    "imageUrl",
+    "listingUrl",
+    "scrapedAt"
+  ]
+}

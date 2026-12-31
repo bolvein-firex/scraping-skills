@@ -7,7 +7,7 @@
     "tweetUrls": {
       "title": "Post links, post IDs or profile handles",
       "type": "array",
-      "description": "Paste the posts you want to collect. You can also paste post IDs, x.com/i/web/status links, twitter.com links, profile links or bare handles (a profile input returns that profile's public details).",
+      "description": "Paste the posts you want to collect. Provide at least one post link, post ID, x.com/i/web/status link, twitter.com link, profile link or bare handle (a profile input returns that profile's public details). Legacy keys from saved tasks (postUrls, profileUrls, urls, tweetIds) are still accepted.",
       "editor": "stringList",
       "prefill": [
         "https://x.com/NASA/status/2107095768821576019"
@@ -21,45 +21,30 @@
     "includeReplies": {
       "title": "Include replies",
       "type": "boolean",
-      "description": "Collect the replies X shows for each post, walked forward from the post's publication time.",
+      "description": "Collect the replies X shows in the logged-out conversation, de-duplicated by reply ID. X exposes only part of a conversation to logged-out visitors; deeper public replies come from a public conversation mirror when available.",
       "default": true,
       "prefill": true
     },
     "maxReplies": {
       "title": "Maximum replies per post",
       "type": "integer",
-      "description": "How many replies to collect for each post (0-500). Posts with very large threads may return fewer because X does not expose every reply to logged-out visitors.",
+      "description": "How many replies to collect for each post (0-500). X shows only a bounded part of a conversation to logged-out visitors, so large threads return fewer.",
       "default": 20,
       "prefill": 3,
-      "minimum": 0,
-      "maximum": 500
-    },
-    "includeQuotes": {
-      "title": "Include quote posts",
-      "type": "boolean",
-      "description": "Collect the posts that quote each requested post, with their text, author and engagement counts.",
-      "default": false,
-      "prefill": false
-    },
-    "maxQuotes": {
-      "title": "Maximum quote posts per post",
-      "type": "integer",
-      "description": "How many quote posts to collect for each requested post (0-500).",
-      "default": 50,
       "minimum": 0,
       "maximum": 500
     },
     "includeRetweeters": {
       "title": "Include retweeter handles",
       "type": "boolean",
-      "description": "Collect the handles of accounts that reposted each requested post. X only exposes a search-index sample of visible reposts, so this is an approximate, recent-biased list.",
+      "description": "Collect the accounts that reposted each requested post from X's public repost list. The list can be incomplete and may not match the post's repost counter.",
       "default": false,
       "prefill": false
     },
     "maxRetweeters": {
       "title": "Maximum retweeters per post",
       "type": "integer",
-      "description": "How many retweeter handles to collect for each post (0-500).",
+      "description": "How many reposting accounts to collect for each post (0-500).",
       "default": 50,
       "minimum": 0,
       "maximum": 500
@@ -67,7 +52,7 @@
     "includeAudience": {
       "title": "Build a deduplicated engaged audience",
       "type": "boolean",
-      "description": "Add one row per unique account that replied to, quoted or reposted any requested post, plus optional person-to-post rows. Followers, following and list members are not available to logged-out visitors.",
+      "description": "Add one row per unique account that replied to or reposted any requested post, plus optional person-to-post rows. Quote authors, followers, following and list members are not available to logged-out visitors.",
       "default": false,
       "prefill": false,
       "sectionCaption": "Audience export",
@@ -77,7 +62,7 @@
       "title": "Engagement types in the audience",
       "type": "array",
       "editor": "select",
-      "description": "Which public engagement types feed the audience rows when the audience export is on.",
+      "description": "Which public engagement types feed the audience rows when the audience export is on. Quote authors require login on X and are currently not collected.",
       "items": {
         "type": "string",
         "enum": [
@@ -125,7 +110,7 @@
     "includeAudienceEdges": {
       "title": "Include person-to-post rows",
       "type": "boolean",
-      "description": "Add one engagement row per person, post and engagement type, with reply or quote text and timestamps. Turn off for a compact people-only table.",
+      "description": "Add one engagement row per person, post and engagement type, with reply text and timestamps. Turn off for a compact people-only table.",
       "default": true,
       "prefill": true
     },
@@ -180,8 +165,5 @@
       "default": true,
       "prefill": true
     }
-  },
-  "required": [
-    "tweetUrls"
-  ]
+  }
 }

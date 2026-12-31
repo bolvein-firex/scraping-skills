@@ -1,0 +1,437 @@
+{
+  "title": "PistonHeads UK Used Car Classifieds Input",
+  "description": "Search PistonHeads UK used-car classifieds by keyword, make/model, or the whole catalogue, with real filters and pagination. No login, cookies or proxy setup needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to scrape",
+      "type": "string",
+      "description": "Search by keyword, search a make/model, browse every used car, or fetch full details for specific listing IDs.",
+      "editor": "select",
+      "sectionCaption": "What to scrape",
+      "sectionDescription": "Pick a mode, then fill the fields it uses. Filters apply to search, byMakeModel and browse.",
+      "enum": [
+        "search",
+        "byMakeModel",
+        "browse",
+        "listingDetails"
+      ],
+      "enumTitles": [
+        "Search by keyword (e.g. 'ford focus')",
+        "Search by make and model",
+        "Browse all used cars",
+        "Listing details by ID or URL"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQuery": {
+      "title": "Search keywords",
+      "type": "string",
+      "description": "Free-text search across PistonHeads advert headlines, e.g. 'ford focus', 'bmw m3' or 'gt3 touring'. Used with mode=search.",
+      "editor": "textfield",
+      "default": "ford focus",
+      "prefill": "ford focus"
+    },
+    "make": {
+      "title": "Make",
+      "type": "string",
+      "description": "Vehicle manufacturer, e.g. ford, bmw, porsche. Used with mode=byMakeModel.",
+      "editor": "textfield"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string",
+      "description": "Model name or generation phrase, e.g. focus, 3 series, 911, m3. All matching PistonHeads generations are searched. Used with mode=byMakeModel.",
+      "editor": "textfield"
+    },
+    "listingIds": {
+      "title": "Listing IDs or URLs",
+      "type": "array",
+      "description": "PistonHeads listing IDs (e.g. 21257836) or full listing URLs. Used with mode=listingDetails.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "minPrice": {
+      "title": "Minimum price (GBP)",
+      "type": "integer",
+      "description": "Lowest asking price to include.",
+      "editor": "number",
+      "sectionCaption": "Filters",
+      "sectionDescription": "Narrow the search by price, age, mileage, engine, body, seller and more. Leave a field empty to skip that filter.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxPrice": {
+      "title": "Maximum price (GBP)",
+      "type": "integer",
+      "description": "Highest asking price to include.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "minYear": {
+      "title": "Earliest year",
+      "type": "integer",
+      "description": "Earliest registration year to include.",
+      "editor": "number",
+      "minimum": 1900,
+      "maximum": 2030
+    },
+    "maxYear": {
+      "title": "Latest year",
+      "type": "integer",
+      "description": "Latest registration year to include.",
+      "editor": "number",
+      "minimum": 1900,
+      "maximum": 2030
+    },
+    "minMileage": {
+      "title": "Minimum mileage",
+      "type": "integer",
+      "description": "Lowest recorded mileage to include.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "maxMileage": {
+      "title": "Maximum mileage",
+      "type": "integer",
+      "description": "Highest recorded mileage to include.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "minEngineSizeCc": {
+      "title": "Minimum engine size (cc)",
+      "type": "integer",
+      "description": "Smallest engine capacity in cubic centimetres, e.g. 2000 for 2.0 litres.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "maxEngineSizeCc": {
+      "title": "Maximum engine size (cc)",
+      "type": "integer",
+      "description": "Largest engine capacity in cubic centimetres.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "minEnginePowerBhp": {
+      "title": "Minimum power (bhp)",
+      "type": "integer",
+      "description": "Minimum engine power in brake horsepower.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "maxEnginePowerBhp": {
+      "title": "Maximum power (bhp)",
+      "type": "integer",
+      "description": "Maximum engine power in brake horsepower.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "maxPreviousOwners": {
+      "title": "Maximum previous owners",
+      "type": "integer",
+      "description": "Keep cars with at most this many previous keepers.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "fuelType": {
+      "title": "Fuel type",
+      "type": "string",
+      "description": "Keep only cars using this fuel.",
+      "editor": "select",
+      "enum": [
+        "",
+        "petrol",
+        "diesel",
+        "electric",
+        "hybrid",
+        "lpg",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Petrol",
+        "Diesel",
+        "Electric",
+        "Hybrid",
+        "LPG",
+        "Other"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "transmission": {
+      "title": "Transmission",
+      "type": "string",
+      "description": "Keep only cars with this gearbox.",
+      "editor": "select",
+      "enum": [
+        "",
+        "manual",
+        "automatic",
+        "semi-automatic",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Manual",
+        "Automatic",
+        "Semi-automatic",
+        "Other"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "bodyType": {
+      "title": "Body type",
+      "type": "string",
+      "description": "Keep only cars with this body style.",
+      "editor": "select",
+      "enum": [
+        "",
+        "convertible",
+        "coupe",
+        "estate",
+        "hatchback",
+        "mpv",
+        "saloon",
+        "suv",
+        "other"
+      ],
+      "enumTitles": [
+        "Any",
+        "Convertible",
+        "Coupe",
+        "Estate",
+        "Hatchback",
+        "MPV",
+        "Saloon",
+        "SUV",
+        "Other"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "colour": {
+      "title": "Colour",
+      "type": "string",
+      "description": "Keep only cars in this exterior colour.",
+      "editor": "select",
+      "enum": [
+        "",
+        "beige",
+        "black",
+        "blue",
+        "bronze",
+        "brown",
+        "cream",
+        "gold",
+        "green",
+        "grey",
+        "maroon",
+        "multi",
+        "orange",
+        "pink",
+        "purple",
+        "red",
+        "silver",
+        "turquoise",
+        "white",
+        "yellow"
+      ],
+      "enumTitles": [
+        "Any",
+        "Beige",
+        "Black",
+        "Blue",
+        "Bronze",
+        "Brown",
+        "Cream",
+        "Gold",
+        "Green",
+        "Grey",
+        "Maroon",
+        "Multi",
+        "Orange",
+        "Pink",
+        "Purple",
+        "Red",
+        "Silver",
+        "Turquoise",
+        "White",
+        "Yellow"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "driveTrain": {
+      "title": "Drivetrain",
+      "type": "string",
+      "description": "Keep only cars with this drivetrain layout.",
+      "editor": "select",
+      "enum": [
+        "",
+        "front",
+        "rear",
+        "all-wheel",
+        "unknown"
+      ],
+      "enumTitles": [
+        "Any",
+        "Front-wheel drive",
+        "Rear-wheel drive",
+        "All-wheel drive",
+        "Unknown"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "doors": {
+      "title": "Doors",
+      "type": "string",
+      "description": "Keep only cars with this number of doors.",
+      "editor": "select",
+      "enum": [
+        "",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "enumTitles": [
+        "Any",
+        "2 doors",
+        "3 doors",
+        "4 doors",
+        "5 doors"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "seats": {
+      "title": "Seats",
+      "type": "string",
+      "description": "Keep only cars with this number of seats.",
+      "editor": "select",
+      "enum": [
+        "",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "enumTitles": [
+        "Any",
+        "2 seats",
+        "3 seats",
+        "4 seats",
+        "5 seats",
+        "7 seats"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "sellerType": {
+      "title": "Seller type",
+      "type": "string",
+      "description": "Keep only trade or private sellers.",
+      "editor": "select",
+      "enum": [
+        "",
+        "trade",
+        "private"
+      ],
+      "enumTitles": [
+        "Any",
+        "Trade",
+        "Private"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "postcode": {
+      "title": "UK postcode",
+      "type": "string",
+      "description": "Centre a distance search on this UK postcode, e.g. SW1A 1AA. Also used when you set a search radius.",
+      "editor": "textfield",
+      "sectionCaption": "Location",
+      "sectionDescription": "Search around a UK postcode, or add a fallback seller-location label for records where PistonHeads publishes no town."
+    },
+    "distanceMiles": {
+      "title": "Search radius (miles)",
+      "type": "integer",
+      "description": "How far from the postcode to search. Only used when a postcode is set.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "fallbackLocation": {
+      "title": "Fallback seller location label",
+      "type": "string",
+      "description": "Optional label used only when PistonHeads does not publish a seller town for a listing. It does not filter results; use postcode + radius for a geographic search.",
+      "editor": "textfield"
+    },
+    "sortOrder": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "How to order the results.",
+      "editor": "select",
+      "sectionCaption": "Output",
+      "sectionDescription": "Choose how many listings to collect and whether to include photos.",
+      "enum": [
+        "relevance",
+        "date",
+        "price_asc",
+        "price_desc",
+        "mileage_asc",
+        "year_desc",
+        "year_asc",
+        "distance"
+      ],
+      "enumTitles": [
+        "Most relevant",
+        "Newest listed first (approximate)",
+        "Cheapest first",
+        "Most expensive first",
+        "Lowest mileage first",
+        "Newest year first",
+        "Oldest year first",
+        "Nearest to postcode"
+      ],
+      "default": "date",
+      "prefill": "date"
+    },
+    "includeImages": {
+      "title": "Include image URLs",
+      "type": "boolean",
+      "description": "Add photo URLs, a primary image and the image count to each record.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    },
+    "maxItems": {
+      "title": "Maximum items",
+      "type": "integer",
+      "description": "Stop after this many listings. PistonHeads has more than 200,000 used cars; use filters or several runs with smaller limits to collect the whole catalogue.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 30,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

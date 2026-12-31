@@ -1,0 +1,313 @@
+{
+  "title": "get in IT Jobs Scraper Input",
+  "description": "Browse IT/tech job listings on get-in-it.de, fetch full job details by job ID, browse the employer directory, or fetch a full company profile by ID/slug.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "jobDetails",
+        "companies",
+        "companyDetails"
+      ],
+      "enumTitles": [
+        "Browse / search jobs",
+        "Fetch full job details by ID",
+        "Browse employer companies",
+        "Fetch full company profile by ID"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "careerFields": {
+      "title": "Career fields",
+      "type": "array",
+      "description": "Filter jobs by one or more IT career fields (mode=search). Leave empty for all career fields; select several to match ANY of them.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "anwendungsentwicklung",
+          "business-analysis",
+          "consulting",
+          "datenbankentwicklung-bi",
+          "embedded-systems",
+          "forschung",
+          "it-security",
+          "produktmanagement",
+          "projektmanagement",
+          "quality-assurance",
+          "risk-compliance-management",
+          "system-engineering-admin",
+          "ux-ui",
+          "webentwicklung"
+        ],
+        "enumTitles": [
+          "Application Development",
+          "Business Analysis",
+          "Consulting",
+          "Database Development / BI",
+          "Embedded Systems",
+          "Research",
+          "IT Security",
+          "Product Management",
+          "Project Management",
+          "Quality Assurance",
+          "Risk / Compliance Management",
+          "System Engineering / Admin",
+          "UX/UI",
+          "Web Development"
+        ]
+      },
+      "default": [],
+      "prefill": [
+        "anwendungsentwicklung"
+      ]
+    },
+    "studySubjects": {
+      "title": "Study subjects",
+      "type": "array",
+      "description": "Filter jobs by the study subject(s) they target (mode=search). Leave empty for all subjects; select several to match ANY of them.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "wirtschaftsinformatik",
+          "informatik",
+          "mathematik",
+          "naturwissenschaften",
+          "wirtschaftswissenschaften",
+          "wirtschaftsingenieurwesen",
+          "ingenieurwissenschaften",
+          "elektrotechnik",
+          "informationstechnik",
+          "medieninformatik",
+          "informatik-andere"
+        ],
+        "enumTitles": [
+          "Business Informatics (Wirtschaftsinformatik)",
+          "Computer Science (Informatik)",
+          "Mathematics (Mathematik)",
+          "Natural Sciences (Naturwissenschaften)",
+          "Economics (Wirtschaftswissenschaften)",
+          "Industrial Engineering (Wirtschaftsingenieurwesen)",
+          "Engineering Sciences (Ingenieurwissenschaften)",
+          "Electrical Engineering (Elektrotechnik)",
+          "Information Technology (Informationstechnik)",
+          "Media Informatics (Medieninformatik)",
+          "Computer Science, Other (Informatik Andere)"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "degrees": {
+      "title": "Degree levels",
+      "type": "array",
+      "description": "Filter jobs by required degree level(s) (mode=search). Leave empty for all levels; select several to match ANY of them.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ausbildung",
+          "bachelor",
+          "master-diplom",
+          "promotion"
+        ],
+        "enumTitles": [
+          "Vocational training (Ausbildung)",
+          "Bachelor",
+          "Master / Diplom",
+          "Doctorate (Promotion)"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "states": {
+      "title": "German states (Bundesländer)",
+      "type": "array",
+      "description": "Filter jobs (mode=search) or companies (mode=companies) by one or more German federal states. Leave empty for all states; select several to match ANY of them.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "baden-wuerttemberg",
+          "bayern",
+          "berlin",
+          "brandenburg",
+          "bremen",
+          "hamburg",
+          "hessen",
+          "mecklenburg-vorpommern",
+          "niedersachsen",
+          "nordrhein-westfalen",
+          "rheinland-pfalz",
+          "saarland",
+          "sachsen",
+          "sachsen-anhalt",
+          "schleswig-holstein",
+          "thueringen"
+        ],
+        "enumTitles": [
+          "Baden-Württemberg",
+          "Bayern (Bavaria)",
+          "Berlin",
+          "Brandenburg",
+          "Bremen",
+          "Hamburg",
+          "Hessen (Hesse)",
+          "Mecklenburg-Vorpommern",
+          "Niedersachsen (Lower Saxony)",
+          "Nordrhein-Westfalen (North Rhine-Westphalia)",
+          "Rheinland-Pfalz (Rhineland-Palatinate)",
+          "Saarland",
+          "Sachsen (Saxony)",
+          "Sachsen-Anhalt (Saxony-Anhalt)",
+          "Schleswig-Holstein",
+          "Thüringen (Thuringia)"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "cities": {
+      "title": "Cities (job search)",
+      "type": "array",
+      "description": "Only jobs (mode=search) or companies (mode=companies) within `radiusKm` of one or more German cities. Enter city names as shown on get-in-it.de, e.g. Berlin, München, Köln. Leave empty for all of Germany; select several cities to match ANY of them.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "radiusKm": {
+      "title": "City radius (km)",
+      "type": "integer",
+      "description": "Search radius around each selected city (mode=search or mode=companies; used only when `cities` is set).",
+      "minimum": 0,
+      "maximum": 200,
+      "default": 25,
+      "prefill": 25
+    },
+    "branches": {
+      "title": "Employer industries (mode=companies)",
+      "type": "array",
+      "description": "Filter companies by one or more industries (mode=companies). Leave empty for all industries; select several to match ANY of them.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "automobilindustrie",
+          "bankwesen",
+          "bau-und-immobilien",
+          "beratung-consulting",
+          "energiewirtschaft",
+          "handel",
+          "industrie",
+          "it-branche",
+          "medien-internet",
+          "medizin-life-science",
+          "oeffentlicher-dienst",
+          "telekommunikation",
+          "transport-logistik",
+          "versicherungswesen",
+          "wissenschaft-forschung"
+        ],
+        "enumTitles": [
+          "Automotive Industry",
+          "Banking",
+          "Construction & Real Estate",
+          "Consulting",
+          "Energy",
+          "Retail",
+          "Industry / Manufacturing",
+          "IT Industry",
+          "Media / Internet",
+          "Medicine / Life Science",
+          "Public Sector",
+          "Telecommunications",
+          "Transport / Logistics",
+          "Insurance",
+          "Science / Research"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "companySizes": {
+      "title": "Employer company size (mode=companies)",
+      "type": "array",
+      "description": "Filter companies by size category (mode=companies). Leave empty for all sizes; select several to match ANY of them.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "startup",
+          "mittelstand",
+          "grossunternehmen"
+        ],
+        "enumTitles": [
+          "Startup",
+          "Mid-size company (Mittelstand)",
+          "Large enterprise (Großunternehmen)"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "mode=search: only keep jobs matching every word of this text against title, company name, location, or career field (case-insensitive). mode=companies: only keep companies whose name contains this text.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "homeOfficeOnly": {
+      "title": "Home office / remote only",
+      "type": "boolean",
+      "description": "Only keep jobs that offer home-office / remote work (mode=search).",
+      "default": false,
+      "prefill": false
+    },
+    "companyIds": {
+      "title": "Company IDs",
+      "type": "array",
+      "description": "mode=search: only keep jobs from these employers' numeric company IDs (matches ANY of the listed IDs). mode=companyDetails: which company profiles to fetch — accepts numeric company IDs, URL slugs (e.g. `adesso-se`), or full company URLs. Find a company's ID/slug in the `companyId`/`companyUrl` field of any job or company record.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "companyNames": {
+      "title": "Company names",
+      "type": "array",
+      "description": "Restrict to one or more employers by name (mode=search and mode=companyDetails), or keep only matching companies (mode=companies). Names are resolved against get-in-it.de's employer directory and match ANY of them. Leave empty for all employers.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "jobIds": {
+      "title": "Job IDs (mode=jobDetails)",
+      "type": "array",
+      "description": "Job IDs, `p<id>` slugs, or full job URLs (e.g. `310856`, `p310856`, `https://www.get-in-it.de/jobsuche/p310856`).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records (1–5000); the source has ~3,500 open jobs and ~1,200 companies.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

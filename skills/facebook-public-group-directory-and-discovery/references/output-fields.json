@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/xyrelith-data/fb-group-directory-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.9",
+  "shown": [
+    {
+      "field": "groupName",
+      "label": "Group"
+    },
+    {
+      "field": "memberCount",
+      "label": "Members"
+    },
+    {
+      "field": "postsLastMonth",
+      "label": "Posts / month"
+    },
+    {
+      "field": "privacyType",
+      "label": "Privacy"
+    },
+    {
+      "field": "visibilityType",
+      "label": "Visibility"
+    },
+    {
+      "field": "groupUrl",
+      "label": "URL"
+    },
+    {
+      "field": "searchKeyword",
+      "label": "Keyword"
+    },
+    {
+      "field": "discoverySource",
+      "label": "Source"
+    }
+  ],
+  "all": [
+    "groupName",
+    "memberCount",
+    "postsLastMonth",
+    "privacyType",
+    "visibilityType",
+    "groupUrl",
+    "searchKeyword",
+    "discoverySource"
+  ]
+}

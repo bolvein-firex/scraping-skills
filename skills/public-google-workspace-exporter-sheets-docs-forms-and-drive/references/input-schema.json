@@ -1,0 +1,175 @@
+{
+  "title": "Public Google Workspace Exporter",
+  "description": "Paste one or more public Google links. Each URL is detected automatically and exported without OAuth, cookies or an API key.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "startUrls"
+  ],
+  "properties": {
+    "mode": {
+      "title": "Source type",
+      "type": "string",
+      "description": "Export every detected source, or restrict the run to one Google product.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "sheets",
+        "documents",
+        "presentations",
+        "forms",
+        "driveFolders",
+        "calendars"
+      ],
+      "enumTitles": [
+        "Auto-detect every URL",
+        "Google Sheets",
+        "Google Docs",
+        "Google Slides",
+        "Google Forms",
+        "Drive folders",
+        "Google Calendars"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "startUrls": {
+      "title": "Public Google links",
+      "type": "array",
+      "description": "Links shared with 'Anyone with the link'. Sheets, Docs, Slides, Forms, Drive folders and public Calendar ICS feeds can be mixed.",
+      "editor": "stringList",
+      "default": [
+        "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit"
+      ],
+      "prefill": [
+        "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit"
+      ]
+    },
+    "sheetTabs": {
+      "title": "Sheet tabs (names or gids)",
+      "type": "array",
+      "description": "Leave empty to export every tab. Add tab names such as 'Orders' or numeric gids such as '0'. Only applies to Sheets URLs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "sheetRange": {
+      "title": "Sheet range (A1 notation)",
+      "type": "string",
+      "description": "Optional cell range such as A1:F200, A1:F, or A:F applied to each selected sheet tab.",
+      "editor": "textfield"
+    },
+    "detectHeaders": {
+      "title": "Use a header row",
+      "type": "boolean",
+      "description": "When on, the chosen row becomes the field names. When off, columns are named columnA, columnB, and so on.",
+      "default": true,
+      "prefill": true
+    },
+    "headerRow": {
+      "title": "Header row number",
+      "type": "integer",
+      "description": "1-based row used as the header when header detection is on.",
+      "default": 1,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "sheetQuery": {
+      "title": "Sheet query (Google Visualization language)",
+      "type": "string",
+      "description": "Optional filter such as select A,B where C > 10 order by A. Uses the public Google Visualization query language for Sheets.",
+      "editor": "textfield"
+    },
+    "includeFormulas": {
+      "title": "Include cell formulas",
+      "type": "boolean",
+      "description": "Add a formulas object to sheet rows with the original formula for cells that contain one. XLSX path only.",
+      "default": false,
+      "prefill": false
+    },
+    "includeHyperlinks": {
+      "title": "Include cell hyperlinks",
+      "type": "boolean",
+      "description": "Add a hyperlinks object to sheet rows with the link target for cells that contain one. XLSX path only.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSlideNotes": {
+      "title": "Include speaker notes",
+      "type": "boolean",
+      "description": "Add the speaker notes text to each slide record.",
+      "default": true,
+      "prefill": true
+    },
+    "folderMaxDepth": {
+      "title": "Subfolder depth",
+      "type": "integer",
+      "description": "How many subfolder levels to descend. 0 lists the root folder only; 3 lists root, children, grandchildren and great-grandchildren entries.",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 0,
+      "maximum": 20
+    },
+    "calendarFrom": {
+      "title": "Calendar events from",
+      "type": "string",
+      "description": "Optional inclusive lower bound as YYYY-MM-DD or an ISO date-time. Events that end before this bound are skipped.",
+      "editor": "textfield"
+    },
+    "calendarTo": {
+      "title": "Calendar events to",
+      "type": "string",
+      "description": "Optional inclusive upper bound as YYYY-MM-DD or an ISO date-time. Events that start after this bound are skipped.",
+      "editor": "textfield"
+    },
+    "calendarExpandRecurrences": {
+      "title": "Expand recurring events",
+      "type": "boolean",
+      "description": "When on, daily, weekly, monthly and yearly RRULE events become one record per occurrence inside the date window.",
+      "default": false,
+      "prefill": false
+    },
+    "calendarMaxOccurrences": {
+      "title": "Maximum occurrences per recurring event",
+      "type": "integer",
+      "description": "Safety cap when recurrence expansion is on.",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "calendarIncludeCancelled": {
+      "title": "Include cancelled calendar events",
+      "type": "boolean",
+      "description": "Keep events whose ICS status is CANCELLED.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Stop after this many records. One sheet row, one slide, one question, one file and one event each count as one record.",
+      "default": 1000,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "emitErrorRecords": {
+      "title": "Emit error rows",
+      "type": "boolean",
+      "description": "Push a clear error record for links that are private, deleted, unsupported or temporarily unreachable.",
+      "default": true,
+      "prefill": true
+    },
+    "requestTimeoutSecs": {
+      "title": "Request timeout (seconds)",
+      "type": "integer",
+      "description": "Per-request timeout for Google endpoints.",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 5,
+      "maximum": 120
+    }
+  }
+}

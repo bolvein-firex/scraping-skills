@@ -13,6 +13,9 @@ Search Meta's careers portal by keyword, team, sub-team, technology, office, emp
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Track Meta AI roles without checking every tab](https://www.youtube.com/shorts/0DqDf3-CNFM)
+
 ## When to use
 
 Use this skill when the user wants:

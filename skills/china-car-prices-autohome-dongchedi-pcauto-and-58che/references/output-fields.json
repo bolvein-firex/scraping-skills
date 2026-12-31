@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/autohome-china-car-series-and-trim-price-finder",
+  "source": "dataset-schema",
+  "build": "1.2.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "brandName",
+      "label": "Brand Name"
+    },
+    {
+      "field": "priceMinWan",
+      "label": "Price Min Wan"
+    },
+    {
+      "field": "priceMaxWan",
+      "label": "Price Max Wan"
+    },
+    {
+      "field": "carClass",
+      "label": "Car Class"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "trimCount",
+      "label": "Trim Count"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "source",
+    "recordType",
+    "name",
+    "brandName",
+    "priceMinWan",
+    "priceMaxWan",
+    "carClass",
+    "rating",
+    "trimCount",
+    "url"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-workspace-public-exporter",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "sheetTitle",
+      "label": "Sheet Title"
+    },
+    {
+      "field": "rowNumber",
+      "label": "Row Number"
+    },
+    {
+      "field": "questionText",
+      "label": "Question Text"
+    },
+    {
+      "field": "start",
+      "label": "Start"
+    },
+    {
+      "field": "folderPathString",
+      "label": "Folder Path String"
+    },
+    {
+      "field": "errorType",
+      "label": "Error Type"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "name",
+    "sheetTitle",
+    "rowNumber",
+    "questionText",
+    "start",
+    "folderPathString",
+    "errorType"
+  ]
+}

@@ -1,11 +1,11 @@
 ---
 name: pricecharting-game-value-guide-loose-cib-and-graded
-description: "Search, browse consoles or sets, or look up products by URL or ID across video games, trading cards, comics, coins, Funko Pop and LEGO. Get every condition and grade, price changes, sales volume, variants, monthly history and recent sales in USD. Output fields: source, title, marketPrice, loosePrice, priceCurrency and more, as JSON rows. Use it for requests like \"PriceCharting collector value guide\", or a CSV/JSON export of public PriceCharting data."
+description: "Price games, cards, comics, coins, LEGO and Funko Pops across PriceCharting, BrickLink, Scryfall, Pokemon TCG, YGOPRODeck, TCGCSV, Star Wars Unlimited, GoCollect, Numista and BigBadToyStore. Market values, set data and pre-orders. Output fields: source, title, marketPrice, loosePrice, priceCurrency and more, as JSON rows. Use it for requests like \"Collectible value guide\", or a CSV/JSON export of public Collectible data."
 ---
 
-# PriceCharting Collector Value Guide: Games, Cards & Comics
+# Collectible Value Guide: PriceCharting, BrickLink & TCGs
 
-Search, browse consoles or sets, or look up products by URL or ID across video games, trading cards, comics, coins, Funko Pop and LEGO. Get every condition and grade, price changes, sales volume, variants, monthly history and recent sales in USD.
+Price games, cards, comics, coins, LEGO and Funko Pops across PriceCharting, BrickLink, Scryfall, Pokemon TCG, YGOPRODeck, TCGCSV, Star Wars Unlimited, GoCollect, Numista and BigBadToyStore. Market values, set data and pre-orders.
 
 - Actor: https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib (ID `nimbryxo-studio~pricecharting-game-value-guide-loose-cib`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/pricecharting-game-value-guide-loose-cib-and-graded/
@@ -20,8 +20,8 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- PriceCharting collector value guide
-- a repeatable export of public PriceCharting data as CSV or JSON
+- Collectible value guide
+- a repeatable export of public Collectible data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 

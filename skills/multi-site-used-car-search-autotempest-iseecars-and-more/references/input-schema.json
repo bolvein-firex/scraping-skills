@@ -1,0 +1,1065 @@
+{
+  "title": "Multi-Site Used Car Search Scraper Input",
+  "description": "Search used-car listings across AutoTempest, CarSensor Japan, ClassicCars.com, Autotrader.ca, iSeeCars, AutoScout24 and Bring a Trailer from one input; paste results/listing URLs or look up specific listing IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Car site / source",
+      "type": "string",
+      "description": "Which used-car site to query. Every record includes a `source` field with this value. AutoTempest is the default aggregator; the other sources query their own marketplaces directly (CarSensor Japan, ClassicCars.com collector cars, Autotrader.ca Canada, iSeeCars deal ratings, AutoScout24 Europe, Bring a Trailer auctions).",
+      "editor": "select",
+      "enum": [
+        "autotempest",
+        "carsensor",
+        "classiccars",
+        "autotrader_ca",
+        "iseecars",
+        "autoscout24",
+        "bringatrailer"
+      ],
+      "enumTitles": [
+        "AutoTempest (multi-marketplace aggregator)",
+        "CarSensor (Japan)",
+        "ClassicCars.com",
+        "Autotrader.ca (Canada)",
+        "iSeeCars",
+        "AutoScout24 (Europe)",
+        "Bring a Trailer (auctions)"
+      ],
+      "default": "autotempest",
+      "prefill": "autotempest"
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "`Search by filters` builds a search from the fields below. `Paste URLs` scrapes pasted search/results (or listing) URLs and auto-detects the site from each URL's host. `Look up listings` fetches specific listings by ID or URL. `Dealer inventory` lists every vehicle from a ClassicCars.com or AutoScout24 dealer page.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "urls",
+        "lookup",
+        "dealer"
+      ],
+      "enumTitles": [
+        "Search by filters",
+        "Paste URLs",
+        "Look up listings by ID/URL",
+        "Dealer inventory"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchUrls": {
+      "title": "Search / results URLs (mode=urls)",
+      "type": "array",
+      "description": "One or more public search, results or listing URLs from any supported site. Each URL keeps its own site filters; the actor detects the site from the host. Legacy keys `resultsUrls`, `urls`, `url`, `startUrls` are accepted in code.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "listingIds": {
+      "title": "Listing IDs or URLs (mode=lookup)",
+      "type": "array",
+      "description": "Listing IDs or full listing URLs to fetch directly. Supported: CarSensor IDs (`AU...`), ClassicCars.com numeric IDs, iSeeCars search URLs, Autotrader.ca search URLs, AutoScout24 listing URLs and Bring a Trailer listing URLs. Legacy `stockNumbers`/`ids` keys are accepted in code.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "dealerUrl": {
+      "title": "Dealer or auction-house URL/slug (mode=dealer)",
+      "type": "string",
+      "description": "ClassicCars.com dealer or auction-house page URL or `id/slug` (e.g. `https://classiccars.com/listings/dealer/921168/spud-s-garage`), or an AutoScout24 dealer page URL.",
+      "editor": "textfield"
+    },
+    "make": {
+      "title": "Make",
+      "type": "string",
+      "description": "Vehicle manufacturer. Choose a make or leave blank for any make. Each source receives its own native make format.",
+      "editor": "select",
+      "enum": [
+        "",
+        "acura",
+        "alfa-romeo",
+        "am-general",
+        "aston-martin",
+        "audi",
+        "bentley",
+        "bmw",
+        "brightdrop",
+        "buick",
+        "cadillac",
+        "chevrolet",
+        "chrysler",
+        "dodge",
+        "ferrari",
+        "fiat",
+        "fisker",
+        "ford",
+        "freightliner",
+        "genesis",
+        "gmc",
+        "honda",
+        "hummer",
+        "hyundai",
+        "ineos",
+        "infiniti",
+        "isuzu",
+        "jaguar",
+        "jeep",
+        "karma",
+        "kia",
+        "lamborghini",
+        "land-rover",
+        "lexus",
+        "lincoln",
+        "lotus",
+        "lucid",
+        "maserati",
+        "maybach",
+        "mazda",
+        "mclaren",
+        "mercedes-benz",
+        "mercury",
+        "mini",
+        "mitsubishi",
+        "nissan",
+        "oldsmobile",
+        "plymouth",
+        "polestar",
+        "pontiac",
+        "porsche",
+        "ram",
+        "rivian",
+        "rolls-royce",
+        "saab",
+        "saturn",
+        "scion",
+        "smart",
+        "subaru",
+        "suzuki",
+        "tesla",
+        "toyota",
+        "vinfast",
+        "volkswagen",
+        "volvo"
+      ],
+      "enumTitles": [
+        "Any make",
+        "Acura",
+        "Alfa Romeo",
+        "AM General",
+        "Aston Martin",
+        "Audi",
+        "Bentley",
+        "BMW",
+        "BrightDrop",
+        "Buick",
+        "Cadillac",
+        "Chevrolet",
+        "Chrysler",
+        "Dodge",
+        "Ferrari",
+        "FIAT",
+        "Fisker",
+        "Ford",
+        "Freightliner",
+        "Genesis",
+        "GMC",
+        "Honda",
+        "HUMMER",
+        "Hyundai",
+        "INEOS",
+        "INFINITI",
+        "Isuzu",
+        "Jaguar",
+        "Jeep",
+        "Karma",
+        "Kia",
+        "Lamborghini",
+        "Land Rover",
+        "Lexus",
+        "Lincoln",
+        "Lotus",
+        "Lucid",
+        "Maserati",
+        "Maybach",
+        "Mazda",
+        "McLaren",
+        "Mercedes-Benz",
+        "Mercury",
+        "MINI",
+        "Mitsubishi",
+        "Nissan",
+        "Oldsmobile",
+        "Plymouth",
+        "Polestar",
+        "Pontiac",
+        "Porsche",
+        "Ram",
+        "Rivian",
+        "Rolls-Royce",
+        "Saab",
+        "Saturn",
+        "Scion",
+        "smart",
+        "Subaru",
+        "Suzuki",
+        "Tesla",
+        "Toyota",
+        "VinFast",
+        "Volkswagen",
+        "Volvo"
+      ],
+      "prefill": "toyota"
+    },
+    "makeCustom": {
+      "title": "Custom make (overrides Make dropdown)",
+      "type": "string",
+      "description": "Free-text make override for makes not in the dropdown (e.g. a classic coachbuilder or a newly-added brand). Takes precedence over `make` if set.",
+      "editor": "textfield"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string",
+      "description": "Free-text model name, e.g. `camry`, `civic`, `f-150`, `911`. Used together with the make where the site supports model search.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "string",
+      "description": "Free-text keyword search against the listing title/description (e.g. `hybrid`, `one owner`, `low miles`). Leave blank to skip.",
+      "editor": "textfield"
+    },
+    "zip": {
+      "title": "ZIP / postal code",
+      "type": "string",
+      "description": "US 5-digit ZIP code (ZIP+4 is truncated to 5 digits). Used by AutoTempest, iSeeCars and ClassicCars.com location searches; other sources ignore it.",
+      "editor": "textfield",
+      "prefill": "10001"
+    },
+    "radius": {
+      "title": "Search radius",
+      "type": "string",
+      "description": "Distance from the ZIP code to include listings from (AutoTempest / ClassicCars.com / iSeeCars). `state`, `country` and `any` are AutoTempest-localization options.",
+      "editor": "select",
+      "enum": [
+        "25",
+        "50",
+        "100",
+        "300",
+        "500",
+        "1000",
+        "state",
+        "country",
+        "any"
+      ],
+      "enumTitles": [
+        "25 miles",
+        "50 miles",
+        "100 miles",
+        "300 miles",
+        "500 miles",
+        "1000 miles",
+        "Entire state",
+        "Entire country",
+        "Any distance (nationwide)"
+      ],
+      "default": "50",
+      "prefill": "50"
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Restrict ClassicCars.com listings to a country (or filter other sources by their published country when available).",
+      "editor": "select",
+      "enum": [
+        "",
+        "united-states",
+        "canada"
+      ],
+      "enumTitles": [
+        "Any country",
+        "United States",
+        "Canada"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "state": {
+      "title": "State / province",
+      "type": "string",
+      "description": "Restrict ClassicCars.com listings to a US state or Canadian province; also filters Autotrader.ca / Bring a Trailer records when their location is published.",
+      "editor": "select",
+      "enum": [
+        "",
+        "alabama",
+        "alaska",
+        "arizona",
+        "arkansas",
+        "california",
+        "colorado",
+        "connecticut",
+        "delaware",
+        "district-of-columbia",
+        "florida",
+        "georgia",
+        "hawaii",
+        "idaho",
+        "illinois",
+        "indiana",
+        "iowa",
+        "kansas",
+        "kentucky",
+        "louisiana",
+        "maine",
+        "maryland",
+        "massachusetts",
+        "michigan",
+        "minnesota",
+        "mississippi",
+        "missouri",
+        "montana",
+        "nebraska",
+        "nevada",
+        "new-hampshire",
+        "new-jersey",
+        "new-mexico",
+        "new-york",
+        "north-carolina",
+        "north-dakota",
+        "ohio",
+        "oklahoma",
+        "oregon",
+        "pennsylvania",
+        "rhode-island",
+        "south-carolina",
+        "south-dakota",
+        "tennessee",
+        "texas",
+        "utah",
+        "vermont",
+        "virginia",
+        "washington",
+        "west-virginia",
+        "wisconsin",
+        "wyoming",
+        "alberta",
+        "british-columbia",
+        "manitoba",
+        "new-brunswick",
+        "newfoundland",
+        "nova-scotia",
+        "nwt",
+        "nunavut",
+        "ontario",
+        "prince-edward-island",
+        "quebec",
+        "saskatchewan",
+        "yukon"
+      ],
+      "enumTitles": [
+        "Any state/province",
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "District of Columbia",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming",
+        "Alberta (Canada)",
+        "British Columbia (Canada)",
+        "Manitoba (Canada)",
+        "New Brunswick (Canada)",
+        "Newfoundland and Labrador (Canada)",
+        "Nova Scotia (Canada)",
+        "Northwest Territories (Canada)",
+        "Nunavut (Canada)",
+        "Ontario (Canada)",
+        "Prince Edward Island (Canada)",
+        "Quebec (Canada)",
+        "Saskatchewan (Canada)",
+        "Yukon (Canada)"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "Narrow to listings whose published city matches this text (e.g. `Toronto`, `Calgary`).",
+      "editor": "textfield"
+    },
+    "market": {
+      "title": "AutoScout24 market",
+      "type": "string",
+      "description": "Which AutoScout24 country site to search. Ignored by other sources.",
+      "editor": "select",
+      "enum": [
+        "de",
+        "at",
+        "be",
+        "fr",
+        "it",
+        "nl",
+        "pl",
+        "es",
+        "com"
+      ],
+      "enumTitles": [
+        "Germany (.de)",
+        "Austria (.at)",
+        "Belgium (.be)",
+        "France (.fr)",
+        "Italy (.it)",
+        "Netherlands (.nl)",
+        "Poland (.pl)",
+        "Spain (.es)",
+        "Europe / English (.com)"
+      ],
+      "default": "de",
+      "prefill": "de"
+    },
+    "minYear": {
+      "title": "Minimum model year",
+      "type": "integer",
+      "description": "Drop listings older than this model year.",
+      "minimum": 1900,
+      "maximum": 2035
+    },
+    "maxYear": {
+      "title": "Maximum model year",
+      "type": "integer",
+      "description": "Drop listings newer than this model year.",
+      "minimum": 1900,
+      "maximum": 2035
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "integer",
+      "description": "Drop listings priced below this amount, in the chosen source's currency (USD for AutoTempest / ClassicCars / iSeeCars / Bring a Trailer, CAD for Autotrader.ca, JPY for CarSensor, EUR for AutoScout24).",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "description": "Drop listings priced above this amount, in the source's currency.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "minMileage": {
+      "title": "Minimum mileage",
+      "type": "integer",
+      "description": "Drop listings with less mileage, in the source's unit (miles for US sites, km for CarSensor / Autotrader.ca / AutoScout24).",
+      "minimum": 0,
+      "maximum": 500000
+    },
+    "maxMileage": {
+      "title": "Maximum mileage",
+      "type": "integer",
+      "description": "Drop listings with more mileage, in the source's unit.",
+      "minimum": 0,
+      "maximum": 500000
+    },
+    "minDisplacementCc": {
+      "title": "Minimum engine displacement (cc)",
+      "type": "integer",
+      "description": "Drop listings below this engine displacement in cc (CarSensor.net native filter; also applied when another source publishes displacement).",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "maxDisplacementCc": {
+      "title": "Maximum engine displacement (cc)",
+      "type": "integer",
+      "description": "Drop listings above this engine displacement in cc.",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "postedWithinDays": {
+      "title": "Posted within",
+      "type": "string",
+      "description": "Only include listings posted within this many days (AutoTempest native; also applied when another source publishes days-on-market/posted date).",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "3",
+        "7",
+        "10"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last 24 hours",
+        "Last 3 days",
+        "Last 7 days",
+        "Last 10 days"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "How to order results. Price/mileage/year/date sorting is applied across the full collected set for every source; best match keeps each source's own order.",
+      "editor": "select",
+      "enum": [
+        "best_match",
+        "source",
+        "date_desc",
+        "date_asc",
+        "dist_asc",
+        "year_asc",
+        "year_desc",
+        "price_asc",
+        "price_desc",
+        "miles_asc",
+        "miles_desc"
+      ],
+      "enumTitles": [
+        "Best match",
+        "Grouped by source site",
+        "Newest posted / newest listed",
+        "Oldest posted",
+        "Nearest to ZIP",
+        "Model year: oldest first",
+        "Model year: newest first",
+        "Price: low to high",
+        "Price: high to low",
+        "Mileage: low to high",
+        "Mileage: high to low"
+      ],
+      "default": "best_match",
+      "prefill": "best_match"
+    },
+    "bodyStyles": {
+      "title": "Body style",
+      "type": "array",
+      "description": "Limit to one or more body styles. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "convertible",
+          "coupe",
+          "hatchback",
+          "minivan",
+          "sedan",
+          "suv",
+          "truck",
+          "van",
+          "wagon"
+        ],
+        "enumTitles": [
+          "Convertible",
+          "Coupe",
+          "Hatchback",
+          "Minivan",
+          "Sedan",
+          "SUV",
+          "Truck",
+          "Van",
+          "Wagon"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "driveTypes": {
+      "title": "Drive type",
+      "type": "array",
+      "description": "Limit to one or more drivetrain types. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "4wd",
+          "awd",
+          "fwd",
+          "rwd"
+        ],
+        "enumTitles": [
+          "4WD",
+          "AWD",
+          "FWD",
+          "RWD"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "fuelTypes": {
+      "title": "Fuel type",
+      "type": "array",
+      "description": "Limit to one or more fuel types. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "diesel",
+          "electric",
+          "flex",
+          "gas",
+          "hybrid",
+          "hydrogen",
+          "ngv",
+          "plug-in-hybrid",
+          "propane"
+        ],
+        "enumTitles": [
+          "Diesel",
+          "Electric",
+          "Flex fuel",
+          "Gas",
+          "Hybrid",
+          "Hydrogen",
+          "Natural gas",
+          "Plug-in hybrid",
+          "Propane"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "titleStatus": {
+      "title": "Title status",
+      "type": "array",
+      "description": "Limit to one or more title/condition statuses. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "clean",
+          "branded",
+          "salvage",
+          "rebuilt",
+          "lemon"
+        ],
+        "enumTitles": [
+          "Clean",
+          "Branded",
+          "Salvage",
+          "Rebuilt",
+          "Lemon / manufacturer buyback"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "cylinders": {
+      "title": "Cylinders",
+      "type": "array",
+      "description": "Limit to one or more cylinder counts. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "10",
+          "12",
+          "unknown"
+        ],
+        "enumTitles": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "10",
+          "12",
+          "Not specified"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "doors": {
+      "title": "Doors",
+      "type": "array",
+      "description": "Limit to 2-3 door or 4+ door vehicles. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "2",
+          "4",
+          "unknown"
+        ],
+        "enumTitles": [
+          "2-3 doors",
+          "4+ doors",
+          "Not specified"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "exteriorColors": {
+      "title": "Exterior color",
+      "type": "array",
+      "description": "Limit to one or more exterior colors. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "beige",
+          "black",
+          "blue",
+          "brown",
+          "gold",
+          "gray",
+          "green",
+          "orange",
+          "red",
+          "silver",
+          "white",
+          "yellow",
+          "unknown"
+        ],
+        "enumTitles": [
+          "Beige",
+          "Black",
+          "Blue",
+          "Brown",
+          "Gold",
+          "Gray",
+          "Green",
+          "Orange",
+          "Red",
+          "Silver",
+          "White",
+          "Yellow",
+          "Not specified"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "interiorColors": {
+      "title": "Interior color",
+      "type": "array",
+      "description": "Limit to one or more interior colors. Leave empty for any.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "beige",
+          "black",
+          "blue",
+          "brown",
+          "gray",
+          "red",
+          "white",
+          "unknown"
+        ],
+        "enumTitles": [
+          "Beige",
+          "Black",
+          "Blue",
+          "Brown",
+          "Gray",
+          "Red",
+          "White",
+          "Not specified"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "transmission": {
+      "title": "Transmission",
+      "type": "string",
+      "description": "Limit to automatic (including CVT) or manual transmission listings. Leave blank for any.",
+      "editor": "select",
+      "enum": [
+        "",
+        "auto",
+        "man"
+      ],
+      "enumTitles": [
+        "Any transmission",
+        "Automatic",
+        "Manual"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "saleType": {
+      "title": "Sale type",
+      "type": "string",
+      "description": "Limit to auction listings or standard classified listings. Leave blank for any.",
+      "editor": "select",
+      "enum": [
+        "",
+        "auction",
+        "classified"
+      ],
+      "enumTitles": [
+        "Any sale type",
+        "Auction",
+        "Classified"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "saleBy": {
+      "title": "Seller type",
+      "type": "string",
+      "description": "Limit to dealer-sold or private-party listings. Leave blank for any.",
+      "editor": "select",
+      "enum": [
+        "",
+        "dealer",
+        "private"
+      ],
+      "enumTitles": [
+        "Any seller",
+        "Dealer",
+        "Private party"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "includePrivateSellers": {
+      "title": "Include private-seller listings",
+      "type": "boolean",
+      "description": "Include listings posted by private sellers (ClassicCars.com native toggle; also applied when other sources publish a seller type).",
+      "default": true,
+      "prefill": true
+    },
+    "includeDealerListings": {
+      "title": "Include dealer listings",
+      "type": "boolean",
+      "description": "Include listings posted by dealers.",
+      "default": true,
+      "prefill": true
+    },
+    "includeAuctionListings": {
+      "title": "Include auction listings",
+      "type": "boolean",
+      "description": "Include auction-style listings.",
+      "default": true,
+      "prefill": true
+    },
+    "condition": {
+      "title": "Condition",
+      "type": "string",
+      "description": "Filter by listing condition (iSeeCars native; also applied when another source publishes a condition).",
+      "editor": "select",
+      "enum": [
+        "",
+        "used",
+        "new",
+        "certified"
+      ],
+      "enumTitles": [
+        "Any condition",
+        "Used",
+        "New",
+        "Certified Pre-Owned"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "dealTier": {
+      "title": "iSeeCars deal tier",
+      "type": "string",
+      "description": "Filter iSeeCars listings by its price rating: GREAT (below market), GOOD, or FAIR. Ignored by other sources.",
+      "editor": "select",
+      "enum": [
+        "",
+        "GREAT",
+        "GOOD",
+        "FAIR"
+      ],
+      "enumTitles": [
+        "Any price rating",
+        "Great Deal",
+        "Good Deal",
+        "Fair Deal"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "steering": {
+      "title": "Steering position (CarSensor)",
+      "type": "string",
+      "description": "Filter CarSensor Japan listings by steering-wheel position. Ignored by other sources.",
+      "editor": "select",
+      "enum": [
+        "",
+        "R",
+        "L"
+      ],
+      "enumTitles": [
+        "Any",
+        "Right-hand drive",
+        "Left-hand drive"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "excludeKeiCars": {
+      "title": "Exclude kei (mini) cars (CarSensor)",
+      "type": "boolean",
+      "description": "Exclude Japanese kei-class minicars (<= 660cc) from CarSensor results.",
+      "default": false,
+      "prefill": false
+    },
+    "vehicleType": {
+      "title": "Vehicle type (ClassicCars.com)",
+      "type": "string",
+      "description": "Restrict ClassicCars.com listings to a vehicle category. Leave blank for all types.",
+      "editor": "select",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "enumTitles": [
+        "Any type",
+        "Car",
+        "Motorcycle",
+        "Other",
+        "RV",
+        "Truck",
+        "Van",
+        "SUV"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "includeDetails": {
+      "title": "Fetch full details per listing",
+      "type": "boolean",
+      "description": "Visit each listing's detail page for richer fields (VIN, mileage, engine, colors, description, photos and seller contact on ClassicCars.com; specs/mileage/VIN on Bring a Trailer; detail metadata on AutoScout24). One extra request per listing, so leave it off for large runs.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSellerPhone": {
+      "title": "Include seller phone (ClassicCars.com)",
+      "type": "boolean",
+      "description": "Fetch the seller's contact phone number for each ClassicCars.com listing (one extra request per listing) when full details are enabled.",
+      "default": true,
+      "prefill": true
+    },
+    "includeBidHistory": {
+      "title": "Include bid history (Bring a Trailer)",
+      "type": "boolean",
+      "description": "When full details are enabled, include every public bid (amount, time, bidder) on Bring a Trailer lots.",
+      "default": false,
+      "prefill": false
+    },
+    "includeComments": {
+      "title": "Include comments (Bring a Trailer)",
+      "type": "boolean",
+      "description": "When full details are enabled, include the public comment thread (author, text, time, likes) on Bring a Trailer lots.",
+      "default": false,
+      "prefill": false
+    },
+    "auctionStatus": {
+      "title": "Auction status (Bring a Trailer)",
+      "type": "string",
+      "description": "Bring a Trailer only: `active` for live auctions (default when blank), `sold` for completed sales, or `unsold` for reserve-not-met/withdrawn lots. In search mode, blank includes live auctions plus completed results.",
+      "editor": "select",
+      "enum": [
+        "",
+        "active",
+        "sold",
+        "unsold"
+      ],
+      "enumTitles": [
+        "Any (live + completed)",
+        "Live auctions only",
+        "Sold only",
+        "Unsold / reserve not met"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 50,
+      "prefill": 3
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional override. By default each source starts direct and only falls back to the free Apify AUTO datacenter proxy group if a request is blocked or empty; no proxy setup is required.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      }
+    }
+  },
+  "required": []
+}

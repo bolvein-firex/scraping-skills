@@ -1,45 +1,81 @@
 {
-  "title": "Multi-Carrier Container & Bill of Lading Tracker Input",
-  "description": "Paste container, bill-of-lading or booking numbers and get normalized ocean tracking records from MSC, Maersk, ONE and Evergreen.",
+  "title": "Container, Vessel & Freight Tracking Input",
+  "description": "Track containers and bills of lading across MSC, Maersk, ONE, Evergreen, COSCO and ZIM, look up vessels on VesselFinder or MyShipTracking, or read live Freightos Baltic Index container freight rates. No login, cookie, API key or manual proxy setup.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "trackingNumbers": {
-      "title": "Tracking numbers",
-      "type": "array",
-      "description": "Container numbers (11 characters, e.g. `MEDU1234562`), master bill-of-lading numbers (e.g. `MEDUUG990010`, `261048375`, `NB6BS4513400`, `149611057930`) or booking references. Spaces and dashes are ignored. Duplicates are tracked once.",
-      "editor": "stringList",
-      "default": [],
-      "prefill": [
-        "MEDU1234562"
-      ]
-    },
-    "carrier": {
-      "title": "Carrier",
+    "source": {
+      "title": "Source",
       "type": "string",
-      "description": "Leave on Auto-detect to resolve the line from the number. Force a carrier when a leased container or an ambiguous reference needs it.",
+      "description": "Where to read from: auto resolves carrier, vessel or freight source from the inputs and pasted URLs; carriers are msc, maersk, one, evergreen, cosco and zim; vessel lookups use vesselfinder or myshiptracking; freight rates use freightos.",
       "editor": "select",
       "enum": [
         "auto",
         "msc",
         "maersk",
         "one",
-        "evergreen"
+        "evergreen",
+        "cosco",
+        "zim",
+        "vesselfinder",
+        "myshiptracking",
+        "freightos"
       ],
       "enumTitles": [
-        "Auto-detect from the number",
-        "MSC (MSCU, MEDU, MSDU, MSMU, GTIU...)",
-        "Maersk (MSKU, MRKU, MAEU, SUDU, 9-digit B/L...)",
-        "ONE (ONEU, NYKU, KKFU, ONEY...)",
-        "Evergreen (EGHU, EGSU, EISU, EITU, EGLV...)"
+        "Auto-detect from inputs or URLs",
+        "MSC",
+        "Maersk",
+        "ONE (Ocean Network Express)",
+        "Evergreen",
+        "COSCO SHIPPING Lines",
+        "ZIM",
+        "VesselFinder AIS",
+        "MyShipTracking AIS",
+        "Freightos Baltic Index (FBX) rates"
       ],
       "default": "auto",
       "prefill": "auto"
     },
-    "referenceType": {
-      "title": "Number type",
+    "mode": {
+      "title": "Mode",
       "type": "string",
-      "description": "How to read each number. Auto-detect handles 11-character container numbers, carrier prefixes and standard bill-of-lading formats. Use Booking for a booking reference that looks like a bill of lading.",
+      "description": "What to fetch: auto detects the mode; track looks up containers, bills of lading or bookings; search finds vessels by name; byIMO, byMmsi and byPort look up AIS vessel records; freightRates reads the Freightos Baltic Index container rate index. Source-specific legacy mode names are accepted and handled.",
+      "editor": "select",
+      "enumSuggestedValues": [
+        "auto",
+        "track",
+        "search",
+        "byIMO",
+        "byMmsi",
+        "byPort",
+        "freightRates"
+      ],
+      "enumTitles": [
+        "Auto-detect from inputs",
+        "Track containers / bills of lading / bookings",
+        "Search vessels by name",
+        "Look up vessels by IMO",
+        "Look up vessels by MMSI",
+        "Find vessels at or near a port",
+        "Freightos Baltic Index container rates"
+      ],
+      "default": "auto",
+      "prefill": "auto"
+    },
+    "trackingNumbers": {
+      "title": "Tracking numbers or URLs",
+      "type": "array",
+      "description": "Container numbers (11 characters, e.g. MEDU1234562), master bill-of-lading numbers (e.g. MEDUUG990010, 261048375, 6366885830), booking references or pasted carrier/vessel tracking URLs. Spaces and dashes are ignored; duplicates are tracked once.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "MEDU1234562"
+      ]
+    },
+    "referenceType": {
+      "title": "Number type (container tracking)",
+      "type": "string",
+      "description": "How to read each tracking number. Auto detects container numbers, carrier prefixes and standard bill-of-lading formats. Use Booking for a booking reference that looks like a bill of lading.",
       "editor": "select",
       "enum": [
         "auto",
@@ -57,39 +93,63 @@
       "prefill": "auto"
     },
     "includeEvents": {
-      "title": "Include full movement timeline",
+      "title": "Include full movement timeline (container tracking)",
       "type": "boolean",
-      "description": "Add every movement the carrier reports to each record. Turn off for a compact status-only dataset.",
+      "description": "Add every movement the carrier (or public ZIM tracking API) reports to each container record. Turn off for a compact status-only dataset.",
       "default": true,
       "prefill": true
     },
     "maxEvents": {
-      "title": "Max events per container",
+      "title": "Max events per container (container tracking)",
       "type": "integer",
-      "description": "Keep only the latest N movements per container. 0 keeps every movement the carrier reports.",
+      "description": "Keep only the latest N movements per container. 0 keeps every movement the source reports.",
       "minimum": 0,
       "maximum": 500,
       "default": 0,
       "prefill": 0
     },
     "onlyChanged": {
-      "title": "Only changed shipments",
+      "title": "Only changed records",
       "type": "boolean",
-      "description": "Scheduling mode: store a snapshot in the actor's named key-value store and emit only containers whose status, latest movement, event count, estimated arrival or actual arrival changed since the previous run. The first run emits everything and creates the baseline.",
+      "description": "Scheduling mode: store a snapshot in the actor's named key-value store and emit only records whose status, latest event, event count, arrival, vessel or rate changed since the previous run. The first run emits everything and creates the baseline.",
       "default": false,
       "prefill": false
+    },
+    "searchQuery": {
+      "title": "Vessel name or URL (mode=search)",
+      "type": "string",
+      "description": "Vessel name or partial name to search (e.g. MSC, EVER GIVEN, MAERSK), a vessel URL, or a VesselFinder/MyShipTracking ship name. Used by vessel search.",
+      "editor": "textfield"
+    },
+    "imoNumbers": {
+      "title": "IMO numbers (mode=byIMO)",
+      "type": "array",
+      "description": "Vessel IMO numbers to look up directly, e.g. 9811000 or 9927263.",
+      "editor": "stringList",
+      "default": []
+    },
+    "mmsiNumbers": {
+      "title": "MMSI numbers (mode=byMmsi)",
+      "type": "array",
+      "description": "Vessel MMSI radio identifiers to look up directly, e.g. 636021770.",
+      "editor": "stringList",
+      "default": []
+    },
+    "portName": {
+      "title": "Port name or UN/LOCODE (mode=byPort)",
+      "type": "string",
+      "description": "Port to list vessels for, e.g. Rotterdam, Singapore or NLRTM. Uses MyShipTracking public port pages.",
+      "editor": "textfield"
     },
     "maxItems": {
       "title": "Max records",
       "type": "integer",
-      "description": "Hard cap on emitted container records. A bill of lading with several containers emits one record per container.",
+      "description": "Hard cap on emitted records (container, vessel or freight index rows).",
       "minimum": 1,
       "maximum": 1000,
       "default": 100,
       "prefill": 1
     }
   },
-  "required": [
-    "trackingNumbers"
-  ]
+  "required": []
 }

@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-news-full-coverage",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "storyHeadline",
+      "label": "Story Headline"
+    },
+    {
+      "field": "publisher",
+      "label": "Publisher"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published At"
+    },
+    {
+      "field": "coverageSection",
+      "label": "Coverage Section"
+    },
+    {
+      "field": "sourceCount",
+      "label": "Source Count"
+    },
+    {
+      "field": "storyUrl",
+      "label": "Story Url"
+    }
+  ],
+  "all": [
+    "storyHeadline",
+    "publisher",
+    "publishedAt",
+    "coverageSection",
+    "sourceCount",
+    "storyUrl"
+  ]
+}

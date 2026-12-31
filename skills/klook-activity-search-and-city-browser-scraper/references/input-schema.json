@@ -1,0 +1,116 @@
+{
+  "title": "Klook Activity Search & City Browser Input",
+  "description": "Browse Klook activities by city, search by keyword, or enrich specific activity URLs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose what to scrape.",
+      "editor": "select",
+      "enum": [
+        "byCity",
+        "searchActivities",
+        "byActivityUrls"
+      ],
+      "enumTitles": [
+        "Browse a city",
+        "Search by keyword",
+        "Specific activity URLs"
+      ],
+      "default": "searchActivities",
+      "prefill": "searchActivities",
+      "sectionCaption": "What to scrape"
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "City or destination to browse (mode=byCity). A Klook destination URL also works, for example Tokyo or https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/.",
+      "editor": "textfield",
+      "prefill": "Tokyo",
+      "sectionCaption": "Search"
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Keyword to search across Klook (mode=searchActivities), for example snorkeling or food tour.",
+      "editor": "textfield",
+      "prefill": "Tokyo"
+    },
+    "startUrls": {
+      "title": "Activity URLs",
+      "type": "array",
+      "description": "Klook activity page URLs to enrich (mode=byActivityUrls).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Order of the results returned by Klook.",
+      "editor": "select",
+      "enum": [
+        "most_relevant",
+        "top_picks",
+        "price_asc",
+        "rating",
+        "newest"
+      ],
+      "enumTitles": [
+        "Recommended",
+        "Top picks (most booked)",
+        "Lowest price",
+        "Top rated",
+        "Recently added"
+      ],
+      "default": "most_relevant",
+      "prefill": "most_relevant",
+      "sectionCaption": "Filters"
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Keep only activities rated at or above this value (0 to 5). Activities without a rating are excluded when this is set.",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "number",
+      "description": "Keep only activities whose displayed selling price is at or above this amount. Use the same currency Klook shows in the output `currency` field.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "number",
+      "description": "Keep only activities whose displayed selling price is at or below this amount.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum number of activities to return. Klook exposes at most 1,000 results per query.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3,
+      "sectionCaption": "Limits"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Maximum search pages to walk (20 activities per page). Usually leave at 50.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 50,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

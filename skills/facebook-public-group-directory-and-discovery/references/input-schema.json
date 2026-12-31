@@ -1,0 +1,145 @@
+{
+  "title": "Facebook Public Group Directory input",
+  "description": "Discover public Facebook groups by keyword, or enrich a list of group URLs/IDs. All data comes from logged-out public pages; no cookies, login or proxy setup are needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQueries": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "One keyword or topic per line. Each query is searched with public web indexes restricted to Facebook group URLs, then every candidate is checked against its public About page. Add a city, country or niche in the same line for a location-qualified search.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "python developers"
+      ],
+      "sectionCaption": "Discovery"
+    },
+    "groupUrls": {
+      "title": "Group URLs / IDs (optional)",
+      "type": "array",
+      "description": "Direct group URLs, vanity URLs, numeric group IDs, share links or Facebook group-search URLs. These are enriched even when no keyword is given.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "location": {
+      "title": "Location qualifier",
+      "type": "string",
+      "description": "Optional city, country or region appended to every search keyword. Example: `Miami` or `Kenya`.",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Maximum groups in total",
+      "type": "integer",
+      "description": "Hard cap on the number of enriched group rows returned by the whole run.",
+      "default": 100,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "maxGroupsPerKeyword": {
+      "title": "Maximum groups per keyword",
+      "type": "integer",
+      "description": "Stop enriching candidates for a keyword after this many matching groups.",
+      "default": 50,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "maxSearchPages": {
+      "title": "Search-result pages per keyword",
+      "type": "integer",
+      "description": "How many public web-index pages to read for each keyword (1-5). One page is usually enough; more pages widen the candidate pool.",
+      "default": 2,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "discoverySources": {
+      "title": "Discovery sources",
+      "type": "array",
+      "description": "Which public discovery sources to use: `duckduckgo`, `bing`, `yahoo`, `facebook_catalog` (public Facebook category pages) or `slug_guess` (direct validation of likely group slugs).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "duckduckgo",
+        "bing",
+        "yahoo",
+        "facebook_catalog",
+        "slug_guess"
+      ],
+      "prefill": [
+        "duckduckgo",
+        "bing",
+        "slug_guess"
+      ]
+    },
+    "privacy": {
+      "title": "Privacy filter",
+      "type": "string",
+      "description": "Keep any group, only public groups, or only private groups. Private groups expose their public About page; only their posts are hidden.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "public",
+        "private"
+      ],
+      "enumTitles": [
+        "Any privacy",
+        "Public groups",
+        "Private groups"
+      ],
+      "default": "any",
+      "prefill": "public",
+      "sectionCaption": "Filters"
+    },
+    "minMemberCount": {
+      "title": "Minimum members",
+      "type": "integer",
+      "description": "Drop groups below this exact member count. Set 0 to keep every group.",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "minPostsLastMonth": {
+      "title": "Minimum posts in the last month",
+      "type": "integer",
+      "description": "Drop groups with fewer posts in the last month than this. Set 0 to keep every group.",
+      "default": 0,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "requireKeywordMatch": {
+      "title": "Require keyword match",
+      "type": "boolean",
+      "description": "Keep only groups whose name, description, rules, tags or locations contain every word of the search keyword. Turn this off for broader discovery.",
+      "default": true,
+      "prefill": true
+    },
+    "mustContainKeyword": {
+      "title": "Must contain keyword (optional)",
+      "type": "string",
+      "description": "Extra phrase that must appear in the group name, description, rules, tags or locations. Leave empty to skip this check.",
+      "editor": "textfield"
+    },
+    "rehostImages": {
+      "title": "Rehost profile and cover images",
+      "type": "boolean",
+      "description": "Copy signed Facebook image URLs into this run's key-value store so the links stay accessible after Facebook's signed URL expires.",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Output"
+    }
+  }
+}

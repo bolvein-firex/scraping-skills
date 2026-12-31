@@ -13,6 +13,9 @@ Search Spain's TEAC and TEAR economic-administrative tax doctrine in DYCTEA and 
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Find the tax criteria behind your VAT review](https://www.youtube.com/shorts/Uyvf6JOH3mI)
+
 ## When to use
 
 Use this skill when the user wants:

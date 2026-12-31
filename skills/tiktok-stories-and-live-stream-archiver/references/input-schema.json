@@ -1,0 +1,120 @@
+{
+  "title": "TikTok Stories & LIVE Stream Archiver Input",
+  "description": "Choose what to archive for a watchlist of TikTok creators. Stories are saved before they expire; LIVE broadcasts are recorded for a bounded time. No login, cookie or API key is needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to archive",
+      "type": "string",
+      "description": "Stories saves each active story; LIVE checks for a live broadcast and records it; Both does the two passes over the same watchlist.",
+      "editor": "select",
+      "enum": [
+        "both",
+        "stories",
+        "live"
+      ],
+      "enumTitles": [
+        "Stories and LIVE",
+        "Stories only",
+        "LIVE only"
+      ],
+      "default": "both",
+      "prefill": "both",
+      "sectionCaption": "Watchlist",
+      "sectionDescription": "The same list of creators is used for Stories and LIVE."
+    },
+    "usernames": {
+      "title": "TikTok creators",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Usernames, @handles, profile URLs, story URLs or LIVE URLs. Duplicates are removed. The prefill checks Jason Derulo, who posts stories regularly.",
+      "editor": "stringList",
+      "prefill": [
+        "jasonderulo"
+      ]
+    },
+    "maxStoriesPerProfile": {
+      "title": "Max stories per creator",
+      "type": "integer",
+      "description": "Newest stories kept per creator. 0 keeps every active story. A value of 1 is the lightest daily run.",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 200,
+      "prefill": 1,
+      "sectionCaption": "Stories",
+      "sectionDescription": "Stories disappear 24 hours after posting, so run this on a schedule to catch every one."
+    },
+    "storyOrder": {
+      "title": "Story order",
+      "type": "string",
+      "description": "Order rows within each creator. Newest first is convenient for monitoring; oldest first replays a story in posting order.",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "oldest"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Oldest first"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "downloadMedia": {
+      "title": "Save story media",
+      "type": "boolean",
+      "description": "Save each story video or photo slide to the key-value store and add durable links to the row. Turn off to keep only TikTok's temporary source URLs.",
+      "default": true,
+      "prefill": true
+    },
+    "includeProfileStatus": {
+      "title": "Include status rows",
+      "type": "boolean",
+      "description": "Write one status row when a creator has no active story, is offline, private or missing. Keeps scheduled runs and the daily test informative.",
+      "default": true,
+      "prefill": true
+    },
+    "maxLiveRooms": {
+      "title": "Max LIVE rooms to record",
+      "type": "integer",
+      "description": "How many live creators on the watchlist are recorded per run. Other live creators are listed with a skipped status.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 10,
+      "prefill": 1,
+      "sectionCaption": "LIVE recording",
+      "sectionDescription": "LIVE recording is the only part that runs for real time. Keep the duration short for frequent schedules."
+    },
+    "maxRecordSeconds": {
+      "title": "Record each LIVE room for (seconds)",
+      "type": "integer",
+      "description": "Hard stop for one broadcast. Recording stops earlier if the stream ends. The cap keeps compute and storage predictable.",
+      "default": 60,
+      "minimum": 5,
+      "maximum": 600,
+      "prefill": 10
+    },
+    "clipMinutes": {
+      "title": "Split recording into clips (minutes)",
+      "type": "integer",
+      "description": "0 keeps one file. A positive value also saves consecutive N-minute clips of the recording.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 60,
+      "prefill": 0
+    },
+    "audioOnly": {
+      "title": "Audio-only recording",
+      "type": "boolean",
+      "description": "Extract a compact M4A audio file instead of keeping the recorded video.",
+      "default": false,
+      "prefill": false
+    }
+  },
+  "required": [
+    "usernames"
+  ]
+}

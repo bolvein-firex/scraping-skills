@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/get-in-it-jobs-and-employer-directory-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "primaryLocation",
+      "label": "Primary Location"
+    },
+    {
+      "field": "careerFields",
+      "label": "Career Fields"
+    },
+    {
+      "field": "homeOffice",
+      "label": "Home Office"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "primaryLocation",
+    "careerFields",
+    "homeOffice",
+    "jobUrl"
+  ]
+}

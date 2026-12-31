@@ -1,0 +1,16 @@
+{
+  "searchQueries": [
+    "python developers"
+  ],
+  "maxResults": 25,
+  "maxGroupsPerKeyword": 1,
+  "maxSearchPages": 1,
+  "discoverySources": [
+    "duckduckgo",
+    "bing",
+    "slug_guess"
+  ],
+  "privacy": "public",
+  "rehostImages": false,
+  "location": "New York, NY"
+}

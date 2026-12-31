@@ -1,0 +1,7 @@
+{
+  "city": "Tokyo",
+  "searchQuery": "Tokyo",
+  "maxItems": 25,
+  "maxPages": 1,
+  "mode": "searchActivities"
+}
