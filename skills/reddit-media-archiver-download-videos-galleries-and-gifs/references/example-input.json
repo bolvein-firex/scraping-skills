@@ -1,0 +1,12 @@
+{
+  "subreddits": [
+    "pics"
+  ],
+  "sort": "top",
+  "mediaTypes": [
+    "image",
+    "gallery"
+  ],
+  "maxPostsPerSource": 25,
+  "maxFiles": 1
+}

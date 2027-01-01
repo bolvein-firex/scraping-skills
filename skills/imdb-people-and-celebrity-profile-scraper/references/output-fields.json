@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/imdb-people-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "imdbId",
+      "label": "Imdb Id"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "event",
+      "label": "Event"
+    },
+    {
+      "field": "isWinner",
+      "label": "Is Winner"
+    },
+    {
+      "field": "text",
+      "label": "Text"
+    },
+    {
+      "field": "imdbUrl",
+      "label": "Imdb Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "imdbId",
+    "name",
+    "title",
+    "year",
+    "category",
+    "event",
+    "isWinner",
+    "text",
+    "imdbUrl"
+  ]
+}

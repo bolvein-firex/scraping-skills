@@ -1,0 +1,7 @@
+{
+  "source": "fairprice",
+  "maxItems": 25,
+  "maxPagesPerQuery": 2,
+  "mode": "search",
+  "maxItemsPerQuery": 25
+}

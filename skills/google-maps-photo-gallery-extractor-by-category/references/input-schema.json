@@ -1,0 +1,190 @@
+{
+  "title": "Google Maps Photo Gallery Extractor Input",
+  "description": "Collect public Google Maps photos and videos for places or search results.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose whether to read photos for specific places or to search for places first.",
+      "editor": "select",
+      "enum": [
+        "place",
+        "search"
+      ],
+      "enumTitles": [
+        "Places (URLs or IDs)",
+        "Search for places"
+      ],
+      "default": "place",
+      "prefill": "place"
+    },
+    "placeUrls": {
+      "title": "Place URLs or IDs",
+      "type": "array",
+      "description": "Google Maps place links, share links, Place IDs (ChIJ...), feature IDs (0x...:0x...), numeric CIDs, or business names. Used when mode is place.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "https://www.google.com/maps/place/Empire+State+Building/@40.7484405,-73.9878584,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259a9b3117469:0xd134e199a405a163!8m2!3d40.7484405!4d-73.9878584!16zL20vMDJfMjg2"
+      ]
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Places to find, for example \"coffee shops in New York\". Include a city or area for precise matches. Used when mode is search.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxPlacesPerQuery": {
+      "title": "Max places per query",
+      "type": "integer",
+      "description": "Maximum number of places to take from each search query (1-100).",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20,
+      "prefill": 3
+    },
+    "maxPhotos": {
+      "title": "Max media per place",
+      "type": "integer",
+      "description": "Maximum number of photos and videos to return for each place (1-10000). The actor stops earlier when Google's public sample ends.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 1
+    },
+    "photoCategory": {
+      "title": "Media filter",
+      "type": "string",
+      "description": "Choose which media to return. Owner and visitor filters read each photo's public contributor and only return media whose owner/visitor status is known.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "photos",
+        "videos",
+        "by_owner",
+        "by_visitors",
+        "street_view"
+      ],
+      "enumTitles": [
+        "All photos and videos",
+        "Photos only",
+        "Videos only",
+        "By the business owner",
+        "By visitors",
+        "Nearby Street View panoramas"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "enrichDetails": {
+      "title": "Include photo details",
+      "type": "boolean",
+      "description": "Read the contributor name and profile, exact upload date, caption, video download link and video length when Google publishes them.",
+      "default": true,
+      "prefill": false
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language for place names, categories and dates.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "pt-BR",
+        "ja",
+        "ko",
+        "zh-CN",
+        "zh-TW",
+        "ar",
+        "ru",
+        "hi",
+        "tr",
+        "nl",
+        "pl",
+        "id",
+        "th",
+        "vi",
+        "he",
+        "sv",
+        "uk"
+      ],
+      "enumTitles": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Portuguese (Brazil)",
+        "Japanese",
+        "Korean",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)",
+        "Arabic",
+        "Russian",
+        "Hindi",
+        "Turkish",
+        "Dutch",
+        "Polish",
+        "Indonesian",
+        "Thai",
+        "Vietnamese",
+        "Hebrew",
+        "Swedish",
+        "Ukrainian"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "imageSize": {
+      "title": "Image size",
+      "type": "string",
+      "description": "Resolution for the main photo URL. Thumbnail is about 200 px, medium about 800 px, large about 1600 px, original is the largest Google serves.",
+      "editor": "select",
+      "enum": [
+        "original",
+        "large",
+        "medium",
+        "thumbnail"
+      ],
+      "enumTitles": [
+        "Original (largest)",
+        "Large (~1600 px)",
+        "Medium (~800 px)",
+        "Thumbnail (~200 px)"
+      ],
+      "default": "original",
+      "prefill": "original"
+    },
+    "minWidth": {
+      "title": "Minimum width (px)",
+      "type": "integer",
+      "description": "Drop media narrower than this. Set to 0 to keep every width.",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0,
+      "prefill": 0
+    },
+    "minHeight": {
+      "title": "Minimum height (px)",
+      "type": "integer",
+      "description": "Drop media shorter than this. Set to 0 to keep every height.",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0,
+      "prefill": 0
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

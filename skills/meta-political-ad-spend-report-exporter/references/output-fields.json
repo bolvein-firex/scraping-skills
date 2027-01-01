@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/xyrelith-data/fb-ad-library-spend-report",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "countryCode",
+      "label": "Country Code"
+    },
+    {
+      "field": "pageName",
+      "label": "Page Name"
+    },
+    {
+      "field": "regionName",
+      "label": "Region Name"
+    },
+    {
+      "field": "amountSpent",
+      "label": "Amount Spent"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "numberOfAds",
+      "label": "Number Of Ads"
+    },
+    {
+      "field": "reportDate",
+      "label": "Report Date"
+    }
+  ],
+  "all": [
+    "recordType",
+    "countryCode",
+    "pageName",
+    "regionName",
+    "amountSpent",
+    "currency",
+    "numberOfAds",
+    "reportDate"
+  ]
+}

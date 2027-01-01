@@ -1,0 +1,282 @@
+{
+  "title": "German Company Register & Annual Accounts Input",
+  "description": "Search the German commercial register, open a company profile with officers and history, or list Bundesanzeiger annual-account and other filings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch: register search, one company profile, a filing list, or annual accounts for one company.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "details",
+        "filings",
+        "accounts"
+      ],
+      "enumTitles": [
+        "Search companies",
+        "Company profile and officers",
+        "Search filings by company",
+        "Annual accounts for a company"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "companyName": {
+      "title": "Company name",
+      "type": "string",
+      "description": "Registered company name or part of it (mode=search/details/filings/accounts). Example: `Siemens Aktiengesellschaft`, `Muster Maschinenbau GmbH`.",
+      "editor": "textfield",
+      "prefill": "Siemens Aktiengesellschaft"
+    },
+    "companyUrl": {
+      "title": "Company URL (optional)",
+      "type": "string",
+      "description": "A Handelsregister or Unternehmensregister URL for the company (mode=details). Register number, court and name are read from the URL.",
+      "editor": "textfield"
+    },
+    "registerNumber": {
+      "title": "Register number",
+      "type": "string",
+      "description": "Register number with or without type, e.g. `HRB 123456`, `HRA 4321`, `PR 123`, `VR 4567`, `GnR 89`.",
+      "editor": "textfield"
+    },
+    "registerCourt": {
+      "title": "Register court",
+      "type": "string",
+      "description": "Court name or court code, e.g. `München`, `Amtsgericht München`, `D2601`.",
+      "editor": "textfield"
+    },
+    "city": {
+      "title": "City / registered seat",
+      "type": "string",
+      "description": "Filter companies by registered seat or search by city when no company name is given.",
+      "editor": "textfield"
+    },
+    "federalState": {
+      "title": "Federal state",
+      "type": "string",
+      "description": "Restrict Handelsregister searches to one federal state.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "Baden-Württemberg",
+        "Bayern",
+        "Berlin",
+        "Brandenburg",
+        "Bremen",
+        "Hamburg",
+        "Hessen",
+        "Mecklenburg-Vorpommern",
+        "Niedersachsen",
+        "Nordrhein-Westfalen",
+        "Rheinland-Pfalz",
+        "Saarland",
+        "Sachsen",
+        "Sachsen-Anhalt",
+        "Schleswig-Holstein",
+        "Thüringen"
+      ],
+      "enumTitles": [
+        "Any state",
+        "Baden-Württemberg",
+        "Bayern",
+        "Berlin",
+        "Brandenburg",
+        "Bremen",
+        "Hamburg",
+        "Hessen",
+        "Mecklenburg-Vorpommern",
+        "Niedersachsen",
+        "Nordrhein-Westfalen",
+        "Rheinland-Pfalz",
+        "Saarland",
+        "Sachsen",
+        "Sachsen-Anhalt",
+        "Schleswig-Holstein",
+        "Thüringen"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "legalForm": {
+      "title": "Legal form",
+      "type": "string",
+      "description": "Filter by legal form. Applied to register search results and used in Handelsregister search.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "AG",
+        "GmbH",
+        "UG",
+        "KG",
+        "GmbH & Co. KG",
+        "OHG",
+        "GbR",
+        "e.K.",
+        "e.V.",
+        "eG",
+        "SE",
+        "KGaA",
+        "PartG",
+        "Stiftung",
+        "VVaG",
+        "AöR",
+        "KdöR"
+      ],
+      "enumTitles": [
+        "Any legal form",
+        "Aktiengesellschaft (AG)",
+        "Gesellschaft mit beschränkter Haftung (GmbH)",
+        "Unternehmergesellschaft (UG)",
+        "Kommanditgesellschaft (KG)",
+        "GmbH & Co. KG",
+        "Offene Handelsgesellschaft (OHG)",
+        "Gesellschaft bürgerlichen Rechts (GbR)",
+        "Eingetragener Kaufmann (e.K.)",
+        "Eingetragener Verein (e.V.)",
+        "Eingetragene Genossenschaft (eG)",
+        "Europäische Aktiengesellschaft (SE)",
+        "Kommanditgesellschaft auf Aktien (KGaA)",
+        "Partnerschaftsgesellschaft (PartG)",
+        "Stiftung",
+        "Versicherungsverein auf Gegenseitigkeit (VVaG)",
+        "Anstalt öffentlichen Rechts (AöR)",
+        "Körperschaft öffentlichen Rechts (KdöR)"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "status": {
+      "title": "Register status",
+      "type": "string",
+      "description": "Keep current companies, deleted companies, or both.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "current",
+        "deleted"
+      ],
+      "enumTitles": [
+        "Any status",
+        "Current only",
+        "Deleted only"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "includeDeleted": {
+      "title": "Include deleted entries",
+      "type": "boolean",
+      "description": "Include deleted register entries in Handelsregister searches.",
+      "default": false,
+      "prefill": false
+    },
+    "publicationArea": {
+      "title": "Publication area (mode=filings/accounts)",
+      "type": "string",
+      "description": "Bundesanzeiger/Unternehmensregister publication area. `accounting` returns annual accounts and financial reports.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "accounting",
+        "registerDisclosures",
+        "businessDisclosures",
+        "capitalMarket",
+        "insolvency",
+        "newlyEstablished",
+        "funds",
+        "deposits"
+      ],
+      "enumTitles": [
+        "All areas",
+        "Accounting / financial reports",
+        "Register disclosures",
+        "Business disclosures",
+        "Capital market",
+        "Insolvency",
+        "Newly established companies",
+        "Funds",
+        "Deposited documents"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "dateFrom": {
+      "title": "Published from (optional)",
+      "type": "string",
+      "description": "Earliest publication date in `YYYY-MM-DD` format (mode=filings/accounts).",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Published until (optional)",
+      "type": "string",
+      "description": "Latest publication date in `YYYY-MM-DD` format (mode=filings/accounts).",
+      "editor": "textfield"
+    },
+    "companyNameMustMatch": {
+      "title": "Company name must match",
+      "type": "boolean",
+      "description": "Keep only publications whose company name matches `companyName` exactly (mode=filings/accounts).",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on emitted records.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 3
+    },
+    "includeOfficers": {
+      "title": "Include officers",
+      "type": "boolean",
+      "description": "Include managing directors, board members and Prokura from the structured register content (mode=details).",
+      "default": true,
+      "prefill": false
+    },
+    "includeHistory": {
+      "title": "Include name history",
+      "type": "boolean",
+      "description": "Include former company names and the last register update (mode=details).",
+      "default": true,
+      "prefill": false
+    },
+    "includeNetwork": {
+      "title": "Include related companies",
+      "type": "boolean",
+      "description": "Add group and related companies from the company's public filings (mode=details). Extra request per company.",
+      "default": false,
+      "prefill": false
+    },
+    "includeFinancials": {
+      "title": "Include disclosed figures",
+      "type": "boolean",
+      "description": "Parse financial figures only where they appear in freely readable publication text (mode=details/accounts). Annual-account full texts are CAPTCHA-gated on the official portal.",
+      "default": false,
+      "prefill": false
+    },
+    "includeRawText": {
+      "title": "Include raw publication text",
+      "type": "boolean",
+      "description": "Include any freely readable publication text in filing records (mode=filings/accounts).",
+      "default": false,
+      "prefill": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration (optional)",
+      "type": "object",
+      "description": "Optional. The actor works without a proxy and automatically falls back to Apify Proxy if a source blocks the connection.",
+      "editor": "proxy",
+      "default": {},
+      "prefill": {}
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

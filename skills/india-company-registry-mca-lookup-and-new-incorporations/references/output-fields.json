@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/xyrelith-data/india-company-registry-mca-lookup",
+  "source": "dataset-schema",
+  "build": "1.0.17",
+  "shown": [
+    {
+      "field": "cin",
+      "label": "Cin"
+    },
+    {
+      "field": "llpin",
+      "label": "Llpin"
+    },
+    {
+      "field": "din",
+      "label": "Din"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "rocCode",
+      "label": "Roc Code"
+    },
+    {
+      "field": "incorporationDate",
+      "label": "Incorporation Date"
+    },
+    {
+      "field": "registrationDate",
+      "label": "Registration Date"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    }
+  ],
+  "all": [
+    "recordType",
+    "cin",
+    "llpin",
+    "din",
+    "name",
+    "status",
+    "rocCode",
+    "incorporationDate",
+    "registrationDate",
+    "state"
+  ]
+}

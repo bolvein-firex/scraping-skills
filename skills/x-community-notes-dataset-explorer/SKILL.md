@@ -41,7 +41,7 @@ All 18 declared fields: `references/output-fields.json`.
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `mode` | string | no | latestNotes | What to look up in X's public Community Notes snapshot. Every mode reads the official cumulative snapshot files; none needs a login. |
-| `noteIds` | array | no |  | Numeric note IDs to look up (mode = noteLookup). Also accepts x.com/i/birdwatch/n/ links. Unmatched IDs appear as lookupMiss rows when Include not-found rows is on. |
+| `noteIds` | array | no |  | Numeric note IDs to look up (mode = noteLookup) or note IDs whose individual rating rows to export (mode = ratingsLookup). Also accepts x.com/i/birdwatch/n/ links. |
 | `postIds` | array | no |  | Post IDs or x.com / twitter.com status URLs to look up (mode = postLookup). Returns every note attached to each post, newest first within the post. |
 | `contributorIds` | array | no |  | Pseudonymous Community Notes participant IDs (mode = contributorLookup). Returns the enrollment row and the contributor's notes. X does not publish contributor handles. |
 | `keyword` | string | no |  | Case-insensitive text to find in note summaries (mode = keywordSearch). It also filters noteLookup, postLookup and contributorLookup results when set. |
@@ -55,7 +55,7 @@ All 18 declared fields: `references/output-fields.json`.
 | `collaborativeNotesOnly` | boolean | no | false | Keep only notes written in the newer collaborative-note format. |
 | `lockedOnly` | boolean | no | false | Keep only notes whose status is locked by the scoring system. Needs Include status turned on. |
 
-7 more optional fields on the Actor's Input tab.
+9 more optional fields on the Actor's Input tab.
 
 Example (`references/example-input.json`):
 

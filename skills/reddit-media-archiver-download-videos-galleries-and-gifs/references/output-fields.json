@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/xyrelith-data/reddit-media-downloader",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "postTitle",
+      "label": "Post Title"
+    },
+    {
+      "field": "mediaType",
+      "label": "Media Type"
+    },
+    {
+      "field": "subreddit",
+      "label": "Subreddit"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "width",
+      "label": "Width"
+    },
+    {
+      "field": "height",
+      "label": "Height"
+    },
+    {
+      "field": "fileSize",
+      "label": "File Size"
+    },
+    {
+      "field": "sha256",
+      "label": "Sha256"
+    },
+    {
+      "field": "fileUrl",
+      "label": "File Url"
+    }
+  ],
+  "all": [
+    "postTitle",
+    "mediaType",
+    "subreddit",
+    "author",
+    "width",
+    "height",
+    "fileSize",
+    "sha256",
+    "fileUrl"
+  ]
+}

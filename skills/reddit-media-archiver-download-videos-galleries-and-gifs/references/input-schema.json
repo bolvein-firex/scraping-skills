@@ -1,0 +1,271 @@
+{
+  "title": "Reddit Media Archiver Input",
+  "description": "Choose where to find Reddit media (subreddits, user profiles, exact post URLs or a keyword search), a date range, which media to keep, and whether to save files to the run's key-value store.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Where to look",
+      "type": "string",
+      "description": "Pick the source of the posts. Subreddit feeds and user profiles are read newest-first or ranked; exact post URLs are read one by one; Search finds posts by keyword inside the subreddits or profiles you list. Media URLs (i.redd.it, v.redd.it) are also accepted in the post list.",
+      "editor": "select",
+      "enum": [
+        "subreddits",
+        "users",
+        "postUrls",
+        "search"
+      ],
+      "enumTitles": [
+        "Subreddit feeds",
+        "User profiles",
+        "Exact posts or media URLs",
+        "Search posts by keyword"
+      ],
+      "default": "subreddits",
+      "prefill": "subreddits",
+      "sectionCaption": "Sources"
+    },
+    "subreddits": {
+      "title": "Subreddits",
+      "type": "array",
+      "description": "Communities to pull media from. Accepts bare names, r/ handles and full URLs; combine several with a plus sign. Used when 'Where to look' is Subreddit feeds.",
+      "editor": "stringList",
+      "example": [
+        "pics",
+        "r/aww",
+        "https://www.reddit.com/r/EarthPorn/"
+      ],
+      "default": [],
+      "prefill": [
+        "pics"
+      ]
+    },
+    "usernames": {
+      "title": "Usernames",
+      "type": "array",
+      "description": "Reddit profiles whose submitted posts should be scanned for media. Accepts bare names, u/ handles and profile URLs. Used when 'Where to look' is User profiles.",
+      "editor": "stringList",
+      "example": [
+        "spez",
+        "u/Reddit"
+      ],
+      "default": [],
+      "prefill": []
+    },
+    "postUrls": {
+      "title": "Post or media URLs",
+      "type": "array",
+      "description": "Exact Reddit posts to read. Accepts permalinks, redd.it short links, gallery URLs, bare post IDs and direct i.redd.it / v.redd.it links. Used when 'Where to look' is Exact posts.",
+      "editor": "stringList",
+      "example": [
+        "https://www.reddit.com/r/pics/comments/1xwmtsy/oc/",
+        "https://redd.it/1xwmtsy",
+        "https://v.redd.it/42bsi3rv3p1i1"
+      ],
+      "default": [],
+      "prefill": []
+    },
+    "searchQueries": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "Words or phrases to find in post titles and text, one per line. Search runs inside every subreddit and profile you list; results are filtered and downloaded exactly like a feed. Used when 'Where to look' is Search.",
+      "editor": "stringList",
+      "example": [
+        "sunset timelapse",
+        "dog"
+      ],
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Search and date range"
+    },
+    "postedAfter": {
+      "title": "Posts from (date)",
+      "type": "string",
+      "description": "Optional earliest post date. Accepts a date like 2026-01-01 or a full ISO timestamp. Applies to feeds and searches. Leave empty for no lower limit.",
+      "editor": "datepicker"
+    },
+    "postedBefore": {
+      "title": "Posts until (date)",
+      "type": "string",
+      "description": "Optional latest post date. Accepts a date like 2026-01-31 or a full ISO timestamp. Applies to feeds and searches. Leave empty for no upper limit.",
+      "editor": "datepicker"
+    },
+    "sort": {
+      "title": "Feed ranking",
+      "type": "string",
+      "description": "How to rank subreddit and profile posts. New is strict newest-first. Top ranks by score inside the chosen time window. Hot blends score and freshness. Rising favours posts gaining score quickly. Profile feeds have no true hot/rising ranking, so they fall back to newest-first.",
+      "editor": "select",
+      "enum": [
+        "hot",
+        "new",
+        "top",
+        "rising"
+      ],
+      "enumTitles": [
+        "Hot — trending now",
+        "New — newest first",
+        "Top — highest score in the time window",
+        "Rising — gaining score quickly"
+      ],
+      "default": "hot",
+      "prefill": "top",
+      "sectionCaption": "Feed options"
+    },
+    "time": {
+      "title": "Top time window",
+      "type": "string",
+      "description": "How far back Top and Rising look. Ignored by New and Hot.",
+      "editor": "select",
+      "enum": [
+        "hour",
+        "day",
+        "week",
+        "month",
+        "year",
+        "all"
+      ],
+      "enumTitles": [
+        "Past hour",
+        "Past day",
+        "Past week",
+        "Past month",
+        "Past year",
+        "All time"
+      ],
+      "default": "week",
+      "prefill": "week"
+    },
+    "includeNsfw": {
+      "title": "Include 18+ posts",
+      "type": "boolean",
+      "description": "Keep posts marked 18+ (NSFW). Off by default.",
+      "default": false,
+      "prefill": false
+    },
+    "minScore": {
+      "title": "Minimum post score",
+      "type": "integer",
+      "description": "Keep only posts with at least this score (upvotes minus downvotes). Leave at 0 to keep every post.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "mediaTypes": {
+      "title": "Media to keep",
+      "type": "array",
+      "description": "Which kinds of posts to download. Image is a standalone picture, Gallery is a multi-image post (every slide is saved), Video is a Reddit-hosted video, and GIF covers animated images including Reddit's animated v.redd.it posts. Gallery and GIF items inside a gallery are kept when Gallery is selected.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "image",
+          "gallery",
+          "video",
+          "gif"
+        ],
+        "enumTitles": [
+          "Image — standalone picture",
+          "Gallery — every slide of a multi-image post",
+          "Video — Reddit-hosted video",
+          "GIF — animated image"
+        ]
+      },
+      "default": [
+        "image",
+        "gallery",
+        "video",
+        "gif"
+      ],
+      "prefill": [
+        "image",
+        "gallery"
+      ],
+      "sectionCaption": "What to keep"
+    },
+    "maxPostsPerSource": {
+      "title": "Maximum posts per source",
+      "type": "integer",
+      "description": "How many posts containing a matching media type to read from each subreddit or profile. The run scans further back to find them, up to about 1,000 posts per source.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "prefill": 3
+    },
+    "maxFiles": {
+      "title": "Maximum files",
+      "type": "integer",
+      "description": "Stop after saving this many media files across the whole run. A gallery is cut at the limit.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 1
+    },
+    "maxVideoQuality": {
+      "title": "Maximum video quality",
+      "type": "string",
+      "description": "Cap the short side of Reddit-hosted video renditions. The best rendition at or below the cap is downloaded; Best available takes the largest.",
+      "editor": "select",
+      "enum": [
+        "best",
+        "1080",
+        "720",
+        "480",
+        "360",
+        "270",
+        "220"
+      ],
+      "enumTitles": [
+        "Best available",
+        "Up to 1080p",
+        "Up to 720p",
+        "Up to 480p",
+        "Up to 360p",
+        "Up to 270p",
+        "Up to 220p"
+      ],
+      "default": "best",
+      "prefill": "best"
+    },
+    "rehostFiles": {
+      "title": "Save files to the key-value store",
+      "type": "boolean",
+      "description": "On: download the media, merge Reddit video and audio into one MP4, and return a public file link. Off: skip downloads and return the direct media URLs and stream URLs only, which is faster and uses no file storage.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Files"
+    },
+    "includeThumbnails": {
+      "title": "Save a thumbnail per media file",
+      "type": "boolean",
+      "description": "Add a small JPEG thumbnail for every saved picture or video (generated from the file, or from Reddit's thumbnail when files are not downloaded). Off by default.",
+      "default": false,
+      "prefill": false
+    },
+    "maxFileSizeMb": {
+      "title": "Maximum file size (MB)",
+      "type": "integer",
+      "description": "Skip a media file larger than this. Videos above the limit are skipped rather than truncated. 1 to 2048 MB.",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 250,
+      "prefill": 250
+    },
+    "downloadConcurrency": {
+      "title": "Parallel downloads",
+      "type": "integer",
+      "description": "How many files to download and merge at the same time. 1 to 8; higher is faster but uses more memory and disk.",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 3,
+      "prefill": 3
+    },
+    "includeExternalMedia": {
+      "title": "Include external direct images",
+      "type": "boolean",
+      "description": "Also download direct image and GIF links on imgur, Giphy and Gyazo when a Reddit post points to them. Embedded players and article pages are never downloaded.",
+      "default": false,
+      "prefill": false
+    }
+  }
+}

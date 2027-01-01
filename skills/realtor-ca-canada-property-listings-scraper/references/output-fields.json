@@ -1,0 +1,64 @@
+{
+  "actor": "https://apify.com/xyrelith-data/realtor-ca-property-listings-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "propertyId",
+      "label": "Property Id"
+    },
+    {
+      "field": "mlsNumber",
+      "label": "Mls Number"
+    },
+    {
+      "field": "priceDisplay",
+      "label": "Price Display"
+    },
+    {
+      "field": "addressFull",
+      "label": "Address Full"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "province",
+      "label": "Province"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "buildingType",
+      "label": "Building Type"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Bedrooms"
+    },
+    {
+      "field": "bathrooms",
+      "label": "Bathrooms"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "propertyId",
+    "mlsNumber",
+    "priceDisplay",
+    "addressFull",
+    "city",
+    "province",
+    "propertyType",
+    "buildingType",
+    "bedrooms",
+    "bathrooms",
+    "url"
+  ]
+}

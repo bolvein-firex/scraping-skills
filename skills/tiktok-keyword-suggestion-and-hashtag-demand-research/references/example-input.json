@@ -1,0 +1,8 @@
+{
+  "maxKeywords": 3,
+  "maxSuggestionsPerQuery": 10,
+  "includeHashtagStats": false,
+  "seeds": [
+    "skincare"
+  ]
+}

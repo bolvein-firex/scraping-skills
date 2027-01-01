@@ -1,0 +1,215 @@
+{
+  "title": "Ekşi Sözlük Scraper Input",
+  "description": "Choose what to collect from Ekşi Sözlük: trending topics, today's active topics, DEBE picks, topic entries, search results, author profiles or pasted URLs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to scrape",
+      "type": "string",
+      "description": "Pick a ready-made collection or paste links in the URL mode.",
+      "editor": "select",
+      "enum": [
+        "trending",
+        "today",
+        "debe",
+        "topic",
+        "search",
+        "author",
+        "entry",
+        "urls"
+      ],
+      "enumTitles": [
+        "Gündem — trending topics",
+        "Today's active topics",
+        "DEBE — yesterday's best entries",
+        "Topics by URL, ID or title",
+        "Search topic titles",
+        "Author profile and entries",
+        "Single entries by URL or ID",
+        "Mixed list of Ekşi Sözlük URLs"
+      ],
+      "default": "trending",
+      "prefill": "topic",
+      "sectionCaption": "What to scrape",
+      "sectionDescription": "Each mode uses its own list below. Inputs for other modes are ignored."
+    },
+    "startUrls": {
+      "title": "Start URLs (mixed mode)",
+      "type": "array",
+      "description": "Topic, entry, author, gündem, DEBE or search URLs when mode is “Mixed list”. Plain text is looked up as a topic title, #123 as an entry and @nick as an author.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "topicInputs": {
+      "title": "Topics (URLs, IDs or exact titles)",
+      "type": "array",
+      "description": "Topic links such as eksisozluk.com/python--109286, numeric topic IDs, or exact titles. Used by the topic mode.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "python--109286"
+      ]
+    },
+    "entryInputs": {
+      "title": "Entries (URLs or numbers)",
+      "type": "array",
+      "description": "Entry links such as eksisozluk.com/entry/188186761, or entry numbers. Used by the entry mode.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "authorInputs": {
+      "title": "Authors (nicks or profile URLs)",
+      "type": "array",
+      "description": "Author nicknames such as ssg, or profile links such as eksisozluk.com/biri/ssg. Used by the author mode.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "searchQueries": {
+      "title": "Search words",
+      "type": "array",
+      "description": "Words to look for in topic titles. A search-result URL is also accepted and keeps its options. Used by the search mode.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "searchSort": {
+      "title": "Search result order",
+      "type": "string",
+      "description": "How matching topics are ordered: best match, A to Z, or most entries first.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "alphabetical",
+        "mostEntries"
+      ],
+      "enumTitles": [
+        "Best match",
+        "Alphabetical (A–Z)",
+        "Most entries first"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "searchNiceOnly": {
+      "title": "Only well-rated topics",
+      "type": "boolean",
+      "description": "Keep matching topics only when they contain highly rated entries (the site's “güzelinden olsun” option).",
+      "default": false,
+      "prefill": false
+    },
+    "entrySort": {
+      "title": "Entry order",
+      "type": "string",
+      "description": "Newest first for monitoring, oldest first for history, or most favorited first. “Most favorited” scans up to the page limit below and sorts by favorite count.",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "oldest",
+        "mostFavorited"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Oldest first",
+        "Most favorited first"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "sortScanPages": {
+      "title": "Pages scanned for “most favorited”",
+      "type": "integer",
+      "description": "When sorting by favorite count, how many pages of a topic or author to scan before ranking. Higher values are more accurate but slower.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50,
+      "prefill": 50
+    },
+    "dateFrom": {
+      "title": "Entries written on or after",
+      "type": "string",
+      "description": "Optional start date in YYYY-MM-DD format. Applies to entries, not to topic rows.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "dateTo": {
+      "title": "Entries written on or before",
+      "type": "string",
+      "description": "Optional end date in YYYY-MM-DD format, inclusive. Applies to entries, not to topic rows.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "minFavorites": {
+      "title": "Minimum favorites per entry",
+      "type": "integer",
+      "description": "Drop entries with fewer favorites than this.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "maxEntriesPerTopic": {
+      "title": "Entries per topic or author",
+      "type": "integer",
+      "description": "How many entries to keep from each topic, author or list topic. Set 0 for all entries, still capped by Max items.",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 10,
+      "prefill": 2
+    },
+    "maxPages": {
+      "title": "Maximum pages per source",
+      "type": "integer",
+      "description": "Stop each feed, search or topic after this many pages. Set 0 to read every page.",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 0,
+      "prefill": 1
+    },
+    "includeEntries": {
+      "title": "Include entries",
+      "type": "boolean",
+      "description": "Also save entry rows. Turn off for a topic-only list of titles, links and entry counts.",
+      "default": true,
+      "prefill": true
+    },
+    "includeTopicRecords": {
+      "title": "Include topic rows",
+      "type": "boolean",
+      "description": "Save a topic row with the title, link, entry count and activity date. Turn off to receive only entry or author rows.",
+      "default": true,
+      "prefill": true
+    },
+    "includeMedia": {
+      "title": "Include image links",
+      "type": "boolean",
+      "description": "Save links to images attached to entries.",
+      "default": true,
+      "prefill": true
+    },
+    "resolveBkzLinks": {
+      "title": "Resolve cross-references",
+      "type": "boolean",
+      "description": "Turn (bkz: …) cross-references into absolute links and list the referenced topics and entries.",
+      "default": true,
+      "prefill": true
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Stop the run after this many rows in total, across every source.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

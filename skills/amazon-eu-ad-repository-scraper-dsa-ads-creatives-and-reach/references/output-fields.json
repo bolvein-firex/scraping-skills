@@ -1,0 +1,35 @@
+{
+  "actor": "https://apify.com/xyrelith-data/amazon-ad-library",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "adId",
+      "label": "Ad Id"
+    },
+    {
+      "field": "advertiserName",
+      "label": "Advertiser Name"
+    },
+    {
+      "field": "advertisementPurpose",
+      "label": "Advertisement Purpose"
+    },
+    {
+      "field": "firstShown",
+      "label": "First Shown"
+    },
+    {
+      "field": "impressionsText",
+      "label": "Impressions Text"
+    }
+  ],
+  "all": [
+    "adId",
+    "advertiserName",
+    "advertisementPurpose",
+    "type",
+    "firstShown",
+    "impressionsText"
+  ]
+}

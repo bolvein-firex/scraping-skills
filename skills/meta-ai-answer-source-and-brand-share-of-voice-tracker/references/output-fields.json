@@ -1,0 +1,41 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/meta-ai-brand-visibility",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "prompt",
+      "label": "Prompt"
+    },
+    {
+      "field": "locale",
+      "label": "Locale"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "answerWordCount",
+      "label": "Answer Word Count"
+    },
+    {
+      "field": "citedDomains",
+      "label": "Cited Domains"
+    },
+    {
+      "field": "sourceCount",
+      "label": "Source Count"
+    }
+  ],
+  "all": [
+    "prompt",
+    "locale",
+    "status",
+    "answerWordCount",
+    "citedDomains",
+    "sourceCount",
+    "trackedBrands",
+    "shareOfVoice"
+  ]
+}

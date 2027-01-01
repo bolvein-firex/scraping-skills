@@ -15,14 +15,16 @@
         "postLookup",
         "contributorLookup",
         "keywordSearch",
-        "latestNotes"
+        "latestNotes",
+        "ratingsLookup"
       ],
       "enumTitles": [
         "Note IDs — exact note lookup",
         "Post IDs or URLs — every note on these posts",
         "Contributor participant IDs — notes plus enrollment",
         "Keyword — search note text",
-        "Latest notes — newest first"
+        "Latest notes — newest first",
+        "Note ratings — individual rating rows"
       ],
       "default": "latestNotes",
       "prefill": "noteLookup"
@@ -30,7 +32,7 @@
     "noteIds": {
       "title": "Note IDs",
       "type": "array",
-      "description": "Numeric note IDs to look up (mode = noteLookup). Also accepts x.com/i/birdwatch/n/<id> links. Unmatched IDs appear as lookupMiss rows when Include not-found rows is on.",
+      "description": "Numeric note IDs to look up (mode = noteLookup) or note IDs whose individual rating rows to export (mode = ratingsLookup). Also accepts x.com/i/birdwatch/n/<id> links. Unmatched IDs appear as lookupMiss rows when Include not-found rows is on.",
       "editor": "stringList",
       "example": [
         "2118196237887561774",
@@ -212,6 +214,20 @@
       "sectionCaption": "Output options",
       "sectionDescription": "Control the status join, dataset size and fast recent-shard scope.",
       "default": true,
+      "prefill": false
+    },
+    "includeRatings": {
+      "title": "Include rating aggregates",
+      "type": "boolean",
+      "description": "Join rating counts, helpfulness levels, agree/disagree counts, reason tags and collaborative suggestions from X's noteRatings shards. Only shards covering the selected notes are downloaded, but full-archive searches can need several GB; leave off for fast runs.",
+      "default": false,
+      "prefill": false
+    },
+    "includePostDetails": {
+      "title": "Include live X post details",
+      "type": "boolean",
+      "description": "Fetch each note's live post from X (guest GraphQL, no login): text, author handle and name, created date, counts and live note pivot. Deleted or protected posts omit these fields. Makes one live request per unique post.",
+      "default": false,
       "prefill": false
     },
     "includeNotFoundRows": {

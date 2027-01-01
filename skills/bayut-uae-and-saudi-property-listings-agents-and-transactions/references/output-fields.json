@@ -1,0 +1,80 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/bayut-property-listings-agents",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "externalID",
+      "label": "External ID"
+    },
+    {
+      "field": "market",
+      "label": "Market"
+    },
+    {
+      "field": "purpose",
+      "label": "Purpose"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Bedrooms"
+    },
+    {
+      "field": "bathrooms",
+      "label": "Bathrooms"
+    },
+    {
+      "field": "areaSqm",
+      "label": "Area Sqm"
+    },
+    {
+      "field": "location.city",
+      "label": "Location.city"
+    },
+    {
+      "field": "agent.name",
+      "label": "Agent.name"
+    },
+    {
+      "field": "agency.name",
+      "label": "Agency.name"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "externalID",
+    "market",
+    "purpose",
+    "title",
+    "price",
+    "currency",
+    "propertyType",
+    "bedrooms",
+    "bathrooms",
+    "areaSqm",
+    "location.city",
+    "agent.name",
+    "agency.name",
+    "url"
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "title": "Bayut UAE & Saudi Property Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to collect",
+      "type": "string",
+      "description": "Search property listings, look up listing details, collect agent or agency profiles, pull Dubai Land Department transaction or rent records, or auto-route a list of Bayut URLs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "details",
+        "agents",
+        "agencies",
+        "transactions",
+        "urls"
+      ],
+      "enumTitles": [
+        "Search listings",
+        "Listing details",
+        "Agent profiles",
+        "Agency profiles",
+        "Dubai transactions & rents",
+        "From Bayut URLs"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "Mode and market"
+    },
+    "market": {
+      "title": "Market",
+      "type": "string",
+      "description": "United Arab Emirates (bayut.com) or Saudi Arabia (bayut.sa). Dubai transaction records come from the Dubai Land Department and are always UAE.",
+      "editor": "select",
+      "enum": [
+        "uae",
+        "ksa"
+      ],
+      "enumTitles": [
+        "United Arab Emirates",
+        "Saudi Arabia"
+      ],
+      "default": "uae",
+      "prefill": "uae"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language for titles, location names and amenities. English covers both markets; Arabic is available for Saudi Arabia and from the Arabic fields of UAE listings.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "ar"
+      ],
+      "enumTitles": [
+        "English",
+        "Arabic"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "purpose": {
+      "title": "Buy or rent",
+      "type": "string",
+      "description": "Property purpose for search and profile-listing modes.",
+      "editor": "select",
+      "enum": [
+        "for-sale",
+        "for-rent"
+      ],
+      "enumTitles": [
+        "For sale",
+        "For rent"
+      ],
+      "default": "for-sale",
+      "prefill": "for-sale"
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "City, community or building names (for example Dubai Marina), Bayut location slugs (for example /dubai/dubai-marina) or Bayut location IDs. Resolved through Bayut's location index. Leave empty to search the whole market.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "Dubai"
+      ],
+      "sectionCaption": "Search filters"
+    },
+    "searchQuery": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Optional free-text search across listing titles, reference numbers and listing IDs.",
+      "editor": "textfield"
+    },
+    "searchUrls": {
+      "title": "Bayut search URLs",
+      "type": "array",
+      "description": "Optional Bayut for-sale or to-rent search URLs. Their purpose, property type, community and filters are used. Combine with the filters below; explicit filters win.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "propertyTypes": {
+      "title": "Property types",
+      "type": "array",
+      "description": "Leave empty for all types. UAE and Saudi Arabia use different slugs for land; the actor maps them automatically.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "apartments",
+          "villas",
+          "townhouses",
+          "penthouse",
+          "residential-plots",
+          "residential-lands",
+          "offices",
+          "shops",
+          "warehouses",
+          "commercial-buildings",
+          "hotel-apartments",
+          "residential-buildings",
+          "chalets",
+          "rooms",
+          "farms",
+          "showrooms"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "priceMin": {
+      "title": "Minimum price",
+      "type": "integer",
+      "description": "Minimum asking price in the market currency (AED or SAR).",
+      "editor": "number",
+      "minimum": 0
+    },
+    "priceMax": {
+      "title": "Maximum price",
+      "type": "integer",
+      "description": "Maximum asking price in the market currency (AED or SAR).",
+      "editor": "number",
+      "minimum": 0
+    },
+    "bedsMin": {
+      "title": "Minimum bedrooms",
+      "type": "integer",
+      "description": "Minimum number of bedrooms. Use 0 for studios.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 30
+    },
+    "bedsMax": {
+      "title": "Maximum bedrooms",
+      "type": "integer",
+      "description": "Maximum number of bedrooms.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 30
+    },
+    "bathsMin": {
+      "title": "Minimum bathrooms",
+      "type": "integer",
+      "description": "Minimum number of bathrooms.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 30
+    },
+    "areaMin": {
+      "title": "Minimum area (sqm)",
+      "type": "integer",
+      "description": "Minimum built-up area in square metres.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "areaMax": {
+      "title": "Maximum area (sqm)",
+      "type": "integer",
+      "description": "Maximum built-up area in square metres.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "furnishingStatus": {
+      "title": "Furnishing",
+      "type": "string",
+      "description": "Filter by furnishing status.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "furnished",
+        "unfurnished"
+      ],
+      "enumTitles": [
+        "Any",
+        "Furnished",
+        "Unfurnished"
+      ],
+      "default": "any"
+    },
+    "completionStatus": {
+      "title": "Completion",
+      "type": "string",
+      "description": "Ready (completed) or off-plan (under construction) properties.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "ready",
+        "offPlan"
+      ],
+      "enumTitles": [
+        "Any",
+        "Ready",
+        "Off-plan"
+      ],
+      "default": "any"
+    },
+    "rentFrequency": {
+      "title": "Rent frequency",
+      "type": "string",
+      "description": "For rentals only: the period the price refers to.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "yearly",
+        "monthly",
+        "weekly",
+        "daily"
+      ],
+      "enumTitles": [
+        "Any",
+        "Yearly",
+        "Monthly",
+        "Weekly",
+        "Daily"
+      ],
+      "default": "any"
+    },
+    "verifiedOnly": {
+      "title": "TruCheck verified only",
+      "type": "boolean",
+      "description": "Only listings with Bayut's TruCheck verification.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "sortBy": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Default uses Bayut's relevance order. Sorted orders scan Bayut's sorted view and apply the filters to every record; they are capped at 50,000 scanned listings per query.",
+      "editor": "select",
+      "enum": [
+        "default",
+        "newest",
+        "priceAsc",
+        "priceDesc",
+        "verified"
+      ],
+      "enumTitles": [
+        "Relevance (default)",
+        "Newest first",
+        "Price: low to high",
+        "Price: high to low",
+        "Verified first"
+      ],
+      "default": "default"
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Stop after this many primary records. Profile-listing add-ons can add extra listing rows.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 50,
+      "prefill": 3,
+      "sectionCaption": "Output controls"
+    },
+    "includeAgentDetails": {
+      "title": "Add agent details",
+      "type": "boolean",
+      "description": "Add the listing agent's email, languages, specialities and ad counts from Bayut's agent directory. One extra cached lookup per unique agent.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "includeAgencyDetails": {
+      "title": "Add agency details",
+      "type": "boolean",
+      "description": "Add the agency's licence numbers, agent count and stats from Bayut's agency directory. One extra cached lookup per unique agency.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "propertyIds": {
+      "title": "Listing IDs",
+      "type": "array",
+      "description": "For the Listing details mode: Bayut listing IDs (the number in details-<id>.html).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Listing details"
+    },
+    "propertyUrls": {
+      "title": "Listing URLs",
+      "type": "array",
+      "description": "For the Listing details mode: Bayut property URLs.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agentQueries": {
+      "title": "Agent name searches",
+      "type": "array",
+      "description": "For the Agent profiles mode: names or partial names to search. Leave all agent fields empty to list agents.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "Agent and agency profiles"
+    },
+    "agentIds": {
+      "title": "Agent IDs",
+      "type": "array",
+      "description": "Exact Bayut agent IDs.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agentUrls": {
+      "title": "Agent profile URLs",
+      "type": "array",
+      "description": "Bayut broker profile URLs such as https://www.bayut.com/brokers/name-123.html.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeAgentListings": {
+      "title": "Add agents' listings",
+      "type": "boolean",
+      "description": "Also push each agent's active listings as separate listing rows.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "maxListingsPerProfile": {
+      "title": "Listings per profile",
+      "type": "integer",
+      "description": "Maximum listings added for each agent or agency when the listing add-on is on.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20
+    },
+    "agencyQueries": {
+      "title": "Agency name searches",
+      "type": "array",
+      "description": "For the Agency profiles mode: names or partial names to search. Leave all agency fields empty to list agencies.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agencyIds": {
+      "title": "Agency IDs",
+      "type": "array",
+      "description": "Exact Bayut agency IDs.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agencyUrls": {
+      "title": "Agency profile URLs",
+      "type": "array",
+      "description": "Bayut company profile URLs such as https://www.bayut.com/companies/name-123/.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeAgencyListings": {
+      "title": "Add agencies' listings",
+      "type": "boolean",
+      "description": "Also push each agency's active listings as separate listing rows.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "transactionDataset": {
+      "title": "Dubai dataset",
+      "type": "string",
+      "description": "Dubai Land Department registered transactions (sales, mortgages, gifts) or Ejari rent contracts.",
+      "editor": "select",
+      "enum": [
+        "transactions",
+        "rents"
+      ],
+      "enumTitles": [
+        "Sale/mortgage/gift transactions",
+        "Ejari rent contracts"
+      ],
+      "default": "transactions",
+      "sectionCaption": "Dubai Land Department"
+    },
+    "dateFrom": {
+      "title": "From date",
+      "type": "string",
+      "description": "Start date for Dubai records, YYYY-MM-DD. Defaults to 7 days ago. The gateway serves the current calendar year only.",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "To date",
+      "type": "string",
+      "description": "End date for Dubai records, YYYY-MM-DD. Defaults to today.",
+      "editor": "textfield"
+    },
+    "transactionGroup": {
+      "title": "Transaction group",
+      "type": "string",
+      "description": "Registered transaction group (transactions dataset only).",
+      "editor": "select",
+      "enum": [
+        "all",
+        "sales",
+        "mortgages",
+        "gifts"
+      ],
+      "enumTitles": [
+        "All",
+        "Sales",
+        "Mortgages",
+        "Gifts"
+      ],
+      "default": "all"
+    },
+    "registrationType": {
+      "title": "Registration type",
+      "type": "string",
+      "description": "Ready or off-plan registration (transactions dataset only).",
+      "editor": "select",
+      "enum": [
+        "all",
+        "ready",
+        "offPlan"
+      ],
+      "enumTitles": [
+        "All",
+        "Ready",
+        "Off-plan"
+      ],
+      "default": "all"
+    },
+    "freeHold": {
+      "title": "Freehold",
+      "type": "string",
+      "description": "Freehold status (transactions dataset only).",
+      "editor": "select",
+      "enum": [
+        "all",
+        "yes",
+        "no"
+      ],
+      "enumTitles": [
+        "All",
+        "Freehold",
+        "Non-freehold"
+      ],
+      "default": "all"
+    },
+    "propertyCategory": {
+      "title": "Property category",
+      "type": "string",
+      "description": "Land, building or unit (transactions dataset only).",
+      "editor": "select",
+      "enum": [
+        "all",
+        "land",
+        "building",
+        "unit"
+      ],
+      "enumTitles": [
+        "All",
+        "Land",
+        "Building",
+        "Unit"
+      ],
+      "default": "all"
+    },
+    "areas": {
+      "title": "Dubai areas",
+      "type": "array",
+      "description": "Optional Dubai Land Department area names to keep (for example Business Bay or Marsa Dubai). Applied to every fetched record.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "usage": {
+      "title": "Usage",
+      "type": "string",
+      "description": "Residential or commercial usage. Applied to every fetched record.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "residential",
+        "commercial"
+      ],
+      "enumTitles": [
+        "All",
+        "Residential",
+        "Commercial"
+      ],
+      "default": "all"
+    },
+    "rentVersion": {
+      "title": "Rent contract version",
+      "type": "string",
+      "description": "New or renewed Ejari contracts (rents dataset only).",
+      "editor": "select",
+      "enum": [
+        "all",
+        "new",
+        "renewed"
+      ],
+      "enumTitles": [
+        "All",
+        "New",
+        "Renewed"
+      ],
+      "default": "all"
+    },
+    "urls": {
+      "title": "Bayut URLs",
+      "type": "array",
+      "description": "For the From Bayut URLs mode: search, property, broker or company URLs. Each URL is routed automatically.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "sectionCaption": "URL routing"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

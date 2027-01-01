@@ -1,0 +1,9 @@
+{
+  "searchTerms": [
+    "coffee"
+  ],
+  "maxItems": 25,
+  "maxItemsPerTerm": 3,
+  "mode": "videos",
+  "location": "New York, NY"
+}

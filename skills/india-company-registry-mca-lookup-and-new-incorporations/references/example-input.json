@@ -1,0 +1,8 @@
+{
+  "cins": [
+    "L17110MH1973PLC019786"
+  ],
+  "includeDirectorAppointments": false,
+  "maxItems": 25,
+  "mode": "byCIN"
+}

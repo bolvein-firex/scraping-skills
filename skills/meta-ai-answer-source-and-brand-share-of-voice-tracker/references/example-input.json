@@ -1,0 +1,10 @@
+{
+  "prompts": [
+    "Which running shoes work best for flat feet?"
+  ],
+  "trackedBrands": [
+    "Brooks | brooksrunning.com"
+  ],
+  "maxItems": 25,
+  "retries": 0
+}

@@ -1,0 +1,39 @@
+{
+  "actor": "https://apify.com/xyrelith-data/coursera-courses-and-specializations-lookup",
+  "source": "dataset-schema",
+  "build": "1.0.1",
+  "shown": [
+    {
+      "field": "courseId",
+      "label": "Course Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "slug",
+      "label": "Slug"
+    },
+    {
+      "field": "level",
+      "label": "Level"
+    },
+    {
+      "field": "courseType",
+      "label": "Course Type"
+    },
+    {
+      "field": "courseUrl",
+      "label": "Course Url"
+    }
+  ],
+  "all": [
+    "courseId",
+    "title",
+    "slug",
+    "level",
+    "courseType",
+    "courseUrl"
+  ]
+}

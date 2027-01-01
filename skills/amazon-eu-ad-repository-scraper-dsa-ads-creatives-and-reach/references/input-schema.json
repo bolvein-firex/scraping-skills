@@ -1,0 +1,292 @@
+{
+  "title": "Amazon EU Ad Repository Scraper Input",
+  "description": "Search Amazon's EU DSA ad repository by keyword or ad id, or browse restricted ads, with country, date, content-type and advertiser/payer filters.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch: keyword/browse search, exact ad-id lookup, or the restricted-ads catalogue.",
+      "editor": "select",
+      "sectionCaption": "Mode and targets",
+      "enum": [
+        "search",
+        "byAdIds",
+        "removedAds"
+      ],
+      "enumTitles": [
+        "Search by keyword or browse all",
+        "Look up exact ad ids",
+        "Browse removed/restricted ads"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "Brand, advertiser, creator, product or content words (mode=search). Empty = browse all ads in the country/date window. Amazon searches ad text and advertiser names; payer names are not searchable.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "adIds": {
+      "title": "Ad ids (mode=byAdIds)",
+      "type": "array",
+      "description": "Amazon ad ids (hex or amzn1.*) or full ad-library detail URLs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Only ads delivered in this country (Amazon's location filter). Use All for every EU country.",
+      "editor": "select",
+      "sectionCaption": "Market, country and dates",
+      "enum": [
+        "All",
+        "Belgium",
+        "France",
+        "Germany",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Sweden",
+        "Ireland"
+      ],
+      "enumTitles": [
+        "All EU countries",
+        "Belgium",
+        "France",
+        "Germany",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Sweden",
+        "Ireland"
+      ],
+      "default": "All",
+      "prefill": "Germany"
+    },
+    "marketplace": {
+      "title": "Marketplace host",
+      "type": "string",
+      "description": "EU storefront used for requests and detail links. All nine serve the same EU-wide repository; the Country field is the real filter.",
+      "editor": "select",
+      "enum": [
+        "amazon.de",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es",
+        "amazon.nl",
+        "amazon.pl",
+        "amazon.se",
+        "amazon.com.be",
+        "amazon.ie"
+      ],
+      "enumTitles": [
+        "Amazon.de",
+        "Amazon.fr",
+        "Amazon.it",
+        "Amazon.es",
+        "Amazon.nl",
+        "Amazon.pl",
+        "Amazon.se",
+        "Amazon.com.be",
+        "Amazon.ie"
+      ],
+      "default": "amazon.de",
+      "prefill": "amazon.de"
+    },
+    "dateRange": {
+      "title": "Date range",
+      "type": "string",
+      "description": "Window in which the ad was delivered. Custom uses Start/End; All includes the oldest rows Amazon serves.",
+      "editor": "select",
+      "enum": [
+        "last7days",
+        "last30days",
+        "last90days",
+        "last12months",
+        "custom",
+        "all"
+      ],
+      "enumTitles": [
+        "Last 7 days",
+        "Last 30 days",
+        "Last 90 days",
+        "Last 12 months",
+        "Custom start/end dates",
+        "All dates"
+      ],
+      "default": "last30days",
+      "prefill": "all"
+    },
+    "startDate": {
+      "title": "Start date (mode=custom)",
+      "type": "string",
+      "description": "First delivery day, YYYY-MM-DD. Only used when dateRange=custom.",
+      "editor": "textfield"
+    },
+    "endDate": {
+      "title": "End date (mode=custom)",
+      "type": "string",
+      "description": "Last delivery day, YYYY-MM-DD. Only used when dateRange=custom.",
+      "editor": "textfield"
+    },
+    "restrictedAds": {
+      "title": "Restricted ads",
+      "type": "string",
+      "description": "Exclude restricted ads, merge them after normal results, or browse only the restricted catalogue. Amazon has no text search for restricted ads.",
+      "editor": "select",
+      "sectionCaption": "Content filters",
+      "enum": [
+        "exclude",
+        "include",
+        "only"
+      ],
+      "enumTitles": [
+        "Exclude",
+        "Include after normal results",
+        "Only restricted ads"
+      ],
+      "default": "exclude",
+      "prefill": "exclude"
+    },
+    "contentType": {
+      "title": "Content type",
+      "type": "string",
+      "description": "All rows, sponsored ads only, or affiliate/influencer marketing content only.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "ad",
+        "affiliate"
+      ],
+      "enumTitles": [
+        "Ads and affiliate content",
+        "Sponsored ads only",
+        "Affiliate content only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "advertiserNames": {
+      "title": "Advertiser names",
+      "type": "array",
+      "description": "Keep ads whose advertiser name matches any of these (client-side; match type below). Leave empty for all.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "payerNames": {
+      "title": "Payer names",
+      "type": "array",
+      "description": "Keep ads whose payer name matches any of these (client-side). Amazon cannot search payers. Leave empty for all.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "nameMatchType": {
+      "title": "Name match type",
+      "type": "string",
+      "description": "How advertiser and payer names are compared.",
+      "editor": "select",
+      "enum": [
+        "contains",
+        "exact"
+      ],
+      "enumTitles": [
+        "Contains",
+        "Exact (case/punctuation-insensitive)"
+      ],
+      "default": "contains",
+      "prefill": "contains"
+    },
+    "asins": {
+      "title": "ASINs",
+      "type": "array",
+      "description": "Keep ads whose landing page contains one of these ASINs or product URLs. Leave empty for all.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "mediaOnly": {
+      "title": "Only ads with creatives",
+      "type": "boolean",
+      "description": "Keep only ads that carry an image, video or audio creative.",
+      "default": false,
+      "prefill": false
+    },
+    "mediaMode": {
+      "title": "Creative media",
+      "type": "string",
+      "description": "Download: save image/video/audio files to this run's key-value store and emit public links. None: report media types only, no URLs.",
+      "editor": "select",
+      "sectionCaption": "Creative media",
+      "enum": [
+        "download",
+        "none"
+      ],
+      "enumTitles": [
+        "Save files to key-value store",
+        "No media files"
+      ],
+      "default": "download",
+      "prefill": "none"
+    },
+    "maxMediaMb": {
+      "title": "Max media file size (MB)",
+      "type": "integer",
+      "description": "Skip larger creative files. 0 disables media downloads.",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 50,
+      "prefill": 50
+    },
+    "maxMediaFiles": {
+      "title": "Max media files",
+      "type": "integer",
+      "description": "Cap creative files saved in one run. 0 disables media downloads.",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 100,
+      "prefill": 0
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted ad records for the whole run.",
+      "minimum": 1,
+      "maximum": 10000,
+      "sectionCaption": "Run limits",
+      "default": 100,
+      "prefill": 1
+    },
+    "maxItemsPerSearch": {
+      "title": "Max items per search term",
+      "type": "integer",
+      "description": "Cap per search term. 0 = only the global Max items cap applies.",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "prefill": 0
+    },
+    "maxPagesPerSearch": {
+      "title": "Max pages per search",
+      "type": "integer",
+      "description": "50 ads per page. Lower it to limit requests; 0 is not allowed.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/clinicaltrials-gov-trial-registry-and-eligibility",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "nctId",
+      "label": "Nct Id"
+    },
+    {
+      "field": "briefTitle",
+      "label": "Brief Title"
+    },
+    {
+      "field": "overallStatus",
+      "label": "Overall Status"
+    },
+    {
+      "field": "studyType",
+      "label": "Study Type"
+    },
+    {
+      "field": "phases",
+      "label": "Phases"
+    },
+    {
+      "field": "conditions",
+      "label": "Conditions"
+    },
+    {
+      "field": "leadSponsor",
+      "label": "Lead Sponsor"
+    },
+    {
+      "field": "enrollmentCount",
+      "label": "Enrollment Count"
+    },
+    {
+      "field": "startDate",
+      "label": "Start Date"
+    },
+    {
+      "field": "completionDate",
+      "label": "Completion Date"
+    },
+    {
+      "field": "hasResults",
+      "label": "Has Results"
+    },
+    {
+      "field": "studyUrl",
+      "label": "Study Url"
+    }
+  ],
+  "all": [
+    "source",
+    "nctId",
+    "briefTitle",
+    "overallStatus",
+    "studyType",
+    "phases",
+    "conditions",
+    "leadSponsor",
+    "enrollmentCount",
+    "startDate",
+    "completionDate",
+    "hasResults",
+    "studyUrl",
+    "sex",
+    "minimumAge",
+    "maximumAge",
+    "standardAges",
+    "healthyVolunteers",
+    "locationCountries",
+    "results.outcomeMeasureCount",
+    "results.seriousAdverseEventCount",
+    "results.otherAdverseEventCount",
+    "trialId",
+    "title",
+    "status",
+    "phase",
+    "countries",
+    "sponsor",
+    "trialUrl"
+  ]
+}

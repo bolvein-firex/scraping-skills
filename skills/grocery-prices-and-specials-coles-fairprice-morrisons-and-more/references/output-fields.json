@@ -1,0 +1,104 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/coles-au-grocery-prices-specials-catalog",
+  "source": "dataset-schema",
+  "build": "2.0.2",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "wasPrice",
+      "label": "Was Price"
+    },
+    {
+      "field": "originalPrice",
+      "label": "Original Price"
+    },
+    {
+      "field": "discountPercent",
+      "label": "Discount Percent"
+    },
+    {
+      "field": "unitPrice",
+      "label": "Unit Price"
+    },
+    {
+      "field": "savingsPercent",
+      "label": "Savings Percent"
+    },
+    {
+      "field": "isOnSpecial",
+      "label": "Is On Special"
+    },
+    {
+      "field": "onSale",
+      "label": "On Sale"
+    },
+    {
+      "field": "promotionType",
+      "label": "Promotion Type"
+    },
+    {
+      "field": "barcode",
+      "label": "Barcode"
+    },
+    {
+      "field": "categoryPathText",
+      "label": "Category Path Text"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "availability",
+      "label": "Availability"
+    },
+    {
+      "field": "inStock",
+      "label": "In Stock"
+    },
+    {
+      "field": "storeId",
+      "label": "Store Id"
+    },
+    {
+      "field": "productUrl",
+      "label": "Product Url"
+    }
+  ],
+  "all": [
+    "source",
+    "name",
+    "brand",
+    "price",
+    "wasPrice",
+    "originalPrice",
+    "discountPercent",
+    "unitPrice",
+    "savingsPercent",
+    "isOnSpecial",
+    "onSale",
+    "promotionType",
+    "barcode",
+    "categoryPathText",
+    "category",
+    "availability",
+    "inStock",
+    "storeId",
+    "productUrl"
+  ]
+}

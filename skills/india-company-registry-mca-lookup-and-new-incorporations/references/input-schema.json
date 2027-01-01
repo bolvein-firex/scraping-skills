@@ -1,0 +1,388 @@
+{
+  "title": "India Company Registry (MCA) Lookup Input",
+  "description": "Look up Indian companies by CIN/LLPIN or name, directors by DIN, browse the register by state/ROC/industry/date, or pull a new-incorporations feed. No login, API key or proxy setup needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch. `byCIN` looks up companies/LLPs by CIN or LLPIN, `byName` resolves company names, `byDIN` resolves a director, `browse` filters the register, `newIncorporations` returns the newest registration dates.",
+      "editor": "select",
+      "sectionCaption": "Mode & identifiers",
+      "enum": [
+        "byCIN",
+        "byName",
+        "byDIN",
+        "browse",
+        "newIncorporations"
+      ],
+      "enumTitles": [
+        "Company/LLP lookup by CIN or LLPIN",
+        "Company search by name",
+        "Director lookup by DIN/DPIN",
+        "Browse the registry by filters",
+        "New incorporations feed (last N days or exact dates)"
+      ],
+      "default": "byCIN",
+      "prefill": "byCIN"
+    },
+    "cins": {
+      "title": "CINs / LLPINs",
+      "type": "array",
+      "description": "Corporate Identification Numbers (21 characters, e.g. `L17110MH1973PLC019786`) or LLPINs (e.g. `AAA-1206`). Used by `mode=byCIN`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "L17110MH1973PLC019786"
+      ]
+    },
+    "names": {
+      "title": "Company names",
+      "type": "array",
+      "description": "Full or partial company names to search, e.g. `Tata Consultancy`. Used by `mode=byName`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "dins": {
+      "title": "DINs / DPINs",
+      "type": "array",
+      "description": "8-digit Director Identification Numbers, e.g. `00001623`. Used by `mode=byDIN`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "state": {
+      "title": "State / union territory",
+      "type": "string",
+      "description": "Restrict browse/new-incorporation results to one state or union territory.",
+      "editor": "select",
+      "sectionCaption": "Registry filters",
+      "enum": [
+        "Andaman and Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra and Nagar Haveli and Daman and Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu and Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ]
+    },
+    "rocCode": {
+      "title": "Registrar of Companies",
+      "type": "string",
+      "description": "Restrict to one ROC office. Values follow the MCA/register labels, including the post-2026 split offices.",
+      "editor": "select",
+      "enum": [
+        "ROC Ahmedabad",
+        "ROC Bangalore",
+        "ROC Bengaluru",
+        "ROC Bilaspur",
+        "ROC Chandigarh",
+        "ROC Chennai",
+        "ROC Coimbatore",
+        "ROC Cuttack",
+        "ROC Dehradun",
+        "ROC Delhi",
+        "ROC Delhi I",
+        "ROC Delhi II",
+        "ROC Ernakulam",
+        "ROC Goa",
+        "ROC Guwahati",
+        "ROC Gwalior",
+        "ROC Haryana",
+        "ROC Hyderabad",
+        "ROC Jaipur",
+        "ROC Jammu",
+        "ROC Kanpur",
+        "ROC Kolkata",
+        "ROC Kolkata I",
+        "ROC Kolkata II",
+        "ROC Mumbai",
+        "ROC Mumbai I",
+        "ROC Mumbai II",
+        "ROC Nagpur",
+        "ROC Noida",
+        "ROC Patna",
+        "ROC Puducherry",
+        "ROC Pune",
+        "ROC Ranchi",
+        "ROC Shimla",
+        "ROC Vijayawada"
+      ]
+    },
+    "industry": {
+      "title": "Industry section (NIC)",
+      "type": "string",
+      "description": "Broad National Industrial Classification section used by the register's directory filter.",
+      "editor": "select",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "enumTitles": [
+        "A — Agriculture, hunting and forestry",
+        "B — Fishing",
+        "C — Mining and quarrying",
+        "D — Manufacturing",
+        "E — Electricity, gas and water supply",
+        "F — Construction",
+        "G — Wholesale and retail trade",
+        "H — Hotels and restaurants",
+        "I — Transport, storage and communications",
+        "J — Financial intermediation",
+        "K — Real estate, renting and business activities",
+        "L — Public administration and defence",
+        "M — Education",
+        "N — Health and social work",
+        "O — Other community, social and personal services",
+        "P — Private households",
+        "Q — Extra-territorial organisations"
+      ]
+    },
+    "nicCode": {
+      "title": "NIC code (5 digits)",
+      "type": "string",
+      "description": "Exact or prefix NIC activity code, e.g. `62013` or `62`. Filtered against the code embedded in each CIN.",
+      "editor": "textfield"
+    },
+    "companyType": {
+      "title": "Company type",
+      "type": "string",
+      "description": "Legal form filter, e.g. private limited, public limited, OPC, LLP or Section 8 company.",
+      "editor": "select",
+      "enum": [
+        "PTC",
+        "PLC",
+        "OPC",
+        "LLP",
+        "NPL",
+        "FTC",
+        "GOI",
+        "SGC",
+        "FLC",
+        "GAT",
+        "FFF"
+      ],
+      "enumTitles": [
+        "PTC — Private Limited Company",
+        "PLC — Public Limited Company",
+        "OPC — One Person Company",
+        "LLP — Limited Liability Partnership",
+        "NPL — Not-for-profit (Section 8) Company",
+        "FTC — Subsidiary of a Foreign Company",
+        "GOI — Company owned by Government of India",
+        "SGC — Company owned by a State Government",
+        "FLC — Financial Lease Company",
+        "GAT — General Association Private",
+        "FFF — Foreign Company"
+      ]
+    },
+    "status": {
+      "title": "Company status",
+      "type": "string",
+      "description": "Registration status filter.",
+      "editor": "select",
+      "enum": [
+        "Active",
+        "Strike Off",
+        "Inactive for e-filing",
+        "Under process of striking off",
+        "Converted and Dissolved",
+        "Amalgamated",
+        "Converted to LLP",
+        "Dissolved (Liquidated)"
+      ]
+    },
+    "ageCategory": {
+      "title": "Company age",
+      "type": "string",
+      "description": "Age band filter for browse mode.",
+      "editor": "select",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "enumTitles": [
+        "A — Less than 1 year",
+        "B — 1 to 3 years",
+        "C — 3 to 5 years",
+        "D — 5 to 10 years",
+        "E — 10 to 25 years",
+        "F — More than 25 years"
+      ]
+    },
+    "paidUpCapitalRange": {
+      "title": "Paid-up capital band",
+      "type": "string",
+      "description": "Paid-up capital band filter for browse mode.",
+      "editor": "select",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "enumTitles": [
+        "A — 0 to 1 lakh",
+        "B — 1 to 5 lakhs",
+        "C — 5 to 25 lakhs",
+        "D — 25 lakhs to 1 crore",
+        "E — 1 to 5 crores",
+        "F — 5 to 25 crores",
+        "G — 25 to 100 crores",
+        "H — 100 to 500 crores",
+        "I — More than 500 crores"
+      ]
+    },
+    "listingStatus": {
+      "title": "Listing status",
+      "type": "string",
+      "description": "Listed or unlisted filter for browse mode.",
+      "editor": "select",
+      "enum": [
+        "Listed",
+        "Unlisted"
+      ]
+    },
+    "incorporatedFrom": {
+      "title": "Incorporated from",
+      "type": "string",
+      "description": "Start of the incorporation-date window (YYYY-MM-DD). When set, browse uses exact-date register pages.",
+      "editor": "datepicker",
+      "sectionCaption": "Date window"
+    },
+    "incorporatedTo": {
+      "title": "Incorporated to",
+      "type": "string",
+      "description": "End of the incorporation-date window (YYYY-MM-DD).",
+      "editor": "datepicker"
+    },
+    "dates": {
+      "title": "Exact registration dates",
+      "type": "array",
+      "description": "Specific incorporation dates (YYYY-MM-DD). Used by `newIncorporations` and to override the date window in `browse`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "recentDays": {
+      "title": "Recent days",
+      "type": "integer",
+      "description": "For `newIncorporations`: number of calendar days to read back from the newest published registration date.",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 7,
+      "prefill": 7
+    },
+    "includeDetails": {
+      "title": "Include full company details",
+      "type": "boolean",
+      "description": "Fetch the full company profile (capital, address, ROC, industry, directors) for every result. Off returns cheap directory rows (name, CIN, status, address, capital) or date rows.",
+      "editor": "checkbox",
+      "sectionCaption": "Output",
+      "default": true,
+      "prefill": true
+    },
+    "includeDirectors": {
+      "title": "Include directors",
+      "type": "boolean",
+      "description": "Include the public director/partner roster when the source publishes it.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    },
+    "includeDirectorAppointments": {
+      "title": "Include director appointment dates",
+      "type": "boolean",
+      "description": "Fetch each director's public page to attach exact appointment and cessation dates. Adds requests but no extra cost on the default source.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": false
+    },
+    "resolveDirectorDins": {
+      "title": "Resolve missing DINs",
+      "type": "boolean",
+      "description": "Best-effort lookup of DINs for directors listed without one (recent companies). Adds one register request per unresolved director.",
+      "editor": "checkbox",
+      "default": false,
+      "prefill": false
+    },
+    "maxSearchResults": {
+      "title": "Max name-search matches",
+      "type": "integer",
+      "description": "How many name-search matches to consider per name (before `maxItems`).",
+      "sectionCaption": "Limits",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20,
+      "prefill": 20
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on emitted records.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 20,
+      "prefill": 1
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

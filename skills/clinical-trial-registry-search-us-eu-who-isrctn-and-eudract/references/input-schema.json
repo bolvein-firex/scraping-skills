@@ -1,0 +1,1359 @@
+{
+  "title": "Global Clinical Trial Registry Search & Eligibility Input",
+  "description": "Search clinical trials across ClinicalTrials.gov, the EU CTIS register, the WHO ICTRP portal, ISRCTN and the EU Clinical Trials Register (EudraCT). Filter by condition, drug, sponsor, status, phase, eligibility, country, dates and more; look up trials by NCT, EU CT, WHO or ISRCTN/EudraCT ID. No login or API key required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Registry / data source",
+      "type": "string",
+      "description": "Which clinical-trial registry to query. `auto` (the default when omitted) reads the host of `startUrl`, legacy source keys or trial ID shape; with no hint it uses ClinicalTrials.gov so existing tasks keep working.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "clinicalTrialsGov",
+        "euCtis",
+        "whoIctrp",
+        "isrctn",
+        "euCtr"
+      ],
+      "enumTitles": [
+        "Auto-detect (default: ClinicalTrials.gov)",
+        "ClinicalTrials.gov (US, global studies)",
+        "EU CTIS (EU/EEA Clinical Trials Information System)",
+        "WHO ICTRP (global registry aggregator)",
+        "ISRCTN (UK/international registry)",
+        "EU Clinical Trials Register — EudraCT legacy"
+      ],
+      "prefill": "auto",
+      "sectionCaption": "Registry and search"
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Lookup axis or mode. Search/browse modes work across registries (source-specific query fields apply); byNctIds is ClinicalTrials.gov exact lookup, byTrialId/byTrialIds look up exact registry trial IDs.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "byNctIds",
+        "byCondition",
+        "byIntervention",
+        "byLocation",
+        "bySponsor",
+        "byTitle",
+        "byOutcome",
+        "byStudyId",
+        "byFacility",
+        "byTrialId",
+        "byTrialIds"
+      ],
+      "enumTitles": [
+        "Search trials (all registries)",
+        "Lookup by ClinicalTrials.gov NCT IDs",
+        "Browse by condition / disease",
+        "Browse by intervention / drug",
+        "Browse by location / country",
+        "Browse by sponsor",
+        "Search by title / acronym",
+        "Search by outcome measure",
+        "Lookup by sponsor study ID",
+        "Search by facility name",
+        "Lookup by EU CT number(s) (EU CTIS)",
+        "Lookup by registry trial ID(s) (WHO ICTRP, ISRCTN, EudraCT)"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQuery": {
+      "title": "Search query (free text)",
+      "type": "string",
+      "description": "Free-text query sent to the selected registry (ClinicalTrials.gov full-record search, EU CTIS title, WHO ICTRP condition/title, ISRCTN full-record query, EU CTR protocol query). Also serves as a fallback for browse modes when their specific query is empty.",
+      "editor": "textfield",
+      "prefill": "cancer immunotherapy"
+    },
+    "conditionQuery": {
+      "title": "Condition / disease",
+      "type": "string",
+      "description": "Disease, condition or medical term across registries (e.g. `diabetes`, `breast cancer`, `Alzheimer disease`).",
+      "editor": "textfield"
+    },
+    "interventionQuery": {
+      "title": "Intervention / drug",
+      "type": "string",
+      "description": "Drug name, device, biological or therapy across registries (e.g. `metformin`, `pembrolizumab`, `CAR-T`).",
+      "editor": "textfield"
+    },
+    "interventionTypes": {
+      "title": "Intervention types",
+      "type": "array",
+      "description": "ClinicalTrials.gov: keep studies with any of the selected intervention types. Empty = no filter. Other registries report intervention types as output fields; ISRCTN filters by source subtype only through its query.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "DRUG",
+          "DEVICE",
+          "BIOLOGICAL",
+          "PROCEDURE",
+          "BEHAVIORAL",
+          "DIETARY_SUPPLEMENT",
+          "COMBINATION_PRODUCT",
+          "DIAGNOSTIC_TEST",
+          "GENETIC",
+          "OTHER"
+        ],
+        "enumTitles": [
+          "Drug",
+          "Device",
+          "Biological",
+          "Procedure",
+          "Behavioral",
+          "Dietary supplement",
+          "Combination product",
+          "Diagnostic test",
+          "Genetic",
+          "Other"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "locationQuery": {
+      "title": "Location text",
+      "type": "string",
+      "description": "ClinicalTrials.gov: geographic location text (`Boston`, `California`, `United States`). On other registries it is used as a country/location hint when `country` and `countryText` are empty.",
+      "editor": "textfield"
+    },
+    "sponsorQuery": {
+      "title": "Sponsor / funder name",
+      "type": "string",
+      "description": "Lead sponsor or collaborator name. ClinicalTrials.gov uses `sponsorScope` to choose lead-only or lead+collaborator; other registries match sponsor organisation names.",
+      "editor": "textfield"
+    },
+    "sponsorScope": {
+      "title": "Sponsor scope",
+      "type": "string",
+      "description": "ClinicalTrials.gov only: match `sponsorQuery` against the lead sponsor only or against lead sponsor plus collaborators.",
+      "editor": "select",
+      "enum": [
+        "lead",
+        "all"
+      ],
+      "enumTitles": [
+        "Lead sponsor only",
+        "Lead sponsor or collaborator"
+      ],
+      "prefill": "lead"
+    },
+    "titleQuery": {
+      "title": "Title / acronym",
+      "type": "string",
+      "description": "Words from the brief/public title, official/scientific title or acronym.",
+      "editor": "textfield"
+    },
+    "outcomeQuery": {
+      "title": "Outcome measure",
+      "type": "string",
+      "description": "Words from a primary or secondary outcome measure (ClinicalTrials.gov and ISRCTN).",
+      "editor": "textfield"
+    },
+    "studyIdQuery": {
+      "title": "Sponsor study ID (ClinicalTrials.gov)",
+      "type": "string",
+      "description": "The sponsor's own study identifier on ClinicalTrials.gov (e.g. `20-0006`, `SC2900`). Exact identifier only.",
+      "editor": "textfield"
+    },
+    "facilityQuery": {
+      "title": "Facility name (ClinicalTrials.gov)",
+      "type": "string",
+      "description": "Trial-site facility name on ClinicalTrials.gov (e.g. `Mayo Clinic`, `Johns Hopkins`).",
+      "editor": "textfield"
+    },
+    "secondaryId": {
+      "title": "Secondary / sponsor ID (WHO ICTRP)",
+      "type": "string",
+      "description": "Supplementary identifier such as a sponsor protocol or IND/IDE number, matched against WHO ICTRP records.",
+      "editor": "textfield"
+    },
+    "sourceRegistry": {
+      "title": "Source registry (WHO ICTRP)",
+      "type": "string",
+      "description": "Keep WHO ICTRP trials registered with a specific national/regional registry.",
+      "editor": "select",
+      "enum": [
+        "",
+        "ClinicalTrials.gov",
+        "ChiCTR",
+        "EUCTR",
+        "CTIS",
+        "ISRCTN",
+        "ANZCTR",
+        "CTRI",
+        "DRKS",
+        "jRCT",
+        "JPRN",
+        "IRCT",
+        "NTR",
+        "ReBec",
+        "PACTR",
+        "TCTR",
+        "KCT",
+        "RPCEC",
+        "LBCTR",
+        "SLCTR",
+        "REPEC",
+        "ITMCTR"
+      ],
+      "enumTitles": [
+        "Any registry",
+        "ClinicalTrials.gov (USA)",
+        "ChiCTR (China)",
+        "EU-CTR (Europe, legacy)",
+        "CTIS (Europe)",
+        "ISRCTN (UK/international)",
+        "ANZCTR (Australia/NZ)",
+        "CTRI (India)",
+        "DRKS (Germany)",
+        "jRCT (Japan)",
+        "JPRN (Japan, legacy)",
+        "IRCT (Iran)",
+        "Netherlands Trial Register",
+        "ReBec (Brazil)",
+        "PACTR (Pan African)",
+        "TCTR (Thailand)",
+        "CRIS (South Korea)",
+        "RPCEC (Cuba)",
+        "LBCTR (Lebanon)",
+        "SLCTR (Sri Lanka)",
+        "REPEC (Peru)",
+        "ITMCTR (Traditional Medicine)"
+      ]
+    },
+    "nctIds": {
+      "title": "NCT IDs (mode=byNctIds)",
+      "type": "array",
+      "description": "List of ClinicalTrials.gov NCT identifiers like `NCT04280705`. Full study URLs are also accepted.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "startUrl": {
+      "title": "Start from a ClinicalTrials.gov URL",
+      "type": "string",
+      "description": "Paste a trial or search URL from ClinicalTrials.gov (`/study/...`, `/search?...`), EU CTIS (`/ctis-public/view/...`), WHO ICTRP (`Trial2.aspx?TrialID=...`), ISRCTN (`/ISRCTN...` or `/search?q=...`) or the EU Clinical Trials Register (`/ctr-search/trial/...` or `/ctr-search/search?...`). The URL host selects `source` when it is auto, and values in the URL take precedence over matching inputs.",
+      "editor": "textfield"
+    },
+    "trialIds": {
+      "title": "Trial IDs (exact lookup)",
+      "type": "array",
+      "description": "Exact registry trial IDs for mode=byTrialId or mode=byTrialIds: EU CT numbers (`2023-509723-41-00`), WHO ICTRP IDs (`ChiCTR...`, `ACTRN...`, `ISRCTN...`), ISRCTN IDs or EudraCT numbers (`2010-023457-11`). Full trial URLs are also accepted.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "trialIdQuery": {
+      "title": "Trial ID contains (search)",
+      "type": "string",
+      "description": "Trial/registry identifier segment used in search mode. On EU CTIS this matches a full EU CT number, year or 6-digit number segment (e.g. `2023` or `2023-509723`); on ISRCTN/EU CTR it is added to the registry free-text query.",
+      "editor": "textfield"
+    },
+    "statuses": {
+      "title": "Recruitment / overall status",
+      "type": "array",
+      "description": "Keep trials with any of the selected recruitment/overall statuses. ClinicalTrials.gov uses these exact codes server-side; other registries are mapped to their closest status (EU CTIS exact codes also available in `ctisStatuses`, EU CTR exact codes in `euCtrStatuses`).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NOT_YET_RECRUITING",
+          "RECRUITING",
+          "ENROLLING_BY_INVITATION",
+          "ACTIVE_NOT_RECRUITING",
+          "SUSPENDED",
+          "TERMINATED",
+          "COMPLETED",
+          "WITHDRAWN",
+          "UNKNOWN",
+          "AVAILABLE",
+          "NO_LONGER_AVAILABLE",
+          "TEMPORARILY_NOT_AVAILABLE",
+          "APPROVED_FOR_MARKETING",
+          "WITHHELD"
+        ],
+        "enumTitles": [
+          "Not yet recruiting",
+          "Recruiting",
+          "Enrolling by invitation",
+          "Active, not recruiting",
+          "Suspended",
+          "Terminated",
+          "Completed",
+          "Withdrawn",
+          "Unknown",
+          "Available (expanded access)",
+          "No longer available (expanded access)",
+          "Temporarily not available (expanded access)",
+          "Approved for marketing (expanded access)",
+          "Withheld"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Shared filters"
+    },
+    "studyTypes": {
+      "title": "Study type",
+      "type": "array",
+      "description": "Keep studies of any selected type. ClinicalTrials.gov filters server-side; WHO ICTRP and ISRCTN filter the reported study type; EU CTIS and EU CTR do not publish a comparable filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "INTERVENTIONAL",
+          "OBSERVATIONAL",
+          "EXPANDED_ACCESS"
+        ],
+        "enumTitles": [
+          "Interventional (clinical trial)",
+          "Observational",
+          "Expanded access (compassionate use)"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "phases": {
+      "title": "Phases",
+      "type": "array",
+      "description": "Keep studies in any selected trial phase. Combined values (e.g. Phase 1/2) match either constituent phase on registries that report combined phases; EU CTIS exact phase codes are also available in `ctisPhases`.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "EARLY_PHASE1",
+          "PHASE1",
+          "PHASE2",
+          "PHASE3",
+          "PHASE4",
+          "NA",
+          "PHASE1_PHASE2",
+          "PHASE2_PHASE3",
+          "PHASE3_PHASE4"
+        ],
+        "enumTitles": [
+          "Early Phase 1",
+          "Phase 1",
+          "Phase 2",
+          "Phase 3",
+          "Phase 4",
+          "Not Applicable",
+          "Phase 1/2 (integrated)",
+          "Phase 2/3 (integrated)",
+          "Phase 3/4 (integrated)"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "sex": {
+      "title": "Eligible sex",
+      "type": "string",
+      "description": "Restrict by the sex a study enrolls. `ALL` keeps studies open to both sexes; `MALE`/`FEMALE` keep studies open to that sex including both-sex studies. Mapped to each registry's gender field where available.",
+      "editor": "select",
+      "enum": [
+        "",
+        "ALL",
+        "MALE",
+        "FEMALE"
+      ],
+      "enumTitles": [
+        "Any",
+        "All sexes (both)",
+        "Male (including all-sex studies)",
+        "Female (including all-sex studies)"
+      ]
+    },
+    "ageGroups": {
+      "title": "Age groups",
+      "type": "array",
+      "description": "Keep studies that enroll any of the selected age groups. Empty = no age-group filter. `IN_UTERO` applies to registries that record in-utero exposure (EU CTIS and EU CTR).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "IN_UTERO",
+          "CHILD",
+          "ADULT",
+          "OLDER_ADULT"
+        ],
+        "enumTitles": [
+          "In utero",
+          "Child (birth-17)",
+          "Adult (18-64)",
+          "Older Adult (65+)"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "healthyVolunteersFilter": {
+      "title": "Accepts healthy volunteers",
+      "type": "string",
+      "description": "Keep studies that do or do not accept healthy volunteers. Empty = no filter. Applied where the registry reports healthy-volunteer eligibility (ClinicalTrials.gov, ISRCTN, EU CTR).",
+      "editor": "select",
+      "enum": [
+        "",
+        "yes",
+        "no"
+      ],
+      "enumTitles": [
+        "Any",
+        "Accepts healthy volunteers",
+        "Does not accept healthy volunteers"
+      ]
+    },
+    "ageRangeUnit": {
+      "title": "Age range unit",
+      "type": "string",
+      "description": "Unit for ageRangeFrom/ageRangeTo.",
+      "editor": "select",
+      "enum": [
+        "years",
+        "months"
+      ],
+      "enumTitles": [
+        "Years",
+        "Months"
+      ],
+      "prefill": "years"
+    },
+    "ageRangeFrom": {
+      "title": "Age range — from (years)",
+      "type": "integer",
+      "description": "Keep studies whose eligibility age window overlaps this lower bound, expressed in `ageRangeUnit` (years by default). Studies with no age limit are treated as 0-120 years.",
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "ageRangeTo": {
+      "title": "Age range — to (years)",
+      "type": "integer",
+      "description": "Keep studies whose eligibility age window overlaps this upper bound, expressed in `ageRangeUnit`.",
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "Keep studies with a trial location in this country. Shared across registries where a country field exists.",
+      "editor": "select",
+      "enum": [
+        "",
+        "United States",
+        "Canada",
+        "United Kingdom",
+        "Germany",
+        "France",
+        "Italy",
+        "Spain",
+        "Netherlands",
+        "Belgium",
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Finland",
+        "Switzerland",
+        "Austria",
+        "Poland",
+        "Czechia",
+        "Hungary",
+        "Romania",
+        "Bulgaria",
+        "Greece",
+        "Portugal",
+        "Ireland",
+        "Iceland",
+        "Russia",
+        "Ukraine",
+        "Turkey",
+        "Israel",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Egypt",
+        "South Africa",
+        "China",
+        "Japan",
+        "Korea, Republic of",
+        "Taiwan",
+        "Hong Kong",
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Thailand",
+        "Vietnam",
+        "Indonesia",
+        "Malaysia",
+        "Singapore",
+        "Philippines",
+        "Australia",
+        "New Zealand",
+        "Mexico",
+        "Brazil",
+        "Argentina",
+        "Chile",
+        "Colombia",
+        "Peru",
+        "Iran",
+        "Iraq",
+        "Lebanon",
+        "Jordan",
+        "Cuba",
+        "Sri Lanka",
+        "Nepal",
+        "Kenya",
+        "Nigeria",
+        "Ethiopia",
+        "Ghana",
+        "Tanzania",
+        "Uganda",
+        "Zimbabwe",
+        "Morocco",
+        "Tunisia",
+        "Algeria"
+      ],
+      "enumTitles": [
+        "Any country",
+        "United States",
+        "Canada",
+        "United Kingdom",
+        "Germany",
+        "France",
+        "Italy",
+        "Spain",
+        "Netherlands",
+        "Belgium",
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Finland",
+        "Switzerland",
+        "Austria",
+        "Poland",
+        "Czechia",
+        "Hungary",
+        "Romania",
+        "Bulgaria",
+        "Greece",
+        "Portugal",
+        "Ireland",
+        "Iceland",
+        "Russia",
+        "Ukraine",
+        "Turkey",
+        "Israel",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Egypt",
+        "South Africa",
+        "China",
+        "Japan",
+        "Korea, Republic of",
+        "Taiwan",
+        "Hong Kong",
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Thailand",
+        "Vietnam",
+        "Indonesia",
+        "Malaysia",
+        "Singapore",
+        "Philippines",
+        "Australia",
+        "New Zealand",
+        "Mexico",
+        "Brazil",
+        "Argentina",
+        "Chile",
+        "Colombia",
+        "Peru",
+        "Iran",
+        "Iraq",
+        "Lebanon",
+        "Jordan",
+        "Cuba",
+        "Sri Lanka",
+        "Nepal",
+        "Kenya",
+        "Nigeria",
+        "Ethiopia",
+        "Ghana",
+        "Tanzania",
+        "Uganda",
+        "Zimbabwe",
+        "Morocco",
+        "Tunisia",
+        "Algeria"
+      ]
+    },
+    "countryText": {
+      "title": "Country name (any)",
+      "type": "string",
+      "description": "Any country name, including countries not in the dropdown. Takes precedence over `country`. On registries with country text filters (WHO ICTRP, ISRCTN, EU CTR) it is passed to the registry where supported.",
+      "editor": "textfield"
+    },
+    "state": {
+      "title": "State / region",
+      "type": "string",
+      "description": "ClinicalTrials.gov: trial-site state or region as registered (e.g. `California`, `Ontario`). Exact name, not a two-letter code.",
+      "editor": "textfield"
+    },
+    "sponsorClass": {
+      "title": "Funder type",
+      "type": "string",
+      "description": "ClinicalTrials.gov: keep studies by lead-sponsor class. Empty = no funder filter. ISRCTN has a separate `fundingType` filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "NIH",
+        "FED",
+        "INDUSTRY",
+        "NETWORK",
+        "INDIV",
+        "OTHER",
+        "OTHER_GOV",
+        "UNKNOWN",
+        "AMBIG"
+      ],
+      "enumTitles": [
+        "Any funder type",
+        "NIH",
+        "Other U.S. federal agency",
+        "Industry",
+        "Network",
+        "Individual",
+        "All others (universities, organizations, individuals)",
+        "Other government",
+        "Unknown",
+        "Ambiguous"
+      ]
+    },
+    "fdaRegulated": {
+      "title": "FDA-regulated",
+      "type": "string",
+      "description": "ClinicalTrials.gov: keep studies that are FDA-regulated drug or device trials. Empty = no filter.",
+      "editor": "select",
+      "enum": [
+        "",
+        "drug",
+        "device"
+      ],
+      "enumTitles": [
+        "Any",
+        "FDA-regulated drug",
+        "FDA-regulated device"
+      ]
+    },
+    "onlyPatientRegistries": {
+      "title": "Patient registries only",
+      "type": "boolean",
+      "description": "ClinicalTrials.gov: when enabled, keep only studies flagged as patient registries.",
+      "default": false,
+      "prefill": false
+    },
+    "onlyFdaaaViolations": {
+      "title": "FDAAA 801 violations only",
+      "type": "boolean",
+      "description": "ClinicalTrials.gov: when enabled, keep only studies with an FDAAA 801 violation.",
+      "default": false,
+      "prefill": false
+    },
+    "rareDiseaseOnly": {
+      "title": "Rare disease only",
+      "type": "boolean",
+      "description": "Keep only trials targeting a rare disease (EU CTIS and EU CTR).",
+      "default": false,
+      "prefill": false
+    },
+    "orphanDesignationOnly": {
+      "title": "Orphan designation only",
+      "type": "boolean",
+      "description": "Keep only trials involving a product with orphan drug designation (EU CTIS and EU CTR).",
+      "default": false,
+      "prefill": false
+    },
+    "lowInterventionOnly": {
+      "title": "Low-intervention trials only (EU CTIS)",
+      "type": "boolean",
+      "description": "Keep only trials classified as low-intervention by EU CTIS.",
+      "default": false,
+      "prefill": false
+    },
+    "orphanDesignationNumber": {
+      "title": "Orphan designation number (EU CTR)",
+      "type": "string",
+      "description": "Keep EU CTR trials linked to this orphan drug designation number.",
+      "editor": "textfield"
+    },
+    "resultsAvailability": {
+      "title": "Study results",
+      "type": "string",
+      "description": "Keep studies with or without posted results. Empty = no filter. Applied on ClinicalTrials.gov, EU CTIS, WHO ICTRP, ISRCTN (derived from results section) and EU CTR.",
+      "editor": "select",
+      "enum": [
+        "",
+        "with_results",
+        "without_results"
+      ],
+      "enumTitles": [
+        "Any",
+        "With posted results",
+        "Without posted results"
+      ]
+    },
+    "startDateFrom": {
+      "title": "Study start — from",
+      "type": "string",
+      "description": "Drop studies that started before this date. ISO 8601 partial dates accepted (e.g. `2020`, `2020-01`, `2020-01-15`).",
+      "editor": "textfield"
+    },
+    "startDateTo": {
+      "title": "Study start — to",
+      "type": "string",
+      "description": "Drop studies that started after this date.",
+      "editor": "textfield"
+    },
+    "primaryCompletionDateFrom": {
+      "title": "Primary completion — from",
+      "type": "string",
+      "description": "ClinicalTrials.gov: Drop studies whose primary completion date is before this date.",
+      "editor": "textfield"
+    },
+    "primaryCompletionDateTo": {
+      "title": "Primary completion — to",
+      "type": "string",
+      "description": "ClinicalTrials.gov: Drop studies whose primary completion date is after this date.",
+      "editor": "textfield"
+    },
+    "completionDateFrom": {
+      "title": "Study completion — from",
+      "type": "string",
+      "description": "Drop studies whose completion/end date is before this date.",
+      "editor": "textfield"
+    },
+    "completionDateTo": {
+      "title": "Study completion — to",
+      "type": "string",
+      "description": "Drop studies whose completion/end date is after this date.",
+      "editor": "textfield"
+    },
+    "firstPostedDateFrom": {
+      "title": "First posted — from",
+      "type": "string",
+      "description": "Drop studies whose first-posted/registration date is before this date (ClinicalTrials.gov first posted, WHO/ISRCTN registration date, EU CTIS decision date, EU CTR EudraCT entry date).",
+      "editor": "textfield"
+    },
+    "firstPostedDateTo": {
+      "title": "First posted — to",
+      "type": "string",
+      "description": "Drop studies whose first-posted/registration date is after this date.",
+      "editor": "textfield"
+    },
+    "resultsFirstPostedDateFrom": {
+      "title": "Results first posted — from",
+      "type": "string",
+      "description": "ClinicalTrials.gov: Drop studies whose results were first posted before this date.",
+      "editor": "textfield"
+    },
+    "resultsFirstPostedDateTo": {
+      "title": "Results first posted — to",
+      "type": "string",
+      "description": "ClinicalTrials.gov: Drop studies whose results were first posted after this date.",
+      "editor": "textfield"
+    },
+    "lastUpdatePostedDateFrom": {
+      "title": "Last update posted — from",
+      "type": "string",
+      "description": "Drop studies last updated before this date.",
+      "editor": "textfield"
+    },
+    "lastUpdatePostedDateTo": {
+      "title": "Last update posted — to",
+      "type": "string",
+      "description": "Drop studies last updated after this date.",
+      "editor": "textfield"
+    },
+    "enrollmentFrom": {
+      "title": "Enrollment — minimum",
+      "type": "integer",
+      "description": "Drop studies whose planned or actual enrollment is below this number.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "enrollmentTo": {
+      "title": "Enrollment — maximum",
+      "type": "integer",
+      "description": "Drop studies whose planned or actual enrollment is above this number.",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "containsKeyword": {
+      "title": "Contains keyword",
+      "type": "string",
+      "description": "Client-side filter: keep only records whose title, summary, eligibility, conditions, keywords, interventions, products or outcomes contain this substring (case-insensitive). Works across all registries.",
+      "editor": "textfield"
+    },
+    "documentTypes": {
+      "title": "Study documents",
+      "type": "array",
+      "description": "ClinicalTrials.gov: keep studies that have any of these documents posted. Empty = no document filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PROTOCOL",
+          "SAP",
+          "ICF"
+        ],
+        "enumTitles": [
+          "Study protocol",
+          "Statistical analysis plan (SAP)",
+          "Informed consent form (ICF)"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "conditionCategory": {
+      "title": "Condition category (ISRCTN)",
+      "type": "string",
+      "description": "Keep ISRCTN trials in one condition category.",
+      "editor": "select",
+      "enum": [
+        "",
+        "Not Specified",
+        "Cancer",
+        "Circulatory System",
+        "Digestive System",
+        "Ear, Nose and Throat",
+        "Eye Diseases",
+        "Genetic Diseases",
+        "Haematological Disorders",
+        "Infections and Infestations",
+        "Injury, Occupational Diseases, Poisoning",
+        "Mental and Behavioural Disorders",
+        "Musculoskeletal Diseases",
+        "Neonatal Diseases",
+        "Nervous System Diseases",
+        "Not Applicable",
+        "Nutritional, Metabolic, Endocrine",
+        "Oral Health",
+        "Pregnancy and Childbirth",
+        "Respiratory",
+        "Signs and Symptoms",
+        "Skin and Connective Tissue Diseases",
+        "Surgery",
+        "Urological and Genital Diseases"
+      ],
+      "enumTitles": [
+        "Any category",
+        "Not Specified",
+        "Cancer",
+        "Circulatory System",
+        "Digestive System",
+        "Ear, Nose and Throat",
+        "Eye Diseases",
+        "Genetic Diseases",
+        "Haematological Disorders",
+        "Infections and Infestations",
+        "Injury, Occupational Diseases, Poisoning",
+        "Mental and Behavioural Disorders",
+        "Musculoskeletal Diseases",
+        "Neonatal Diseases",
+        "Nervous System Diseases",
+        "Not Applicable",
+        "Nutritional, Metabolic, Endocrine",
+        "Oral Health",
+        "Pregnancy and Childbirth",
+        "Respiratory",
+        "Signs and Symptoms",
+        "Skin and Connective Tissue Diseases",
+        "Surgery",
+        "Urological and Genital Diseases"
+      ]
+    },
+    "funderName": {
+      "title": "Funder name (ISRCTN)",
+      "type": "string",
+      "description": "Keep ISRCTN trials funded by an organisation whose name matches this text.",
+      "editor": "textfield"
+    },
+    "fundingType": {
+      "title": "Funding type (ISRCTN)",
+      "type": "string",
+      "description": "Keep ISRCTN trials with this funding type.",
+      "editor": "select",
+      "enum": [
+        "",
+        "Not defined",
+        "Charity",
+        "Government",
+        "Hospital/treatment centre",
+        "Industry",
+        "Other",
+        "Research council",
+        "Research organisation",
+        "University/education"
+      ],
+      "enumTitles": [
+        "Any funding type",
+        "Not defined",
+        "Charity",
+        "Government",
+        "Hospital/treatment centre",
+        "Industry",
+        "Other",
+        "Research council",
+        "Research organisation",
+        "University/education"
+      ]
+    },
+    "ctisStatuses": {
+      "title": "EU CTIS trial statuses",
+      "type": "array",
+      "description": "Exact EU CTIS overall status codes to keep (mode=search, source=euCtis). Empty = no filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "enumTitles": [
+          "Under evaluation",
+          "Authorised, not started",
+          "Authorised, recruitment pending",
+          "Authorised, recruiting",
+          "Ongoing, recruitment ended",
+          "Temporarily halted",
+          "Suspended",
+          "Ended",
+          "Expired",
+          "Revoked",
+          "Not authorised",
+          "Cancelled"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Registry-specific filters"
+    },
+    "ctisPhases": {
+      "title": "EU CTIS trial phases",
+      "type": "array",
+      "description": "Exact EU CTIS trial phase codes to keep (mode=search, source=euCtis). Empty = no filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "enumTitles": [
+          "Human Pharmacology (Phase I) - First administration to humans",
+          "Human Pharmacology (Phase I) - Bioequivalence Study",
+          "Human Pharmacology (Phase I) - Other",
+          "Therapeutic exploratory (Phase II)",
+          "Therapeutic confirmatory (Phase III)",
+          "Therapeutic use (Phase IV)",
+          "Phase I and Phase II (Integrated) - First administration to humans",
+          "Phase I and Phase II (Integrated) - Bioequivalence Study",
+          "Phase I and Phase II (Integrated) - Other",
+          "Phase II and Phase III (Integrated)",
+          "Phase III and Phase IV (Integrated)"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "therapeuticAreas": {
+      "title": "EU CTIS therapeutic areas",
+      "type": "array",
+      "description": "Exact EU CTIS therapeutic area codes to keep (mode=search, source=euCtis). Empty = no filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58"
+        ],
+        "enumTitles": [
+          "Diseases [C] - Bacterial Infections and Mycoses [C01]",
+          "Diseases [C] - Virus Diseases [C02]",
+          "Diseases [C] - Parasitic Diseases [C03]",
+          "Diseases [C] - Neoplasms [C04]",
+          "Diseases [C] - Musculoskeletal Diseases [C05]",
+          "Diseases [C] - Digestive System Diseases [C06]",
+          "Diseases [C] - Stomatognathic Diseases [C07]",
+          "Diseases [C] - Respiratory Tract Diseases [C08]",
+          "Diseases [C] - Otorhinolaryngologic Diseases [C09]",
+          "Diseases [C] - Nervous System Diseases [C10]",
+          "Diseases [C] - Eye Diseases [C11]",
+          "Diseases [C] - Male Urogenital Diseases [C12]",
+          "Diseases [C] - Female Urogenital Diseases and Pregnancy Complications [C13]",
+          "Diseases [C] - Cardiovascular Diseases [C14]",
+          "Diseases [C] - Hemic and Lymphatic Diseases [C15]",
+          "Diseases [C] - Congenital, Hereditary, and Neonatal Diseases and Abnormalities [C16]",
+          "Diseases [C] - Skin and Connective Tissue Diseases [C17]",
+          "Diseases [C] - Nutritional and Metabolic Diseases [C18]",
+          "Diseases [C] - Hormonal diseases [C19]",
+          "Diseases [C] - Immune System Diseases [C20]",
+          "Diseases [C] - Disorders of Environmental Origin [C21]",
+          "Diseases [C] - Animal Diseases [C22]",
+          "Diseases [C] - Pathological Conditions, Signs and Symptoms [C23]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Diagnosis [E01]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Therapeutics [E02]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Anesthesia and Analgesia [E03]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Surgical Procedures, Operative [E04]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Investigative Techniques [E05]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Dentistry [E06]",
+          "Analytical, Diagnostic and Therapeutic Techniques and Equipment [E] - Equipment and Supplies [E07]",
+          "Psychiatry and Psychology [F] - Behavior and Behavior Mechanisms [F01]",
+          "Psychiatry and Psychology [F] - Psychological Phenomena [F02]",
+          "Psychiatry and Psychology [F] - Mental Disorders [F03]",
+          "Psychiatry and Psychology [F] - Behavioral Disciplines and Activities [F04]",
+          "Phenomena and Processes [G] - Physical Phenomena [G01]",
+          "Phenomena and Processes [G] - Chemical Phenomena [G02]",
+          "Phenomena and Processes [G] - Metabolism [G03]",
+          "Phenomena and Processes [G] - Cell Physiological Phenomena [G04]",
+          "Phenomena and Processes [G] - Genetic Phenomena [G05]",
+          "Phenomena and Processes [G] - Microbiological Phenomena [G06]",
+          "Phenomena and Processes [G] - Physiological processes [G07]",
+          "Phenomena and Processes [G] - Reproductive and Urinary Physiological Phenomena [G08]",
+          "Phenomena and Processes [G] - Circulatory and Respiratory Physiological Phenomena [G09]",
+          "Phenomena and Processes [G] - Digestive System and Oral Physiological Phenomena [G10]",
+          "Phenomena and Processes [G] - Musculoskeletal and Neural Physiological Phenomena [G11]",
+          "Phenomena and Processes [G] - Immune system processes [G12]",
+          "Phenomena and Processes [G] - Immune System Phenomena [G13]",
+          "Phenomena and Processes [G] - Ocular Physiological Phenomena [G14]",
+          "Phenomena and Processes [G] - Plant Physiological Phenomena [G15]",
+          "Phenomena and Processes [G] - Biological Phenomena [G16]",
+          "Phenomena and Processes [G] - Mathematical Concepts [G17]",
+          "Health Care [N] - Population Characteristics [N01]",
+          "Health Care [N] - Health Care Facilities, Manpower, and Services [N02]",
+          "Health Care [N] - Health Care Economics and Organizations [N03]",
+          "Health Care [N] - Health Services Administration [N04]",
+          "Health Care [N] - Health Care Quality, Access, and Evaluation [N05]",
+          "Health Care [N] - Environment and Public Health [N06]",
+          "Not possible to specify"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "ctisCountries": {
+      "title": "EU CTIS member states",
+      "type": "array",
+      "description": "Exact EU/EEA member-state codes to keep (mode=search, source=euCtis). Empty = no filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "40",
+          "56",
+          "100",
+          "191",
+          "196",
+          "203",
+          "208",
+          "233",
+          "246",
+          "250",
+          "276",
+          "300",
+          "348",
+          "352",
+          "372",
+          "380",
+          "428",
+          "438",
+          "440",
+          "442",
+          "470",
+          "528",
+          "578",
+          "616",
+          "620",
+          "642",
+          "703",
+          "705",
+          "724",
+          "752"
+        ],
+        "enumTitles": [
+          "Austria",
+          "Belgium",
+          "Bulgaria",
+          "Croatia",
+          "Cyprus",
+          "Czechia",
+          "Denmark",
+          "Estonia",
+          "Finland",
+          "France",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Iceland",
+          "Ireland",
+          "Italy",
+          "Latvia",
+          "Liechtenstein",
+          "Lithuania",
+          "Luxembourg",
+          "Malta",
+          "Netherlands",
+          "Norway",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Slovakia",
+          "Slovenia",
+          "Spain",
+          "Sweden"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "sponsorTypes": {
+      "title": "EU CTIS sponsor types",
+      "type": "array",
+      "description": "Exact EU CTIS sponsor organisation types to keep (zero results if no real option).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "6",
+          "8"
+        ],
+        "enumTitles": [
+          "Educational Institution",
+          "Health care",
+          "Industry",
+          "Patient organisation/association",
+          "Hospital/Clinic/Other health care facility"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "trialRegion": {
+      "title": "EU CTIS trial region",
+      "type": "string",
+      "description": "Keep EU CTIS trials run only in the EEA, only outside it, or in both. Empty = no filter.",
+      "editor": "select",
+      "enum": [
+        "1",
+        "2",
+        "3"
+      ],
+      "enumTitles": [
+        "EEA only",
+        "Non-EEA only",
+        "In both EEA and non-EEA"
+      ]
+    },
+    "euCtrStatuses": {
+      "title": "EU CTR trial statuses (EudraCT)",
+      "type": "array",
+      "description": "Exact EU Clinical Trials Register status values to keep (source=euCtr). Empty = no filter.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "completed",
+          "not-authorised",
+          "ongoing",
+          "prematurely-ended",
+          "prohibited-by-ca",
+          "restarted",
+          "suspended-by-ca",
+          "temporarily-halted",
+          "trial-now-transitioned"
+        ],
+        "enumTitles": [
+          "Completed",
+          "Not Authorised",
+          "Ongoing",
+          "Prematurely Ended",
+          "Prohibited by CA",
+          "Restarted",
+          "Suspended by CA",
+          "Temporarily Halted",
+          "Trial Now Transitioned"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "sort": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Result ordering. ClinicalTrials.gov uses its sort options; EU CTIS supports decision-date and EU CT-number ordering (the `ctis*` values). Other registries use their default relevance order.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "lastUpdateDesc",
+        "lastUpdateAsc",
+        "startDateDesc",
+        "startDateAsc",
+        "completionDateDesc",
+        "completionDateAsc",
+        "firstPostedDesc",
+        "firstPostedAsc",
+        "resultsFirstPostedDesc",
+        "resultsFirstPostedAsc",
+        "enrollmentDesc",
+        "enrollmentAsc",
+        "ctisDecisionDateDesc",
+        "ctisDecisionDateAsc",
+        "ctisCtNumberDesc",
+        "ctisCtNumberAsc"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Last update — newest first",
+        "Last update — oldest first",
+        "Start date — newest first",
+        "Start date — oldest first",
+        "Completion date — newest first",
+        "Completion date — oldest first",
+        "First posted — newest first",
+        "First posted — oldest first",
+        "Results first posted — newest first",
+        "Results first posted — oldest first",
+        "Enrollment — largest first",
+        "Enrollment — smallest first",
+        "EU CTIS — decision date newest first",
+        "EU CTIS — decision date oldest first",
+        "EU CTIS — EU CT number highest first",
+        "EU CTIS — EU CT number lowest first"
+      ],
+      "prefill": "relevance",
+      "sectionCaption": "Output and limits"
+    },
+    "includeResults": {
+      "title": "Include posted results summary",
+      "type": "boolean",
+      "description": "ClinicalTrials.gov: when enabled, add a compact `results` object (participant-flow/baseline counts, outcome-measure counts and sample, adverse-event counts, limitations) for studies with posted results.",
+      "default": false,
+      "prefill": false,
+      "groupCaption": "Output"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted records. Per-registry ceilings: ClinicalTrials.gov 10,000; EU CTIS 2,000; WHO ICTRP 200; ISRCTN 500; EU CTR 1,000.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 50,
+      "prefill": 3
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Coursera Course Scraper Input",
+  "description": "Browse Coursera courses and specializations via the public v1 API.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "courses",
+        "specializations"
+      ],
+      "enumTitles": [
+        "Browse courses",
+        "Browse specializations"
+      ],
+      "default": "courses",
+      "prefill": "courses",
+      "description": "Select what data to fetch from Coursera."
+    },
+    "searchQuery": {
+      "title": "Search query (keyword filter)",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "machine learning",
+      "description": "Optional keyword to filter results by title or description (client-side)."
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20,
+      "prefill": 20,
+      "description": "Maximum number of courses to return."
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

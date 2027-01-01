@@ -1,0 +1,61 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/german-company-register-annual-accounts",
+  "source": "dataset-schema",
+  "build": "1.0.15",
+  "shown": [
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "legalForm",
+      "label": "Legal Form"
+    },
+    {
+      "field": "registerType",
+      "label": "Register Type"
+    },
+    {
+      "field": "registerNumber",
+      "label": "Register Number"
+    },
+    {
+      "field": "registerCourt",
+      "label": "Register Court"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "publicationTitle",
+      "label": "Publication Title"
+    },
+    {
+      "field": "publicationDate",
+      "label": "Publication Date"
+    },
+    {
+      "field": "fiscalYear",
+      "label": "Fiscal Year"
+    }
+  ],
+  "all": [
+    "recordType",
+    "companyName",
+    "legalForm",
+    "registerType",
+    "registerNumber",
+    "registerCourt",
+    "city",
+    "status",
+    "publicationTitle",
+    "publicationDate",
+    "fiscalYear",
+    "sourceUrl"
+  ]
+}

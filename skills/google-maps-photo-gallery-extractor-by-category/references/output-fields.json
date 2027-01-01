@@ -1,0 +1,203 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/google-maps-photo-gallery-extractor-by-category",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "photoId",
+      "label": "Photo ID"
+    },
+    {
+      "field": "photoIndex",
+      "label": "Position"
+    },
+    {
+      "field": "photoUrl",
+      "label": "Photo URL"
+    },
+    {
+      "field": "thumbnailUrl",
+      "label": "Thumbnail"
+    },
+    {
+      "field": "businessName",
+      "label": "Place"
+    },
+    {
+      "field": "placeId",
+      "label": "Place ID"
+    },
+    {
+      "field": "featureId",
+      "label": "Feature ID"
+    },
+    {
+      "field": "placeUrl",
+      "label": "Place Url"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "mediaType",
+      "label": "Media"
+    },
+    {
+      "field": "isVideo",
+      "label": "Video"
+    },
+    {
+      "field": "isStreetView",
+      "label": "Street View"
+    },
+    {
+      "field": "photosComplete",
+      "label": "Complete"
+    },
+    {
+      "field": "stopReason",
+      "label": "Stop reason"
+    },
+    {
+      "field": "advertisedCount",
+      "label": "Advertised count"
+    },
+    {
+      "field": "placePhotoIndex",
+      "label": "Source position"
+    },
+    {
+      "field": "collectedCount",
+      "label": "Collected"
+    },
+    {
+      "field": "contributorName",
+      "label": "Contributor"
+    },
+    {
+      "field": "contributorUrl",
+      "label": "Contributor URL"
+    },
+    {
+      "field": "contributorId",
+      "label": "Contributor ID"
+    },
+    {
+      "field": "contributorAvatarUrl",
+      "label": "Contributor Avatar Url"
+    },
+    {
+      "field": "isOwnerPhoto",
+      "label": "Owner photo"
+    },
+    {
+      "field": "uploadDate",
+      "label": "Uploaded"
+    },
+    {
+      "field": "uploadDateOriginal",
+      "label": "Uploaded (display)"
+    },
+    {
+      "field": "width",
+      "label": "Width"
+    },
+    {
+      "field": "height",
+      "label": "Height"
+    },
+    {
+      "field": "aspectRatio",
+      "label": "Aspect Ratio"
+    },
+    {
+      "field": "orientation",
+      "label": "Orientation"
+    },
+    {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
+      "field": "videoUrl",
+      "label": "Video URL"
+    },
+    {
+      "field": "videoDuration",
+      "label": "Video length"
+    },
+    {
+      "field": "videoDurationSeconds",
+      "label": "Video Duration Seconds"
+    },
+    {
+      "field": "caption",
+      "label": "Caption"
+    },
+    {
+      "field": "tags",
+      "label": "Tags"
+    },
+    {
+      "field": "placeCategory",
+      "label": "Place category"
+    },
+    {
+      "field": "placeCategories",
+      "label": "Place Categories"
+    },
+    {
+      "field": "placeAddress",
+      "label": "Place Address"
+    }
+  ],
+  "all": [
+    "recordType",
+    "photoId",
+    "photoIndex",
+    "photoUrl",
+    "thumbnailUrl",
+    "businessName",
+    "placeId",
+    "featureId",
+    "placeUrl",
+    "category",
+    "mediaType",
+    "isVideo",
+    "isStreetView",
+    "photosComplete",
+    "stopReason",
+    "advertisedCount",
+    "placePhotoIndex",
+    "collectedCount",
+    "contributorName",
+    "contributorUrl",
+    "contributorId",
+    "contributorAvatarUrl",
+    "isOwnerPhoto",
+    "uploadDate",
+    "uploadDateOriginal",
+    "width",
+    "height",
+    "aspectRatio",
+    "orientation",
+    "latitude",
+    "longitude",
+    "videoUrl",
+    "videoDuration",
+    "videoDurationSeconds",
+    "caption",
+    "tags",
+    "placeCategory",
+    "placeCategories",
+    "placeAddress",
+    "searchQuery",
+    "sourceUrl",
+    "scrapedAt"
+  ]
+}

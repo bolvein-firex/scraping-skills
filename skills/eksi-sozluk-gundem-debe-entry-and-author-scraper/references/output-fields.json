@@ -1,0 +1,35 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/eksi-sozluk-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "topicTitle",
+      "label": "Topic Title"
+    },
+    {
+      "field": "authorNick",
+      "label": "Author Nick"
+    },
+    {
+      "field": "favoriteCount",
+      "label": "Favorite Count"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "topicTitle",
+    "authorNick",
+    "favoriteCount",
+    "createdAt"
+  ]
+}

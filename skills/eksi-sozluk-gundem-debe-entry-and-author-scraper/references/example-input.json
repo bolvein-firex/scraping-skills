@@ -1,0 +1,9 @@
+{
+  "mode": "topic",
+  "topicInputs": [
+    "python--109286"
+  ],
+  "maxEntriesPerTopic": 2,
+  "maxPages": 1,
+  "maxItems": 25
+}

@@ -1,46 +1,89 @@
 {
   "schemaVersion": 1,
-  "title": "IMDb Title Extras Scraper",
-  "description": "Choose title IDs/URLs or a search query, then pick the editorial sections to export.",
+  "title": "IMDb Title Extras & Family Age Ratings Scraper",
+  "description": "Export IMDb editorial extras and content certificates, plus Common Sense Media, Kids-In-Mind, BBFC, ESRB, PEGI and MPA Film Ratings age-rating data. Cookieless; choose a source and search or pass IDs/URLs.",
   "type": "object",
   "properties": {
+    "source": {
+      "title": "Source",
+      "type": "string",
+      "description": "Which site to scrape. IMDb exports editorial sections and content certificates; Common Sense Media reviews age and content breakdowns; Kids-In-Mind, BBFC, MPA, ESRB and PEGI supply official parents/age-rating data. In byUrl mode the source is auto-detected from the URL host when this is omitted.",
+      "editor": "select",
+      "enum": [
+        "imdb",
+        "commonsensemedia",
+        "kidsInMind",
+        "bbfc",
+        "esrb",
+        "pegi",
+        "filmRatings"
+      ],
+      "enumTitles": [
+        "IMDb title extras",
+        "Common Sense Media",
+        "Kids-In-Mind parents guide",
+        "BBFC (UK ratings)",
+        "ESRB (US game ratings)",
+        "PEGI (EU game ratings)",
+        "MPA Film Ratings (US movies)"
+      ],
+      "prefill": "imdb",
+      "sectionCaption": "Source & mode"
+    },
     "mode": {
       "title": "Mode",
       "type": "string",
-      "description": "Fetch titles by IMDb ID/URL, or find titles with an IMDb search query and expand each match.",
+      "description": "How to find records. byIds reads IMDb title IDs/URLs; search uses searchQuery for the selected source; byCategory browses Common Sense Media content types; byUrl fetches the URLs in `urls` and auto-detects each host unless source is set.",
+      "editor": "select",
       "enum": [
         "byIds",
-        "search"
+        "search",
+        "byCategory",
+        "byUrl"
       ],
       "enumTitles": [
-        "By IMDb ID or URL",
-        "Search IMDb titles"
+        "By IDs (IMDb)",
+        "Search",
+        "Browse category (Common Sense Media)",
+        "Direct URLs"
       ],
       "default": "byIds",
-      "sectionCaption": "What to scrape"
-    },
-    "titleIds": {
-      "title": "IMDb title IDs or URLs",
-      "type": "array",
-      "description": "Title IDs such as tt0111161 or full IMDb title URLs. Used in byIds mode.",
-      "editor": "stringList",
-      "items": {
-        "type": "string"
-      },
-      "prefill": [
-        "tt0111161"
-      ]
+      "prefill": "byIds"
     },
     "searchQuery": {
       "title": "Search query",
       "type": "string",
-      "description": "Free-text title search used in search mode. Combine with the advanced filters below.",
+      "description": "Free-text title search used in search mode for any source. For IMDb results, combine with the advanced title filters below.",
       "editor": "textfield"
     },
-    "sections": {
-      "title": "Sections",
+    "titleIds": {
+      "title": "IMDb title IDs or URLs",
       "type": "array",
-      "description": "Editorial sections to export. Each item becomes one dataset row. Leave empty to export all twelve sections.",
+      "description": "IMDb title IDs such as tt0111161 or full IMDb title URLs. Used with source=imdb and mode=byIds.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "tt0111161"
+      ]
+    },
+    "urls": {
+      "title": "Direct URLs",
+      "type": "array",
+      "description": "One or more page URLs for the selected source (IMDb title pages, Common Sense Media reviews, Kids-In-Mind review pages, BBFC release pages, ESRB rating pages, PEGI game pages, or MPA Film Ratings search URLs). Used in mode=byUrl; legacy `reviewUrls` is accepted in code.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "sections": {
+      "title": "IMDb sections",
+      "type": "array",
+      "description": "IMDb editorial sections to export. Each item becomes one dataset row. Leave empty to export all thirteen sections including content certificates.",
       "editor": "select",
       "uniqueItems": true,
       "items": {
@@ -57,7 +100,8 @@
           "alternateVersions",
           "taglines",
           "keywords",
-          "faqs"
+          "faqs",
+          "certificates"
         ],
         "enumTitles": [
           "Trivia",
@@ -71,17 +115,59 @@
           "Alternate versions",
           "Taglines",
           "Plot keywords",
-          "FAQ"
+          "FAQ",
+          "Content certificates"
         ]
       },
+      "default": [],
       "prefill": [
         "trivia"
       ]
     },
+    "category": {
+      "title": "Common Sense Media category",
+      "type": "string",
+      "description": "Common Sense Media content type for byCategory browsing and to narrow search results. Leave All Types to search every type.",
+      "editor": "select",
+      "enum": [
+        "",
+        "movie",
+        "tv",
+        "book",
+        "game",
+        "app",
+        "website"
+      ],
+      "enumTitles": [
+        "All Types",
+        "Movies",
+        "TV Shows",
+        "Books",
+        "Games",
+        "Apps",
+        "Websites"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "minAgeRating": {
+      "title": "Minimum age recommendation (Common Sense Media)",
+      "type": "integer",
+      "description": "Common Sense Media only: keep reviews with an age recommendation greater than or equal to this value (0-18).",
+      "minimum": 0,
+      "maximum": 18
+    },
+    "maxAgeRating": {
+      "title": "Maximum age recommendation (Common Sense Media)",
+      "type": "integer",
+      "description": "Common Sense Media only: keep reviews with an age recommendation less than or equal to this value (0-18).",
+      "minimum": 0,
+      "maximum": 18
+    },
     "goofCategories": {
       "title": "Goof categories",
       "type": "array",
-      "description": "Only keep goofs in these categories. Leave empty for all categories.",
+      "description": "IMDb only: keep goofs in these categories. Leave empty for all categories.",
       "editor": "select",
       "uniqueItems": true,
       "items": {
@@ -114,12 +200,14 @@
           "Plot holes",
           "Revealing mistakes"
         ]
-      }
+      },
+      "default": [],
+      "sectionCaption": "IMDb section filters"
     },
     "connectionCategories": {
       "title": "Connection types",
       "type": "array",
-      "description": "Only keep movie connections of these types. Leave empty for all types.",
+      "description": "IMDb only: keep movie connections of these types. Leave empty for all types.",
       "editor": "select",
       "uniqueItems": true,
       "items": {
@@ -156,12 +244,13 @@
           "Remake of",
           "Remade as"
         ]
-      }
+      },
+      "default": []
     },
     "parentsGuideCategories": {
       "title": "Parents guide categories",
       "type": "array",
-      "description": "Only keep parents guide items in these categories. Leave empty for all five.",
+      "description": "IMDb only: keep parents guide items in these categories. Leave empty for all five.",
       "editor": "select",
       "uniqueItems": true,
       "items": {
@@ -180,53 +269,27 @@
           "Alcohol, drugs & smoking",
           "Frightening & intense scenes"
         ]
-      }
+      },
+      "default": []
     },
     "excludeSpoilers": {
       "title": "Exclude spoilers",
       "type": "boolean",
-      "description": "Drop items flagged as spoilers by IMDb.",
+      "description": "IMDb only: drop items flagged as spoilers by IMDb.",
       "default": false,
       "prefill": false
     },
     "minInterestScore": {
       "title": "Minimum interest votes",
       "type": "integer",
-      "description": "Drop items with fewer 'interested' votes than this. Items without a vote count are kept.",
+      "description": "IMDb only: drop items with fewer 'interested' votes than this. Items without a vote count are kept.",
       "minimum": 0,
       "maximum": 10000000
-    },
-    "maxItemsPerSection": {
-      "title": "Max items per section",
-      "type": "integer",
-      "description": "Maximum number of items to fetch from each section of each title.",
-      "minimum": 1,
-      "maximum": 1000,
-      "default": 50,
-      "prefill": 1,
-      "sectionCaption": "Limits"
-    },
-    "maxItems": {
-      "title": "Max dataset items",
-      "type": "integer",
-      "description": "Stop after this many dataset rows across all titles and sections.",
-      "minimum": 1,
-      "maximum": 20000,
-      "default": 1000,
-      "prefill": 2
-    },
-    "maxTitles": {
-      "title": "Max titles from search",
-      "type": "integer",
-      "description": "In search mode, expand at most this many matched titles.",
-      "minimum": 1,
-      "maximum": 100,
-      "default": 5
     },
     "titleType": {
       "title": "Title type",
       "type": "string",
-      "description": "Search filter: only titles of this type.",
+      "description": "IMDb search mode only: only titles of this type.",
       "editor": "select",
       "enum": [
         "any",
@@ -257,12 +320,12 @@
         "Podcast episode"
       ],
       "default": "any",
-      "sectionCaption": "Search filters (search mode)"
+      "sectionCaption": "IMDb search filters"
     },
     "genres": {
       "title": "Genres",
       "type": "array",
-      "description": "Search filter: titles must have all selected genres.",
+      "description": "IMDb search mode only: titles must have all selected genres.",
       "editor": "select",
       "uniqueItems": true,
       "items": {
@@ -325,40 +388,41 @@
           "War",
           "Western"
         ]
-      }
+      },
+      "default": []
     },
     "yearFrom": {
       "title": "Release year from",
       "type": "integer",
-      "description": "Search filter: earliest release year.",
+      "description": "IMDb search mode only: earliest release year.",
       "minimum": 1874,
       "maximum": 2100
     },
     "yearTo": {
       "title": "Release year to",
       "type": "integer",
-      "description": "Search filter: latest release year.",
+      "description": "IMDb search mode only: latest release year.",
       "minimum": 1874,
       "maximum": 2100
     },
     "minRating": {
       "title": "Minimum IMDb rating",
       "type": "number",
-      "description": "Search filter: minimum aggregate user rating.",
+      "description": "IMDb search mode only: minimum aggregate user rating.",
       "minimum": 1,
       "maximum": 10
     },
     "minVotes": {
       "title": "Minimum rating votes",
       "type": "integer",
-      "description": "Search filter: minimum number of user rating votes.",
+      "description": "IMDb search mode only: minimum number of user rating votes.",
       "minimum": 0,
       "maximum": 10000000
     },
     "sortBy": {
       "title": "Search sort",
       "type": "string",
-      "description": "Sort order for search results.",
+      "description": "IMDb search mode only: sort order for search results.",
       "editor": "select",
       "enum": [
         "POPULARITY",
@@ -379,7 +443,7 @@
     "sortOrder": {
       "title": "Search sort direction",
       "type": "string",
-      "description": "Direction of the search sort order.",
+      "description": "IMDb search mode only: direction of the search sort order.",
       "editor": "select",
       "enum": [
         "DESC",
@@ -390,6 +454,33 @@
         "Ascending"
       ],
       "default": "DESC"
+    },
+    "maxItemsPerSection": {
+      "title": "Max items per section",
+      "type": "integer",
+      "description": "IMDb only: maximum number of items to fetch from each section of each title.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 1,
+      "sectionCaption": "Limits"
+    },
+    "maxItems": {
+      "title": "Max dataset items",
+      "type": "integer",
+      "description": "Stop after this many dataset rows across all titles, sections or sources.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 1000,
+      "prefill": 2
+    },
+    "maxTitles": {
+      "title": "Max titles from search",
+      "type": "integer",
+      "description": "IMDb search mode only: expand at most this many matched titles.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5
     }
   },
   "required": []

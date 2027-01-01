@@ -1,0 +1,55 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/grab-food-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "merchantId",
+      "label": "Merchant Id"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "cuisineText",
+      "label": "Cuisine Text"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "voteCount",
+      "label": "Vote Count"
+    },
+    {
+      "field": "distanceKm",
+      "label": "Distance Km"
+    },
+    {
+      "field": "estimatedDeliveryTimeMinutes",
+      "label": "Estimated Delivery Time Minutes"
+    },
+    {
+      "field": "deliveryFeeDisplay",
+      "label": "Delivery Fee Display"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    }
+  ],
+  "all": [
+    "merchantId",
+    "name",
+    "cuisineText",
+    "rating",
+    "voteCount",
+    "distanceKm",
+    "estimatedDeliveryTimeMinutes",
+    "deliveryFeeDisplay",
+    "address",
+    "sourceUrl"
+  ]
+}

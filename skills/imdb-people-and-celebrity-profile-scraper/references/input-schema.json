@@ -1,0 +1,321 @@
+{
+  "title": "IMDb People Scraper Input",
+  "description": "Scrape IMDb celebrity profiles, full filmography, award history, STARmeter ranks, birthdays and title cast/crew without login, cookies or API keys.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose people by IMDb name ID, search by name, expand a title's cast and crew, read the Most Popular Celebs chart, or list people born on a day.",
+      "editor": "select",
+      "enum": [
+        "byIds",
+        "search",
+        "titleCredits",
+        "popular",
+        "bornToday"
+      ],
+      "enumTitles": [
+        "By IMDb name ID or URL",
+        "Search people by name",
+        "Expand title cast and crew",
+        "Most popular celebrities chart",
+        "Born on this day"
+      ],
+      "default": "byIds",
+      "prefill": "byIds",
+      "sectionCaption": "What to scrape"
+    },
+    "nameIds": {
+      "title": "IMDb name IDs or URLs",
+      "type": "array",
+      "description": "Name IDs such as nm0000138, or full IMDb name URLs. Deduplicated. Used in byIds mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "nm0000138"
+      ],
+      "default": [
+        "nm0000138"
+      ]
+    },
+    "searchQuery": {
+      "title": "Search query",
+      "type": "string",
+      "description": "Free-text name search, for example 'leonardo dicaprio' or 'meryl streep'. Used in search mode.",
+      "editor": "textfield"
+    },
+    "titleIds": {
+      "title": "IMDb title IDs or URLs",
+      "type": "array",
+      "description": "Title IDs such as tt0111161, or full IMDb title URLs, whose full cast and crew are expanded into people. Used in titleCredits mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "tt0111161"
+      ],
+      "default": [
+        "tt0111161"
+      ]
+    },
+    "monthDay": {
+      "title": "Month and day",
+      "type": "string",
+      "description": "Birthday to list in bornToday mode: MM-DD, --MM-DD or YYYY-MM-DD. Leave empty to use today's date (UTC).",
+      "editor": "textfield",
+      "prefill": "11-11",
+      "default": "11-11"
+    },
+    "sections": {
+      "title": "Sections",
+      "type": "array",
+      "description": "Rows to export. Profile is one row per person; the other sections add one row per filmography credit, award, trivia item, trademark, quote or salary record. Leave empty for all sections.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "profile",
+          "filmography",
+          "awards",
+          "trivia",
+          "trademarks",
+          "quotes",
+          "salary"
+        ],
+        "enumTitles": [
+          "Profile",
+          "Filmography",
+          "Awards",
+          "Trivia",
+          "Trademarks",
+          "Quotes",
+          "Salary"
+        ]
+      },
+      "default": [
+        "profile"
+      ],
+      "prefill": [
+        "profile"
+      ]
+    },
+    "profession": {
+      "title": "Professions",
+      "type": "array",
+      "description": "Keep only people whose IMDb professions match at least one selected value. Applied after profile fetch.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "actor",
+          "actress",
+          "director",
+          "writer",
+          "producer",
+          "composer",
+          "cinematographer",
+          "editor",
+          "soundtrack",
+          "self",
+          "archive_footage",
+          "casting_director",
+          "costume_designer",
+          "make_up_department",
+          "production_designer",
+          "sound_department",
+          "special_effects",
+          "stunts",
+          "visual_effects",
+          "animation_department",
+          "art_department",
+          "camera_department",
+          "editorial_department",
+          "production_manager",
+          "miscellaneous"
+        ],
+        "enumTitles": [
+          "Actor",
+          "Actress",
+          "Director",
+          "Writer",
+          "Producer",
+          "Composer",
+          "Cinematographer",
+          "Editor",
+          "Soundtrack",
+          "Self",
+          "Archive footage",
+          "Casting director",
+          "Costume designer",
+          "Make-up department",
+          "Production designer",
+          "Sound department",
+          "Special effects",
+          "Stunts",
+          "Visual effects",
+          "Animation department",
+          "Art department",
+          "Camera department",
+          "Editorial department",
+          "Production manager",
+          "Miscellaneous"
+        ]
+      }
+    },
+    "birthYearFrom": {
+      "title": "Birth year from",
+      "type": "integer",
+      "description": "Earliest birth year (inclusive). People with no known birth date are excluded when either bound is set.",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "birthYearTo": {
+      "title": "Birth year to",
+      "type": "integer",
+      "description": "Latest birth year (inclusive). People with no known birth date are excluded when either bound is set.",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "lifeStatus": {
+      "title": "Life status",
+      "type": "string",
+      "description": "Filter by whether IMDb lists a death date.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "alive",
+        "deceased"
+      ],
+      "enumTitles": [
+        "Any",
+        "Alive",
+        "Deceased"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "minCredits": {
+      "title": "Minimum credits",
+      "type": "integer",
+      "description": "Keep people with at least this many total filmography credits. 0 disables the filter.",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0,
+      "prefill": 0
+    },
+    "hasAwards": {
+      "title": "Has awards",
+      "type": "boolean",
+      "description": "Keep only people with at least one award nomination or win.",
+      "default": false,
+      "prefill": false
+    },
+    "filmographyCategories": {
+      "title": "Filmography categories",
+      "type": "array",
+      "description": "Filmography and title cast/crew categories to fetch. Leave empty for every category.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "actor",
+          "actress",
+          "director",
+          "writer",
+          "producer",
+          "composer",
+          "cinematographer",
+          "editor",
+          "soundtrack",
+          "self",
+          "archive_footage",
+          "casting_director",
+          "costume_designer",
+          "make_up_department",
+          "production_designer",
+          "sound_department",
+          "special_effects",
+          "stunts",
+          "visual_effects",
+          "animation_department",
+          "art_department",
+          "camera_department",
+          "editorial_department",
+          "production_manager",
+          "miscellaneous"
+        ],
+        "enumTitles": [
+          "Actor",
+          "Actress",
+          "Director",
+          "Writer",
+          "Producer",
+          "Composer",
+          "Cinematographer",
+          "Editor",
+          "Soundtrack",
+          "Self",
+          "Archive footage",
+          "Casting director",
+          "Costume designer",
+          "Make-up department",
+          "Production designer",
+          "Sound department",
+          "Special effects",
+          "Stunts",
+          "Visual effects",
+          "Animation department",
+          "Art department",
+          "Camera department",
+          "Editorial department",
+          "Production manager",
+          "Miscellaneous"
+        ]
+      }
+    },
+    "awardsFilter": {
+      "title": "Awards to keep",
+      "type": "string",
+      "description": "Export every award nomination, only wins, or only nominations that did not win.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "wins",
+        "nominations"
+      ],
+      "enumTitles": [
+        "All",
+        "Wins only",
+        "Nominations only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "maxItems": {
+      "title": "Maximum dataset rows",
+      "type": "integer",
+      "description": "Hard ceiling on pushed rows across profiles and all sections. The daily test uses 1.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 1
+    },
+    "maxItemsPerPerson": {
+      "title": "Maximum rows per person per section",
+      "type": "integer",
+      "description": "Cap on filmography, awards, trivia, trademark, quote and salary rows for each person.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50,
+      "prefill": 50
+    }
+  }
+}

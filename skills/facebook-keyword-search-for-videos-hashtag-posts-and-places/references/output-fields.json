@@ -1,0 +1,40 @@
+{
+  "actor": "https://apify.com/xyrelith-data/fb-keyword-search-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "name",
+      "label": "Place"
+    },
+    {
+      "field": "caption",
+      "label": "Video caption"
+    },
+    {
+      "field": "text",
+      "label": "Post text"
+    },
+    {
+      "field": "publishDate",
+      "label": "Published"
+    },
+    {
+      "field": "viewCount",
+      "label": "Views"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "recordType",
+    "name",
+    "caption",
+    "text",
+    "publishDate",
+    "viewCount",
+    "url"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "title": "GrabFood Scraper Input",
+  "description": "Find GrabFood restaurants near a location, search dishes and cuisines, or pull full menus by restaurant URL or merchant ID.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "country": {
+      "title": "Country",
+      "type": "string",
+      "description": "GrabFood market to search. Thailand is supported for restaurant discovery; its web menu endpoint is disabled by Grab and menu lookups return a clear status instead.",
+      "editor": "select",
+      "enum": [
+        "SG",
+        "MY",
+        "TH",
+        "ID",
+        "PH",
+        "VN",
+        "KH",
+        "MM"
+      ],
+      "enumTitles": [
+        "Singapore",
+        "Malaysia",
+        "Thailand",
+        "Indonesia",
+        "Philippines",
+        "Vietnam",
+        "Cambodia",
+        "Myanmar"
+      ],
+      "default": "SG",
+      "prefill": "SG",
+      "sectionCaption": "Where to search"
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "Delivery points as 'latitude,longitude' or free-text addresses (for example '1.287953,103.851784' or 'Orchard Road, Singapore'). Defaults to the country's main city when left empty.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Restaurant names, dishes or keywords (for example 'pizza', 'sushi', 'chicken rice'). Leave empty to list everything delivering nearby.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "What to search"
+    },
+    "cuisines": {
+      "title": "Cuisine filters",
+      "type": "array",
+      "description": "Cuisine terms searched separately and merged with your queries, such as 'Chinese', 'Malay', 'Indian', 'Japanese', 'Korean', 'Thai', 'Western', 'Burgers', 'Pizza', 'Halal' or 'Vegetarian'.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "merchantUrls": {
+      "title": "Restaurant URLs or merchant IDs",
+      "type": "array",
+      "description": "Menu lookup mode. Paste GrabFood restaurant URLs or merchant IDs; the country is detected from each URL. When filled, location search is skipped.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Restaurant menu lookup"
+    },
+    "maxItems": {
+      "title": "Maximum restaurants",
+      "type": "integer",
+      "description": "Stop after this many restaurants. Menus are nested inside each restaurant record.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 50,
+      "prefill": 2,
+      "sectionCaption": "Output options"
+    },
+    "includeMenu": {
+      "title": "Include full menus",
+      "type": "boolean",
+      "description": "Fetch the complete menu for every restaurant: categories, item names, descriptions, prices, discounts, availability, images and top-seller labels.",
+      "default": false,
+      "prefill": false
+    },
+    "includeDetails": {
+      "title": "Include restaurant details",
+      "type": "boolean",
+      "description": "Fetch each restaurant's detail page for the full street address, opening hours, dietary tags and canonical URL. Turn off for the fastest, cheapest run.",
+      "default": true,
+      "prefill": false
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Drop restaurants rated below this value (Grab scale, 0-5). Restaurants without a rating are kept.",
+      "minimum": 0,
+      "maximum": 5,
+      "sectionCaption": "Filters"
+    },
+    "maxDeliveryFee": {
+      "title": "Maximum delivery fee",
+      "type": "number",
+      "description": "Drop restaurants whose effective delivery fee exceeds this amount in local currency units (for example 5 for S$5.00). Free delivery counts as 0.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "halalOnly": {
+      "title": "Halal only",
+      "type": "boolean",
+      "description": "Keep only restaurants labelled halal by GrabFood.",
+      "default": false,
+      "prefill": false
+    },
+    "vegetarianOnly": {
+      "title": "Vegetarian only",
+      "type": "boolean",
+      "description": "Keep only restaurants with a vegetarian label. This forces restaurant detail lookups.",
+      "default": false,
+      "prefill": false
+    },
+    "openNowOnly": {
+      "title": "Open now only",
+      "type": "boolean",
+      "description": "Keep only restaurants whose delivery listing is currently open.",
+      "default": false,
+      "prefill": false
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,275 @@
+{
+  "title": "Meta AI Answer & Brand Visibility input",
+  "description": "Ask logged-out Meta AI prompts, or generate a category prompt set for your brand and competitors. Returns answers, inline citations, sources, product and place cards, brand mentions and share of voice per locale. No Meta account, cookie, API key or proxy setup is needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "sectionCaption": "Prompts and markets",
+      "title": "Mode",
+      "type": "string",
+      "description": "`prompts` asks each prompt in your list. `brand` builds prompts from your brand, category and competitors with the templates you provide.",
+      "editor": "select",
+      "enum": [
+        "prompts",
+        "brand"
+      ],
+      "enumTitles": [
+        "My prompts",
+        "Brand + category prompts"
+      ],
+      "default": "prompts",
+      "prefill": "prompts"
+    },
+    "prompts": {
+      "title": "Prompts",
+      "type": "array",
+      "description": "Questions to ask Meta AI. Each prompt runs in a fresh chat. Meta AI declines many `best <product>` shopping prompts, so question-style prompts get answers more reliably.",
+      "editor": "stringList",
+      "prefill": [
+        "Which running shoes work best for flat feet?"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "brand": {
+      "title": "Brand",
+      "type": "string",
+      "description": "Brand to track in brand mode, for example `Brooks`. The brand is added to the tracked brands automatically.",
+      "editor": "textfield"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Product or service category used to render the brand prompt templates, for example `running shoes`.",
+      "editor": "textfield"
+    },
+    "competitors": {
+      "title": "Competitors",
+      "type": "array",
+      "description": "Competitor names to track and to use in the `{competitor}` prompt template. `Name | domain.com` is also accepted.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "trackedBrands": {
+      "title": "Brands or domains to track",
+      "type": "array",
+      "description": "Brand names such as `Brooks` or domains such as `brooksrunning.com`. `Name | domain.com` is also accepted. Every answer reports mention count, first position, sentiment, cited status and share of voice.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "Brooks | brooksrunning.com"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "promptTemplates": {
+      "title": "Prompt templates (brand mode)",
+      "type": "array",
+      "description": "Templates rendered with `{brand}`, `{category}` and `{competitor}`. Leave empty for the built-in question-style templates.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "locale": {
+      "title": "Locale",
+      "type": "string",
+      "description": "Meta AI interface locale. It changes the interface language and the regional source mix; in prompt-locale matrices use `locales`.",
+      "editor": "select",
+      "enum": [
+        "en_US",
+        "en_GB",
+        "en_IN",
+        "es_ES",
+        "es_MX",
+        "es_LA",
+        "pt_BR",
+        "pt_PT",
+        "fr_FR",
+        "de_DE",
+        "it_IT",
+        "nl_NL",
+        "pl_PL",
+        "tr_TR",
+        "ru_RU",
+        "uk_UA",
+        "ar_AR",
+        "he_IL",
+        "hi_IN",
+        "bn_IN",
+        "ta_IN",
+        "te_IN",
+        "gu_IN",
+        "kn_IN",
+        "ml_IN",
+        "mr_IN",
+        "pa_IN",
+        "ur_PK",
+        "id_ID",
+        "ms_MY",
+        "th_TH",
+        "vi_VN",
+        "ja_JP",
+        "ko_KR",
+        "zh_CN",
+        "zh_TW",
+        "zh_HK",
+        "sv_SE",
+        "da_DK",
+        "nb_NO",
+        "fi_FI",
+        "cs_CZ",
+        "sk_SK",
+        "hu_HU",
+        "ro_RO",
+        "bg_BG",
+        "el_GR",
+        "hr_HR",
+        "ca_ES",
+        "fa_IR",
+        "sw_KE",
+        "ne_NP",
+        "af_ZA"
+      ],
+      "enumTitles": [
+        "English (United States)",
+        "English (United Kingdom)",
+        "English (India)",
+        "Spanish (Spain)",
+        "Spanish (Mexico)",
+        "Spanish (Latin America)",
+        "Portuguese (Brazil)",
+        "Portuguese (Portugal)",
+        "French (France)",
+        "German (Germany)",
+        "Italian (Italy)",
+        "Dutch (Netherlands)",
+        "Polish (Poland)",
+        "Turkish (Turkey)",
+        "Russian (Russia)",
+        "Ukrainian (Ukraine)",
+        "Arabic",
+        "Hebrew (Israel)",
+        "Hindi (India)",
+        "Bengali (India)",
+        "Tamil (India)",
+        "Telugu (India)",
+        "Gujarati (India)",
+        "Kannada (India)",
+        "Malayalam (India)",
+        "Marathi (India)",
+        "Punjabi (India)",
+        "Urdu (Pakistan)",
+        "Indonesian (Indonesia)",
+        "Malay (Malaysia)",
+        "Thai (Thailand)",
+        "Vietnamese (Vietnam)",
+        "Japanese (Japan)",
+        "Korean (South Korea)",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)",
+        "Chinese (Hong Kong)",
+        "Swedish (Sweden)",
+        "Danish (Denmark)",
+        "Norwegian (Norway)",
+        "Finnish (Finland)",
+        "Czech (Czechia)",
+        "Slovak (Slovakia)",
+        "Hungarian (Hungary)",
+        "Romanian (Romania)",
+        "Bulgarian (Bulgaria)",
+        "Greek (Greece)",
+        "Croatian (Croatia)",
+        "Catalan (Spain)",
+        "Persian (Iran)",
+        "Swahili (Kenya)",
+        "Nepali (Nepal)",
+        "Afrikaans (South Africa)"
+      ],
+      "default": "en_US",
+      "prefill": "en_US"
+    },
+    "locales": {
+      "title": "Locales (matrix)",
+      "type": "array",
+      "description": "Run every prompt once per locale in this list. When empty, the single `locale` is used. Each item is a Meta AI locale code such as `en_US`, `es_ES` or `ja_JP`.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Hard cap on prompt-locale answer rows. The optional summary row is extra.",
+      "editor": "number",
+      "default": 5,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "runLabel": {
+      "sectionCaption": "Tracking",
+      "title": "Run label",
+      "type": "string",
+      "description": "Optional label written to every row so repeated runs can be compared over time, for example `2026-11-28 baseline`.",
+      "editor": "textfield"
+    },
+    "retryBlockedPrompts": {
+      "title": "Retry policy-declined prompts",
+      "type": "boolean",
+      "description": "Meta AI declines some shopping prompts with a security-policy message. When on, the actor retries once with the same request phrased as a question and records the prompt actually sent.",
+      "default": true,
+      "prefill": true
+    },
+    "includeSummary": {
+      "title": "Add a run summary row",
+      "type": "boolean",
+      "description": "Emit one aggregate row with status counts, top cited domains and brand share of voice across all answers.",
+      "default": true,
+      "prefill": true
+    },
+    "includeRawConversation": {
+      "title": "Include raw conversation JSON",
+      "type": "boolean",
+      "description": "Add the raw GraphQL conversation payload to each row for debugging or custom parsing. It makes rows much larger.",
+      "default": false,
+      "prefill": false
+    },
+    "responseTimeoutSecs": {
+      "sectionCaption": "Reliability",
+      "title": "Answer timeout (seconds)",
+      "type": "integer",
+      "description": "Seconds to wait for Meta AI to finish each answer (30-400).",
+      "editor": "number",
+      "default": 150,
+      "prefill": 150,
+      "minimum": 30,
+      "maximum": 400
+    },
+    "retries": {
+      "title": "Retries per prompt",
+      "type": "integer",
+      "description": "Fresh-chat retries when an answer times out or errors (0-2). Policy-declined answers use the separate rephrase retry.",
+      "editor": "number",
+      "default": 1,
+      "prefill": 0,
+      "minimum": 0,
+      "maximum": 2
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional. The actor selects its own US Apify Proxy session automatically; only set this to override it with explicit proxy URLs.",
+      "editor": "proxy"
+    }
+  }
+}

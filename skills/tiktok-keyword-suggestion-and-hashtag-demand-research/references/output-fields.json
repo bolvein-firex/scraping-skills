@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/xyrelith-data/tiktok-keyword-suggestion-research",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "keyword",
+      "label": "Keyword"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "language",
+      "label": "Language"
+    },
+    {
+      "field": "ecomIntent",
+      "label": "Ecom Intent"
+    },
+    {
+      "field": "hotLevel",
+      "label": "Hot Level"
+    },
+    {
+      "field": "hashtagVideoCount",
+      "label": "Hashtag Video Count"
+    },
+    {
+      "field": "hashtagViewCount",
+      "label": "Hashtag View Count"
+    }
+  ],
+  "all": [
+    "keyword",
+    "source",
+    "position",
+    "language",
+    "ecomIntent",
+    "hotLevel",
+    "hashtagVideoCount",
+    "hashtagViewCount"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "title": "Facebook Keyword Search Input",
+  "description": "Search public Facebook videos, hashtag posts and Pages/places by keyword without login.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Search type",
+      "type": "string",
+      "description": "Which public Facebook surface to search.",
+      "editor": "select",
+      "enum": [
+        "videos",
+        "posts",
+        "places",
+        "urls"
+      ],
+      "enumTitles": [
+        "Videos",
+        "Posts",
+        "Places",
+        "Direct URLs"
+      ],
+      "default": "videos",
+      "prefill": "videos"
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "Keywords or hashtags to search. One search per term. (mode=videos, posts, places)",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "coffee"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Facebook search, post, video or place URLs to read directly. (mode=urls)",
+      "editor": "requestListSources",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Facebook URL",
+            "description": "A Facebook search, post, video or place URL."
+          }
+        }
+      }
+    },
+    "maxItems": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Total result cap across all search terms and URLs.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3
+    },
+    "maxItemsPerTerm": {
+      "title": "Maximum results per term",
+      "type": "integer",
+      "description": "Per-term result cap across all variants of one search term.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 30,
+      "prefill": 3
+    },
+    "requireSearchTerm": {
+      "title": "Require the search term in the result",
+      "type": "boolean",
+      "description": "Keep only rows whose text, name, category or hashtag contains every word of the search term.",
+      "default": false,
+      "prefill": false
+    },
+    "minViews": {
+      "title": "Minimum video views",
+      "type": "integer",
+      "description": "Drop videos below this view count. (mode=videos)",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "postSourceType": {
+      "title": "Author type",
+      "type": "string",
+      "description": "Keep posts/videos from Pages, profiles or groups when Facebook exposes the author type. (mode=posts, videos)",
+      "editor": "select",
+      "enum": [
+        "any",
+        "page",
+        "profile",
+        "group"
+      ],
+      "enumTitles": [
+        "Any author",
+        "Pages only",
+        "Profiles only",
+        "Groups only"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "sortBy": {
+      "title": "Sort videos by",
+      "type": "string",
+      "description": "Relevance uses Facebook search order; recent asks Facebook for the newest videos and sorts results by publish date. (mode=videos)",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "recent"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Most recent"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "dateFilter": {
+      "title": "Publish date",
+      "type": "string",
+      "description": "Keep only videos/posts published within this window when a publish date is exposed. (mode=posts, videos)",
+      "editor": "select",
+      "enum": [
+        "any",
+        "past-24h",
+        "past-week",
+        "past-month",
+        "past-year"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Past 24 hours",
+        "Past week",
+        "Past month",
+        "Past year"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "location": {
+      "title": "Location hint",
+      "type": "string",
+      "description": "City or country added to the search phrase for Places and Videos, e.g. London.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "expandHashtags": {
+      "title": "Expand related hashtags",
+      "type": "boolean",
+      "description": "For posts, also read up to three hashtags found in the first matching post to find more public posts. Adds requests. (mode=posts)",
+      "default": false,
+      "prefill": false
+    },
+    "requireLocation": {
+      "title": "Only places with a location",
+      "type": "boolean",
+      "description": "Keep only Pages that publish an address or map coordinates. (mode=places)",
+      "default": false,
+      "prefill": false
+    },
+    "rehostMedia": {
+      "title": "Store media in Apify storage",
+      "type": "boolean",
+      "description": "Copy post images and video thumbnails to the run key-value store so the URLs do not expire. Turn off to keep the original Facebook CDN URLs.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

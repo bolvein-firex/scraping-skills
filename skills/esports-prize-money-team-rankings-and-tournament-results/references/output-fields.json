@@ -1,0 +1,126 @@
+{
+  "actor": "https://apify.com/xyrelith-data/esports-earnings-prize-money-and-tournament",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "handle",
+      "label": "Handle"
+    },
+    {
+      "field": "teamName",
+      "label": "Team Name"
+    },
+    {
+      "field": "gameName",
+      "label": "Game Name"
+    },
+    {
+      "field": "tournamentName",
+      "label": "Tournament Name"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "game",
+      "label": "Game"
+    },
+    {
+      "field": "totalEarningsUsd",
+      "label": "Total Earnings Usd"
+    },
+    {
+      "field": "totalPrizeMoneyUsd",
+      "label": "Total Prize Money Usd"
+    },
+    {
+      "field": "prizePoolUsd",
+      "label": "Prize Pool Usd"
+    },
+    {
+      "field": "tournamentCount",
+      "label": "Tournament Count"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "league",
+      "label": "League"
+    },
+    {
+      "field": "leagueName",
+      "label": "League Name"
+    },
+    {
+      "field": "playerName",
+      "label": "Player Name"
+    },
+    {
+      "field": "eventName",
+      "label": "Event Name"
+    },
+    {
+      "field": "region",
+      "label": "Region"
+    },
+    {
+      "field": "prizePool",
+      "label": "Prize Pool"
+    },
+    {
+      "field": "totalPrizeUsd",
+      "label": "Total Prize Usd"
+    },
+    {
+      "field": "team1",
+      "label": "Team1"
+    },
+    {
+      "field": "team2",
+      "label": "Team2"
+    },
+    {
+      "field": "matchTime",
+      "label": "Match Time"
+    },
+    {
+      "field": "startTime",
+      "label": "Start Time"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    }
+  ],
+  "all": [
+    "recordType",
+    "handle",
+    "teamName",
+    "gameName",
+    "tournamentName",
+    "country",
+    "game",
+    "totalEarningsUsd",
+    "totalPrizeMoneyUsd",
+    "prizePoolUsd",
+    "tournamentCount",
+    "sourceUrl",
+    "source",
+    "league",
+    "leagueName",
+    "playerName",
+    "eventName",
+    "region",
+    "prizePool",
+    "totalPrizeUsd",
+    "team1",
+    "team2",
+    "matchTime",
+    "startTime",
+    "status"
+  ]
+}

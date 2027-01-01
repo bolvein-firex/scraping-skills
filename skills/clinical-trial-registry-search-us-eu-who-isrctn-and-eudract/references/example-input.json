@@ -1,0 +1,10 @@
+{
+  "source": "auto",
+  "searchQuery": "cancer immunotherapy",
+  "sponsorScope": "lead",
+  "ageRangeUnit": "years",
+  "sort": "relevance",
+  "maxItems": 25,
+  "mode": "search",
+  "locationQuery": "New York, NY"
+}

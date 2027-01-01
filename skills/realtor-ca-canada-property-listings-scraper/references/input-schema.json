@@ -1,0 +1,571 @@
+{
+  "title": "REALTOR.ca Canada Property Listings Scraper Input",
+  "description": "Search Canadian MLS listings on REALTOR.ca by city, province, map bounds, a pasted map URL, or listing IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to target listings.",
+      "editor": "select",
+      "sectionCaption": "Search",
+      "enum": [
+        "search",
+        "mapUrl",
+        "listingIds"
+      ],
+      "enumTitles": [
+        "Search by area or map bounds",
+        "Use pasted REALTOR.ca map URLs",
+        "Look up listing URLs, IDs or MLS numbers"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "location": {
+      "title": "Canadian location",
+      "type": "string",
+      "description": "City, municipality, neighbourhood or province name (mode=search). Examples: `Toronto, Ontario`, `Vancouver`, `New Brunswick`.",
+      "editor": "textfield",
+      "default": "Toronto, Ontario",
+      "prefill": "Toronto, Ontario"
+    },
+    "latitudeMin": {
+      "title": "Minimum latitude",
+      "type": "number",
+      "description": "Southern edge of an explicit map bounding box (mode=search). Supply all four bounds together.",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "latitudeMax": {
+      "title": "Maximum latitude",
+      "type": "number",
+      "description": "Northern edge of an explicit map bounding box (mode=search).",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitudeMin": {
+      "title": "Minimum longitude",
+      "type": "number",
+      "description": "Western edge of an explicit map bounding box (mode=search).",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "longitudeMax": {
+      "title": "Maximum longitude",
+      "type": "number",
+      "description": "Eastern edge of an explicit map bounding box (mode=search).",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "centerLatitude": {
+      "title": "Center latitude",
+      "type": "number",
+      "description": "Latitude of a center point for a radius search (mode=search). Use with centerLongitude and radiusKm.",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "centerLongitude": {
+      "title": "Center longitude",
+      "type": "number",
+      "description": "Longitude of a center point for a radius search (mode=search).",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "radiusKm": {
+      "title": "Radius (km)",
+      "type": "number",
+      "description": "Radius around the center point, in kilometres (mode=search).",
+      "minimum": 0.1,
+      "maximum": 5000
+    },
+    "mapUrls": {
+      "title": "REALTOR.ca map URLs",
+      "type": "array",
+      "description": "One or more realtor.ca map URLs whose bounding box and filters are kept (mode=mapUrl).",
+      "editor": "requestListSources",
+      "default": [],
+      "prefill": []
+    },
+    "listingUrls": {
+      "title": "Listing URLs, IDs or MLS numbers",
+      "type": "array",
+      "description": "realtor.ca listing URLs, bare property IDs, or MLS numbers (mode=listingIds).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "transactionType": {
+      "title": "Transaction type",
+      "type": "string",
+      "description": "For-sale listings, monthly rentals, or recent sales.",
+      "editor": "select",
+      "sectionCaption": "Filters",
+      "enum": [
+        "forSale",
+        "forRent",
+        "sold"
+      ],
+      "enumTitles": [
+        "For sale",
+        "For rent",
+        "Sold"
+      ],
+      "default": "forSale",
+      "prefill": "forSale"
+    },
+    "propertyType": {
+      "title": "Property type",
+      "type": "string",
+      "description": "Residential category or commercial category.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "residential",
+        "condo",
+        "vacantLand",
+        "recreational",
+        "multiFamily",
+        "agriculture",
+        "parking",
+        "commercialAny",
+        "commercialBusiness",
+        "commercialMultiFamily",
+        "commercialRetail",
+        "commercialIndustrial",
+        "commercialOffice",
+        "commercialHospitality",
+        "commercialInstitutional",
+        "commercialVacantLand",
+        "commercialAgriculture"
+      ],
+      "enumTitles": [
+        "Any",
+        "Residential",
+        "Condo / strata",
+        "Vacant land",
+        "Recreational",
+        "Multi-family",
+        "Agriculture",
+        "Parking",
+        "Commercial - any",
+        "Commercial - business",
+        "Commercial - multi-family",
+        "Commercial - retail",
+        "Commercial - industrial",
+        "Commercial - office",
+        "Commercial - hospitality",
+        "Commercial - institutional",
+        "Commercial - vacant land",
+        "Commercial - agriculture"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "buildingType": {
+      "title": "Building type",
+      "type": "string",
+      "description": "Optional building type inside the selected property type.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "house",
+        "rowTownhouse",
+        "apartment",
+        "duplex",
+        "triplex",
+        "fourplex",
+        "gardenHome",
+        "mobileHome",
+        "manufacturedHomeMobile",
+        "specialPurpose",
+        "residentialCommercialMix",
+        "manufacturedHome",
+        "commercialApartment",
+        "twoApartmentHouse",
+        "parkModel",
+        "floathome",
+        "modular"
+      ],
+      "enumTitles": [
+        "Any",
+        "House",
+        "Row / townhouse",
+        "Apartment",
+        "Duplex",
+        "Triplex",
+        "Fourplex",
+        "Garden home",
+        "Mobile home",
+        "Manufactured home / mobile",
+        "Special purpose",
+        "Residential-commercial mix",
+        "Manufactured home",
+        "Commercial apartment",
+        "Two-apartment house",
+        "Park model",
+        "Floathome",
+        "Modular"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "buildingStyle": {
+      "title": "Building style",
+      "type": "string",
+      "description": "Attachment style, such as detached, semi-detached or attached.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "attached",
+        "detached",
+        "semiDetached",
+        "stacked",
+        "link"
+      ],
+      "enumTitles": [
+        "Any",
+        "Attached",
+        "Detached",
+        "Semi-detached",
+        "Stacked",
+        "Link"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "ownershipType": {
+      "title": "Ownership type",
+      "type": "string",
+      "description": "Freehold, condo/strata, timeshare/fractional or leasehold.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "freehold",
+        "condoStrata",
+        "timeshareFractional",
+        "leasehold"
+      ],
+      "enumTitles": [
+        "Any",
+        "Freehold",
+        "Condo / strata",
+        "Timeshare / fractional",
+        "Leasehold"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "parkingType": {
+      "title": "Parking type",
+      "type": "string",
+      "description": "Optional parking facility filter.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "attachedGarage",
+        "integratedGarage",
+        "detachedGarage",
+        "garage",
+        "carport",
+        "underground",
+        "indoor",
+        "open",
+        "covered",
+        "parkingPad",
+        "pavedYard",
+        "boatHouse",
+        "concrete",
+        "heatedGarage",
+        "additionalParking"
+      ],
+      "enumTitles": [
+        "Any",
+        "Attached garage",
+        "Integrated garage",
+        "Detached garage",
+        "Garage",
+        "Carport",
+        "Underground",
+        "Indoor",
+        "Open",
+        "Covered",
+        "Parking pad",
+        "Paved yard",
+        "Boat house",
+        "Concrete",
+        "Heated garage",
+        "Additional parking"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "priceMin": {
+      "title": "Minimum price (CAD)",
+      "type": "number",
+      "description": "Minimum sale price, or minimum monthly rent when transactionType=forRent.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "priceMax": {
+      "title": "Maximum price (CAD)",
+      "type": "number",
+      "description": "Maximum sale price, or maximum monthly rent when transactionType=forRent.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "bedroomsMin": {
+      "title": "Minimum bedrooms",
+      "type": "integer",
+      "description": "Minimum bedrooms (above grade plus below grade).",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bedroomsMax": {
+      "title": "Maximum bedrooms",
+      "type": "integer",
+      "description": "Maximum bedrooms (above grade plus below grade).",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bathroomsMin": {
+      "title": "Minimum bathrooms",
+      "type": "integer",
+      "description": "Minimum total bathrooms.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "bathroomsMax": {
+      "title": "Maximum bathrooms",
+      "type": "integer",
+      "description": "Maximum total bathrooms.",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "interiorSizeMin": {
+      "title": "Minimum interior size (sqft)",
+      "type": "number",
+      "description": "Minimum interior floor area in square feet.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "interiorSizeMax": {
+      "title": "Maximum interior size (sqft)",
+      "type": "number",
+      "description": "Maximum interior floor area in square feet.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "landSizeMin": {
+      "title": "Minimum land size (acres)",
+      "type": "number",
+      "description": "Minimum land size in acres.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "landSizeMax": {
+      "title": "Maximum land size (acres)",
+      "type": "number",
+      "description": "Maximum land size in acres.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "storeysMin": {
+      "title": "Minimum storeys",
+      "type": "integer",
+      "description": "Minimum number of storeys.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "storeysMax": {
+      "title": "Maximum storeys",
+      "type": "integer",
+      "description": "Maximum number of storeys.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "yearBuiltMin": {
+      "title": "Year built from",
+      "type": "integer",
+      "description": "Earliest construction year.",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "yearBuiltMax": {
+      "title": "Year built to",
+      "type": "integer",
+      "description": "Latest construction year.",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "maintenanceFeeMin": {
+      "title": "Minimum maintenance fee (CAD/month)",
+      "type": "number",
+      "description": "Minimum monthly maintenance or condo fee.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "maintenanceFeeMax": {
+      "title": "Maximum maintenance fee (CAD/month)",
+      "type": "number",
+      "description": "Maximum monthly maintenance or condo fee.",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "propertyTaxMin": {
+      "title": "Minimum annual property tax (CAD)",
+      "type": "number",
+      "description": "Minimum annual property tax.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "propertyTaxMax": {
+      "title": "Maximum annual property tax (CAD)",
+      "type": "number",
+      "description": "Maximum annual property tax.",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "numberOfUnitsMin": {
+      "title": "Minimum units",
+      "type": "integer",
+      "description": "Minimum number of units, for multi-family and commercial buildings.",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "numberOfUnitsMax": {
+      "title": "Maximum units",
+      "type": "integer",
+      "description": "Maximum number of units, for multi-family and commercial buildings.",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "string",
+      "description": "Free-text terms such as `waterfront`, `pool` or `garage`.",
+      "editor": "textfield"
+    },
+    "listedSince": {
+      "title": "Listed since",
+      "type": "string",
+      "description": "Only listings added on or after this date (YYYY-MM-DD).",
+      "editor": "textfield"
+    },
+    "openHousesOnly": {
+      "title": "Open houses only",
+      "type": "boolean",
+      "description": "Only listings with an open house in the selected window. Defaults to the next 7 days.",
+      "default": false,
+      "prefill": false
+    },
+    "openHouseFrom": {
+      "title": "Open house from",
+      "type": "string",
+      "description": "Earliest open-house date (YYYY-MM-DD). Used with openHousesOnly.",
+      "editor": "textfield"
+    },
+    "openHouseTo": {
+      "title": "Open house to",
+      "type": "string",
+      "description": "Latest open-house date (YYYY-MM-DD). Used with openHousesOnly.",
+      "editor": "textfield"
+    },
+    "soldWithinDays": {
+      "title": "Sold within days",
+      "type": "string",
+      "description": "Recency window for sold listings (transactionType=sold).",
+      "editor": "select",
+      "enum": [
+        "7",
+        "14",
+        "30",
+        "90",
+        "180",
+        "365"
+      ],
+      "enumTitles": [
+        "7 days",
+        "14 days",
+        "30 days",
+        "90 days",
+        "6 months",
+        "1 year"
+      ],
+      "default": "30",
+      "prefill": "30"
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Order of the returned listings.",
+      "editor": "select",
+      "enum": [
+        "newest",
+        "oldest",
+        "priceLow",
+        "priceHigh"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Oldest first",
+        "Lowest price first",
+        "Highest price first"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "maxItems": {
+      "title": "Maximum listings",
+      "type": "integer",
+      "description": "Stop after this many listings. Large markets are split into map tiles automatically.",
+      "editor": "number",
+      "sectionCaption": "Output",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 50,
+      "prefill": 3
+    },
+    "includeDetails": {
+      "title": "Fetch full listing details",
+      "type": "boolean",
+      "description": "Visit each listing page for the description, property tax, condo fees, appliances, heating/cooling, room dimensions and the full photo set. Adds one request per listing.",
+      "default": true,
+      "prefill": false
+    },
+    "sweepGaps": {
+      "title": "Sweep pagination gaps",
+      "type": "boolean",
+      "description": "Re-read each map tile from the opposite sort direction to catch listings that shift between pages while a large search is running.",
+      "default": true,
+      "prefill": false
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "English or French listing content.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "fr"
+      ],
+      "enumTitles": [
+        "English",
+        "French"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional proxy override. The actor automatically selects a working connection and needs no proxy setup.",
+      "editor": "proxy",
+      "sectionCaption": "Connection"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}
