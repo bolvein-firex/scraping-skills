@@ -1,11 +1,11 @@
 ---
 name: google-news-keyword-and-full-text-article-scraper
-description: "Search Google News by keyword or topic, convert Google News URLs and RSS feeds, and extract article text. Returns clean titles, real publisher URLs, canonical-URL deduplication, date-correct results, and a per-record extraction status instead of silent nulls. Output fields: title, source, domain, publishedAt, url and more, as JSON rows. Use it for requests like \"Google News keyword scraper\", or a CSV/JSON export of public Google News data."
+description: "Search Google News and Bing News by keyword, topic or trading-card preset, or query Cardlines card news, and get clean headlines, real publisher links, publish dates and full article text, deduplicated and filtered by sport, player, set or brand. Output fields: title, source, domain, publishedAt, url and more, as JSON rows. Use it for requests like \"Google News scraper\", or a CSV/JSON export of public Google News data."
 ---
 
-# Google News Keyword & Full-Text Article Scraper
+# Google News & Bing News Article Scraper with Full Text
 
-Search Google News by keyword or topic, convert Google News URLs and RSS feeds, and extract article text. Returns clean titles, real publisher URLs, canonical-URL deduplication, date-correct results, and a per-record extraction status instead of silent nulls.
+Search Google News and Bing News by keyword, topic or trading-card preset, or query Cardlines card news, and get clean headlines, real publisher links, publish dates and full article text, deduplicated and filtered by sport, player, set or brand.
 
 - Actor: https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper (ID `nimbryxo-studio~google-news-keyword-and-full-text-article-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-news-keyword-and-full-text-article-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Google News keyword scraper
+- Google News scraper
 - a repeatable export of public Google News data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

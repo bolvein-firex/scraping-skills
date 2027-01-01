@@ -1,11 +1,11 @@
 ---
 name: tripadvisor-hotel-restaurant-and-attraction-finder
-description: "Search Tripadvisor by phrase, read place details from URLs or IDs, and export reviews with rating, language, traveler type, month, keyword and sort filters. Output fields: name, title, rating, reviewCount, ranking and more, as JSON rows. Use it for requests like \"TripAdvisor hotel, restaurant\", or a CSV/JSON export of public TripAdvisor data."
+description: "Search Tripadvisor hotels, restaurants and attractions with full reviews, discover Atlas Obscura offbeat places, find DogTrekker pet-friendly lodging, trails and parks, and pull OpenStreetMap POIs plus MICHELIN Guide restaurants with awards, cuisines, hours and booking links. Output fields: name, title, rating, reviewCount, ranking and more, as JSON rows. Use it for requests like \"Tripadvisor, atlas obscura\", or a CSV/JSON export of public TripAdvisor data."
 ---
 
-# TripAdvisor Hotel, Restaurant & Attraction Finder
+# Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder
 
-Search Tripadvisor by phrase, read place details from URLs or IDs, and export reviews with rating, language, traveler type, month, keyword and sort filters.
+Search Tripadvisor hotels, restaurants and attractions with full reviews, discover Atlas Obscura offbeat places, find DogTrekker pet-friendly lodging, trails and parks, and pull OpenStreetMap POIs plus MICHELIN Guide restaurants with awards, cuisines, hours and booking links.
 
 - Actor: https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder (ID `nimbryxo-studio~tripadvisor-hotel-restaurant-and-attraction-finder`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/tripadvisor-hotel-restaurant-and-attraction-finder/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- TripAdvisor hotel, restaurant
+- Tripadvisor, atlas obscura
 - a repeatable export of public TripAdvisor data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

@@ -1,11 +1,11 @@
 ---
 name: imdb-top-charts-and-advanced-title-search
-description: "Search IMDb titles, export charts like the Top 250, fetch titles by ID, run advanced filters, collect reviews, and list TV episodes with cast, awards, box office, keywords, companies, AKAs and trailers. Output fields: title, year, rating, ratingCount, authorRating and more, as JSON rows. Use it for requests like \"IMDb search, charts, reviews scraper\", or a CSV/JSON export of public IMDb data."
+description: "Search IMDb titles, charts, reviews and episodes, and add Rotten Tomatoes Tomatometer and audience scores, Metacritic Metascores and TMDB discover and trending lists, with cast, genres, awards, box office and release data for movies and TV. Output fields: title, year, rating, ratingCount, authorRating and more, as JSON rows. Use it for requests like \"IMDb, rotten tomatoes scraper\", or a CSV/JSON export of public IMDb data."
 ---
 
-# IMDb Search, Charts, Reviews & Episodes Scraper
+# IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper
 
-Search IMDb titles, export charts like the Top 250, fetch titles by ID, run advanced filters, collect reviews, and list TV episodes with cast, awards, box office, keywords, companies, AKAs and trailers.
+Search IMDb titles, charts, reviews and episodes, and add Rotten Tomatoes Tomatometer and audience scores, Metacritic Metascores and TMDB discover and trending lists, with cast, genres, awards, box office and release data for movies and TV.
 
 - Actor: https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search (ID `nimbryxo-studio~imdb-top-charts-and-advanced-title-search`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/imdb-top-charts-and-advanced-title-search/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- IMDb search, charts, reviews scraper
+- IMDb, rotten tomatoes scraper
 - a repeatable export of public IMDb data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

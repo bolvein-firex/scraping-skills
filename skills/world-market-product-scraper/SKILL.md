@@ -1,11 +1,11 @@
 ---
 name: world-market-product-scraper
-description: "Collect Cost Plus World Market products with the exact lowest current price, sale and clearance savings, original price, ratings, image galleries, SKU and variant options, and optional per-store pickup status. Search by keyword, browse a department or collection, or paste product URLs. Output fields: title, price, originalPrice, saleBadge, rating and more, as JSON rows. Use it for requests like \"World Market product scraper\", or a CSV/JSON export of public World Market data."
+description: "Scrape World Market, Panduro, Clas Ohlson, Rusta, IKEA and Sostrene Grene home decor and craft catalogs. Get live prices, sale savings, ratings, images, SKUs, variants and stock or pickup status. Output fields: title, price, originalPrice, saleBadge, rating and more, as JSON rows. Use it for requests like \"World market, panduro, IKEA scraper\", or a CSV/JSON export of public World Market data."
 ---
 
-# World Market Product Scraper
+# World Market, Panduro, IKEA & Nordic Craft Product Scraper
 
-Collect Cost Plus World Market products with the exact lowest current price, sale and clearance savings, original price, ratings, image galleries, SKU and variant options, and optional per-store pickup status. Search by keyword, browse a department or collection, or paste product URLs.
+Scrape World Market, Panduro, Clas Ohlson, Rusta, IKEA and Sostrene Grene home decor and craft catalogs. Get live prices, sale savings, ratings, images, SKUs, variants and stock or pickup status.
 
 - Actor: https://apify.com/nimbryxo-studio/world-market-product-scraper (ID `nimbryxo-studio~world-market-product-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/world-market-product-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- World Market product scraper
+- World market, panduro, IKEA scraper
 - a repeatable export of public World Market data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

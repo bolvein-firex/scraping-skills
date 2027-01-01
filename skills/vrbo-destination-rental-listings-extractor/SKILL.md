@@ -1,11 +1,11 @@
 ---
 name: vrbo-destination-rental-listings-extractor
-description: "Search Vrbo rentals by destination, dates, guests or price, or fetch properties by URL/ID. Get prices, ratings, reviews, availability, rooms, amenities, photos, address, house rules and landmarks, plus partner storefronts. Use it for requests like \"Vrbo destination rental listings scraper\", or a CSV/JSON export of public Vrbo data."
+description: "Search vacation rentals on Vrbo, Evolve and Airbnb by destination, dates, guests and price, plus RedWeek timeshare resort rentals and resales, with nightly prices, fees, ratings, reviews, bedrooms, amenities, photos and availability. Use it for requests like \"Vrbo, evolve, RedWeek\", or a CSV/JSON export of public Airbnb data."
 ---
 
-# Vrbo Destination Rental Listings Extractor
+# Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings
 
-Search Vrbo rentals by destination, dates, guests or price, or fetch properties by URL/ID. Get prices, ratings, reviews, availability, rooms, amenities, photos, address, house rules and landmarks, plus partner storefronts.
+Search vacation rentals on Vrbo, Evolve and Airbnb by destination, dates, guests and price, plus RedWeek timeshare resort rentals and resales, with nightly prices, fees, ratings, reviews, bedrooms, amenities, photos and availability.
 
 - Actor: https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor (ID `nimbryxo-studio~vrbo-destination-rental-listings-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/vrbo-destination-rental-listings-extractor/
@@ -20,8 +20,8 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Vrbo destination rental listings scraper
-- a repeatable export of public Vrbo data as CSV or JSON
+- Vrbo, evolve, RedWeek
+- a repeatable export of public Airbnb data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
 

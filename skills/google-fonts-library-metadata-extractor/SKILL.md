@@ -1,11 +1,11 @@
 ---
 name: google-fonts-library-metadata-extractor
-description: "Search, filter, and export the Google Fonts library: categories, weights, variable axes, subsets, designers, sparse popularity/trending, license/attribution, self-hosting woff2/TTF URLs with unicode ranges, and Material icon metadata. Output fields: family, category, isVariable, weights, subsets and more, as JSON rows. Use it for requests like \"Google fonts library metadata scraper\", or a CSV/JSON export of public Google data."
+description: "Search and export Google Fonts metadata — categories, weights, variable axes, subsets, designers, popularity and icons — plus DaFont, Fontsource, Fontshare and 1001 Fonts by keyword, theme, category or author, with licenses, download stats, CSS/woff2/TTF files and detail-page fields. Output fields: family, category, isVariable, weights, subsets and more, as JSON rows. Use it for requests like \"Google fonts\", or a CSV/JSON export of public Google data."
 ---
 
-# Google Fonts Library Metadata Extractor
+# Google Fonts & DaFont Typeface Library Explorer
 
-Search, filter, and export the Google Fonts library: categories, weights, variable axes, subsets, designers, sparse popularity/trending, license/attribution, self-hosting woff2/TTF URLs with unicode ranges, and Material icon metadata.
+Search and export Google Fonts metadata — categories, weights, variable axes, subsets, designers, popularity and icons — plus DaFont, Fontsource, Fontshare and 1001 Fonts by keyword, theme, category or author, with licenses, download stats, CSS/woff2/TTF files and detail-page fields.
 
 - Actor: https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor (ID `nimbryxo-studio~google-fonts-library-metadata-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-fonts-library-metadata-extractor/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Google fonts library metadata scraper
+- Google fonts
 - a repeatable export of public Google data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

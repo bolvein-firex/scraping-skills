@@ -1,11 +1,11 @@
 ---
 name: yelp-business-search-and-review-scraper
-description: "Collect Yelp business profiles and deep review histories by keyword search, category, or direct business URL. Get ratings, hours, contact details, photos, owner replies, and reviewer metadata. Output fields: name, rating, reviewCount, price, phone and more, as JSON rows. Use it for requests like \"Yelp business profiles scraper\", or a CSV/JSON export of public Yelp data."
+description: "Scrape Yelp business profiles and full review histories plus Roaming Hunger food trucks, caterers and OpenStreetMap local food businesses: ratings, hours, contacts, photos, menus and booking details. Output fields: name, rating, reviewCount, price, phone and more, as JSON rows. Use it for requests like \"Yelp business reviews\", or a CSV/JSON export of public Yelp data."
 ---
 
-# Yelp Business Profiles & Review History Extractor
+# Yelp Business Reviews & Food Truck Vendor Directory
 
-Collect Yelp business profiles and deep review histories by keyword search, category, or direct business URL. Get ratings, hours, contact details, photos, owner replies, and reviewer metadata.
+Scrape Yelp business profiles and full review histories plus Roaming Hunger food trucks, caterers and OpenStreetMap local food businesses: ratings, hours, contacts, photos, menus and booking details.
 
 - Actor: https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper (ID `nimbryxo-studio~yelp-business-search-and-review-scraper`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/yelp-business-search-and-review-scraper/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Yelp business profiles scraper
+- Yelp business reviews
 - a repeatable export of public Yelp data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

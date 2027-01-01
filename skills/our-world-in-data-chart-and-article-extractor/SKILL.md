@@ -1,11 +1,11 @@
 ---
 name: our-world-in-data-chart-and-article-extractor
-description: "Search OWID articles by keyword, topic, author and date; discover charts by topic or country; download any chart's metadata and full dataset with column, country and year filters; and build country profiles with their available indicators. Output fields: title, authors, publishedAt, articleUrl, chartSlug and more, as JSON rows. Use it for requests like \"Our world in data chart scraper\", or a CSV/JSON export of public Our data."
+description: "Search Our World in Data articles and charts and download full chart datasets, plus CDC WONDER US mortality and natality statistics, Carbon Monitor daily CO2 emissions, and World Bank, Eurostat, WHO and IMF indicator series. Output fields: title, authors, publishedAt, articleUrl, chartSlug and more, as JSON rows. Use it for requests like \"Our world in data charts, CDC WONDER\", or a CSV/JSON export of public Our data."
 ---
 
-# Our World in Data Chart & Article Extractor
+# Our World in Data Charts, CDC WONDER & CO2 Data
 
-Search OWID articles by keyword, topic, author and date; discover charts by topic or country; download any chart's metadata and full dataset with column, country and year filters; and build country profiles with their available indicators.
+Search Our World in Data articles and charts and download full chart datasets, plus CDC WONDER US mortality and natality statistics, Carbon Monitor daily CO2 emissions, and World Bank, Eurostat, WHO and IMF indicator series.
 
 - Actor: https://apify.com/nimbryxo-studio/our-world-in-data-chart-and-article-extractor (ID `nimbryxo-studio~our-world-in-data-chart-and-article-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/our-world-in-data-chart-and-article-extractor/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Our world in data chart scraper
+- Our world in data charts, CDC WONDER
 - a repeatable export of public Our data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

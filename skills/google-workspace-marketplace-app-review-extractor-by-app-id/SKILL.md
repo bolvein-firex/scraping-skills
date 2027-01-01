@@ -1,11 +1,11 @@
 ---
 name: google-workspace-marketplace-app-review-extractor-by-app-id
-description: "Extract public Google Workspace Marketplace reviews for one or more apps by App ID or URL: star rating, review text, date, reviewer, helpful votes and developer replies, with language, rating, date and keyword filters plus correct pagination. Output fields: appName, rating, reviewText, reviewDate, reviewerName and more, as JSON rows. Use it for requests like \"Google workspace marketplace app review scraper\", or a CSV/JSON export of public Google data."
+description: "Extract public reviews from Google Workspace, Atlassian, monday.com, Shopify, Chrome, Wix, Xero, Zoho, Sage and WordPress.org apps by ID or URL: stars, text, dates, reviewers, helpful votes, hosting, replies, app context and filters. Output fields: appName, rating, reviewText, reviewDate, reviewerName and more, as JSON rows. Use it for requests like \"Google workspace, atlassian, monday scraper\", or a CSV/JSON export of public Google data."
 ---
 
-# Google Workspace Marketplace App Review Extractor
+# Google Workspace, Atlassian, Monday & More App Review Extractor
 
-Extract public Google Workspace Marketplace reviews for one or more apps by App ID or URL: star rating, review text, date, reviewer, helpful votes and developer replies, with language, rating, date and keyword filters plus correct pagination.
+Extract public reviews from Google Workspace, Atlassian, monday.com, Shopify, Chrome, Wix, Xero, Zoho, Sage and WordPress.org apps by ID or URL: stars, text, dates, reviewers, helpful votes, hosting, replies, app context and filters.
 
 - Actor: https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor (ID `nimbryxo-studio~google-workspace-marketplace-app-review-extractor`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/google-workspace-marketplace-app-review-extractor-by-app-id/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Google workspace marketplace app review scraper
+- Google workspace, atlassian, monday scraper
 - a repeatable export of public Google data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.

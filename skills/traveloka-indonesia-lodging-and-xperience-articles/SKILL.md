@@ -1,11 +1,11 @@
 ---
 name: traveloka-indonesia-lodging-and-xperience-articles
-description: "Collect Traveloka lodging listings with ratings, prices, optional detail fields and recent reviews, plus Xperience articles with authors, dates, full body text and related reads. Output fields: name, title, starRating, userRating, numReviews and more, as JSON rows. Use it for requests like \"Traveloka indonesia lodging\", or a CSV/JSON export of public Traveloka data."
+description: "Get Indonesian and Southeast Asian hotel listings from Traveloka, RedDoorz, tiket.com and OYO with nightly prices, ratings, facilities, coordinates and reviews, plus Traveloka Xperience travel articles with authors, dates and full text. Output fields: name, title, starRating, userRating, numReviews and more, as JSON rows. Use it for requests like \"Traveloka & RedDoorz hotel rates, reviews & travel guides\", or a CSV/JSON export of public Traveloka data."
 ---
 
-# Traveloka Indonesia Lodging & Xperience Articles
+# Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides
 
-Collect Traveloka lodging listings with ratings, prices, optional detail fields and recent reviews, plus Xperience articles with authors, dates, full body text and related reads.
+Get Indonesian and Southeast Asian hotel listings from Traveloka, RedDoorz, tiket.com and OYO with nightly prices, ratings, facilities, coordinates and reviews, plus Traveloka Xperience travel articles with authors, dates and full text.
 
 - Actor: https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles (ID `nimbryxo-studio~traveloka-indonesia-lodging-and-xperience-articles`)
 - n8n workflow for the same Actor: https://scraperfinder.com/n8n/traveloka-indonesia-lodging-and-xperience-articles/
@@ -20,7 +20,7 @@ Short video breakdown:
 
 Use this skill when the user wants:
 
-- Traveloka indonesia lodging
+- Traveloka & RedDoorz hotel rates, reviews & travel guides
 - a repeatable export of public Traveloka data as CSV or JSON
 
 Do not use it for private, login-protected or paywalled data.
