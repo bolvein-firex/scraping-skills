@@ -1,0 +1,65 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/account-signals-intelligence",
+  "source": "dataset-schema",
+  "build": "1.0.10",
+  "shown": [
+    {
+      "field": "sourceName",
+      "label": "Source Name"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "fullName",
+      "label": "Full Name"
+    },
+    {
+      "field": "postText",
+      "label": "Post Text"
+    },
+    {
+      "field": "openRolesTotal",
+      "label": "Open Roles Total"
+    },
+    {
+      "field": "newRoles24h",
+      "label": "New Roles24h"
+    },
+    {
+      "field": "whyNowScore",
+      "label": "Why Now Score"
+    },
+    {
+      "field": "changeType",
+      "label": "Change Type"
+    },
+    {
+      "field": "pathScore",
+      "label": "Path Score"
+    },
+    {
+      "field": "matchScore",
+      "label": "Match Score"
+    },
+    {
+      "field": "skill",
+      "label": "Skill"
+    }
+  ],
+  "all": [
+    "recordType",
+    "sourceName",
+    "companyName",
+    "fullName",
+    "postText",
+    "openRolesTotal",
+    "newRoles24h",
+    "whyNowScore",
+    "changeType",
+    "pathScore",
+    "matchScore",
+    "skill"
+  ]
+}

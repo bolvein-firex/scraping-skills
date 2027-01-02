@@ -1,0 +1,251 @@
+{
+  "title": "Taiwan Forums Scraper Input",
+  "description": "Scrape PTT boards, PTT search results, PTT articles and pushes, or Dcard forums, feeds, search results, posts and comments. No login, cookie or API key is needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. PTT modes read ptt.cc pages; Dcard modes read Dcard's public JSON API. Detail modes always return the full post and its comments.",
+      "editor": "select",
+      "enum": [
+        "pttBoard",
+        "pttSearch",
+        "pttPost",
+        "dcardFeed",
+        "dcardForum",
+        "dcardSearch",
+        "dcardPost",
+        "dcardForums"
+      ],
+      "enumTitles": [
+        "PTT board posts",
+        "PTT board search",
+        "PTT article URLs + pushes",
+        "Dcard popular / latest feed",
+        "Dcard forum posts",
+        "Dcard keyword search",
+        "Dcard post URLs + comments",
+        "Dcard forum directory"
+      ],
+      "default": "pttBoard",
+      "prefill": "pttBoard",
+      "sectionCaption": "Mode",
+      "sectionDescription": "Pick one task. The platform sections below apply to the matching modes."
+    },
+    "pttBoards": {
+      "title": "PTT boards",
+      "type": "array",
+      "description": "Board names such as Stock, Gossiping, Tech_Job or Baseball, or full board URLs. Used by pttBoard and pttSearch. Board names are case-sensitive.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "Stock"
+      ],
+      "prefill": [
+        "Stock"
+      ],
+      "sectionCaption": "PTT",
+      "sectionDescription": "Boards, search terms and article links for the three PTT modes."
+    },
+    "pttSearchQueries": {
+      "title": "PTT search queries",
+      "type": "array",
+      "description": "One query per line, run inside each PTT board. Plain keywords match titles and bodies; PTT operators work too, for example author:Lime5566 or thread:[新聞]. Chinese keywords work as-is.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "台積電"
+      ],
+      "prefill": [
+        "台積電"
+      ]
+    },
+    "pttPostUrls": {
+      "title": "PTT article URLs",
+      "type": "array",
+      "description": "Full ptt.cc article links, one per line (pttPost mode). Accepts www.ptt.cc and ptt.cc.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "dcardForums": {
+      "title": "Dcard forums",
+      "type": "array",
+      "description": "Forum aliases such as talk, mood, relationship, 3c, stock or food, forum names such as 心情, or forum URLs, used by dcardForum. dcardFeed always reads the all-forum feed. dcardForum falls back to talk when empty.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "talk"
+      ],
+      "prefill": [
+        "talk"
+      ],
+      "sectionCaption": "Dcard",
+      "sectionDescription": "Forums, sort order, search terms and post links for the five Dcard modes."
+    },
+    "dcardFeedSort": {
+      "title": "Dcard feed order",
+      "type": "string",
+      "description": "Popular (熱門) or latest (最新) for dcardFeed and dcardForum.",
+      "editor": "select",
+      "enum": [
+        "popular",
+        "latest"
+      ],
+      "enumTitles": [
+        "Popular",
+        "Latest"
+      ],
+      "default": "popular",
+      "prefill": "popular"
+    },
+    "dcardSearchQueries": {
+      "title": "Dcard search queries",
+      "type": "array",
+      "description": "Keywords for Dcard post search, one per line (dcardSearch mode). Traditional Chinese keywords match best.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "台積電"
+      ],
+      "prefill": [
+        "台積電"
+      ]
+    },
+    "dcardPostUrls": {
+      "title": "Dcard post URLs or IDs",
+      "type": "array",
+      "description": "Dcard thread links such as https://www.dcard.tw/f/talk/p/262559678 or numeric post IDs, one per line (dcardPost mode).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "dcardForumQuery": {
+      "title": "Filter the forum directory",
+      "type": "string",
+      "description": "Keep only Dcard forums whose alias, name or description contains this text (dcardForums mode). Leave empty for all forums.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "includeContent": {
+      "title": "Include full post text",
+      "type": "boolean",
+      "description": "List, feed and search modes only look at summary rows by default. Turn this on to open each post and add its full text, media and complete engagement data. Detail modes always include it.",
+      "default": false,
+      "prefill": false,
+      "sectionCaption": "Detail and comments",
+      "sectionDescription": "Control how much post detail is collected. Detail modes include the full post automatically."
+    },
+    "includeComments": {
+      "title": "Include comments",
+      "type": "boolean",
+      "description": "Add every PTT push (推/噓/→) or Dcard comment floor. For list, feed and search modes this opens each post. Detail modes always include the full comment set.",
+      "default": false,
+      "prefill": false
+    },
+    "commentSort": {
+      "title": "Dcard comment order",
+      "type": "string",
+      "description": "Chronological floor order (B1, B2, ...) or Dcard's popular order. Dcard returns only its top comments in popular order (usually 3); PTT pushes always stay in floor order.",
+      "editor": "select",
+      "enum": [
+        "chronological",
+        "popular"
+      ],
+      "enumTitles": [
+        "Chronological (floor order)",
+        "Popular first"
+      ],
+      "default": "chronological",
+      "prefill": "chronological"
+    },
+    "maxCommentsPerPost": {
+      "title": "Maximum comments per post",
+      "type": "integer",
+      "description": "Upper bound on comments attached to one post. 0 means all (capped at 1000). PTT pushes are ordered by floor; Dcard comments follow the order selected above.",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "dateFrom": {
+      "title": "Posted on or after",
+      "type": "string",
+      "description": "Keep posts created on or after this date. Accepts YYYY-MM-DD, a full ISO timestamp, or a relative window such as 24h, 7d or 4w. Leave empty for no lower bound.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "",
+      "sectionCaption": "Filters",
+      "sectionDescription": "Date, NSFW, pinned and IP filters apply to list, feed, search and detail modes."
+    },
+    "dateTo": {
+      "title": "Posted on or before",
+      "type": "string",
+      "description": "Keep posts created on or before this date. Same formats as the lower bound; a plain date includes the whole day.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "includeNsfw": {
+      "title": "Include NSFW Dcard posts",
+      "type": "boolean",
+      "description": "Dcard 18+ posts are skipped by default. Turn this on to keep them; the isNsfw flag is always returned for Dcard records.",
+      "default": false,
+      "prefill": false
+    },
+    "includePinned": {
+      "title": "Include pinned PTT announcements",
+      "type": "boolean",
+      "description": "PTT board and search pages put board rules and announcements below the normal posts. They are skipped by default.",
+      "default": false,
+      "prefill": false
+    },
+    "includeAuthorIp": {
+      "title": "Include PTT author and push IPs",
+      "type": "boolean",
+      "description": "Off by default. When on, the poster IP from the article footer and any IP printed in push timestamps are returned in the ip field. IP addresses are personal data under Taiwan's PDPA; you are responsible for lawful use.",
+      "default": false,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Total post or forum rows to save across every board, forum and query in the run.",
+      "default": 50,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 5000,
+      "sectionCaption": "Run limits",
+      "sectionDescription": "Stop conditions for pagination and output size."
+    },
+    "maxPages": {
+      "title": "Maximum pages per source",
+      "type": "integer",
+      "description": "Page cap for each board, forum progress, search query or Dcard search query. Each page is one request (plus per-post detail requests when enrichment is on).",
+      "default": 10,
+      "prefill": 1,
+      "minimum": 1,
+      "maximum": 100
+    }
+  }
+}

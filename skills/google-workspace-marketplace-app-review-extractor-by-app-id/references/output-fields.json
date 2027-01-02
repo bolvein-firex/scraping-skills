@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "3.0.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "reviewId",
       "label": "Review ID"
@@ -20,6 +24,10 @@
       "label": "Stars"
     },
     {
+      "field": "reviewTitle",
+      "label": "Title"
+    },
+    {
       "field": "reviewText",
       "label": "Review"
     },
@@ -32,8 +40,16 @@
       "label": "Reviewer"
     },
     {
+      "field": "reviewerNameInitials",
+      "label": "Reviewer initials"
+    },
+    {
       "field": "helpfulCount",
       "label": "Helpful"
+    },
+    {
+      "field": "hosting",
+      "label": "Hosting"
     },
     {
       "field": "hasDeveloperReply",
@@ -45,14 +61,18 @@
     }
   ],
   "all": [
+    "source",
     "reviewId",
     "appName",
     "appId",
     "rating",
+    "reviewTitle",
     "reviewText",
     "reviewDate",
     "reviewerName",
+    "reviewerNameInitials",
     "helpfulCount",
+    "hosting",
     "hasDeveloperReply",
     "reviewLanguage",
     "scrapedAt"

@@ -1,0 +1,425 @@
+{
+  "title": "Goldin Auctions Scraper Input",
+  "description": "Choose what to collect: live or upcoming Goldin lots, the sold-price archive, the auction calendar, or specific lot URLs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Lots searches live/upcoming inventory; Sold prices searches the historical comps archive; Auctions lists auction events; By URLs resolves individual Goldin lot links.",
+      "editor": "select",
+      "enum": [
+        "lots",
+        "soldPrices",
+        "auctions",
+        "byUrls"
+      ],
+      "enumTitles": [
+        "Lots (live, upcoming or sold)",
+        "Sold prices (comps)",
+        "Auctions (calendar)",
+        "By lot URLs"
+      ],
+      "default": "lots",
+      "prefill": "lots"
+    },
+    "searchQuery": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Player, set, card, team or grader words to search for. Leave empty to browse all matching lots. Used by mode=lots and mode=soldPrices. In mode=auctions it filters auction titles.",
+      "sectionCaption": "Search",
+      "prefill": "Michael Jordan",
+      "editor": "textfield"
+    },
+    "lotUrls": {
+      "title": "Lot URLs or slugs",
+      "type": "array",
+      "description": "Goldin item links (goldin.co/item/...), legacy /auctions/ links, or bare meta slugs. Used by mode=byUrls.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": []
+    },
+    "auctionId": {
+      "title": "Auction ID",
+      "type": "string",
+      "description": "Restrict lots to one Goldin auction ID (mode=lots or mode=soldPrices).",
+      "sectionCaption": "Filters",
+      "editor": "textfield"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string",
+      "description": "Lot status. In mode=lots: live, upcoming or all (sold is accepted and switches to the sold archive). In mode=soldPrices it is always sold. In mode=auctions: live, upcoming, sold (completed) or all.",
+      "editor": "select",
+      "enum": [
+        "live",
+        "upcoming",
+        "sold",
+        "all"
+      ],
+      "enumTitles": [
+        "Live / open for bidding",
+        "Upcoming",
+        "Sold / completed",
+        "All"
+      ],
+      "default": "live",
+      "prefill": "live"
+    },
+    "auctionType": {
+      "title": "Auction type",
+      "type": "string",
+      "description": "Goldin sale format.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "Weekly",
+        "Elite",
+        "Thematic",
+        "Fixed_Price"
+      ],
+      "enumTitles": [
+        "All types",
+        "Weekly",
+        "Elite",
+        "Thematic",
+        "Fixed price / Buy Now"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Goldin category filter. `all` leaves it open.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "Sport",
+        "Non-Sport",
+        "Sports Cards",
+        "Sports Memorabilia",
+        "Treasures From The PSA Vault",
+        "Full Tickets & Stubs",
+        "Collectible Shoes",
+        "Game-Used Memorabilia",
+        "Game Used Memorabilia",
+        "Art and Documents",
+        "Books",
+        "Comics",
+        "Coins",
+        "Toys",
+        "Video Games",
+        "Entertainment",
+        "Experience"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Sport",
+        "Non-Sport",
+        "Sports cards",
+        "Sports memorabilia",
+        "PSA Vault",
+        "Tickets & stubs",
+        "Shoes",
+        "Game-used memorabilia",
+        "Game used memorabilia",
+        "Art & documents",
+        "Books",
+        "Comics",
+        "Coins",
+        "Toys",
+        "Video games",
+        "Entertainment",
+        "Experiences"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "subCategory": {
+      "title": "Sub-category",
+      "type": "string",
+      "description": "Goldin sub-category such as Basketball, Pokemon or Watches. `all` leaves it open.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "Baseball",
+        "Basketball",
+        "Football",
+        "Hockey",
+        "Soccer",
+        "Golf",
+        "Tennis",
+        "Racing",
+        "Olympics",
+        "Boxing",
+        "Boxing/MMA",
+        "Wrestling",
+        "Multi-Sport",
+        "Pokemon",
+        "One Piece",
+        "Magic The Gathering",
+        "Yu-Gi-Oh!",
+        "Disney Lorcana",
+        "Star Wars",
+        "Marvel",
+        "DC",
+        "Anime",
+        "Music",
+        "Watches",
+        "Other"
+      ],
+      "enumTitles": [
+        "All sub-categories",
+        "Baseball",
+        "Basketball",
+        "Football",
+        "Hockey",
+        "Soccer",
+        "Golf",
+        "Tennis",
+        "Racing",
+        "Olympics",
+        "Boxing",
+        "Boxing / MMA",
+        "Wrestling",
+        "Multi-sport",
+        "Pokémon",
+        "One Piece",
+        "Magic: The Gathering",
+        "Yu-Gi-Oh!",
+        "Disney Lorcana",
+        "Star Wars",
+        "Marvel",
+        "DC",
+        "Anime",
+        "Music",
+        "Watches",
+        "Other"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "itemType": {
+      "title": "Item type",
+      "type": "string",
+      "description": "Kind of collectible.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "Single Cards",
+        "Graded Magazines",
+        "Cases/Boxes/Packs",
+        "Memorabilia",
+        "Sets and Collections",
+        "Comics",
+        "Video Games",
+        "Tickets and Passes",
+        "Jerseys",
+        "Photos",
+        "Original/Vintage Photos",
+        "Original / Vintage Photos",
+        "Signed Photos/Prints",
+        "Game-Used Memorabilia",
+        "Programs and Publications",
+        "Watches",
+        "Coins and Currency",
+        "Other"
+      ],
+      "enumTitles": [
+        "All item types",
+        "Single cards",
+        "Graded magazines",
+        "Cases / boxes / packs",
+        "Memorabilia",
+        "Sets & collections",
+        "Comics",
+        "Video games",
+        "Tickets & passes",
+        "Jerseys",
+        "Photos",
+        "Vintage photos",
+        "Vintage photos (spaced)",
+        "Signed photos & prints",
+        "Game-used memorabilia",
+        "Programs & publications",
+        "Watches",
+        "Coins & currency",
+        "Other"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "grader": {
+      "title": "Grading company",
+      "type": "string",
+      "description": "Certification / grading company filter. `all` leaves it open.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "PSA",
+        "PSA/DNA",
+        "BGS",
+        "Beckett",
+        "SGC",
+        "CGC",
+        "CGC Signature Series",
+        "CSG",
+        "JSA",
+        "WATA",
+        "TAG",
+        "HGA",
+        "Ungraded",
+        "Other"
+      ],
+      "enumTitles": [
+        "All graders",
+        "PSA",
+        "PSA/DNA",
+        "BGS",
+        "Beckett",
+        "SGC",
+        "CGC",
+        "CGC Signature Series",
+        "CSG",
+        "JSA",
+        "WATA",
+        "TAG",
+        "HGA",
+        "Ungraded",
+        "Other"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "minGrade": {
+      "title": "Minimum grade",
+      "type": "number",
+      "description": "Lowest numeric grade to keep (1-10). Lots without a numeric grade are excluded when this is set.",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "maxGrade": {
+      "title": "Maximum grade",
+      "type": "number",
+      "description": "Highest numeric grade to keep (1-10). Lots without a numeric grade are excluded when this is set.",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "minPrice": {
+      "title": "Minimum price (USD)",
+      "type": "integer",
+      "description": "Lowest current bid, asking price or hammer price to keep.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "maxPrice": {
+      "title": "Maximum price (USD)",
+      "type": "integer",
+      "description": "Highest current bid, asking price or hammer price to keep.",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "minYear": {
+      "title": "From year",
+      "type": "integer",
+      "description": "Earliest item year.",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "maxYear": {
+      "title": "To year",
+      "type": "integer",
+      "description": "Latest item year.",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "soldAfter": {
+      "title": "Sold on or after",
+      "type": "string",
+      "description": "Sold-price mode only. Inclusive sale date in YYYY-MM-DD format.",
+      "sectionCaption": "Sold-price date window",
+      "editor": "textfield"
+    },
+    "soldBefore": {
+      "title": "Sold on or before",
+      "type": "string",
+      "description": "Sold-price mode only. Inclusive sale date in YYYY-MM-DD format.",
+      "editor": "textfield"
+    },
+    "sortBy": {
+      "title": "Sort by",
+      "type": "string",
+      "description": "Result order. Price sorts use hammer price on sold lots and current bid / asking price on live lots.",
+      "editor": "select",
+      "enum": [
+        "featured",
+        "relevance",
+        "recommended",
+        "endingSoonest",
+        "startingSoonest",
+        "highestPrice",
+        "lowestPrice",
+        "mostBids",
+        "leastBids",
+        "recentBids",
+        "recentlyListed",
+        "mostViewed",
+        "lotNumber"
+      ],
+      "enumTitles": [
+        "Featured (Goldin default)",
+        "Relevance",
+        "Recommended",
+        "Ending soonest",
+        "Starting soonest",
+        "Highest price",
+        "Lowest price",
+        "Most bids",
+        "Fewest bids",
+        "Most recent bids",
+        "Recently listed",
+        "Most viewed",
+        "Lot number"
+      ],
+      "default": "featured",
+      "prefill": "featured"
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Maximum lots or auctions to save in this run.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 1
+    },
+    "includeDetails": {
+      "title": "Fetch lot details",
+      "type": "boolean",
+      "description": "Add one detail request per lot for description, category, cert number, grade fields, views and every image. Turn off for the fastest, cheapest listing-only run.",
+      "default": true,
+      "prefill": false
+    },
+    "includeLotCounts": {
+      "title": "Count lots per auction",
+      "type": "boolean",
+      "description": "mode=auctions only. Add one request per auction to include its lot count.",
+      "default": true,
+      "prefill": false
+    },
+    "deepArchive": {
+      "title": "Deep sold archive",
+      "type": "boolean",
+      "description": "mode=soldPrices only. Walk the archive auction by auction to continue past Goldin's 20,000-result search window. Slower but avoids the per-query cap.",
+      "default": false,
+      "prefill": false
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

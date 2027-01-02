@@ -1,0 +1,163 @@
+{
+  "title": "LinkedIn Products & Services Directory Input",
+  "description": "Choose the Services marketplace or the Products catalog, then supply categories, cities, search queries or product URLs. Everything is read from public guest pages; no login or cookie is required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Directory",
+      "type": "string",
+      "description": "Which LinkedIn public directory to scrape.",
+      "editor": "select",
+      "enum": [
+        "services",
+        "products"
+      ],
+      "enumTitles": [
+        "Services marketplace (providers)",
+        "Products catalog (software)"
+      ],
+      "default": "services",
+      "prefill": "services"
+    },
+    "serviceCategories": {
+      "title": "Service categories",
+      "type": "array",
+      "description": "Service categories as slugs, display names or URLs, e.g. `accountants`, `Graphic Design`, or `https://www.linkedin.com/services/graphic-designers`. Leave empty to walk the full browse taxonomy.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "accountants"
+      ],
+      "sectionCaption": "Services marketplace (mode=services)"
+    },
+    "serviceCities": {
+      "title": "US city pages",
+      "type": "array",
+      "description": "Optional city pages per category, e.g. `us/newark-nj`, `newark-nj`, or a full `/services/accountants/us/newark-nj` URL. LinkedIn's guest city index currently lists US cities only. Leave empty for the nationwide category page.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "serviceKeyword": {
+      "title": "Provider keyword",
+      "type": "string",
+      "description": "Keep only providers whose name, services, summary or location contains this text (case-insensitive).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Drop rated providers below this average rating (0-5). Providers with no displayed rating are kept.",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "hasReviewsOnly": {
+      "title": "Only providers with reviews",
+      "type": "boolean",
+      "description": "Keep only providers with at least one displayed review.",
+      "default": false,
+      "prefill": false
+    },
+    "productCategories": {
+      "title": "Product categories",
+      "type": "array",
+      "description": "Product categories as slugs, display names or URLs, e.g. `customer-relationship-management-software` or `Recruiting Software`. Each category page shows LinkedIn's top 10 guests products.",
+      "editor": "stringList",
+      "default": [],
+      "sectionCaption": "Products catalog (mode=products)"
+    },
+    "productSearchQueries": {
+      "title": "Product search queries",
+      "type": "array",
+      "description": "Keywords for LinkedIn's public product search, e.g. `crm`, `payroll`, `analytics`.",
+      "editor": "stringList",
+      "default": []
+    },
+    "productUrls": {
+      "title": "Product URLs or slugs",
+      "type": "array",
+      "description": "Direct product pages, e.g. `https://www.linkedin.com/products/salesforce-sales-cloud/` or `salesforce-sales-cloud`.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeAllProductCategories": {
+      "title": "Walk all product categories",
+      "type": "boolean",
+      "description": "When no product target is supplied, walk every category in the public browse index instead of the products home page.",
+      "default": false,
+      "prefill": false
+    },
+    "includeProductDetails": {
+      "title": "Fetch product detail pages",
+      "type": "boolean",
+      "description": "Enrich each product with its public detail page: intended roles, website, media titles, featured customers, similar products and the vendor portfolio.",
+      "default": true,
+      "prefill": false
+    },
+    "includeCategoryInsights": {
+      "title": "Include category insights",
+      "type": "boolean",
+      "description": "Attach the category's total product count and its 'Used by' job-title counts to each product.",
+      "default": true,
+      "prefill": false
+    },
+    "includeRelatedProducts": {
+      "title": "Crawl related products",
+      "type": "boolean",
+      "description": "Follow similar-product and vendor-portfolio links to reach products beyond a category's top 10 guest cards.",
+      "default": false,
+      "prefill": false
+    },
+    "relatedDepth": {
+      "title": "Related graph depth",
+      "type": "string",
+      "description": "How many hops to follow when related-product crawling is enabled (mode=products).",
+      "editor": "select",
+      "enum": [
+        "1",
+        "2"
+      ],
+      "enumTitles": [
+        "One hop (similar + vendor products)",
+        "Two hops"
+      ],
+      "default": "1",
+      "prefill": "1"
+    },
+    "productVendorFilter": {
+      "title": "Vendor filter",
+      "type": "string",
+      "description": "Keep only products whose vendor name contains this text (case-insensitive).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Hard cap on records returned in this run.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50,
+      "prefill": 1,
+      "sectionCaption": "Run controls"
+    },
+    "rehostImages": {
+      "title": "Rehost product logos",
+      "type": "boolean",
+      "description": "Copy LinkedIn's expiring CDN product logos into this run's key-value store and return permanent public URLs. The original URL is kept in `logoUrlOriginal`.",
+      "default": true,
+      "prefill": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional proxy override. The actor works without a proxy.",
+      "editor": "proxy"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

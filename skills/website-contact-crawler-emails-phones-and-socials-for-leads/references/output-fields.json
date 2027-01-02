@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/nimbryxo-studio/website-contact-page-email-and-phone-crawler",
+  "source": "dataset-schema",
+  "build": "2.0.1",
+  "shown": [
+    {
+      "field": "domain",
+      "label": "Domain"
+    },
+    {
+      "field": "websiteUrl",
+      "label": "Website Url"
+    },
+    {
+      "field": "emails",
+      "label": "Emails"
+    },
+    {
+      "field": "phones",
+      "label": "Phones"
+    },
+    {
+      "field": "socialLinks",
+      "label": "Social Links"
+    },
+    {
+      "field": "contactPageUrl",
+      "label": "Contact Page Url"
+    },
+    {
+      "field": "pagesCrawled",
+      "label": "Pages Crawled"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    }
+  ],
+  "all": [
+    "domain",
+    "websiteUrl",
+    "emails",
+    "phones",
+    "socialLinks",
+    "contactPageUrl",
+    "pagesCrawled",
+    "source"
+  ]
+}

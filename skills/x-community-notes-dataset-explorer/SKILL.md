@@ -1,6 +1,6 @@
 ---
 name: x-community-notes-dataset-explorer
-description: "Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, export note ratings and aggregates, and read live post text plus status, cited sources, reason flags and contributor enrollment rows. Output fields: classification, currentStatus, createdAt, citedUrlCount, summary and more, as JSON rows. Use it for requests like \"X community notes dataset explorer\", or a CSV/JSON export of public X data."
+description: "Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, export note ratings and aggregates, and read live post text plus status, cited sources, reason flags and contributor enrollment rows. Output fields: classification, currentStatus, createdAt, citedUrlCount, ratingCount and more, as JSON rows. Use it for requests like \"X community notes dataset explorer\", or a CSV/JSON export of public X data."
 ---
 
 # X Community Notes Dataset Explorer
@@ -33,8 +33,10 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `createdAt`: Created At
 - `citedUrlCount`: Cited Url Count
 - `summary`: Summary
+- `ratingCount`: Rating Count
+- `postAuthorHandle`: Post Author Handle
 
-All 18 declared fields: `references/output-fields.json`.
+All 33 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

@@ -1,0 +1,263 @@
+{
+  "title": "LinkedIn News Annual Rankings Extractor Input",
+  "description": "Parse LinkedIn News annual ranking articles by URL, or discover Top Companies, Top Startups, Top MBA and Top Colleges lists across country, metro and language editions.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to fetch.",
+      "editor": "select",
+      "enum": [
+        "byUrls",
+        "discover",
+        "catalog"
+      ],
+      "enumTitles": [
+        "Parse ranking articles by URL",
+        "Discover rankings across editions",
+        "Catalog available ranking lists"
+      ],
+      "default": "byUrls",
+      "prefill": "byUrls",
+      "sectionCaption": "What to fetch",
+      "sectionDescription": "Parse the article URLs you provide, discover lists from the built-in seed registry and cross-links, or list the available articles without entry rows."
+    },
+    "articleUrls": {
+      "title": "Ranking article URLs (mode=byUrls)",
+      "type": "array",
+      "description": "LinkedIn News ranking article URLs. Accepts full linkedin.com/pulse/ links, with or without a country subdomain or tracking query.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": [
+        "https://www.linkedin.com/pulse/linkedin-top-companies-2026-50-best-large-employers-grow-zupfe"
+      ],
+      "sectionCaption": "Source articles",
+      "sectionDescription": "Used by mode=byUrls. Add one URL per article; duplicates are ignored."
+    },
+    "seedUrls": {
+      "title": "Discovery seed URLs (mode=discover or catalog)",
+      "type": "array",
+      "description": "Optional starting URLs for discovery. Leave empty to use the built-in 2024-2026 seed registry. Cross-links to sibling editions are followed one hop.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "listFamilies": {
+      "title": "List families",
+      "type": "array",
+      "description": "Restrict discovery to one or more ranking families. Leave empty for all families.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "topCompanies",
+          "topStartups",
+          "topMba",
+          "topColleges"
+        ],
+        "enumTitles": [
+          "Top Companies",
+          "Top Startups",
+          "Top MBA Programs",
+          "Top Colleges"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Discovery filters",
+      "sectionDescription": "Applied before fetching seed articles and again after parsing each article."
+    },
+    "years": {
+      "title": "Years",
+      "type": "array",
+      "description": "Restrict discovery to one or more years. Leave empty for all available years. Structured lists are available for 2024-2026.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "enumTitles": [
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "countries": {
+      "title": "Countries and regions",
+      "type": "array",
+      "description": "Restrict discovery to one or more country or regional editions. Leave empty for all editions.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "US",
+          "GB",
+          "CA",
+          "IN",
+          "AU",
+          "DE",
+          "FR",
+          "IT",
+          "ES",
+          "BR",
+          "NL",
+          "SG",
+          "IL",
+          "EU"
+        ],
+        "enumTitles": [
+          "United States",
+          "United Kingdom",
+          "Canada",
+          "India",
+          "Australia",
+          "Germany",
+          "France",
+          "Italy",
+          "Spain",
+          "Brazil",
+          "Netherlands",
+          "Singapore",
+          "Israel",
+          "Europe"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "metroAreas": {
+      "title": "Metro areas (city editions)",
+      "type": "array",
+      "description": "Restrict discovery to one or more city editions. Leave empty for all editions.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "austin",
+          "boston",
+          "chicago",
+          "dallas",
+          "denver",
+          "losAngeles",
+          "newYorkCity",
+          "sanFrancisco",
+          "seattle",
+          "washingtonDc",
+          "bengaluru",
+          "chennai",
+          "delhiNcr",
+          "hyderabad",
+          "mumbai",
+          "pune",
+          "aixMarseille",
+          "lyon",
+          "paris",
+          "barcelona",
+          "madrid",
+          "sevilla",
+          "valencia",
+          "beloHorizonte",
+          "curitiba",
+          "saoPaulo",
+          "london",
+          "toronto",
+          "vancouver",
+          "montreal",
+          "sydney",
+          "melbourne",
+          "berlin",
+          "munich",
+          "frankfurt",
+          "hamburg",
+          "milan",
+          "rome",
+          "amsterdam"
+        ],
+        "enumTitles": [
+          "Austin",
+          "Boston",
+          "Chicago",
+          "Dallas",
+          "Denver",
+          "Los Angeles",
+          "New York City",
+          "San Francisco",
+          "Seattle",
+          "Washington, D.C.",
+          "Bengaluru",
+          "Chennai",
+          "Delhi NCR",
+          "Hyderabad",
+          "Mumbai",
+          "Pune",
+          "Aix-Marseille",
+          "Lyon",
+          "Paris",
+          "Barcelona",
+          "Madrid",
+          "Sevilla",
+          "Valencia",
+          "Belo Horizonte",
+          "Curitiba",
+          "São Paulo",
+          "London",
+          "Toronto",
+          "Vancouver",
+          "Montreal",
+          "Sydney",
+          "Melbourne",
+          "Berlin",
+          "Munich",
+          "Frankfurt",
+          "Hamburg",
+          "Milan",
+          "Rome",
+          "Amsterdam"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "prefill": []
+    },
+    "maxArticles": {
+      "title": "Max articles",
+      "type": "integer",
+      "description": "Hard cap on articles fetched in any mode; discover and catalog also stop crawling when it is reached.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50,
+      "prefill": 1,
+      "sectionCaption": "Limits",
+      "sectionDescription": "Keep the daily test small. Real runs can raise both limits."
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Hard cap on emitted dataset records.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 500,
+      "prefill": 2
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

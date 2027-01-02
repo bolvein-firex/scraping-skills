@@ -1,7 +1,628 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor",
-  "source": "none",
-  "build": "2.4.1",
-  "shown": [],
-  "all": []
+  "source": "readme",
+  "build": "3.0.1",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "propertyId",
+      "label": "Property Id"
+    },
+    {
+      "field": "expediaPropertyId",
+      "label": "Expedia Property Id"
+    },
+    {
+      "field": "lodgingType",
+      "label": "Lodging Type"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "headline",
+      "label": "Headline"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "totalPrice",
+      "label": "Total Price"
+    },
+    {
+      "field": "originalPrice",
+      "label": "Original Price"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "nights",
+      "label": "Nights"
+    },
+    {
+      "field": "totalIncludesTaxes",
+      "label": "Total Includes Taxes"
+    },
+    {
+      "field": "discountPercent",
+      "label": "Discount Percent"
+    },
+    {
+      "field": "distance",
+      "label": "Distance"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "ratingValue",
+      "label": "Rating Value"
+    },
+    {
+      "field": "ratingCount",
+      "label": "Rating Count"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
+    },
+    {
+      "field": "averageRating",
+      "label": "Average Rating"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Bedrooms"
+    },
+    {
+      "field": "beds",
+      "label": "Beds"
+    },
+    {
+      "field": "totalBeds",
+      "label": "Total Beds"
+    },
+    {
+      "field": "bathrooms",
+      "label": "Bathrooms"
+    },
+    {
+      "field": "sleeps",
+      "label": "Sleeps"
+    },
+    {
+      "field": "maxOccupancy",
+      "label": "Max Occupancy"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "address",
+      "label": "Address"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "metroArea",
+      "label": "Metro Area"
+    },
+    {
+      "field": "locality",
+      "label": "Locality"
+    },
+    {
+      "field": "region",
+      "label": "Region"
+    },
+    {
+      "field": "streetAddress",
+      "label": "Street Address"
+    },
+    {
+      "field": "postalCode",
+      "label": "Postal Code"
+    },
+    {
+      "field": "latitude",
+      "label": "Latitude"
+    },
+    {
+      "field": "longitude",
+      "label": "Longitude"
+    },
+    {
+      "field": "images",
+      "label": "Images"
+    },
+    {
+      "field": "imageUrl",
+      "label": "Image Url"
+    },
+    {
+      "field": "imageGallery",
+      "label": "Image Gallery"
+    },
+    {
+      "field": "photoUrl",
+      "label": "Photo Url"
+    },
+    {
+      "field": "mapUrl",
+      "label": "Map Url"
+    },
+    {
+      "field": "amenities",
+      "label": "Amenities"
+    },
+    {
+      "field": "amenitiesDetailed",
+      "label": "Amenities Detailed"
+    },
+    {
+      "field": "propertyFeatures",
+      "label": "Property Features"
+    },
+    {
+      "field": "amenityCount",
+      "label": "Amenity Count"
+    },
+    {
+      "field": "listingFlags",
+      "label": "Listing Flags"
+    },
+    {
+      "field": "badges",
+      "label": "Badges"
+    },
+    {
+      "field": "highlights",
+      "label": "Highlights"
+    },
+    {
+      "field": "description",
+      "label": "Description"
+    },
+    {
+      "field": "houseRules",
+      "label": "House Rules"
+    },
+    {
+      "field": "importantInfo",
+      "label": "Important Info"
+    },
+    {
+      "field": "specialFeatures",
+      "label": "Special Features"
+    },
+    {
+      "field": "checkInTime",
+      "label": "Check In Time"
+    },
+    {
+      "field": "checkOutTime",
+      "label": "Check Out Time"
+    },
+    {
+      "field": "hostName",
+      "label": "Host Name"
+    },
+    {
+      "field": "hostDescription",
+      "label": "Host Description"
+    },
+    {
+      "field": "hostImageUrl",
+      "label": "Host Image Url"
+    },
+    {
+      "field": "hostIsSuperhost",
+      "label": "Host Is Superhost"
+    },
+    {
+      "field": "isInstantBook",
+      "label": "Is Instant Book"
+    },
+    {
+      "field": "urgencyMessage",
+      "label": "Urgency Message"
+    },
+    {
+      "field": "cancellationPolicy",
+      "label": "Cancellation Policy"
+    },
+    {
+      "field": "nearbyPlaces",
+      "label": "Nearby Places"
+    },
+    {
+      "field": "areaDescription",
+      "label": "Area Description"
+    },
+    {
+      "field": "reviews",
+      "label": "Reviews"
+    },
+    {
+      "field": "availabilityCalendar",
+      "label": "Availability Calendar"
+    },
+    {
+      "field": "destination",
+      "label": "Destination"
+    },
+    {
+      "field": "checkIn",
+      "label": "Check In"
+    },
+    {
+      "field": "checkOut",
+      "label": "Check Out"
+    },
+    {
+      "field": "petsAllowed",
+      "label": "Pets Allowed"
+    },
+    {
+      "field": "nightlyPrice",
+      "label": "Nightly Price"
+    },
+    {
+      "field": "totalPriceAmount",
+      "label": "Total Price Amount"
+    },
+    {
+      "field": "priceQualifier",
+      "label": "Price Qualifier"
+    },
+    {
+      "field": "isGuestFavorite",
+      "label": "Is Guest Favorite"
+    },
+    {
+      "field": "spaceType",
+      "label": "Space Type"
+    },
+    {
+      "field": "isNewListing",
+      "label": "Is New Listing"
+    },
+    {
+      "field": "isLuxe",
+      "label": "Is Luxe"
+    },
+    {
+      "field": "listingId",
+      "label": "Listing Id"
+    },
+    {
+      "field": "averagePerNight",
+      "label": "Average Per Night"
+    },
+    {
+      "field": "pricePerDaySample",
+      "label": "Price Per Day Sample"
+    },
+    {
+      "field": "fees",
+      "label": "Fees"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "stage",
+      "label": "Stage"
+    },
+    {
+      "field": "policies",
+      "label": "Policies"
+    },
+    {
+      "field": "minimumBookingAge",
+      "label": "Minimum Booking Age"
+    },
+    {
+      "field": "rentalAgreementUrl",
+      "label": "Rental Agreement Url"
+    },
+    {
+      "field": "createdDate",
+      "label": "Created Date"
+    },
+    {
+      "field": "lastModifiedDate",
+      "label": "Last Modified Date"
+    },
+    {
+      "field": "totalApprovedImages",
+      "label": "Total Approved Images"
+    },
+    {
+      "field": "imageCount",
+      "label": "Image Count"
+    },
+    {
+      "field": "units",
+      "label": "Units"
+    },
+    {
+      "field": "resortId",
+      "label": "Resort Id"
+    },
+    {
+      "field": "resortUrl",
+      "label": "Resort Url"
+    },
+    {
+      "field": "resortName",
+      "label": "Resort Name"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
+    },
+    {
+      "field": "rentalCount",
+      "label": "Rental Count"
+    },
+    {
+      "field": "rentalPriceMinUsd",
+      "label": "Rental Price Min Usd"
+    },
+    {
+      "field": "rentalPriceMaxUsd",
+      "label": "Rental Price Max Usd"
+    },
+    {
+      "field": "resaleCount",
+      "label": "Resale Count"
+    },
+    {
+      "field": "resalePriceMinUsd",
+      "label": "Resale Price Min Usd"
+    },
+    {
+      "field": "resalePriceMaxUsd",
+      "label": "Resale Price Max Usd"
+    },
+    {
+      "field": "priceMinUsd",
+      "label": "Price Min Usd"
+    },
+    {
+      "field": "priceMaxUsd",
+      "label": "Price Max Usd"
+    },
+    {
+      "field": "priceRangeDisplay",
+      "label": "Price Range Display"
+    },
+    {
+      "field": "postingId",
+      "label": "Posting Id"
+    },
+    {
+      "field": "postingUrl",
+      "label": "Posting Url"
+    },
+    {
+      "field": "view",
+      "label": "View"
+    },
+    {
+      "field": "unitDescription",
+      "label": "Unit Description"
+    },
+    {
+      "field": "pricePerNightUsd",
+      "label": "Price Per Night Usd"
+    },
+    {
+      "field": "priceTotalUsd",
+      "label": "Price Total Usd"
+    },
+    {
+      "field": "priceUsd",
+      "label": "Price Usd"
+    },
+    {
+      "field": "weekType",
+      "label": "Week Type"
+    },
+    {
+      "field": "weekNumber",
+      "label": "Week Number"
+    },
+    {
+      "field": "useType",
+      "label": "Use Type"
+    },
+    {
+      "field": "ownershipType",
+      "label": "Ownership Type"
+    },
+    {
+      "field": "verified",
+      "label": "Verified"
+    },
+    {
+      "field": "isNew",
+      "label": "Is New"
+    },
+    {
+      "field": "postingDate",
+      "label": "Posting Date"
+    },
+    {
+      "field": "datesText",
+      "label": "Dates Text"
+    },
+    {
+      "field": "collection",
+      "label": "Collection"
+    }
+  ],
+  "all": [
+    "type",
+    "recordType",
+    "source",
+    "propertyId",
+    "expediaPropertyId",
+    "lodgingType",
+    "name",
+    "url",
+    "sourceUrl",
+    "title",
+    "headline",
+    "price",
+    "totalPrice",
+    "originalPrice",
+    "currency",
+    "nights",
+    "totalIncludesTaxes",
+    "discountPercent",
+    "distance",
+    "rating",
+    "ratingValue",
+    "ratingCount",
+    "reviewCount",
+    "averageRating",
+    "bedrooms",
+    "beds",
+    "totalBeds",
+    "bathrooms",
+    "sleeps",
+    "maxOccupancy",
+    "propertyType",
+    "location",
+    "address",
+    "city",
+    "state",
+    "country",
+    "metroArea",
+    "locality",
+    "region",
+    "streetAddress",
+    "postalCode",
+    "latitude",
+    "longitude",
+    "images",
+    "imageUrl",
+    "imageGallery",
+    "photoUrl",
+    "mapUrl",
+    "amenities",
+    "amenitiesDetailed",
+    "propertyFeatures",
+    "amenityCount",
+    "listingFlags",
+    "badges",
+    "highlights",
+    "description",
+    "houseRules",
+    "importantInfo",
+    "specialFeatures",
+    "checkInTime",
+    "checkOutTime",
+    "hostName",
+    "hostDescription",
+    "hostImageUrl",
+    "hostIsSuperhost",
+    "isInstantBook",
+    "urgencyMessage",
+    "cancellationPolicy",
+    "nearbyPlaces",
+    "areaDescription",
+    "reviews",
+    "availabilityCalendar",
+    "destination",
+    "checkIn",
+    "checkOut",
+    "scrapedAt",
+    "petsAllowed",
+    "nightlyPrice",
+    "totalPriceAmount",
+    "priceQualifier",
+    "isGuestFavorite",
+    "spaceType",
+    "isNewListing",
+    "isLuxe",
+    "listingId",
+    "averagePerNight",
+    "pricePerDaySample",
+    "fees",
+    "status",
+    "stage",
+    "policies",
+    "minimumBookingAge",
+    "rentalAgreementUrl",
+    "createdDate",
+    "lastModifiedDate",
+    "totalApprovedImages",
+    "imageCount",
+    "units",
+    "resortId",
+    "resortUrl",
+    "resortName",
+    "brand",
+    "rentalCount",
+    "rentalPriceMinUsd",
+    "rentalPriceMaxUsd",
+    "resaleCount",
+    "resalePriceMinUsd",
+    "resalePriceMaxUsd",
+    "priceMinUsd",
+    "priceMaxUsd",
+    "priceRangeDisplay",
+    "postingId",
+    "postingUrl",
+    "view",
+    "unitDescription",
+    "pricePerNightUsd",
+    "priceTotalUsd",
+    "priceUsd",
+    "weekType",
+    "weekNumber",
+    "useType",
+    "ownershipType",
+    "verified",
+    "isNew",
+    "postingDate",
+    "datesText",
+    "collection"
+  ]
 }

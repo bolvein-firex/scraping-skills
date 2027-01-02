@@ -1,0 +1,7 @@
+{
+  "searchQuery": "Michael Jordan",
+  "maxItems": 25,
+  "includeDetails": false,
+  "includeLotCounts": false,
+  "mode": "lots"
+}

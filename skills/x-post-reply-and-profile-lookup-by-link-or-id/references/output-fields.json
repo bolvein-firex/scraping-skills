@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/vexaloom-labs/x-post-reply-and-profile-lookup-by-link-or-id",
   "source": "dataset-schema",
-  "build": "1.0.3",
+  "build": "1.0.4",
   "shown": [
     {
       "field": "text",

@@ -1,6 +1,6 @@
 ---
 name: imdb-top-charts-and-advanced-title-search
-description: "Search IMDb titles, charts, reviews and episodes, and add Rotten Tomatoes Tomatometer and audience scores, Metacritic Metascores and TMDB discover and trending lists, with cast, genres, awards, box office and release data for movies and TV. Output fields: title, year, rating, ratingCount, authorRating and more, as JSON rows. Use it for requests like \"IMDb, rotten tomatoes scraper\", or a CSV/JSON export of public IMDb data."
+description: "Search IMDb titles, charts, reviews and episodes, and add Rotten Tomatoes Tomatometer and audience scores, Metacritic Metascores and TMDB discover and trending lists, with cast, genres, awards, box office and release data for movies and TV. Output fields: source, title, rating, ratingScale, metascore and more, as JSON rows. Use it for requests like \"IMDb, rotten tomatoes scraper\", or a CSV/JSON export of public IMDb data."
 ---
 
 # IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper
@@ -29,20 +29,25 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
-- `imdbId`: Imdb Id
+- `source`: Source
+- `mediaType`: Media Type
 - `title`: Title
+- `name`: Name
 - `year`: Year
 - `rating`: Rating
-- `ratingCount`: Rating Count
+- `ratingScale`: Rating Scale
+- `metascore`: Metascore
+- `tomatometer`: Tomatometer
+- `audienceScore`: Audience Score
+- `userScore`: User Score
+- `imdbId`: Imdb Id
+- `tmdbId`: Tmdb Id
+- `tvmazeId`: Tvmaze Id
 - `seriesTitle`: Series Title
 - `seasonNumber`: Season Number
 - `episodeNumber`: Episode Number
-- `author`: Author
-- `authorRating`: Author Rating
-- `genres`: Genres
-- `imdbUrl`: Imdb Url
 
-All 14 declared fields: `references/output-fields.json`.
+All 20 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

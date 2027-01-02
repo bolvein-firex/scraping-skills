@@ -1,6 +1,6 @@
 ---
 name: google-workspace-marketplace-app-review-extractor-by-app-id
-description: "Extract public reviews from Google Workspace, Atlassian, monday.com, Shopify, Chrome, Wix, Xero, Zoho, Sage and WordPress.org apps by ID or URL: stars, text, dates, reviewers, helpful votes, hosting, replies, app context and filters. Output fields: appName, rating, reviewText, reviewDate, reviewerName and more, as JSON rows. Use it for requests like \"Google workspace, atlassian, monday scraper\", or a CSV/JSON export of public Google data."
+description: "Extract public reviews from Google Workspace, Atlassian, monday.com, Shopify, Chrome, Wix, Xero, Zoho, Sage and WordPress.org apps by ID or URL: stars, text, dates, reviewers, helpful votes, hosting, replies, app context and filters. Output fields: source, appName, rating, reviewTitle, reviewText and more, as JSON rows. Use it for requests like \"Google workspace, atlassian, monday scraper\", or a CSV/JSON export of public Google data."
 ---
 
 # Google Workspace, Atlassian, Monday & More App Review Extractor
@@ -29,18 +29,22 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `reviewId`: Review ID
 - `appName`: App
 - `appId`: App ID
 - `rating`: Stars
+- `reviewTitle`: Title
 - `reviewText`: Review
 - `reviewDate`: Date
 - `reviewerName`: Reviewer
+- `reviewerNameInitials`: Reviewer initials
 - `helpfulCount`: Helpful
+- `hosting`: Hosting
 - `hasDeveloperReply`: Reply
 - `reviewLanguage`: Language
 
-All 11 declared fields: `references/output-fields.json`.
+All 15 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

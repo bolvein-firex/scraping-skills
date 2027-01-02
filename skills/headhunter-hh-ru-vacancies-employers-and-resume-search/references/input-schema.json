@@ -1,0 +1,490 @@
+{
+  "title": "HeadHunter (hh.ru) Scraper Input",
+  "description": "Choose a mode, a market and filters. Vacancy search works without any query; resume search needs a role name or catalogue slug.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "sectionCaption": "Mode and market",
+      "sectionDescription": "One mode per run. Vacancy search and resume search paginate automatically; details and employer modes read the URLs you provide.",
+      "title": "Mode",
+      "type": "string",
+      "description": "What to scrape: vacancy search, full vacancy pages, employer profiles with open jobs, or public resume catalogues.",
+      "editor": "select",
+      "enum": [
+        "vacancySearch",
+        "vacancyDetails",
+        "employer",
+        "resumeSearch"
+      ],
+      "enumTitles": [
+        "Vacancy search (filters + pagination)",
+        "Vacancy details (URLs)",
+        "Employer profiles (URLs)",
+        "Public resume catalogues (roles)"
+      ],
+      "default": "vacancySearch",
+      "prefill": "vacancySearch"
+    },
+    "market": {
+      "title": "Market",
+      "type": "string",
+      "description": "Country market. Sets the default area and, where possible, the local HeadHunter domain.",
+      "editor": "select",
+      "enum": [
+        "russia",
+        "belarus",
+        "kazakhstan",
+        "uzbekistan",
+        "azerbaijan",
+        "kyrgyzstan",
+        "georgia",
+        "all"
+      ],
+      "enumTitles": [
+        "Russia (hh.ru)",
+        "Belarus (rabota.by)",
+        "Kazakhstan (hh.kz)",
+        "Uzbekistan (hh.uz)",
+        "Azerbaijan (hh1.az)",
+        "Kyrgyzstan (headhunter.kg)",
+        "Georgia (headhunter.ge)",
+        "All countries (no default area)"
+      ],
+      "default": "russia",
+      "prefill": "russia"
+    },
+    "area": {
+      "title": "Area (city, region or ID)",
+      "type": "string",
+      "description": "One or more area names or HeadHunter area IDs, comma-separated. Examples: `Москва`, `Алматы`, `113` (all Russia), `40` (Kazakhstan). Empty = the market's default area.",
+      "editor": "textfield",
+      "default": "Москва",
+      "prefill": "1"
+    },
+    "searchQueries": {
+      "title": "Vacancy search queries",
+      "type": "array",
+      "description": "One or more keyword queries. Each query is paginated and, when it exceeds 2,000 results, split by sub-area automatically.",
+      "editor": "stringList",
+      "default": [
+        "python"
+      ],
+      "prefill": [
+        "python"
+      ]
+    },
+    "salaryFrom": {
+      "sectionCaption": "Vacancy search filters",
+      "sectionDescription": "Vacancy search filters are sent to hh.ru. The salary minimum uses hh.ru's own currency selector; salaryTo is applied by the resume catalogue mode only.",
+      "title": "Minimum salary",
+      "type": "integer",
+      "description": "Only vacancies paying at least this amount (vacancy search). In resume mode it is the candidate's minimum expected salary.",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "salaryTo": {
+      "title": "Maximum salary",
+      "type": "integer",
+      "description": "Resume catalogue mode only: maximum expected salary. hh.ru's vacancy search exposes a minimum salary filter only.",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "currency": {
+      "title": "Salary currency",
+      "type": "string",
+      "description": "Currency used by the salary filters and stored in salaryCurrency (RUR is normalised to RUB).",
+      "editor": "select",
+      "enum": [
+        "RUR",
+        "USD",
+        "EUR"
+      ],
+      "enumTitles": [
+        "Russian rouble (RUR → RUB)",
+        "US dollar (USD)",
+        "Euro (EUR)"
+      ],
+      "default": "RUR",
+      "prefill": "RUR"
+    },
+    "onlyWithSalary": {
+      "title": "Only vacancies with salary",
+      "type": "boolean",
+      "description": "Exclude vacancy cards that do not show a salary.",
+      "default": false,
+      "prefill": false
+    },
+    "experience": {
+      "title": "Vacancy experience",
+      "type": "array",
+      "description": "Keep vacancies with any of these experience levels. Empty = all levels.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "noExperience",
+          "between1And3",
+          "between3And6",
+          "moreThan6"
+        ],
+        "enumTitles": [
+          "No experience",
+          "1–3 years",
+          "3–6 years",
+          "More than 6 years"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "employmentForm": {
+      "title": "Employment form",
+      "type": "array",
+      "description": "Keep vacancies with any of these employment forms. Empty = all forms.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "FULL",
+          "PART",
+          "PROJECT"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Part-time",
+          "Project"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "workFormat": {
+      "title": "Work format",
+      "type": "array",
+      "description": "Keep vacancies with any of these workplace formats. Empty = all formats.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ON_SITE",
+          "REMOTE",
+          "HYBRID",
+          "FIELD_WORK"
+        ],
+        "enumTitles": [
+          "On-site",
+          "Remote",
+          "Hybrid",
+          "Field work"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "workSchedule": {
+      "title": "Work schedule",
+      "type": "array",
+      "description": "Keep vacancies with any of these schedules. Empty = all schedules.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "fullDay",
+          "shift",
+          "flexible",
+          "remote",
+          "flyInFlyOut"
+        ],
+        "enumTitles": [
+          "Full day",
+          "Shift",
+          "Flexible",
+          "Remote",
+          "Fly-in fly-out"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "professionalRoles": {
+      "title": "Professional roles",
+      "type": "array",
+      "description": "Role names (Russian or English) or numeric hh.ru role IDs. Names are resolved from hh.ru's role tree.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "industries": {
+      "title": "Industries",
+      "type": "array",
+      "description": "Industry names (Russian or English) or numeric hh.ru industry IDs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "postedWithinDays": {
+      "title": "Posted within",
+      "type": "string",
+      "description": "Only vacancies published in this period.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "1",
+        "3",
+        "7",
+        "30"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Last 24 hours",
+        "Last 3 days",
+        "Last 7 days",
+        "Last 30 days"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "sort": {
+      "title": "Sort vacancies",
+      "type": "string",
+      "description": "Order of vacancy search results.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "publication_time",
+        "salary_desc",
+        "salary_asc"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest first",
+        "Highest salary",
+        "Lowest salary"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "splitSearch": {
+      "title": "Split queries past the result cap",
+      "type": "boolean",
+      "description": "When a query has more than 2,000 vacancy results (or 5,000 resumes), split it by sub-area, experience and gender to reach more rows. Turn off for the cheapest runs.",
+      "default": true,
+      "prefill": false
+    },
+    "vacancyUrls": {
+      "sectionCaption": "Direct lookups",
+      "sectionDescription": "Paste full URLs or bare IDs. Direct lookups ignore the search filters above.",
+      "title": "Vacancy URLs (mode=vacancyDetails)",
+      "type": "array",
+      "description": "Full hh.ru vacancy URLs or numeric vacancy IDs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "employerUrls": {
+      "title": "Employer URLs (mode=employer)",
+      "type": "array",
+      "description": "Full employer profile URLs or numeric employer IDs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxOpenVacanciesPerEmployer": {
+      "title": "Open vacancies per employer",
+      "type": "integer",
+      "description": "How many open vacancy summaries to attach to each employer record.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20,
+      "prefill": 20
+    },
+    "resumeRoles": {
+      "sectionCaption": "Resume catalogue",
+      "sectionDescription": "hh.ru shows public resumes through role catalogues. Enter one role per item, e.g. `python developer`, `программист`, `analitik`; the best matching catalogue is picked automatically.",
+      "title": "Resume roles / catalogue slugs",
+      "type": "array",
+      "description": "Role names or exact catalogue slugs, e.g. `programmist`, `python-django-developer`, `analitik`.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "resumeUrls": {
+      "title": "Resume URLs",
+      "type": "array",
+      "description": "Direct public resume URLs to read, in addition to resumeRoles. Contact details are never returned.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "ageFrom": {
+      "title": "Candidate age from",
+      "type": "integer",
+      "description": "Resume catalogue mode: minimum candidate age.",
+      "minimum": 14,
+      "maximum": 100
+    },
+    "ageTo": {
+      "title": "Candidate age to",
+      "type": "integer",
+      "description": "Resume catalogue mode: maximum candidate age.",
+      "minimum": 14,
+      "maximum": 100
+    },
+    "gender": {
+      "title": "Candidate gender",
+      "type": "string",
+      "description": "Resume catalogue mode: keep one gender or all.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "male",
+        "female"
+      ],
+      "enumTitles": [
+        "Any gender",
+        "Male",
+        "Female"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "resumeExperience": {
+      "title": "Candidate experience",
+      "type": "array",
+      "description": "Resume catalogue mode: keep any of these experience levels.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "noExperience",
+          "between1And3",
+          "between3And6",
+          "moreThan6"
+        ],
+        "enumTitles": [
+          "No experience",
+          "1–3 years",
+          "3–6 years",
+          "More than 6 years"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "resumeEducation": {
+      "title": "Candidate education",
+      "type": "array",
+      "description": "Resume catalogue mode: keep any of these education levels.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "higher",
+          "bachelor",
+          "master",
+          "candidate",
+          "doctor",
+          "unfinished_higher",
+          "secondary",
+          "special_secondary"
+        ],
+        "enumTitles": [
+          "Higher",
+          "Bachelor",
+          "Master",
+          "Candidate",
+          "Doctor",
+          "Unfinished higher",
+          "Secondary",
+          "Special secondary"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "resumeEmploymentForm": {
+      "title": "Candidate employment form",
+      "type": "array",
+      "description": "Resume catalogue mode: keep any of these desired employment forms.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "FULL",
+          "PART_TIME",
+          "INTERNSHIP",
+          "VOLUNTEER"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Part-time",
+          "Internship",
+          "Volunteer"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "resumeWorkFormat": {
+      "title": "Candidate work format",
+      "type": "array",
+      "description": "Resume catalogue mode: keep any of these desired work formats.",
+      "editor": "select",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ON_SITE",
+          "REMOTE",
+          "HYBRID",
+          "FIELD_WORK",
+          "FLY_IN_FLY_OUT"
+        ],
+        "enumTitles": [
+          "On-site",
+          "Remote",
+          "Hybrid",
+          "Field work",
+          "Fly-in fly-out"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "includeDetails": {
+      "sectionCaption": "Output and limits",
+      "sectionDescription": "Details add the description, key skills and full address, but cost one extra page per record. The daily-test prefill keeps details off.",
+      "title": "Fetch detail pages",
+      "type": "boolean",
+      "description": "Vacancy search: fetch each vacancy page. Resume search: fetch each public resume page.",
+      "default": true,
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on emitted records.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 1
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration (optional)",
+      "type": "object",
+      "description": "Leave empty. The actor reads hh.ru directly; supply Apify Proxy only if you want to route traffic yourself.",
+      "editor": "proxy"
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

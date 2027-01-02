@@ -1,6 +1,6 @@
 ---
 name: vrbo-destination-rental-listings-extractor
-description: "Search vacation rentals on Vrbo, Evolve and Airbnb by destination, dates, guests and price, plus RedWeek timeshare resort rentals and resales, with nightly prices, fees, ratings, reviews, bedrooms, amenities, photos and availability. Use it for requests like \"Vrbo, evolve, RedWeek\", or a CSV/JSON export of public Airbnb data."
+description: "Search vacation rentals on Vrbo, Evolve and Airbnb by destination, dates, guests and price, plus RedWeek timeshare resort rentals and resales, with nightly prices, fees, ratings, reviews, bedrooms, amenities, photos and availability. Output fields: source, name, price, totalPrice, originalPrice and more, as JSON rows. Use it for requests like \"Vrbo, evolve, RedWeek\", or a CSV/JSON export of public Airbnb data."
 ---
 
 # Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings
@@ -27,9 +27,30 @@ Do not use it for private, login-protected or paywalled data.
 
 ## What it returns
 
-One JSON row per result. Columns from the Actor's dataset schema:
+One JSON row per result. Columns from the Actor's README (Output section):
 
-The Actor does not publish an output schema yet. Check its Output tab: https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor
+- `source`: Source
+- `propertyId`: Property Id
+- `expediaPropertyId`: Expedia Property Id
+- `lodgingType`: Lodging Type
+- `name`: Name
+- `url`: Url
+- `title`: Title
+- `headline`: Headline
+- `price`: Price
+- `totalPrice`: Total Price
+- `originalPrice`: Original Price
+- `currency`: Currency
+- `nights`: Nights
+- `totalIncludesTaxes`: Total Includes Taxes
+- `discountPercent`: Discount Percent
+- `distance`: Distance
+- `rating`: Rating
+- `ratingValue`: Rating Value
+- `ratingCount`: Rating Count
+- `reviewCount`: Review Count
+
+All 127 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

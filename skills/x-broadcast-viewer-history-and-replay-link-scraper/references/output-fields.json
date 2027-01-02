@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/dataspryva/x-broadcast-viewer-history-and-replay-link-scraper",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
     {
       "field": "title",
@@ -24,8 +24,16 @@
       "label": "Viewers Total"
     },
     {
-      "field": "startedAt",
-      "label": "Started At"
+      "field": "viewerHistoryAvailable",
+      "label": "Viewer History Available"
+    },
+    {
+      "field": "playbackKind",
+      "label": "Playback Kind"
+    },
+    {
+      "field": "scheduledStartAt",
+      "label": "Scheduled Start At"
     },
     {
       "field": "url",
@@ -39,7 +47,9 @@
     "broadcaster.username",
     "viewersNow",
     "viewersTotal",
-    "startedAt",
+    "viewerHistoryAvailable",
+    "playbackKind",
+    "scheduledStartAt",
     "url"
   ]
 }

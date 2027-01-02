@@ -1,0 +1,73 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-books-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.3",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "authors",
+      "label": "Authors"
+    },
+    {
+      "field": "publishedDate",
+      "label": "Published Date"
+    },
+    {
+      "field": "language",
+      "label": "Language"
+    },
+    {
+      "field": "averageRating",
+      "label": "Average Rating"
+    },
+    {
+      "field": "playStorePrice",
+      "label": "Play Store Price"
+    },
+    {
+      "field": "googleBooksUrl",
+      "label": "Google Books Url"
+    }
+  ],
+  "all": [
+    "source",
+    "title",
+    "authors",
+    "publishedDate",
+    "language",
+    "averageRating",
+    "playStorePrice",
+    "googleBooksUrl",
+    "seriesInfo",
+    "rating",
+    "price",
+    "priceText",
+    "playStoreUrl",
+    "phrase",
+    "phraseType",
+    "year",
+    "frequency",
+    "corpus",
+    "recordType",
+    "displayName",
+    "ownerDisplayName",
+    "publisherName",
+    "publishDate",
+    "issueDate",
+    "country",
+    "sourceUrl",
+    "primaryAuthor",
+    "narrator",
+    "primaryNarrator",
+    "length",
+    "duration",
+    "currency"
+  ]
+}

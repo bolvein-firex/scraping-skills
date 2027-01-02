@@ -13,6 +13,9 @@ Collect public photos and videos from Google Maps places by URL, Place ID, featu
 - Input schema: `references/input-schema.json`
 - Output fields: `references/output-fields.json`
 
+Short video breakdown:
+- [Your restaurant photo audit in one sheet](https://www.youtube.com/shorts/Ui4kwP3ShdA)
+
 ## When to use
 
 Use this skill when the user wants:

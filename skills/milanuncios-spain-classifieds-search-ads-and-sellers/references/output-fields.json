@@ -1,0 +1,63 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/milanuncios-spain-classifieds",
+  "source": "dataset-schema",
+  "build": "1.0.10",
+  "shown": [
+    {
+      "field": "adId",
+      "label": "Ad Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "priceLabel",
+      "label": "Price Label"
+    },
+    {
+      "field": "categoryPath",
+      "label": "Category Path"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "province",
+      "label": "Province"
+    },
+    {
+      "field": "sellerType",
+      "label": "Seller Type"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published At"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "adId",
+    "title",
+    "price",
+    "priceLabel",
+    "categoryPath",
+    "city",
+    "province",
+    "sellerType",
+    "publishedAt",
+    "url",
+    "sellerId",
+    "name",
+    "memberSince",
+    "adsCount"
+  ]
+}

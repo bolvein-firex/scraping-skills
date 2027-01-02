@@ -1,0 +1,10 @@
+{
+  "serviceCategories": [
+    "accountants"
+  ],
+  "includeProductDetails": false,
+  "includeCategoryInsights": false,
+  "maxItems": 25,
+  "rehostImages": false,
+  "mode": "services"
+}

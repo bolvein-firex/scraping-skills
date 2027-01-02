@@ -1,0 +1,890 @@
+{
+  "title": "Milanuncios Spain Classifieds Search, Ads & Sellers",
+  "description": "Search Milanuncios ads by keyword, category or pasted URL, open any ad, or collect a seller's listings and shop. Returns prices, price drops, attributes, photos, location, contact and shipping data.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect: keyword/category search, full ad details, or seller profiles with their listings.",
+      "enum": [
+        "search",
+        "category",
+        "details",
+        "sellers"
+      ],
+      "enumTitles": [
+        "Search ads",
+        "Browse a category",
+        "Ad details",
+        "Sellers and their ads"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "sectionCaption": "What to collect",
+      "editor": "select"
+    },
+    "searchQueries": {
+      "title": "Search queries",
+      "type": "array",
+      "description": "Keywords to search on Milanuncios, one per line (for example bicicleta, piso alquiler, iphone 15). Each query is its own search and the filters below apply to all.",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "bicicleta"
+      ]
+    },
+    "startUrls": {
+      "title": "Milanuncios URLs",
+      "type": "array",
+      "description": "Paste any Milanuncios search, category, ad, seller or shop URL. Search and category pages keep the filters and sort you set on the site; ad URLs go to detail fetching and seller/shop URLs to the sellers mode.",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList",
+      "default": []
+    },
+    "listingIds": {
+      "title": "Ad IDs",
+      "type": "array",
+      "description": "Ad numbers (the digits before .htm in an ad URL) or full ad URLs to open in details mode.",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList",
+      "default": []
+    },
+    "sellerIds": {
+      "title": "Seller IDs",
+      "type": "array",
+      "description": "Seller ids (the number at the end of /anuncios-usuario/... links) or full seller/shop URLs whose listings and profile to collect in sellers mode.",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList",
+      "default": []
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "description": "Milanuncios category for search or category mode. Choose any category or leave it on all categories.",
+      "enum": [
+        "",
+        "1",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "46",
+        "793",
+        "61",
+        "32",
+        "156",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "767",
+        "768",
+        "138",
+        "139",
+        "1040",
+        "128",
+        "129",
+        "130",
+        "150",
+        "160",
+        "1520",
+        "3",
+        "2",
+        "83",
+        "39",
+        "30",
+        "43",
+        "31",
+        "679",
+        "9",
+        "40",
+        "44",
+        "184",
+        "185",
+        "513",
+        "612"
+      ],
+      "enumTitles": [
+        "Todas las categorías",
+        "Motor",
+        "Coches",
+        "Motos",
+        "Todoterreno",
+        "Furgonetas",
+        "Camiones",
+        "Caravanas",
+        "Autocaravanas",
+        "Quads",
+        "Inmobiliaria",
+        "Viviendas",
+        "Venta de pisos",
+        "Alquiler de pisos",
+        "Compartir piso",
+        "Alquiler de apartamentos",
+        "Venta de apartamentos",
+        "Alquiler de casas",
+        "Venta de casas",
+        "Alquiler de chalets",
+        "Venta de chalets",
+        "Alquiler vacaciones",
+        "Locales comerciales",
+        "Oficinas",
+        "Naves industriales",
+        "Terrenos",
+        "Plazas de garaje",
+        "Trasteros",
+        "Empleo",
+        "Informática",
+        "Telefonía",
+        "Juegos",
+        "Casa y Jardín",
+        "Moda y complementos",
+        "Deportes y náutica",
+        "Bicicletas",
+        "Imagen y sonido",
+        "Formación y libros",
+        "Aficiones y ocio",
+        "Servicios",
+        "Negocios",
+        "Bebés",
+        "Mascotas y agricultura"
+      ],
+      "default": "",
+      "sectionCaption": "Search filters",
+      "editor": "select"
+    },
+    "categoryOther": {
+      "title": "Other category (id, slug or URL)",
+      "type": "string",
+      "description": "Any category the list does not show: a category id (13), a slug (coches-de-segunda-mano) or a full category URL. Overrides the Category field when filled.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "province": {
+      "title": "Province",
+      "type": "string",
+      "description": "One Spanish province (INE code or name). Leave empty for all of Spain; use Provinces for several.",
+      "enum": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52"
+      ],
+      "enumTitles": [
+        "All Spain",
+        "Álava",
+        "Albacete",
+        "Alicante",
+        "Almería",
+        "Ávila",
+        "Badajoz",
+        "Illes Balears",
+        "Barcelona",
+        "Burgos",
+        "Cáceres",
+        "Cádiz",
+        "Castellón",
+        "Ciudad Real",
+        "Córdoba",
+        "A Coruña",
+        "Cuenca",
+        "Girona",
+        "Granada",
+        "Guadalajara",
+        "Gipuzkoa",
+        "Huelva",
+        "Huesca",
+        "Jaén",
+        "León",
+        "Lleida",
+        "La Rioja",
+        "Lugo",
+        "Madrid",
+        "Málaga",
+        "Murcia",
+        "Navarra",
+        "Ourense",
+        "Asturias",
+        "Palencia",
+        "Las Palmas",
+        "Pontevedra",
+        "Salamanca",
+        "Santa Cruz de Tenerife",
+        "Cantabria",
+        "Segovia",
+        "Sevilla",
+        "Soria",
+        "Tarragona",
+        "Teruel",
+        "Toledo",
+        "Valencia",
+        "Valladolid",
+        "Bizkaia",
+        "Zamora",
+        "Zaragoza",
+        "Ceuta",
+        "Melilla"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "provinces": {
+      "title": "Provinces",
+      "type": "array",
+      "description": "Additional Spanish provinces, one per line (INE codes 1-52 or names such as Madrid, Barcelona, A Coruña). One search runs per province. The Province field is merged in.",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList",
+      "default": []
+    },
+    "city": {
+      "title": "City or town",
+      "type": "string",
+      "description": "A town name (Vigo, Getafe) or Milanuncios city id. Resolved with Milanuncios' own location dictionary; use together with a province when the name is ambiguous.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "priceMin": {
+      "title": "Minimum price (EUR)",
+      "type": "integer",
+      "description": "Only ads at or above this price. 0 means no minimum.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "default": 0,
+      "editor": "number"
+    },
+    "priceMax": {
+      "title": "Maximum price (EUR)",
+      "type": "integer",
+      "description": "Only ads at or below this price. 0 means no maximum.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "default": 0,
+      "editor": "number"
+    },
+    "sellerType": {
+      "type": "string",
+      "enum": [
+        "",
+        "private",
+        "professional"
+      ],
+      "enumTitles": [
+        "Any seller",
+        "Private sellers",
+        "Professionals and shops"
+      ],
+      "default": "",
+      "title": "Seller type",
+      "description": "Private sellers, professional sellers and shops, or both.",
+      "editor": "select"
+    },
+    "adType": {
+      "type": "string",
+      "enum": [
+        "",
+        "offer",
+        "wanted"
+      ],
+      "enumTitles": [
+        "Offers and wanted ads",
+        "Offers only",
+        "Wanted ads only"
+      ],
+      "default": "",
+      "title": "Ad type",
+      "description": "Offers (for sale or rent) or wanted ads (demandas).",
+      "editor": "select"
+    },
+    "condition": {
+      "title": "Condition",
+      "type": "string",
+      "description": "Item condition: new, like new, good, acceptable or for parts. Empty means any condition.",
+      "enum": [
+        "",
+        "new",
+        "like_new",
+        "good",
+        "acceptable",
+        "for_parts"
+      ],
+      "enumTitles": [
+        "Any condition",
+        "New",
+        "Like new",
+        "Good",
+        "Acceptable",
+        "For parts"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "shippableOnly": {
+      "title": "Shippable only",
+      "type": "boolean",
+      "description": "Only ads with Milanuncios shipping (envío) enabled.",
+      "default": false
+    },
+    "priceDroppedOnly": {
+      "title": "Price dropped only",
+      "type": "boolean",
+      "description": "Only ads whose price was lowered; the previous price and drop percentage are in the output.",
+      "default": false
+    },
+    "withWarrantyOnly": {
+      "title": "Warranty only (vehicles)",
+      "type": "boolean",
+      "description": "Only motor ads sold with a warranty.",
+      "default": false
+    },
+    "withPhotosOnly": {
+      "title": "With photos only",
+      "type": "boolean",
+      "description": "Skip ads that have no photo.",
+      "default": false
+    },
+    "excludeHighlighted": {
+      "title": "Exclude highlighted ads",
+      "type": "boolean",
+      "description": "Skip the paid, highlighted ads Milanuncios places on top of search results.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within days",
+      "type": "integer",
+      "description": "Only ads published or renewed in the last N days. 0 means any date.",
+      "minimum": 0,
+      "maximum": 3650,
+      "default": 0,
+      "editor": "number"
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Milanuncios order. Relevance needs search keywords; distance needs latitude and longitude.",
+      "enum": [
+        "relevance",
+        "newest",
+        "oldest",
+        "price_asc",
+        "price_desc",
+        "distance",
+        "year_desc",
+        "year_asc",
+        "mileage_asc",
+        "surface_desc"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest first",
+        "Oldest first",
+        "Cheapest first",
+        "Most expensive first",
+        "Nearest first",
+        "Newest vehicles (model year)",
+        "Oldest vehicles (model year)",
+        "Lowest mileage",
+        "Largest surface"
+      ],
+      "default": "relevance",
+      "editor": "select"
+    },
+    "latitude": {
+      "title": "Latitude",
+      "type": "number",
+      "description": "Latitude for the nearest-first sort and radius filter (for example 40.4168 for Madrid).",
+      "minimum": -90,
+      "maximum": 90,
+      "editor": "number"
+    },
+    "longitude": {
+      "title": "Longitude",
+      "type": "number",
+      "description": "Longitude for the nearest-first sort and radius filter (for example -3.7038 for Madrid).",
+      "minimum": -180,
+      "maximum": 180,
+      "editor": "number"
+    },
+    "radiusKm": {
+      "title": "Radius (km)",
+      "type": "integer",
+      "description": "With latitude and longitude, keep only ads within this many kilometres. 0 means no radius limit.",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 0,
+      "editor": "number"
+    },
+    "brand": {
+      "title": "Vehicle make",
+      "type": "string",
+      "description": "Car or motorbike make as Milanuncios writes it (bmw, seat, mercedes-benz).",
+      "default": "",
+      "sectionCaption": "Category-specific filters",
+      "editor": "textfield"
+    },
+    "model": {
+      "title": "Vehicle model",
+      "type": "string",
+      "description": "Vehicle model name (golf, serie 3, x5).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "yearFrom": {
+      "title": "Year from",
+      "type": "integer",
+      "description": "Earliest registration year.",
+      "minimum": 1900,
+      "maximum": 2100,
+      "editor": "number"
+    },
+    "yearTo": {
+      "title": "Year to",
+      "type": "integer",
+      "description": "Latest registration year.",
+      "minimum": 1900,
+      "maximum": 2100,
+      "editor": "number"
+    },
+    "kilometersFrom": {
+      "title": "Kilometres from",
+      "type": "integer",
+      "description": "Minimum mileage in kilometres.",
+      "minimum": 0,
+      "maximum": 2000000,
+      "editor": "number"
+    },
+    "kilometersTo": {
+      "title": "Kilometres to",
+      "type": "integer",
+      "description": "Maximum mileage in kilometres.",
+      "minimum": 0,
+      "maximum": 2000000,
+      "editor": "number"
+    },
+    "fuel": {
+      "title": "Fuel",
+      "type": "string",
+      "description": "Vehicle fuel type. Empty means any fuel.",
+      "enum": [
+        "",
+        "diesel",
+        "gasoline",
+        "electric",
+        "hybrid",
+        "plug_in_hybrid",
+        "lpg",
+        "other"
+      ],
+      "enumTitles": [
+        "Any fuel",
+        "Diesel",
+        "Petrol",
+        "Electric",
+        "Hybrid",
+        "Plug-in hybrid",
+        "LPG",
+        "Other"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "transmission": {
+      "type": "string",
+      "enum": [
+        "",
+        "manual",
+        "automatic"
+      ],
+      "enumTitles": [
+        "Any transmission",
+        "Manual",
+        "Automatic"
+      ],
+      "default": "",
+      "title": "Transmission",
+      "description": "Manual or automatic gearbox.",
+      "editor": "select"
+    },
+    "doors": {
+      "title": "Doors",
+      "type": "string",
+      "description": "Number of doors. Empty means any.",
+      "enum": [
+        "",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "enumTitles": [
+        "Any",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "seats": {
+      "title": "Seats",
+      "type": "string",
+      "description": "Number of seats. Empty means any.",
+      "enum": [
+        "",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "enumTitles": [
+        "Any",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9+"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "",
+        "yellow",
+        "blue",
+        "beige",
+        "white",
+        "gold",
+        "maroon",
+        "grey",
+        "lilac",
+        "brown",
+        "orange",
+        "black",
+        "silver",
+        "red",
+        "green",
+        "violet"
+      ],
+      "enumTitles": [
+        "Any colour",
+        "Yellow",
+        "Blue",
+        "Beige",
+        "White",
+        "Gold",
+        "Maroon",
+        "Grey",
+        "Lilac",
+        "Brown",
+        "Orange",
+        "Black",
+        "Silver",
+        "Red",
+        "Green",
+        "Violet"
+      ],
+      "default": "",
+      "title": "Colour",
+      "description": "Vehicle colour.",
+      "editor": "select"
+    },
+    "ecoLabel": {
+      "type": "string",
+      "enum": [
+        "",
+        "zero",
+        "eco",
+        "c",
+        "b"
+      ],
+      "enumTitles": [
+        "Any DGT label",
+        "0 (Zero)",
+        "ECO",
+        "C",
+        "B"
+      ],
+      "default": "",
+      "title": "DGT environmental label",
+      "description": "Spanish DGT sticker for vehicles.",
+      "editor": "select"
+    },
+    "bedroomsFrom": {
+      "title": "Bedrooms from",
+      "type": "integer",
+      "description": "Minimum bedrooms (property ads).",
+      "minimum": 0,
+      "maximum": 50,
+      "editor": "number"
+    },
+    "bedroomsTo": {
+      "title": "Bedrooms to",
+      "type": "integer",
+      "description": "Maximum bedrooms (property ads).",
+      "minimum": 0,
+      "maximum": 50,
+      "editor": "number"
+    },
+    "bathroomsFrom": {
+      "title": "Bathrooms from",
+      "type": "integer",
+      "description": "Minimum bathrooms (property ads).",
+      "minimum": 0,
+      "maximum": 50,
+      "editor": "number"
+    },
+    "bathroomsTo": {
+      "title": "Bathrooms to",
+      "type": "integer",
+      "description": "Maximum bathrooms (property ads).",
+      "minimum": 0,
+      "maximum": 50,
+      "editor": "number"
+    },
+    "surfaceFrom": {
+      "title": "Surface from (m²)",
+      "type": "integer",
+      "description": "Minimum built surface in square metres.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "editor": "number"
+    },
+    "surfaceTo": {
+      "title": "Surface to (m²)",
+      "type": "integer",
+      "description": "Maximum built surface in square metres.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "editor": "number"
+    },
+    "floor": {
+      "title": "Floor",
+      "type": "string",
+      "description": "Property floor. Empty means any floor.",
+      "enum": [
+        "",
+        "BASEMENT",
+        "SUB_BASEMENT",
+        "GROUND",
+        "MEZZANINE",
+        "FLOOR_1",
+        "FLOOR_2",
+        "FLOOR_3",
+        "FLOOR_4",
+        "FLOOR_5",
+        "FLOOR_6",
+        "FLOOR_7",
+        "FLOOR_8",
+        "FLOOR_9",
+        "FLOOR_10",
+        "FLOOR_11",
+        "FLOOR_12",
+        "FLOOR_13",
+        "FLOOR_14",
+        "FLOOR_15",
+        "FLOOR_16",
+        "FLOOR_17",
+        "FLOOR_18",
+        "FLOOR_19",
+        "FLOOR_20_29",
+        "FLOOR_30_39",
+        "FLOOR_40_49",
+        "FLOOR_50_79",
+        "FLOOR_80_100"
+      ],
+      "enumTitles": [
+        "Any floor",
+        "Basement",
+        "Semi-basement",
+        "Ground",
+        "Mezzanine",
+        "Floor 1",
+        "Floor 2",
+        "Floor 3",
+        "Floor 4",
+        "Floor 5",
+        "Floor 6",
+        "Floor 7",
+        "Floor 8",
+        "Floor 9",
+        "Floor 10",
+        "Floor 11",
+        "Floor 12",
+        "Floor 13",
+        "Floor 14",
+        "Floor 15",
+        "Floor 16",
+        "Floor 17",
+        "Floor 18",
+        "Floor 19",
+        "Floors 20-29",
+        "Floors 30-39",
+        "Floors 40-49",
+        "Floors 50-79",
+        "Floors 80-100"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "extras": {
+      "title": "Property extra",
+      "type": "string",
+      "description": "One required property feature. Empty means any; use Extra upstream filters for several.",
+      "enum": [
+        "",
+        "ELEVATOR",
+        "GARAGE",
+        "TERRACE",
+        "HEATING",
+        "SWIMMING_POOL",
+        "GARDEN",
+        "FURNISHED",
+        "STORAGE_ROOM"
+      ],
+      "enumTitles": [
+        "Any extra",
+        "Lift",
+        "Garage",
+        "Terrace",
+        "Heating",
+        "Pool",
+        "Garden",
+        "Furnished",
+        "Storage room"
+      ],
+      "default": "",
+      "editor": "select"
+    },
+    "extraFilters": {
+      "title": "Extra upstream filters (JSON)",
+      "type": "object",
+      "description": "Any other filter of Milanuncios' own search API, passed as a JSON object (for example {\"doorsFrom\": 5, \"hasWarranty\": true}).",
+      "editor": "json",
+      "default": {}
+    },
+    "includeDetails": {
+      "title": "Fetch ad details",
+      "type": "boolean",
+      "description": "For every search or seller ad, also read its detail record: full description, seller member-since and rating, shop name/address/phone, favourites, reserve status, shipping carriers and price indicator. Slower and adds no extra charge event.",
+      "default": false,
+      "sectionCaption": "Output options"
+    },
+    "includeSellerReviews": {
+      "title": "Include seller reviews",
+      "type": "boolean",
+      "description": "In sellers mode, include the seller's received reviews (up to Max reviews).",
+      "default": true
+    },
+    "maxReviews": {
+      "title": "Max reviews per seller",
+      "type": "integer",
+      "description": "Maximum seller reviews to include when seller reviews are on.",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 30,
+      "editor": "number"
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on dataset rows: listings for search and details, seller profiles for sellers mode. 3 in the prefilled demo.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 100,
+      "prefill": 3,
+      "sectionCaption": "Limits",
+      "editor": "number"
+    },
+    "maxItemsPerSearch": {
+      "title": "Max items per search",
+      "type": "integer",
+      "description": "Cap each search query or seller at this many items. In sellers mode the nested ads are capped at 1,000 per seller. 0 means no per-search cap (the global Max records still applies).",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 0,
+      "editor": "number"
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Pages of up to 100 ads to read per search. 0 reads up to Milanuncios' own limit of 83 pages. Each page is one cheap JSON request.",
+      "minimum": 0,
+      "maximum": 83,
+      "default": 0,
+      "editor": "number"
+    }
+  }
+}

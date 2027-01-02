@@ -1,6 +1,6 @@
 ---
 name: google-fonts-library-metadata-extractor
-description: "Search and export Google Fonts metadata — categories, weights, variable axes, subsets, designers, popularity and icons — plus DaFont, Fontsource, Fontshare and 1001 Fonts by keyword, theme, category or author, with licenses, download stats, CSS/woff2/TTF files and detail-page fields. Output fields: family, category, isVariable, weights, subsets and more, as JSON rows. Use it for requests like \"Google fonts\", or a CSV/JSON export of public Google data."
+description: "Search and export Google Fonts metadata — categories, weights, variable axes, subsets, designers, popularity and icons — plus DaFont, Fontsource, Fontshare and 1001 Fonts by keyword, theme, category or author, with licenses, download stats, CSS/woff2/TTF files and detail-page fields. Output fields: source, family, category, isVariable, weights and more, as JSON rows. Use it for requests like \"Google fonts\", or a CSV/JSON export of public Google data."
 ---
 
 # Google Fonts & DaFont Typeface Library Explorer
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `family`: Family
 - `category`: Category
 - `isVariable`: Is Variable
@@ -43,7 +44,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `css2UrlFull`: Css2 Url Full
 - `fileCount`: File Count
 
-All 20 declared fields: `references/output-fields.json`.
+All 27 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

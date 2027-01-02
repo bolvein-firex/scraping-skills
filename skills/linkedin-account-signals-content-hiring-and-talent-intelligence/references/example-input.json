@@ -1,0 +1,13 @@
+{
+  "companyUrls": [
+    "https://www.linkedin.com/company/stripe/"
+  ],
+  "maxPostsPerSource": 3,
+  "maxPosts": 25,
+  "maxPathsPerTarget": 3,
+  "maxPeoplePerCompany": 10,
+  "maxPeople": 10,
+  "sampleSize": 20,
+  "maxItems": 10,
+  "mode": "accountBrief"
+}

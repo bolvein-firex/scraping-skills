@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/our-world-in-data-chart-and-article-extractor",
   "source": "dataset-schema",
-  "build": "2.0.1",
+  "build": "2.1.1",
   "shown": [
     {
       "field": "title",
@@ -26,6 +26,38 @@
     {
       "field": "countryName",
       "label": "Country Name"
+    },
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "indicatorId",
+      "label": "Indicator Id"
+    },
+    {
+      "field": "indicatorCode",
+      "label": "Indicator Code"
+    },
+    {
+      "field": "country",
+      "label": "Country"
+    },
+    {
+      "field": "sector",
+      "label": "Sector"
+    },
+    {
+      "field": "value",
+      "label": "Value"
+    },
+    {
+      "field": "date",
+      "label": "Date"
+    },
+    {
+      "field": "year",
+      "label": "Year"
     }
   ],
   "all": [
@@ -36,19 +68,25 @@
     "articleUrl",
     "chartSlug",
     "countryName",
+    "source",
+    "indicatorId",
+    "indicatorCode",
+    "country",
+    "sector",
+    "value",
+    "date",
+    "year",
     "primaryAuthor",
     "pageType",
     "tags",
     "chartTitle",
     "entity",
     "entityCode",
-    "year",
-    "date",
-    "value",
     "sourceUrl",
     "countryCode",
     "availableIndicatorCount",
     "profileCount",
-    "countryUrl"
+    "countryUrl",
+    "unit"
   ]
 }

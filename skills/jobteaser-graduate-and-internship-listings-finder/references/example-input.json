@@ -1,0 +1,8 @@
+{
+  "maxItems": 25,
+  "proxyConfiguration": {
+    "useApifyProxy": true
+  },
+  "mode": "search",
+  "location": "New York, NY"
+}

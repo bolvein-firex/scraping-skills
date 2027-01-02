@@ -1,0 +1,46 @@
+{
+  "actor": "https://apify.com/xyrelith-data/linkedin-products-services-directory",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "providerName",
+      "label": "Provider Name"
+    },
+    {
+      "field": "productName",
+      "label": "Product Name"
+    },
+    {
+      "field": "serviceCategoryName",
+      "label": "Service Category Name"
+    },
+    {
+      "field": "category",
+      "label": "Category"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "vendorName",
+      "label": "Vendor Name"
+    }
+  ],
+  "all": [
+    "recordType",
+    "providerName",
+    "productName",
+    "serviceCategoryName",
+    "category",
+    "location",
+    "rating",
+    "vendorName",
+    "sourceUrl"
+  ]
+}

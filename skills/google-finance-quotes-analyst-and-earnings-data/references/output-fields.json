@@ -1,0 +1,100 @@
+{
+  "actor": "https://apify.com/xyrelith-data/google-finance-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "listName",
+      "label": "List"
+    },
+    {
+      "field": "symbol",
+      "label": "Symbol"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "exchange",
+      "label": "Exchange"
+    },
+    {
+      "field": "currency",
+      "label": "Currency"
+    },
+    {
+      "field": "price",
+      "label": "Price"
+    },
+    {
+      "field": "changePercent",
+      "label": "% Change"
+    },
+    {
+      "field": "marketStatus",
+      "label": "Market"
+    },
+    {
+      "field": "marketCap",
+      "label": "Market cap"
+    },
+    {
+      "field": "peRatio",
+      "label": "P/E"
+    },
+    {
+      "field": "eps",
+      "label": "EPS"
+    },
+    {
+      "field": "dividendYield",
+      "label": "Dividend yield %"
+    },
+    {
+      "field": "analystConsensus",
+      "label": "Consensus"
+    },
+    {
+      "field": "analystCount",
+      "label": "Analysts"
+    },
+    {
+      "field": "priceTargetAverage",
+      "label": "Avg target"
+    },
+    {
+      "field": "latestEarnings",
+      "label": "Latest earnings"
+    },
+    {
+      "field": "newsCount",
+      "label": "News"
+    },
+    {
+      "field": "url",
+      "label": "URL"
+    }
+  ],
+  "all": [
+    "recordType",
+    "listName",
+    "symbol",
+    "name",
+    "exchange",
+    "currency",
+    "price",
+    "changePercent",
+    "marketStatus",
+    "marketCap",
+    "peRatio",
+    "eps",
+    "dividendYield",
+    "analystConsensus",
+    "analystCount",
+    "priceTargetAverage",
+    "latestEarnings",
+    "newsCount",
+    "url"
+  ]
+}

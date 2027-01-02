@@ -1,0 +1,45 @@
+{
+  "actor": "https://apify.com/xyrelith-data/reddit-activity-stats",
+  "source": "dataset-schema",
+  "build": "1.1.1",
+  "shown": [
+    {
+      "field": "entity",
+      "label": "Entity"
+    },
+    {
+      "field": "metric",
+      "label": "Metric"
+    },
+    {
+      "field": "periodStart",
+      "label": "Period Start"
+    },
+    {
+      "field": "periodEnd",
+      "label": "Period End"
+    },
+    {
+      "field": "count",
+      "label": "Count"
+    }
+  ],
+  "all": [
+    "entity",
+    "metric",
+    "periodStart",
+    "periodEnd",
+    "count",
+    "rank",
+    "key",
+    "postsCount",
+    "commentsCount",
+    "subscribers",
+    "archivedPosts",
+    "archivedComments",
+    "createdAt",
+    "contentType",
+    "dayOfWeek",
+    "hourUtc"
+  ]
+}

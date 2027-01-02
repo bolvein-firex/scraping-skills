@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor",
   "source": "dataset-schema",
-  "build": "1.2.3",
+  "build": "2.0.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "family",
       "label": "Family"
@@ -57,6 +61,7 @@
     }
   ],
   "all": [
+    "source",
     "family",
     "category",
     "isVariable",
@@ -76,6 +81,12 @@
     "tags",
     "sizesPx",
     "supportedFamilies",
-    "version"
+    "version",
+    "recordType",
+    "fontName",
+    "authorName",
+    "licenseType",
+    "downloadsTotal",
+    "sourceUrl"
   ]
 }

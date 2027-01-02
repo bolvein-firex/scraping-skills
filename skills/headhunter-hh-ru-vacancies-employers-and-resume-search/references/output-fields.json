@@ -1,0 +1,60 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/headhunter-vacancies-employers-resumes",
+  "source": "dataset-schema",
+  "build": "1.0.6",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "employerName",
+      "label": "Employer Name"
+    },
+    {
+      "field": "salaryFrom",
+      "label": "Salary From"
+    },
+    {
+      "field": "salaryTo",
+      "label": "Salary To"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "areaName",
+      "label": "Area Name"
+    },
+    {
+      "field": "experience",
+      "label": "Experience"
+    },
+    {
+      "field": "workFormats",
+      "label": "Work Formats"
+    },
+    {
+      "field": "publishedAt",
+      "label": "Published At"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "title",
+    "employerName",
+    "salaryFrom",
+    "salaryTo",
+    "salaryCurrency",
+    "areaName",
+    "experience",
+    "workFormats",
+    "publishedAt",
+    "url"
+  ]
+}

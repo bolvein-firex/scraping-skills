@@ -1,0 +1,79 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/mexico-real-estate-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.13",
+  "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "listingId",
+      "label": "Listing Id"
+    },
+    {
+      "field": "operation",
+      "label": "Operation"
+    },
+    {
+      "field": "propertyType",
+      "label": "Property Type"
+    },
+    {
+      "field": "priceAmount",
+      "label": "Price Amount"
+    },
+    {
+      "field": "priceCurrency",
+      "label": "Price Currency"
+    },
+    {
+      "field": "bedrooms",
+      "label": "Bedrooms"
+    },
+    {
+      "field": "bathrooms",
+      "label": "Bathrooms"
+    },
+    {
+      "field": "builtAreaM2",
+      "label": "Built Area M2"
+    },
+    {
+      "field": "colonia",
+      "label": "Colonia"
+    },
+    {
+      "field": "city",
+      "label": "City"
+    },
+    {
+      "field": "state",
+      "label": "State"
+    },
+    {
+      "field": "agencyName",
+      "label": "Agency Name"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "source",
+    "listingId",
+    "operation",
+    "propertyType",
+    "priceAmount",
+    "priceCurrency",
+    "bedrooms",
+    "bathrooms",
+    "builtAreaM2",
+    "colonia",
+    "city",
+    "state",
+    "agencyName",
+    "url"
+  ]
+}

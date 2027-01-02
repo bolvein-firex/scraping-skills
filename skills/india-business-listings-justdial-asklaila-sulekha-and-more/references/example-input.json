@@ -1,0 +1,11 @@
+{
+  "cities": [
+    "Mumbai"
+  ],
+  "categories": [
+    "Restaurants"
+  ],
+  "includeDetails": false,
+  "maxItems": 25,
+  "mode": "search"
+}

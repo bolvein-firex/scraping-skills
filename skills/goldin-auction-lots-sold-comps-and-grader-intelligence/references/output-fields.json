@@ -1,0 +1,49 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/goldin-auctions-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "status",
+      "label": "Status"
+    },
+    {
+      "field": "currentPrice",
+      "label": "Current Price"
+    },
+    {
+      "field": "finalPrice",
+      "label": "Final Price"
+    },
+    {
+      "field": "grader",
+      "label": "Grader"
+    },
+    {
+      "field": "grade",
+      "label": "Grade"
+    },
+    {
+      "field": "auctionType",
+      "label": "Auction Type"
+    },
+    {
+      "field": "endTime",
+      "label": "End Time"
+    }
+  ],
+  "all": [
+    "title",
+    "status",
+    "currentPrice",
+    "finalPrice",
+    "grader",
+    "grade",
+    "auctionType",
+    "endTime"
+  ]
+}

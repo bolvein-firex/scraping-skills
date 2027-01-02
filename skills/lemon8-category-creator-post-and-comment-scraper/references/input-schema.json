@@ -1,0 +1,252 @@
+{
+  "title": "Lemon8 Category, Creator, Post & Comment Scraper Input",
+  "description": "Choose what to collect from Lemon8: category trend feeds, keyword search, creator profiles, post details, comments or hashtag topic pages.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Each mode uses its own source list below.",
+      "editor": "select",
+      "sectionCaption": "Mode and region",
+      "enum": [
+        "category",
+        "search",
+        "creators",
+        "posts",
+        "comments",
+        "topics"
+      ],
+      "enumTitles": [
+        "Category trend feed",
+        "Keyword search",
+        "Creator profiles and posts",
+        "Post details",
+        "Comments on posts",
+        "Hashtag topic pages"
+      ],
+      "default": "category",
+      "prefill": "category"
+    },
+    "region": {
+      "title": "Region",
+      "type": "string",
+      "description": "Lemon8 regional storefront. Feeds, search, topics and post content differ by region.",
+      "editor": "select",
+      "enum": [
+        "us",
+        "gb",
+        "ie",
+        "ca",
+        "au",
+        "nz",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pl",
+        "se",
+        "tr",
+        "ae",
+        "sa",
+        "in",
+        "br",
+        "mx",
+        "ar",
+        "cl",
+        "co",
+        "jp",
+        "kr",
+        "tw",
+        "hk",
+        "sg",
+        "my",
+        "th",
+        "id",
+        "vn",
+        "ph"
+      ],
+      "enumTitles": [
+        "United States",
+        "United Kingdom",
+        "Ireland",
+        "Canada",
+        "Australia",
+        "New Zealand",
+        "Germany",
+        "France",
+        "Spain",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Sweden",
+        "Turkey",
+        "United Arab Emirates",
+        "Saudi Arabia",
+        "India",
+        "Brazil",
+        "Mexico",
+        "Argentina",
+        "Chile",
+        "Colombia",
+        "Japan",
+        "South Korea",
+        "Taiwan",
+        "Hong Kong",
+        "Singapore",
+        "Malaysia",
+        "Thailand",
+        "Indonesia",
+        "Vietnam",
+        "Philippines"
+      ],
+      "default": "us",
+      "prefill": "us"
+    },
+    "categories": {
+      "title": "Categories (mode=category)",
+      "type": "array",
+      "description": "Category slugs or feed URLs. Verified values: foryou, food, beauty, fashion, home, travel, health, wellness, fitness, relationship, pet, photography, cars, outdoors, reading, tech, career, education, outfits, nails, recipes, hair, accessories, perfume, mental_health, baking, music, shoes, tattoo, drinks, home_skills, bags, movie, art_design, gardening, games, wedding, maternity.",
+      "editor": "stringList",
+      "sectionCaption": "What to scrape",
+      "default": [
+        "beauty"
+      ],
+      "prefill": [
+        "beauty"
+      ]
+    },
+    "searchQueries": {
+      "title": "Search keywords (mode=search)",
+      "type": "array",
+      "description": "Keywords searched on Lemon8, for example skincare routine or fall outfits.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "creators": {
+      "title": "Creator handles or URLs (mode=creators)",
+      "type": "array",
+      "description": "Handles such as @lemon8_us or full profile URLs. Returns the profile plus its post list.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "postUrls": {
+      "title": "Post URLs or IDs (mode=posts / comments)",
+      "type": "array",
+      "description": "Full post links, @handle/postId values, or bare numeric post IDs. Bare IDs are resolved through Lemon8's public redirect.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "topics": {
+      "title": "Hashtags or topic URLs (mode=topics)",
+      "type": "array",
+      "description": "Hashtag names such as #beautyfinds, numeric topic IDs, or full topic URLs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxItems": {
+      "title": "Max posts or comments",
+      "type": "integer",
+      "description": "Hard limit for post rows (category, search, creators, posts, topics) or comment rows (comments). Creator and topic profile rows are additional.",
+      "editor": "number",
+      "sectionCaption": "Result limits and filters",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50,
+      "prefill": 3
+    },
+    "maxItemsPerSource": {
+      "title": "Max per source",
+      "type": "integer",
+      "description": "Limit per category, keyword, creator, post or topic. Use 0 for no separate limit.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 0,
+      "prefill": 0
+    },
+    "minLikes": {
+      "title": "Minimum likes",
+      "type": "integer",
+      "description": "Drop posts below this like count. Comments are not filtered.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 100000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "publishedAfter": {
+      "title": "Published after",
+      "type": "string",
+      "description": "Keep posts published on or after this date (YYYY-MM-DD). Feed, profile and topic cards are opened for their publish date when this filter is set.",
+      "editor": "datepicker"
+    },
+    "publishedBefore": {
+      "title": "Published before",
+      "type": "string",
+      "description": "Keep posts published on or before this date (YYYY-MM-DD).",
+      "editor": "datepicker"
+    },
+    "mediaType": {
+      "title": "Media type",
+      "type": "string",
+      "description": "Keep photo carousels, videos, text articles or all post types.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "gallery",
+        "video",
+        "article"
+      ],
+      "enumTitles": [
+        "All post types",
+        "Photo carousel",
+        "Video",
+        "Text article"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "includeDetails": {
+      "title": "Open every post for full detail",
+      "type": "boolean",
+      "description": "Fetch each card's post page to add full text, hashtags, publish date, save and comment counts, every image and video links. Slower but complete.",
+      "sectionCaption": "Detail and media",
+      "default": true,
+      "prefill": false
+    },
+    "includeReplies": {
+      "title": "Include comment replies",
+      "type": "boolean",
+      "description": "In comments mode, also collect replies under each top-level comment.",
+      "default": false,
+      "prefill": false
+    },
+    "maxRepliesPerComment": {
+      "title": "Max replies per comment",
+      "type": "integer",
+      "description": "Reply limit for each top-level comment when replies are enabled.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 10,
+      "prefill": 10
+    },
+    "rehostMedia": {
+      "title": "Keep media links working",
+      "type": "boolean",
+      "description": "Copy images, covers, avatars and videos into the run's key-value store and put durable Apify links in the dataset. Original signed links stay beside each copy.",
+      "default": true,
+      "prefill": false
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

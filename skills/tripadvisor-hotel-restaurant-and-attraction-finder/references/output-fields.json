@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder",
   "source": "dataset-schema",
-  "build": "2.0.3",
+  "build": "2.0.4",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "name",
       "label": "Name"
@@ -37,6 +41,7 @@
     }
   ],
   "all": [
+    "source",
     "recordType",
     "name",
     "title",

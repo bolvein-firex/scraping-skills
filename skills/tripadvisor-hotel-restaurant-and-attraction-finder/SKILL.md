@@ -1,6 +1,6 @@
 ---
 name: tripadvisor-hotel-restaurant-and-attraction-finder
-description: "Search Tripadvisor hotels, restaurants and attractions with full reviews, discover Atlas Obscura offbeat places, find DogTrekker pet-friendly lodging, trails and parks, and pull OpenStreetMap POIs plus MICHELIN Guide restaurants with awards, cuisines, hours and booking links. Output fields: name, title, rating, reviewCount, ranking and more, as JSON rows. Use it for requests like \"Tripadvisor, atlas obscura\", or a CSV/JSON export of public TripAdvisor data."
+description: "Search Tripadvisor hotels, restaurants and attractions with full reviews, discover Atlas Obscura offbeat places, find DogTrekker pet-friendly lodging, trails and parks, and pull OpenStreetMap POIs plus MICHELIN Guide restaurants with awards, cuisines, hours and booking links. Output fields: source, name, title, rating, reviewCount and more, as JSON rows. Use it for requests like \"Tripadvisor, atlas obscura\", or a CSV/JSON export of public TripAdvisor data."
 ---
 
 # Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `name`: Name
 - `title`: Title
 - `rating`: Rating
@@ -38,7 +39,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `author`: Author
 - `date`: Date
 
-All 24 declared fields: `references/output-fields.json`.
+All 25 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

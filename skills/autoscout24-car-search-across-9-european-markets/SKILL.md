@@ -46,8 +46,9 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `countryCode`: Country
 - `listingUrl`: Listing URL
 - `createdAt`: Created
+- `source`: Source
 
-All 145 declared fields: `references/output-fields.json`.
+All 181 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

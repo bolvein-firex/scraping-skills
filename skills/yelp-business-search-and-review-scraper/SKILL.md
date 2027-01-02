@@ -1,6 +1,6 @@
 ---
 name: yelp-business-search-and-review-scraper
-description: "Scrape Yelp business profiles and full review histories plus Roaming Hunger food trucks, caterers and OpenStreetMap local food businesses: ratings, hours, contacts, photos, menus and booking details. Output fields: name, rating, reviewCount, price, phone and more, as JSON rows. Use it for requests like \"Yelp business reviews\", or a CSV/JSON export of public Yelp data."
+description: "Scrape Yelp business profiles and full review histories plus Roaming Hunger food trucks, caterers and OpenStreetMap local food businesses: ratings, hours, contacts, photos, menus and booking details. Output fields: source, name, rating, reviewCount, price and more, as JSON rows. Use it for requests like \"Yelp business reviews\", or a CSV/JSON export of public Yelp data."
 ---
 
 # Yelp Business Reviews & Food Truck Vendor Directory
@@ -29,6 +29,7 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `name`: Name
 - `rating`: Rating
 - `reviewCount`: Reviews
@@ -41,7 +42,7 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `searchRank`: Search rank
 - `sponsored`: Sponsored
 
-All 32 declared fields: `references/output-fields.json`.
+All 82 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

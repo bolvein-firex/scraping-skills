@@ -1,6 +1,6 @@
 ---
 name: traveloka-indonesia-lodging-and-xperience-articles
-description: "Get Indonesian and Southeast Asian hotel listings from Traveloka, RedDoorz, tiket.com and OYO with nightly prices, ratings, facilities, coordinates and reviews, plus Traveloka Xperience travel articles with authors, dates and full text. Output fields: name, title, starRating, userRating, numReviews and more, as JSON rows. Use it for requests like \"Traveloka & RedDoorz hotel rates, reviews & travel guides\", or a CSV/JSON export of public Traveloka data."
+description: "Get Indonesian and Southeast Asian hotel listings from Traveloka, RedDoorz, tiket.com and OYO with nightly prices, ratings, facilities, coordinates and reviews, plus Traveloka Xperience travel articles with authors, dates and full text. Output fields: source, name, starRating, userRating, rating and more, as JSON rows. Use it for requests like \"Traveloka & RedDoorz hotel rates, reviews & travel guides\", or a CSV/JSON export of public Traveloka data."
 ---
 
 # Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides
@@ -29,23 +29,28 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
 - `name`: Name
 - `title`: Title
-- `location`: Location
+- `hotelCode`: Hotel Code
+- `hotelId`: Hotel Id
 - `city`: City
+- `location`: Location
 - `starRating`: Star Rating
 - `userRating`: User Rating
+- `rating`: Rating
+- `reviewScore`: Review Score
 - `numReviews`: Num Reviews
+- `guestReviewsCount`: Guest Reviews Count
+- `reviewCount`: Review Count
 - `price`: Price
+- `pricePerNight`: Price Per Night
+- `priceFrom`: Price From
+- `finalPrice`: Final Price
 - `priceCurrency`: Price Currency
-- `urgencyMessage`: Urgency Message
-- `checkInTime`: Check In Time
-- `checkOutTime`: Check Out Time
-- `mainImageUrl`: Main Image Url
-- `imageUrl`: Image Url
-- `articleId`: Article Id
+- `currency`: Currency
 
-All 17 declared fields: `references/output-fields.json`.
+All 22 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

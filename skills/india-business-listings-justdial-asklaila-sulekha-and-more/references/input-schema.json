@@ -1,0 +1,257 @@
+{
+  "title": "India Business Listings Scraper Input",
+  "description": "Search Indian business listings by source, category and city, or open specific business profile URLs. Supports Justdial, AskLaila, Sulekha, Hotfrog India, Grotal and all sources together.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Directory source",
+      "type": "string",
+      "description": "Which Indian directory to scrape. Pick one directory, or `all` to query every supported directory with the same city/category inputs. Justdial category URLs, AskLaila search/listing URLs and other directory profile URLs are also auto-detected when pasted.",
+      "editor": "select",
+      "enumTitles": [
+        "Justdial",
+        "AskLaila",
+        "Sulekha",
+        "Hotfrog India",
+        "Grotal",
+        "All sources"
+      ],
+      "default": "justdial",
+      "prefill": "justdial",
+      "sectionCaption": "Source and mode",
+      "enumSuggestedValues": [
+        "justdial",
+        "asklaila",
+        "sulekha",
+        "hotfrog",
+        "grotal",
+        "all"
+      ]
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to collect. Search finds businesses by category and city, or replays category/search URLs; Details opens profile pages from business URLs or IDs; Reviews collects reviews for given businesses. AskLaila legacy modes (byCategory, searchUrls, listingUrls, keywordSearch, indexedSearch) map onto these.",
+      "editor": "select",
+      "enumTitles": [
+        "Search listings",
+        "Business details",
+        "Reviews only"
+      ],
+      "default": "search",
+      "prefill": "search",
+      "enumSuggestedValues": [
+        "search",
+        "details",
+        "reviews"
+      ]
+    },
+    "cities": {
+      "title": "Cities",
+      "type": "array",
+      "description": "Indian cities to search, e.g. Mumbai, Delhi, Bengaluru, Pune. Every category is searched in every city, for every selected source. (mode=search)",
+      "editor": "stringList",
+      "prefill": [
+        "Mumbai"
+      ],
+      "placeholderValue": "Mumbai"
+    },
+    "categories": {
+      "title": "Categories or keywords",
+      "type": "array",
+      "description": "Business categories or free-text searches as you would type them on the directory, e.g. Restaurants, Dentists, Packers And Movers. Used for every city and source. (mode=search)",
+      "editor": "stringList",
+      "prefill": [
+        "Restaurants"
+      ],
+      "placeholderValue": "Restaurants"
+    },
+    "areas": {
+      "title": "Localities",
+      "type": "array",
+      "description": "Optional localities within each city, e.g. Andheri West, Koramangala. Supported by Justdial and AskLaila (expands each city/category into one search per locality). (mode=search)",
+      "editor": "stringList",
+      "placeholderValue": "Andheri West"
+    },
+    "searchUrls": {
+      "title": "Category search URLs",
+      "type": "array",
+      "description": "Optional category/search URLs from Justdial, AskLaila, Sulekha, Hotfrog or Grotal. Each URL is routed to its own source. (mode=search)",
+      "editor": "stringList",
+      "placeholderValue": "https://www.justdial.com/Pune/Stationery-Shops/nct-10453443"
+    },
+    "businessUrls": {
+      "title": "Business profile URLs",
+      "type": "array",
+      "description": "Business profile URLs from any supported directory (Justdial _BZDET/DT- links, AskLaila listing URLs, Sulekha profile URLs, Hotfrog company URLs, Grotal reviews pages). Routed by domain. (mode=details or mode=reviews)",
+      "editor": "stringList",
+      "placeholderValue": "https://www.justdial.com/Mumbai/Example/022P9830068_BZDET"
+    },
+    "businessIds": {
+      "title": "Business IDs",
+      "type": "array",
+      "description": "Justdial business document IDs, dotted or dashed, e.g. 022PXX22.XX22.140804130028.J6U9. (mode=details or mode=reviews)",
+      "editor": "stringList",
+      "placeholderValue": "022PXX22.XX22.140804130028.J6U9"
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Order of results. Distance requires latitude and longitude; without coordinates the source order is kept. (mode=search)",
+      "editor": "select",
+      "enumTitles": [
+        "Relevance (Justdial order)",
+        "Highest rating",
+        "Most reviewed",
+        "Nearest first"
+      ],
+      "default": "relevance",
+      "prefill": "relevance",
+      "sectionCaption": "Filters and order",
+      "enumSuggestedValues": [
+        "relevance",
+        "rating",
+        "popular",
+        "distance"
+      ]
+    },
+    "minRating": {
+      "title": "Minimum rating",
+      "type": "number",
+      "description": "Keep businesses rated at or above this value (0-5). Businesses without a rating are kept. (mode=search, or details when filtered)",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minReviews": {
+      "title": "Minimum review count",
+      "type": "integer",
+      "description": "Keep businesses with at least this many ratings. Businesses without a count are kept. AskLaila legacy key minReviewCount maps here in code. (mode=search, or details when filtered)",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "openNow": {
+      "title": "Open now only",
+      "type": "boolean",
+      "description": "Keep only businesses Justdial marks as open at collection time. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "verifiedOnly": {
+      "title": "Verified only",
+      "type": "boolean",
+      "description": "Keep only businesses with a Justdial verified or JD-verified badge. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "trustedOnly": {
+      "title": "Trusted only",
+      "type": "boolean",
+      "description": "Keep only businesses with Justdial's trust badge. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "topSearchOnly": {
+      "title": "Top-search badges only",
+      "type": "boolean",
+      "description": "Keep only businesses carrying a top-rated, most-searched or trending badge. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "dealsOnly": {
+      "title": "Deals only",
+      "type": "boolean",
+      "description": "Keep only businesses currently showing a deal or offer. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "requirePhone": {
+      "title": "Require phone",
+      "type": "boolean",
+      "description": "Drop businesses without a phone number. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "requireEmail": {
+      "title": "Require email",
+      "type": "boolean",
+      "description": "Drop businesses without an email address. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "requireWebsite": {
+      "title": "Require website",
+      "type": "boolean",
+      "description": "Drop businesses without a website. (mode=search)",
+      "default": false,
+      "prefill": false
+    },
+    "includeDetails": {
+      "title": "Include business details",
+      "type": "boolean",
+      "description": "Open each business profile for contact details, full address, hours, services, offers and photos. Turn off for a faster listing-only run. AskLaila legacy key fetchListingDetails maps here in code. (mode=search)",
+      "default": true,
+      "prefill": false,
+      "sectionCaption": "Details and reviews"
+    },
+    "includeReviews": {
+      "title": "Include reviews",
+      "type": "boolean",
+      "description": "Attach reviews to each business row. In Search mode this adds one review request per business where the source supports it. (mode=search or mode=details)",
+      "default": false,
+      "prefill": false
+    },
+    "maxReviewsPerListing": {
+      "title": "Max reviews per business",
+      "type": "integer",
+      "description": "Maximum reviews attached to each business row (1-100).",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5
+    },
+    "reviewSort": {
+      "title": "Review order",
+      "type": "string",
+      "description": "Order in which reviews are collected.",
+      "editor": "select",
+      "enumTitles": [
+        "Latest first",
+        "Justdial relevance",
+        "Highest rated first"
+      ],
+      "default": "latest",
+      "enumSuggestedValues": [
+        "latest",
+        "relevant",
+        "highestRated"
+      ]
+    },
+    "maxItems": {
+      "title": "Max businesses",
+      "type": "integer",
+      "description": "Maximum business rows to add to the dataset across the whole run. Justdial caps each category and city at about 100 businesses.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 20,
+      "prefill": 1,
+      "sectionCaption": "Limits"
+    },
+    "latitude": {
+      "title": "Origin latitude",
+      "type": "number",
+      "description": "Optional latitude used to compute distanceKm and sort by distance. (mode=search)",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "title": "Origin longitude",
+      "type": "number",
+      "description": "Optional longitude used to compute distanceKm and sort by distance. (mode=search)",
+      "minimum": -180,
+      "maximum": 180
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

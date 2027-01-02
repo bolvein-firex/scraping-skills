@@ -1,0 +1,76 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/imdb-release-calendar-user-lists",
+  "source": "dataset-schema",
+  "build": "1.0.4",
+  "shown": [
+    {
+      "field": "imdbId",
+      "label": "Imdb Id"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "name",
+      "label": "Name"
+    },
+    {
+      "field": "releaseDate",
+      "label": "Release Date"
+    },
+    {
+      "field": "releaseDateCountry",
+      "label": "Release Date Country"
+    },
+    {
+      "field": "daysUntilRelease",
+      "label": "Days Until Release"
+    },
+    {
+      "field": "titleType",
+      "label": "Title Type"
+    },
+    {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "voteCount",
+      "label": "Vote Count"
+    },
+    {
+      "field": "popularityRank",
+      "label": "Popularity Rank"
+    },
+    {
+      "field": "listName",
+      "label": "List Name"
+    },
+    {
+      "field": "userRating",
+      "label": "User Rating"
+    },
+    {
+      "field": "changeType",
+      "label": "Change Type"
+    }
+  ],
+  "all": [
+    "recordType",
+    "imdbId",
+    "title",
+    "name",
+    "releaseDate",
+    "releaseDateCountry",
+    "daysUntilRelease",
+    "titleType",
+    "rating",
+    "voteCount",
+    "popularityRank",
+    "listName",
+    "position",
+    "userRating",
+    "changeType"
+  ]
+}

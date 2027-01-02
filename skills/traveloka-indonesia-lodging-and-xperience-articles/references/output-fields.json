@@ -1,8 +1,12 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "2.0.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
     {
       "field": "name",
       "label": "Name"
@@ -12,12 +16,20 @@
       "label": "Title"
     },
     {
-      "field": "location",
-      "label": "Location"
+      "field": "hotelCode",
+      "label": "Hotel Code"
+    },
+    {
+      "field": "hotelId",
+      "label": "Hotel Id"
     },
     {
       "field": "city",
       "label": "City"
+    },
+    {
+      "field": "location",
+      "label": "Location"
     },
     {
       "field": "starRating",
@@ -28,59 +40,72 @@
       "label": "User Rating"
     },
     {
+      "field": "rating",
+      "label": "Rating"
+    },
+    {
+      "field": "reviewScore",
+      "label": "Review Score"
+    },
+    {
       "field": "numReviews",
       "label": "Num Reviews"
+    },
+    {
+      "field": "guestReviewsCount",
+      "label": "Guest Reviews Count"
+    },
+    {
+      "field": "reviewCount",
+      "label": "Review Count"
     },
     {
       "field": "price",
       "label": "Price"
     },
     {
+      "field": "pricePerNight",
+      "label": "Price Per Night"
+    },
+    {
+      "field": "priceFrom",
+      "label": "Price From"
+    },
+    {
+      "field": "finalPrice",
+      "label": "Final Price"
+    },
+    {
       "field": "priceCurrency",
       "label": "Price Currency"
     },
     {
-      "field": "urgencyMessage",
-      "label": "Urgency Message"
-    },
-    {
-      "field": "checkInTime",
-      "label": "Check In Time"
-    },
-    {
-      "field": "checkOutTime",
-      "label": "Check Out Time"
-    },
-    {
-      "field": "mainImageUrl",
-      "label": "Main Image Url"
-    },
-    {
-      "field": "imageUrl",
-      "label": "Image Url"
-    },
-    {
-      "field": "articleId",
-      "label": "Article Id"
+      "field": "currency",
+      "label": "Currency"
     }
   ],
   "all": [
+    "source",
     "recordType",
     "name",
     "title",
-    "location",
+    "hotelCode",
+    "hotelId",
     "city",
+    "location",
     "starRating",
     "userRating",
+    "rating",
+    "reviewScore",
     "numReviews",
+    "guestReviewsCount",
+    "reviewCount",
     "price",
+    "pricePerNight",
+    "priceFrom",
+    "finalPrice",
     "priceCurrency",
-    "urgencyMessage",
-    "checkInTime",
-    "checkOutTime",
-    "mainImageUrl",
-    "imageUrl",
-    "sourceUrl",
-    "articleId"
+    "currency",
+    "sourceUrl"
   ]
 }

@@ -1,0 +1,306 @@
+{
+  "title": "Google Finance Scraper Input",
+  "description": "Fetch Google Finance quotes with fundamentals and analyst/earnings data, or market movers and lists.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "quotes fetches per-instrument pages; markets reads the Google Finance markets home lists.",
+      "editor": "select",
+      "enum": [
+        "quotes",
+        "markets"
+      ],
+      "enumTitles": [
+        "Instrument quotes and fundamentals",
+        "Market lists and movers"
+      ],
+      "default": "quotes",
+      "prefill": "quotes",
+      "sectionCaption": "What to fetch"
+    },
+    "symbols": {
+      "title": "Symbols (quotes mode)",
+      "type": "array",
+      "description": "Exchange-qualified symbols such as AAPL:NASDAQ, 7203:TYO, .INX:INDEXSP, EUR-USD or BTC-USD. Quote URLs are accepted too. Bare tickers use the default exchange below.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "AAPL:NASDAQ"
+      ],
+      "prefill": [
+        "AAPL:NASDAQ"
+      ]
+    },
+    "defaultExchange": {
+      "title": "Default exchange for bare tickers",
+      "type": "string",
+      "description": "Exchange appended when a symbol has no SYMBOL:EXCHANGE suffix. Ignored for currency and crypto pairs.",
+      "editor": "select",
+      "enum": [
+        "NASDAQ",
+        "NYSE",
+        "NYSEARCA",
+        "INDEXSP",
+        "INDEXDJX",
+        "INDEXNASDAQ",
+        "AMS",
+        "LON",
+        "TYO",
+        "HKG",
+        "SHA",
+        "SHE",
+        "ETR",
+        "FRA",
+        "EPA",
+        "ASX",
+        "TSE",
+        "NSE",
+        "BOM",
+        "KRX",
+        "TPE",
+        "VTX",
+        "BME",
+        "STO",
+        "OSL",
+        "CPH",
+        "HEL",
+        "WSE",
+        "MIL",
+        "MC",
+        "BRU",
+        "LIS",
+        "IST",
+        "BVMF",
+        "MEX",
+        "JSE",
+        "TLV",
+        "SRX",
+        "SWX"
+      ],
+      "enumTitles": [
+        "NASDAQ",
+        "NYSE",
+        "NYSEARCA",
+        "INDEXSP",
+        "INDEXDJX",
+        "INDEXNASDAQ",
+        "AMS",
+        "LON",
+        "TYO",
+        "HKG",
+        "SHA",
+        "SHE",
+        "ETR",
+        "FRA",
+        "EPA",
+        "ASX",
+        "TSE",
+        "NSE",
+        "BOM",
+        "KRX",
+        "TPE",
+        "VTX",
+        "BME",
+        "STO",
+        "OSL",
+        "CPH",
+        "HEL",
+        "WSE",
+        "MIL",
+        "MC",
+        "BRU",
+        "LIS",
+        "IST",
+        "BVMF",
+        "MEX",
+        "JSE",
+        "TLV",
+        "SRX",
+        "SWX"
+      ],
+      "default": "NASDAQ",
+      "prefill": "NASDAQ"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Google Finance interface and news language. Data values stay numeric and in the instrument's own currency.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl",
+        "tr",
+        "ru",
+        "uk",
+        "sv",
+        "da",
+        "fi",
+        "no",
+        "cs",
+        "el",
+        "hu",
+        "ro",
+        "ja",
+        "ko",
+        "zh-CN",
+        "zh-TW",
+        "hi",
+        "ar",
+        "he",
+        "th",
+        "vi",
+        "id",
+        "ms"
+      ],
+      "enumTitles": [
+        "English",
+        "German",
+        "French",
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Polish",
+        "Turkish",
+        "Russian",
+        "Ukrainian",
+        "Swedish",
+        "Danish",
+        "Finnish",
+        "Norwegian",
+        "Czech",
+        "Greek",
+        "Hungarian",
+        "Romanian",
+        "Japanese",
+        "Korean",
+        "Chinese (Simplified)",
+        "Chinese (Traditional)",
+        "Hindi",
+        "Arabic",
+        "Hebrew",
+        "Thai",
+        "Vietnamese",
+        "Indonesian",
+        "Malay"
+      ],
+      "default": "en",
+      "prefill": "en"
+    },
+    "marketLists": {
+      "title": "Market lists (markets mode)",
+      "type": "array",
+      "description": "One or more of: mostActive, gainers, losers, indexes, currencies, crypto, futures, all. Unknown values are ignored.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "mostActive"
+      ],
+      "prefill": [
+        "mostActive"
+      ]
+    },
+    "maxItems": {
+      "title": "Max records",
+      "type": "integer",
+      "description": "Hard cap on records pushed, including error records.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100,
+      "prefill": 1
+    },
+    "includeAfterHours": {
+      "title": "Include after-hours quote",
+      "type": "boolean",
+      "description": "Keep Google's extended-hours price, change and timestamp when available.",
+      "default": true,
+      "prefill": true,
+      "sectionCaption": "Enrichment"
+    },
+    "includeProfile": {
+      "title": "Include company profile",
+      "type": "boolean",
+      "description": "Keep description, CEO, founding date, headquarters, sector, industry and website.",
+      "default": true,
+      "prefill": true
+    },
+    "includeAnalystView": {
+      "title": "Include analyst view",
+      "type": "boolean",
+      "description": "Keep consensus, buy/hold/sell counts, price targets and recent analyst actions.",
+      "default": true,
+      "prefill": true
+    },
+    "includeEarnings": {
+      "title": "Include latest earnings",
+      "type": "boolean",
+      "description": "Keep the latest reported EPS and revenue actual-versus-estimate plus the reported-quarter history.",
+      "default": true,
+      "prefill": true
+    },
+    "includeIncomeStatement": {
+      "title": "Include quarterly income statement",
+      "type": "boolean",
+      "description": "Keep quarterly revenue, costs, operating income, EBITDA, net income, margins, EPS and tax rate.",
+      "default": true,
+      "prefill": true
+    },
+    "includeNews": {
+      "title": "Include news",
+      "type": "boolean",
+      "description": "Keep recent instrument news stories with headline, source, age and URL.",
+      "default": true,
+      "prefill": true
+    },
+    "includeRelatedStocks": {
+      "title": "Include related stocks",
+      "type": "boolean",
+      "description": "Keep the related-stock quote cards Google embeds on equity pages.",
+      "default": true,
+      "prefill": true
+    },
+    "maxAnalystActions": {
+      "title": "Max analyst actions",
+      "type": "integer",
+      "description": "How many recent analyst actions to keep per instrument.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50,
+      "prefill": 50
+    },
+    "incomeStatementQuarters": {
+      "title": "Income statement quarters",
+      "type": "integer",
+      "description": "Reported quarters to keep in the quarterly income statement and earnings history (newest first).",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 4,
+      "prefill": 4
+    },
+    "maxNewsItems": {
+      "title": "Max news stories",
+      "type": "integer",
+      "description": "News stories to keep per instrument. Set 0 to skip news even when Include news is on.",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 20,
+      "prefill": 20
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "title": "Monster Jobs Scraper Input",
+  "description": "Search Monster by keyword and location, paste Monster search URLs, pull company jobs, or fetch full job details.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to scrape. Search needs a keyword; Company jobs needs a company name and a keyword; Search URLs and Job details accept pasted Monster links.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "searchUrls",
+        "companyJobs",
+        "jobDetails"
+      ],
+      "enumTitles": [
+        "Search jobs by keyword",
+        "Scrape pasted Monster search URLs",
+        "Company jobs (company + keyword)",
+        "Job details from links or IDs"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "searchQuery": {
+      "title": "Job keyword",
+      "type": "string",
+      "description": "Job title, skill or keyword. Used by the search and company-jobs modes.",
+      "editor": "textfield",
+      "default": "software engineer",
+      "prefill": "software engineer"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "City, state or ZIP code, e.g. Austin, TX. Leave empty for nationwide results.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "companyName": {
+      "title": "Company name",
+      "type": "string",
+      "description": "Employer name filter, e.g. Google. Required in company-jobs mode and optional in search mode.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "searchUrls": {
+      "title": "Monster search URLs",
+      "type": "array",
+      "description": "One or more monster.com search result URLs. Job-detail URLs in this list are handled as details.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "jobUrls": {
+      "title": "Monster job URLs or IDs",
+      "type": "array",
+      "description": "Job detail links or UUIDs, e.g. https://www.monster.com/job-openings/...--<uuid>.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxItems": {
+      "title": "Maximum jobs",
+      "type": "integer",
+      "description": "Maximum number of job records to save. Monster's HTML search is walked page by page until this limit is reached.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 3,
+      "prefill": 3
+    },
+    "employmentTypes": {
+      "title": "Employment types",
+      "type": "array",
+      "description": "Keep these employment types. Leave empty for all types.",
+      "editor": "select",
+      "uniqueItems": true,
+      "default": [],
+      "prefill": [],
+      "items": {
+        "type": "string",
+        "enum": [
+          "full_time",
+          "part_time",
+          "contract",
+          "temporary",
+          "internship"
+        ],
+        "enumTitles": [
+          "Full-time",
+          "Part-time",
+          "Contract",
+          "Temporary",
+          "Internship"
+        ]
+      }
+    },
+    "workplaceType": {
+      "title": "Workplace type",
+      "type": "string",
+      "description": "Filter by remote, on-site or hybrid work when Monster publishes it.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "enumTitles": [
+        "Any workplace",
+        "Remote",
+        "On-site",
+        "Hybrid"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "datePosted": {
+      "title": "Date posted",
+      "type": "string",
+      "description": "Keep jobs posted within this window.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "today",
+        "last_2_days",
+        "last_2_weeks",
+        "last_month"
+      ],
+      "enumTitles": [
+        "Any time",
+        "Today",
+        "Last 2 days",
+        "Last 2 weeks",
+        "Last month"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "salaryMin": {
+      "title": "Minimum salary",
+      "type": "integer",
+      "description": "Keep jobs whose published salary reaches at least this amount. Jobs with no salary are excluded when this is set.",
+      "minimum": 0,
+      "default": 0,
+      "prefill": 0,
+      "maximum": 10000000
+    },
+    "salaryMax": {
+      "title": "Maximum salary",
+      "type": "integer",
+      "description": "Keep jobs whose published salary starts at or below this amount. Jobs with no salary are excluded when this is set.",
+      "minimum": 0,
+      "default": 0,
+      "prefill": 0,
+      "maximum": 10000000
+    },
+    "onlyWithSalary": {
+      "title": "Only jobs with salary",
+      "type": "boolean",
+      "description": "Drop listings where Monster publishes no numeric salary.",
+      "default": false,
+      "prefill": false
+    },
+    "radiusMiles": {
+      "title": "Search radius (miles)",
+      "type": "string",
+      "description": "Radius around the location. Monster's HTML search covers 30 miles; 5 and 10 are enforced by the actor, values above 30 are capped by the source.",
+      "editor": "select",
+      "enum": [
+        "5",
+        "10",
+        "30",
+        "50",
+        "100"
+      ],
+      "enumTitles": [
+        "5 miles",
+        "10 miles",
+        "30 miles",
+        "50 miles",
+        "100 miles"
+      ],
+      "default": "30",
+      "prefill": "30"
+    },
+    "sort": {
+      "title": "Result order",
+      "type": "string",
+      "description": "Relevance keeps Monster's order. Date sorts the collected window newest first.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "date"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest first"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "fetchDetails": {
+      "title": "Fetch full job details",
+      "type": "boolean",
+      "description": "Open each job's full record to fill description, salary, benefits, skills and apply URL. Turn off for a lighter list-only run.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

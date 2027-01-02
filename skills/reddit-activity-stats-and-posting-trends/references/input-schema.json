@@ -1,0 +1,179 @@
+{
+  "title": "Reddit Activity Stats Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to measure",
+      "type": "string",
+      "description": "Choose a statistics mode: an activity timeline, a posting-times heatmap, a contributor leaderboard, an author footprint, or community profiles.",
+      "sectionCaption": "What to measure",
+      "sectionDescription": "All modes read the public Arctic Shift Reddit archive. No Reddit login, API key, cookie or proxy is required.",
+      "enum": [
+        "activityTimeline",
+        "activityHeatmap",
+        "topContributors",
+        "authorFootprint",
+        "communityProfile"
+      ],
+      "enumTitles": [
+        "Activity timeline (posts/comments per day, week, month or year)",
+        "Posting times heatmap (day of week x hour, UTC)",
+        "Top contributors (most active authors in a subreddit)",
+        "Author footprint (where a user posts and comments)",
+        "Community profile (size, history, rules)"
+      ],
+      "default": "activityTimeline",
+      "prefill": "activityTimeline"
+    },
+    "subreddits": {
+      "title": "Subreddits",
+      "type": "array",
+      "description": "Communities to analyse. Accepts bare names (python), r/ names (r/python) or full Reddit URLs. Used by timeline, posting-times heatmap, top contributors and community profile modes.",
+      "editor": "stringList",
+      "example": [
+        "python",
+        "r/webdev",
+        "https://www.reddit.com/r/dataisbeautiful/"
+      ],
+      "prefill": [
+        "python"
+      ],
+      "maxItems": 100
+    },
+    "usernames": {
+      "title": "Usernames",
+      "type": "array",
+      "description": "Reddit authors to analyse. Accepts bare names (spez), u/ names (u/spez) or profile URLs. Used by timeline, posting-times heatmap and author footprint modes.",
+      "editor": "stringList",
+      "example": [
+        "spez",
+        "u/kn0thing"
+      ],
+      "maxItems": 100
+    },
+    "granularity": {
+      "title": "Time bucket",
+      "type": "string",
+      "description": "Size of each timeline point. Weekly points start on Monday (UTC); monthly and yearly points start at the first day of the period. The posting-times heatmap always uses hours and ignores this setting.",
+      "sectionCaption": "Time range and buckets",
+      "sectionDescription": "Leave dates empty to use the last 12 months for timelines and leaderboards, 90 days for heatmaps, or all archived history for author footprints.",
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "year"
+      ],
+      "enumTitles": [
+        "Day",
+        "Week",
+        "Month",
+        "Year"
+      ],
+      "default": "month",
+      "prefill": "month"
+    },
+    "contentType": {
+      "title": "Content to count",
+      "type": "string",
+      "description": "Count posts, comments or both. In the posting-times heatmap it chooses which cells to build; in top contributors and author footprint this is also the ranking metric.",
+      "enum": [
+        "both",
+        "posts",
+        "comments"
+      ],
+      "enumTitles": [
+        "Posts and comments",
+        "Posts only",
+        "Comments only"
+      ],
+      "default": "both",
+      "prefill": "posts"
+    },
+    "keyword": {
+      "title": "Keyword filter",
+      "type": "string",
+      "description": "Only count posts whose title/body matches the keyword, or comments whose body matches it. Works in timeline, heatmap, top contributors and author footprint. Requires a subreddit or username; global keyword search is not supported by the archive.",
+      "editor": "textfield",
+      "example": "django"
+    },
+    "dateFrom": {
+      "title": "From date",
+      "type": "string",
+      "description": "Start of the range in YYYY-MM-DD. Empty means 12 months ago for timelines and leaderboards, 90 days ago for posting-times heatmaps, or 2005-01-01 for author footprints.",
+      "editor": "textfield",
+      "example": "2024-01-01"
+    },
+    "dateTo": {
+      "title": "To date",
+      "type": "string",
+      "description": "End of the range in YYYY-MM-DD (inclusive). Empty means today.",
+      "editor": "textfield",
+      "example": "2026-01-01"
+    },
+    "includeScores": {
+      "title": "Include score sums",
+      "type": "boolean",
+      "description": "Add one row per period with the sum of archived post scores (postScore) and comment scores (commentScore). Counting rows separately keeps every row chart-ready.",
+      "sectionCaption": "Extra statistics",
+      "sectionDescription": "Optional additions for timelines and community profiles. Every extra only adds real archive data.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSubscriberTrend": {
+      "title": "Include subscriber trend",
+      "type": "boolean",
+      "description": "Add a subscribers metric per period for each subreddit. Values are the archive's average subscriber count for the bucket.",
+      "default": false,
+      "prefill": false
+    },
+    "includeSubscriberGrowth": {
+      "title": "Include subscriber growth",
+      "type": "boolean",
+      "description": "Add a subscriberChange metric per period for each subreddit: the net subscriber change from the previous period. Negative values mean the community lost subscribers.",
+      "default": false,
+      "prefill": false
+    },
+    "includeRules": {
+      "title": "Include community rules",
+      "type": "boolean",
+      "description": "Attach every archived moderator rule (name, description, kind, priority and violation reason) to each community profile.",
+      "default": true,
+      "prefill": true
+    },
+    "includeWikiPages": {
+      "title": "Include community wiki pages",
+      "type": "boolean",
+      "description": "Attach up to 25 public wiki pages (path, Markdown content and revision date) to each community profile. Off by default because wiki content makes rows much larger.",
+      "default": false,
+      "prefill": false
+    },
+    "includeLiveMetadata": {
+      "title": "Add live RSS metadata",
+      "type": "boolean",
+      "description": "Read the public Reddit Atom feed to add the newest visible post date and to fill a profile when the archive has not indexed the community yet. It never supplies a count.",
+      "default": true,
+      "prefill": true
+    },
+    "excludeAuthors": {
+      "title": "Exclude authors from leaderboards",
+      "type": "array",
+      "description": "Usernames to leave out of top contributors, for example AutoModerator and [deleted]. Case-insensitive.",
+      "editor": "stringList",
+      "example": [
+        "AutoModerator",
+        "[deleted]"
+      ],
+      "maxItems": 100
+    },
+    "maxItems": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "Maximum number of output rows. For timelines and heatmaps this caps the number of points returned; for rankings it caps the number of rows. A posting-times heatmap has up to 168 cells per entity and content type.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1000,
+      "prefill": 3
+    }
+  }
+}

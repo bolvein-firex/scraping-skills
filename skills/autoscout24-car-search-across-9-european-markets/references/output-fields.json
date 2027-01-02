@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/autoscout24-car-search-across-9-european-markets",
   "source": "dataset-schema",
-  "build": "1.0.2",
+  "build": "1.0.3",
   "shown": [
     {
       "field": "id",
@@ -70,6 +70,10 @@
     {
       "field": "createdAt",
       "label": "Created"
+    },
+    {
+      "field": "source",
+      "label": "Source"
     }
   ],
   "all": [
@@ -90,6 +94,7 @@
     "countryCode",
     "listingUrl",
     "createdAt",
+    "source",
     "idType",
     "crossReferenceId",
     "status",
@@ -212,11 +217,46 @@
     "marketplace",
     "language",
     "currency",
-    "source",
     "dedupeKey",
     "detailEnriched",
     "sellerEnriched",
     "recordType",
-    "scrapedAt"
+    "scrapedAt",
+    "listingId",
+    "site",
+    "shortDescription",
+    "version",
+    "color",
+    "driveType",
+    "enginePowerHp",
+    "engineCapacityCc",
+    "gearbox",
+    "seatingCapacity",
+    "postalCode",
+    "price",
+    "priceCents",
+    "priceType",
+    "priceIndicator",
+    "priceEvaluationLabel",
+    "co2EmissionsGKm",
+    "images",
+    "imageUrl",
+    "thumbnailUrl",
+    "sellerProfileUrl",
+    "sellerVerified",
+    "sellerActiveYears",
+    "licensePlate",
+    "attributes",
+    "isPromoted",
+    "isPremiumTopAd",
+    "postedAt",
+    "datePlaced",
+    "delivery",
+    "deliveryType",
+    "category",
+    "categoryName",
+    "l1CategoryId",
+    "country",
+    "conditionRaw"
   ]
 }

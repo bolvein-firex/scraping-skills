@@ -1,0 +1,367 @@
+{
+  "title": "Reddit Profile Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "usernames": {
+      "title": "Reddit Usernames",
+      "type": "array",
+      "description": "List of Reddit usernames to scrape. Accepts bare names (spez), u/ prefixed (u/spez) or profile URLs.",
+      "editor": "stringList",
+      "example": [
+        "spez",
+        "u/example_user",
+        "https://www.reddit.com/user/another_user/"
+      ],
+      "prefill": [
+        "spez"
+      ],
+      "minItems": 1
+    },
+    "includeProfileInfo": {
+      "title": "Include profile info record",
+      "type": "boolean",
+      "description": "Emit a user_profile record with archive-wide post/comment/total karma, archived post/comment counts, first/last activity dates, profile bio/avatar/banner where the archive or public profile page exposes them, the top communities the account is active in, and any other profile fields the public profile page exposes.",
+      "default": true,
+      "prefill": true
+    },
+    "sections": {
+      "title": "Profile sections",
+      "type": "array",
+      "description": "Which parts of the user's history to scrape. Overview returns posts and comments merged newest-first (or by the selected sort).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "overview",
+          "posts",
+          "comments"
+        ],
+        "enumTitles": [
+          "Overview (posts + comments)",
+          "Posts",
+          "Comments"
+        ]
+      },
+      "prefill": [
+        "posts"
+      ],
+      "default": [
+        "posts"
+      ],
+      "example": [
+        "posts",
+        "comments"
+      ]
+    },
+    "maxPosts": {
+      "title": "Maximum posts per user",
+      "type": "integer",
+      "description": "Maximum number of matching posts to emit per user.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 3,
+      "example": 100
+    },
+    "maxComments": {
+      "title": "Maximum comments per user",
+      "type": "integer",
+      "description": "Maximum number of matching comments to emit per user.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 3,
+      "example": 100
+    },
+    "sort": {
+      "title": "Sort history by",
+      "type": "string",
+      "description": "Newest or oldest first by creation time. Top ranks the fetched items by score (the archive itself only sorts by date, so this is a ranking within the most recent items up to the cap).",
+      "enum": [
+        "newest",
+        "oldest",
+        "top"
+      ],
+      "enumTitles": [
+        "Newest first",
+        "Oldest first",
+        "Top scored (within fetched items)"
+      ],
+      "default": "newest",
+      "prefill": "newest"
+    },
+    "timeFilter": {
+      "title": "Created within the last",
+      "type": "string",
+      "description": "Only keep posts/comments created within this rolling window (UTC). Applied as a date window for every sort; an explicit 'postedAfter' later than the window wins.",
+      "enum": [
+        "hour",
+        "day",
+        "week",
+        "month",
+        "year",
+        "all"
+      ],
+      "default": "all",
+      "prefill": "all",
+      "enumTitles": [
+        "Past hour",
+        "Past day",
+        "Past week",
+        "Past month",
+        "Past year",
+        "All time"
+      ]
+    },
+    "includeNSFW": {
+      "title": "Include NSFW (18+) content",
+      "type": "boolean",
+      "description": "Include NSFW posts in the user's history.",
+      "default": false,
+      "prefill": false
+    },
+    "onlyWithFlair": {
+      "title": "Only posts with flair",
+      "type": "boolean",
+      "description": "Keep only posts that have a link flair set. Has no effect on comments (comments don't carry link flair).",
+      "default": false,
+      "prefill": false
+    },
+    "subreddits": {
+      "title": "Restrict to subreddits",
+      "type": "array",
+      "description": "Only keep posts/comments made in these subreddits (case-insensitive). Accepts bare names (python), r/ prefixed (r/python), or subreddit URLs. Leave empty to include every subreddit in the user's history.",
+      "editor": "stringList",
+      "example": [
+        "AskReddit",
+        "r/technology"
+      ]
+    },
+    "keyword": {
+      "title": "Keyword filter",
+      "type": "string",
+      "description": "Only keep posts/comments whose title, self-text or comment body contains this text (case-insensitive substring match). Leave empty to disable.",
+      "editor": "textfield",
+      "example": "climate"
+    },
+    "titleContains": {
+      "title": "Title contains keyword",
+      "type": "string",
+      "description": "Only keep posts whose title contains this text (case-insensitive substring match). Has no effect on comments. Leave empty to keep all titles.",
+      "editor": "textfield",
+      "example": "launch"
+    },
+    "contentContains": {
+      "title": "Post text contains keyword",
+      "type": "string",
+      "description": "Only keep self (text) posts whose body contains this text (case-insensitive substring match). Link/image/video posts have no body text and are excluded when this is set. Has no effect on comments. Leave empty to keep all posts.",
+      "editor": "textfield",
+      "example": "tutorial"
+    },
+    "flairContains": {
+      "title": "Flair contains keyword",
+      "type": "string",
+      "description": "Only keep posts whose link flair text contains this text (case-insensitive substring match). Has no effect on comments. Leave empty to keep all flairs.",
+      "editor": "textfield",
+      "example": "Discussion"
+    },
+    "authorFlairContains": {
+      "title": "Author flair contains keyword",
+      "type": "string",
+      "description": "Only keep posts whose author flair text contains this text (case-insensitive substring match). Has no effect on comments. Leave empty to keep all.",
+      "editor": "textfield",
+      "example": "Moderator"
+    },
+    "domain": {
+      "title": "Domain contains",
+      "type": "string",
+      "description": "Only keep posts whose link domain contains this text (case-insensitive, e.g. 'youtube.com' or 'self.python'). Has no effect on comments. Leave empty to keep all domains.",
+      "editor": "textfield",
+      "example": "youtube.com"
+    },
+    "distinguished": {
+      "title": "Distinguished (official) posts only",
+      "type": "string",
+      "description": "Only keep posts distinguished by Reddit as moderator, admin or special (e.g. Reddit-team) posts, or only regular (non-distinguished) posts. Has no effect on comments. Leave unset to keep all posts.",
+      "editor": "select",
+      "enum": [
+        "moderator",
+        "admin",
+        "special",
+        "none"
+      ],
+      "enumTitles": [
+        "Moderator posts only",
+        "Admin posts only",
+        "Special (official) posts only",
+        "Regular posts only (exclude all distinguished)"
+      ]
+    },
+    "minAwards": {
+      "title": "Minimum awards received",
+      "type": "integer",
+      "description": "Only keep posts with at least this many total awards. Has no effect on comments. Leave unset to keep all posts.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 1
+    },
+    "onlyOriginalContent": {
+      "title": "Only original content (OC) posts",
+      "type": "boolean",
+      "description": "When enabled, only posts the author tagged as original content are kept. Has no effect on comments.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeArchived": {
+      "title": "Exclude archived posts",
+      "type": "boolean",
+      "description": "When enabled, posts that Reddit has archived (locked from further voting/commenting after 6 months) are dropped from the results. Has no effect on comments.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "description": "Drop posts whose title, self-text body or flair contains any of these keywords or phrases (case-insensitive substring match) — useful for filtering out megathreads, giveaways or spam boilerplate. Has no effect on comments. Leave empty to keep all posts.",
+      "editor": "stringList",
+      "example": [
+        "megathread"
+      ]
+    },
+    "minContentLength": {
+      "title": "Minimum post body length (characters)",
+      "type": "integer",
+      "description": "Only keep self (text) posts whose body is at least this many characters long. Link/image/video posts have no body and are excluded when this is set. Has no effect on comments. Leave unset to keep all lengths.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 100
+    },
+    "maxContentLength": {
+      "title": "Maximum post body length (characters)",
+      "type": "integer",
+      "description": "Only keep self (text) posts whose body is at most this many characters long. Has no effect on comments. Leave unset to keep all lengths.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 5000
+    },
+    "postType": {
+      "title": "Only posts of this type",
+      "type": "string",
+      "description": "Keep only posts of the selected content type. Leave unset to keep all types. Has no effect on comments.",
+      "editor": "select",
+      "enum": [
+        "self",
+        "link",
+        "image",
+        "video",
+        "gallery",
+        "poll"
+      ],
+      "enumTitles": [
+        "Text (self post)",
+        "Link",
+        "Image",
+        "Video",
+        "Gallery",
+        "Poll"
+      ]
+    },
+    "minScore": {
+      "title": "Minimum score (upvotes minus downvotes)",
+      "type": "integer",
+      "description": "Only keep posts/comments with a score at or above this value. Leave unset to keep all scores.",
+      "minimum": -1000000,
+      "maximum": 1000000,
+      "example": 10
+    },
+    "maxScore": {
+      "title": "Maximum score (upvotes minus downvotes)",
+      "type": "integer",
+      "description": "Only keep posts/comments with a score at or below this value. Useful for finding overlooked/low-visibility items. Leave unset to keep all scores.",
+      "minimum": -1000000,
+      "maximum": 1000000,
+      "example": 1000
+    },
+    "minPostComments": {
+      "title": "Minimum comments on the post",
+      "type": "integer",
+      "description": "Only keep posts that have at least this many comments (the post's own comment count — not to be confused with 'Maximum comments per user' above, which caps how many comment records are scraped). Has no effect on comments.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 5
+    },
+    "maxPostComments": {
+      "title": "Maximum comments on the post",
+      "type": "integer",
+      "description": "Only keep posts that have at most this many comments. Useful for finding under-discussed posts. Has no effect on comments.",
+      "minimum": 0,
+      "maximum": 1000000,
+      "example": 500
+    },
+    "minUpvoteRatio": {
+      "title": "Minimum upvote ratio",
+      "type": "number",
+      "description": "Only keep posts whose upvote ratio (fraction of votes that are upvotes, 0-1) is at or above this value. Useful for filtering out controversial/divisive posts. Has no effect on comments.",
+      "minimum": 0,
+      "maximum": 1,
+      "example": 0.8
+    },
+    "excludeStickied": {
+      "title": "Exclude stickied/pinned posts",
+      "type": "boolean",
+      "description": "When enabled, posts pinned/stickied in their community are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeRemoved": {
+      "title": "Exclude removed/deleted posts",
+      "type": "boolean",
+      "description": "When enabled, posts removed by a moderator, Reddit, or deleted by their author (marker: removed_by_category) are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeCrossposts": {
+      "title": "Exclude crossposts",
+      "type": "boolean",
+      "description": "When enabled, posts that are crossposts from another subreddit are dropped, keeping only the user's original submissions.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeSpoilers": {
+      "title": "Exclude spoiler-tagged posts",
+      "type": "boolean",
+      "description": "When enabled, posts marked as a spoiler by their author are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeLocked": {
+      "title": "Exclude locked posts",
+      "type": "boolean",
+      "description": "When enabled, posts with comments locked by a moderator are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "excludeDeletedAuthor": {
+      "title": "Exclude posts with a deleted author",
+      "type": "boolean",
+      "description": "When enabled, posts whose author account was deleted (shown as [deleted]/[removed]) are dropped from the results.",
+      "default": false,
+      "prefill": false
+    },
+    "postedAfter": {
+      "title": "Items created on or after (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only keep items created on or after this date (UTC).",
+      "editor": "datepicker",
+      "example": "2025-01-01"
+    },
+    "postedBefore": {
+      "title": "Items created on or before (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only keep items created on or before this date (interpreted as the end of that day, UTC).",
+      "editor": "datepicker",
+      "example": "2025-12-31"
+    }
+  }
+}

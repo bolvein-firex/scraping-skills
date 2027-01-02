@@ -1,0 +1,44 @@
+{
+  "actor": "https://apify.com/xyrelith-data/linkedin-annual-rankings-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.5",
+  "shown": [
+    {
+      "field": "listName",
+      "label": "List Name"
+    },
+    {
+      "field": "year",
+      "label": "Year"
+    },
+    {
+      "field": "edition",
+      "label": "Edition"
+    },
+    {
+      "field": "rank",
+      "label": "Rank"
+    },
+    {
+      "field": "entityName",
+      "label": "Entity Name"
+    },
+    {
+      "field": "industry",
+      "label": "Industry"
+    },
+    {
+      "field": "linkedinUrl",
+      "label": "Linkedin Url"
+    }
+  ],
+  "all": [
+    "listName",
+    "year",
+    "edition",
+    "rank",
+    "entityName",
+    "industry",
+    "linkedinUrl"
+  ]
+}

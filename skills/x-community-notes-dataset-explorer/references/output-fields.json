@@ -1,7 +1,7 @@
 {
   "actor": "https://apify.com/xyrelith-data/twitter-community-notes",
   "source": "dataset-schema",
-  "build": "1.0.4",
+  "build": "1.0.5",
   "shown": [
     {
       "field": "noteId",
@@ -30,6 +30,14 @@
     {
       "field": "summary",
       "label": "Summary"
+    },
+    {
+      "field": "ratingCount",
+      "label": "Rating Count"
+    },
+    {
+      "field": "postAuthorHandle",
+      "label": "Post Author Handle"
     }
   ],
   "all": [
@@ -40,16 +48,31 @@
     "createdAt",
     "citedUrlCount",
     "summary",
+    "ratingCount",
+    "postAuthorHandle",
     "statusLabel",
+    "currentStatusAt",
     "firstNonNmrStatus",
     "latestNonNmrStatus",
     "statusLocked",
     "decidedBy",
+    "multiGroupStatus",
+    "modelingMultiGroup",
+    "pcrhThresholdState",
     "participantId",
     "enrollmentState",
     "modelingPopulation",
     "modelingGroup",
     "numberOfTimesEarnedOut",
-    "notesAuthoredCount"
+    "notesAuthoredCount",
+    "ratedPostId",
+    "raterParticipantId",
+    "helpfulnessLevel",
+    "agree",
+    "disagree",
+    "helpfulTags",
+    "notHelpfulTags",
+    "ratingSource",
+    "suggestion"
   ]
 }

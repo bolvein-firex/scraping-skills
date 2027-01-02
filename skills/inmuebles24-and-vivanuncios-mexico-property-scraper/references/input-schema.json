@@ -1,0 +1,391 @@
+{
+  "title": "Mexico Property Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Search by filters, resolve pasted search URLs, resolve pasted listing URLs, or collect agencies.",
+      "editor": "select",
+      "enum": [
+        "search",
+        "searchUrls",
+        "details",
+        "agencies"
+      ],
+      "enumTitles": [
+        "Search by state / city and filters",
+        "Search pasted search URLs",
+        "Resolve pasted listing URLs",
+        "Agencies (directory or profile listings)"
+      ],
+      "default": "search",
+      "prefill": "search"
+    },
+    "source": {
+      "title": "Source (mode=search)",
+      "type": "string",
+      "description": "Which portal to search. Inmuebles24 and Vivanuncios share one schema and are de-duplicated across portals by default.",
+      "editor": "select",
+      "enum": [
+        "vivanuncios",
+        "inmuebles24",
+        "all"
+      ],
+      "enumTitles": [
+        "Vivanuncios",
+        "Inmuebles24",
+        "Both portals"
+      ],
+      "default": "vivanuncios",
+      "prefill": "vivanuncios"
+    },
+    "state": {
+      "title": "State (mode=search)",
+      "type": "string",
+      "description": "Mexican state. City below narrows it further.",
+      "editor": "select",
+      "enum": [
+        "ciudad-de-mexico",
+        "aguascalientes",
+        "baja-california",
+        "baja-california-sur",
+        "campeche",
+        "chiapas",
+        "chihuahua",
+        "coahuila",
+        "colima",
+        "durango",
+        "guanajuato",
+        "guerrero",
+        "hidalgo",
+        "jalisco",
+        "mexico-state",
+        "michoacan",
+        "morelos",
+        "nayarit",
+        "nuevo-leon",
+        "oaxaca",
+        "puebla",
+        "queretaro",
+        "quintana-roo",
+        "san-luis-potosi",
+        "sinaloa",
+        "sonora",
+        "tabasco",
+        "tamaulipas",
+        "tlaxcala",
+        "veracruz",
+        "yucatan",
+        "zacatecas"
+      ],
+      "enumTitles": [
+        "Ciudad de México",
+        "Aguascalientes",
+        "Baja California",
+        "Baja California Sur",
+        "Campeche",
+        "Chiapas",
+        "Chihuahua",
+        "Coahuila",
+        "Colima",
+        "Durango",
+        "Guanajuato",
+        "Guerrero",
+        "Hidalgo",
+        "Jalisco",
+        "Estado de México",
+        "Michoacán",
+        "Morelos",
+        "Nayarit",
+        "Nuevo León",
+        "Oaxaca",
+        "Puebla",
+        "Querétaro",
+        "Quintana Roo",
+        "San Luis Potosí",
+        "Sinaloa",
+        "Sonora",
+        "Tabasco",
+        "Tamaulipas",
+        "Tlaxcala",
+        "Veracruz",
+        "Yucatán",
+        "Zacatecas"
+      ],
+      "default": "ciudad-de-mexico",
+      "prefill": "ciudad-de-mexico"
+    },
+    "city": {
+      "title": "City (mode=search, optional)",
+      "type": "string",
+      "description": "Curated city key, e.g. guadalajara, monterrey, cancun, queretaro, puebla, tijuana, merida, leon, cuernavaca, morelia. For any other city or a colonia, paste the portal search URL in Search URLs instead.",
+      "editor": "textfield"
+    },
+    "operation": {
+      "title": "Operation",
+      "type": "string",
+      "description": "Sale, rent or transfer (traspaso).",
+      "editor": "select",
+      "enum": [
+        "sale",
+        "rent",
+        "transfer"
+      ],
+      "enumTitles": [
+        "For sale",
+        "For rent",
+        "Transfer (traspaso)"
+      ],
+      "default": "sale",
+      "prefill": "sale"
+    },
+    "propertyType": {
+      "title": "Property type",
+      "type": "string",
+      "description": "Property category. Developments include pre-sale projects.",
+      "editor": "select",
+      "enum": [
+        "apartment",
+        "house",
+        "land",
+        "office",
+        "retail",
+        "warehouse",
+        "development",
+        "all"
+      ],
+      "enumTitles": [
+        "Apartment (departamento)",
+        "House (casa)",
+        "Land / lot (terreno)",
+        "Office (oficina)",
+        "Retail / commercial (local)",
+        "Warehouse / industrial (bodega, nave)",
+        "Development / pre-sale project",
+        "All property types"
+      ],
+      "default": "all",
+      "prefill": "apartment"
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "integer",
+      "description": "Lower bound in the currency below. Leave empty for no minimum.",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "integer",
+      "description": "Upper bound in the currency below. Leave empty for no maximum.",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "description": "Price currency. Any keeps both MXN and USD listings; choose MXN or USD to restrict and to send the price range to the portal.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "MXN",
+        "USD"
+      ],
+      "enumTitles": [
+        "Any currency",
+        "Mexican pesos (MXN)",
+        "US dollars (USD)"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "bedroomsMin": {
+      "title": "Minimum bedrooms",
+      "type": "integer",
+      "description": "0 means no minimum.",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0
+    },
+    "bathroomsMin": {
+      "title": "Minimum bathrooms",
+      "type": "integer",
+      "description": "0 means no minimum.",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0
+    },
+    "parkingMin": {
+      "title": "Minimum parking spaces",
+      "type": "integer",
+      "description": "0 means no minimum.",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0
+    },
+    "minBuiltArea": {
+      "title": "Minimum built area, m²",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "Lower bound on built (covered) area in square metres."
+    },
+    "maxBuiltArea": {
+      "title": "Maximum built area, m²",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "Upper bound on built (covered) area in square metres."
+    },
+    "minLandArea": {
+      "title": "Minimum land area, m²",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "Lower bound on land area in square metres."
+    },
+    "maxLandArea": {
+      "title": "Maximum land area, m²",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "Upper bound on land area in square metres."
+    },
+    "maxAgeYears": {
+      "title": "Maximum property age, years",
+      "type": "integer",
+      "description": "Leave empty for any age. Listings without a published age pass through.",
+      "minimum": 0,
+      "maximum": 300
+    },
+    "publishedWithinDays": {
+      "title": "Modified within the last N days",
+      "type": "integer",
+      "description": "Uses the portal's last-modified date. Leave empty for any date.",
+      "minimum": 0,
+      "maximum": 365
+    },
+    "advertiserType": {
+      "title": "Advertiser",
+      "type": "string",
+      "description": "Agency/developer or direct owner.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "agency",
+        "owner"
+      ],
+      "enumTitles": [
+        "Any advertiser",
+        "Agency / developer",
+        "Direct owner"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "newDevelopmentOnly": {
+      "title": "New developments only",
+      "type": "boolean",
+      "description": "Keep only development / pre-sale project cards.",
+      "default": false,
+      "prefill": false
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Listing order. Both portals support relevance, price and newest; Vivanuncios also supports most viewed and price drops.",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "priceAsc",
+        "priceDesc",
+        "newest",
+        "mostViewed",
+        "priceDrop"
+      ],
+      "enumTitles": [
+        "Relevance (portal default)",
+        "Price: low to high",
+        "Price: high to low",
+        "Newest / recently modified",
+        "Most viewed",
+        "Price drops"
+      ],
+      "default": "relevance",
+      "prefill": "relevance"
+    },
+    "searchUrls": {
+      "title": "Search URLs (mode=searchUrls)",
+      "type": "array",
+      "description": "Pasted Inmuebles24 or Vivanuncios search-result URLs. Each URL keeps its own filters; the filters above are applied on top. Example: https://www.vivanuncios.com.mx/s-departamentos-en-venta/guadalajara/v1c1294l14822p1",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "listingUrls": {
+      "title": "Listing URLs (mode=details)",
+      "type": "array",
+      "description": "Pasted property detail URLs from either portal. Their posting IDs are resolved through the portal's keyword lookup.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agencyType": {
+      "title": "Agency directory type (mode=agencies)",
+      "type": "string",
+      "description": "Inmuebles24 directory to browse when no agency URL or ID is supplied.",
+      "editor": "select",
+      "enum": [
+        "inmobiliarias",
+        "constructoras",
+        "corredores"
+      ],
+      "enumTitles": [
+        "Real-estate agencies",
+        "Developers / constructors",
+        "Brokers"
+      ],
+      "default": "inmobiliarias",
+      "prefill": "inmobiliarias"
+    },
+    "agencyUrls": {
+      "title": "Agency profile URLs (mode=agencies)",
+      "type": "array",
+      "description": "Agency profile URLs from either portal; returns the agency's listings.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agencyIds": {
+      "title": "Agency IDs (mode=agencies)",
+      "type": "array",
+      "description": "Vivanuncios publisher IDs to return listings for. For Inmuebles24 use the agency profile URL instead.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "type": "integer",
+      "description": "Stop after this many listings, agencies or resolved URLs.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 100,
+      "prefill": 3
+    },
+    "dedupeCrossPosted": {
+      "title": "Merge cross-posted listings",
+      "type": "boolean",
+      "description": "When both portals are searched, merge the same property cross-posted on Inmuebles24 and Vivanuncios into one record with an alsoOn list.",
+      "default": true,
+      "prefill": true
+    }
+  },
+  "required": []
+}

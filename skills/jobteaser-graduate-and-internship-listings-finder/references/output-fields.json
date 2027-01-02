@@ -1,0 +1,34 @@
+{
+  "actor": "https://apify.com/xyrelith-data/jobteaser-graduate-and-internship-listings-finder",
+  "source": "dataset-schema",
+  "build": "1.0.2",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "companyName",
+      "label": "Company Name"
+    },
+    {
+      "field": "locationText",
+      "label": "Location Text"
+    },
+    {
+      "field": "contractText",
+      "label": "Contract Text"
+    },
+    {
+      "field": "publishedDateText",
+      "label": "Published Date Text"
+    }
+  ],
+  "all": [
+    "title",
+    "companyName",
+    "locationText",
+    "contractText",
+    "publishedDateText"
+  ]
+}

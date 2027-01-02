@@ -1,0 +1,59 @@
+{
+  "actor": "https://apify.com/xyrelith-data/taiwan-forums-ptt-dcard-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.19",
+  "shown": [
+    {
+      "field": "platform",
+      "label": "Platform"
+    },
+    {
+      "field": "board",
+      "label": "Board"
+    },
+    {
+      "field": "forumName",
+      "label": "Forum Name"
+    },
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "author",
+      "label": "Author"
+    },
+    {
+      "field": "createdAt",
+      "label": "Created At"
+    },
+    {
+      "field": "likeCount",
+      "label": "Like Count"
+    },
+    {
+      "field": "commentCount",
+      "label": "Comment Count"
+    },
+    {
+      "field": "url",
+      "label": "Url"
+    }
+  ],
+  "all": [
+    "recordType",
+    "platform",
+    "board",
+    "forumName",
+    "title",
+    "author",
+    "createdAt",
+    "likeCount",
+    "commentCount",
+    "url",
+    "forumAlias",
+    "subscriptionCount",
+    "postCount",
+    "isSchool"
+  ]
+}

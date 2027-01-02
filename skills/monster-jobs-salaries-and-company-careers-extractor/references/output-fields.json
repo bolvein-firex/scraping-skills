@@ -1,0 +1,54 @@
+{
+  "actor": "https://apify.com/crawlyth-forge/monster-jobs-search-and-company-scraper",
+  "source": "dataset-schema",
+  "build": "1.0.10",
+  "shown": [
+    {
+      "field": "title",
+      "label": "Title"
+    },
+    {
+      "field": "company",
+      "label": "Company"
+    },
+    {
+      "field": "location",
+      "label": "Location"
+    },
+    {
+      "field": "salaryMin",
+      "label": "Salary Min"
+    },
+    {
+      "field": "salaryMax",
+      "label": "Salary Max"
+    },
+    {
+      "field": "salaryCurrency",
+      "label": "Salary Currency"
+    },
+    {
+      "field": "workplaceType",
+      "label": "Workplace Type"
+    },
+    {
+      "field": "datePosted",
+      "label": "Date Posted"
+    },
+    {
+      "field": "jobUrl",
+      "label": "Job Url"
+    }
+  ],
+  "all": [
+    "title",
+    "company",
+    "location",
+    "salaryMin",
+    "salaryMax",
+    "salaryCurrency",
+    "workplaceType",
+    "datePosted",
+    "jobUrl"
+  ]
+}

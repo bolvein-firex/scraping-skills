@@ -70,8 +70,8 @@ Example (`references/example-input.json`):
 {
   "mode": "search",
   "location": "Miami, FL",
-  "checkIn": "2027-01-15",
-  "checkOut": "2027-01-17",
+  "checkIn": "2027-02-01",
+  "checkOut": "2027-02-03",
   "adults": 2,
   "maxListings": 20
 }

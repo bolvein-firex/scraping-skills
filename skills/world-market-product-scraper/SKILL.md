@@ -1,6 +1,6 @@
 ---
 name: world-market-product-scraper
-description: "Scrape World Market, Panduro, Clas Ohlson, Rusta, IKEA and Sostrene Grene home decor and craft catalogs. Get live prices, sale savings, ratings, images, SKUs, variants and stock or pickup status. Output fields: title, price, originalPrice, saleBadge, rating and more, as JSON rows. Use it for requests like \"World market, panduro, IKEA scraper\", or a CSV/JSON export of public World Market data."
+description: "Scrape World Market, Panduro, Clas Ohlson, Rusta, IKEA and Sostrene Grene home decor and craft catalogs. Get live prices, sale savings, ratings, images, SKUs, variants and stock or pickup status. Output fields: source, market, price, originalPrice, rating and more, as JSON rows. Use it for requests like \"World market, panduro, IKEA scraper\", or a CSV/JSON export of public World Market data."
 ---
 
 # World Market, Panduro, IKEA & Nordic Craft Product Scraper
@@ -29,17 +29,22 @@ Do not use it for private, login-protected or paywalled data.
 
 One JSON row per result. Columns from the Actor's dataset schema:
 
+- `source`: Source
+- `market`: Market
 - `title`: Title
+- `brand`: Brand
 - `price`: Price
 - `originalPrice`: Original Price
 - `saleBadge`: Sale Badge
-- `brand`: Brand
 - `sku`: Sku
 - `availability`: Availability
 - `pickupStatus`: Pickup Status
 - `rating`: Rating
 - `reviewCount`: Review Count
+- `imageCount`: Image Count
 - `productUrl`: Product Url
+
+All 15 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

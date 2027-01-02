@@ -1,6 +1,6 @@
 ---
 name: google-news-keyword-and-full-text-article-scraper
-description: "Search Google News and Bing News by keyword, topic or trading-card preset, or query Cardlines card news, and get clean headlines, real publisher links, publish dates and full article text, deduplicated and filtered by sport, player, set or brand. Output fields: title, source, domain, publishedAt, url and more, as JSON rows. Use it for requests like \"Google News scraper\", or a CSV/JSON export of public Google News data."
+description: "Search Google News and Bing News by keyword, topic or trading-card preset, or query Cardlines card news, and get clean headlines, real publisher links, publish dates and full article text, deduplicated and filtered by sport, player, set or brand. Output fields: title, source, publisher, newsSource, domain and more, as JSON rows. Use it for requests like \"Google News scraper\", or a CSV/JSON export of public Google News data."
 ---
 
 # Google News & Bing News Article Scraper with Full Text
@@ -31,12 +31,14 @@ One JSON row per result. Columns from the Actor's dataset schema:
 
 - `title`: Title
 - `source`: Source
+- `publisher`: Publisher
+- `newsSource`: News source
 - `domain`: Domain
 - `publishedAt`: Published
 - `url`: URL
 - `fullTextStatus`: Status
 
-All 11 declared fields: `references/output-fields.json`.
+All 13 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

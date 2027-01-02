@@ -35,8 +35,16 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `articleUrl`: Article Url
 - `chartSlug`: Chart Slug
 - `countryName`: Country Name
+- `source`: Source
+- `indicatorId`: Indicator Id
+- `indicatorCode`: Indicator Code
+- `country`: Country
+- `sector`: Sector
+- `value`: Value
+- `date`: Date
+- `year`: Year
 
-All 21 declared fields: `references/output-fields.json`.
+All 27 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

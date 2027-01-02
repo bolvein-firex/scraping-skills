@@ -1,11 +1,23 @@
 {
   "actor": "https://apify.com/nimbryxo-studio/world-market-product-scraper",
   "source": "dataset-schema",
-  "build": "1.2.1",
+  "build": "2.0.1",
   "shown": [
+    {
+      "field": "source",
+      "label": "Source"
+    },
+    {
+      "field": "market",
+      "label": "Market"
+    },
     {
       "field": "title",
       "label": "Title"
+    },
+    {
+      "field": "brand",
+      "label": "Brand"
     },
     {
       "field": "price",
@@ -18,10 +30,6 @@
     {
       "field": "saleBadge",
       "label": "Sale Badge"
-    },
-    {
-      "field": "brand",
-      "label": "Brand"
     },
     {
       "field": "sku",
@@ -44,21 +52,29 @@
       "label": "Review Count"
     },
     {
+      "field": "imageCount",
+      "label": "Image Count"
+    },
+    {
       "field": "productUrl",
       "label": "Product Url"
     }
   ],
   "all": [
+    "source",
+    "market",
     "title",
+    "brand",
     "price",
     "originalPrice",
     "saleBadge",
-    "brand",
     "sku",
     "availability",
     "pickupStatus",
     "rating",
     "reviewCount",
-    "productUrl"
+    "imageCount",
+    "productUrl",
+    "sourceUrl"
   ]
 }

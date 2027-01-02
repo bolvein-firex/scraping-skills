@@ -1,6 +1,6 @@
 ---
 name: x-broadcast-viewer-history-and-replay-link-scraper
-description: "Get a public X broadcast's metadata, viewer counts, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login. Output fields: title, state, broadcaster.username, viewersNow, viewersTotal and more, as JSON rows. Use it for requests like \"X broadcast viewer history scraper\", or a CSV/JSON export of public X data."
+description: "Get a public X broadcast's metadata, viewer counts, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login. Output fields: title, state, viewersNow, viewersTotal, viewerHistoryAvailable and more, as JSON rows. Use it for requests like \"X broadcast viewer history scraper\", or a CSV/JSON export of public X data."
 ---
 
 # X Broadcast Viewer History & Replay Link Scraper
@@ -34,10 +34,12 @@ One JSON row per result. Columns from the Actor's dataset schema:
 - `broadcaster.username`: Broadcaster.username
 - `viewersNow`: Viewers Now
 - `viewersTotal`: Viewers Total
-- `startedAt`: Started At
+- `viewerHistoryAvailable`: Viewer History Available
+- `playbackKind`: Playback Kind
+- `scheduledStartAt`: Scheduled Start At
 - `url`: Url
 
-All 8 declared fields: `references/output-fields.json`.
+All 10 declared fields: `references/output-fields.json`.
 
 ## Inputs
 

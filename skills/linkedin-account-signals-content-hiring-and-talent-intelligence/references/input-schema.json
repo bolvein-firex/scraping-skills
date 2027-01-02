@@ -1,0 +1,560 @@
+{
+  "title": "LinkedIn Account Signals Input",
+  "description": "Choose a mode, add the companies or profiles to analyse, and optionally filter by date, engagement, function, seniority or market.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "What to build: a content benchmark, account brief, hiring pulse, people-change watchlist, warm paths, buying committee, talent map or skill map.",
+      "editor": "select",
+      "enum": [
+        "contentBenchmark",
+        "accountBrief",
+        "hiringPulse",
+        "peopleChanges",
+        "warmPaths",
+        "buyingCommittee",
+        "talentMap",
+        "skillMap"
+      ],
+      "enumTitles": [
+        "Content benchmark (posts + engagement)",
+        "Account brief (firmographics + hiring + why now)",
+        "Hiring pulse (guest job counts)",
+        "People changes (profile watchlist)",
+        "Warm paths (shared employer or school)",
+        "Buying committee (x-ray people)",
+        "Talent map (x-ray people by title)",
+        "Skill map (x-ray skill distribution)"
+      ],
+      "default": "accountBrief",
+      "prefill": "accountBrief",
+      "sectionCaption": "Mode and targets"
+    },
+    "companyUrls": {
+      "title": "Company URLs or slugs",
+      "type": "array",
+      "description": "LinkedIn company URLs, showcase URLs or bare slugs, for example https://www.linkedin.com/company/stripe/. Used by contentBenchmark, accountBrief, hiringPulse and buyingCommittee.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "https://www.linkedin.com/company/stripe/"
+      ]
+    },
+    "profileUrls": {
+      "title": "Profile URLs",
+      "type": "array",
+      "description": "LinkedIn public profile URLs or bare /in/ slugs. Used by contentBenchmark and peopleChanges.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "companyDomains": {
+      "title": "Company domains",
+      "type": "array",
+      "description": "Website domains to resolve to a public LinkedIn company page, for example stripe.com. Used by accountBrief.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "companyIds": {
+      "title": "Company IDs",
+      "type": "array",
+      "description": "Numeric LinkedIn company IDs for hiringPulse when you already know them. Company URLs are resolved automatically.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "companyNames": {
+      "title": "Company names",
+      "type": "array",
+      "description": "Company names for buyingCommittee x-ray searches when no company URL is available.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "maxPostsPerSource": {
+      "title": "Max posts per source",
+      "type": "integer",
+      "description": "contentBenchmark: maximum posts to analyse per company or profile. Public pages expose up to 10 company posts and up to 50 profile posts.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10,
+      "prefill": 3,
+      "sectionCaption": "Content benchmark filters"
+    },
+    "postedAfter": {
+      "title": "Posted after",
+      "type": "string",
+      "description": "contentBenchmark: keep posts published at or after this date (ISO 8601, for example 2026-01-01).",
+      "editor": "datepicker",
+      "default": "",
+      "prefill": ""
+    },
+    "postedBefore": {
+      "title": "Posted before",
+      "type": "string",
+      "description": "contentBenchmark: keep posts published at or before this date (ISO 8601).",
+      "editor": "datepicker",
+      "default": "",
+      "prefill": ""
+    },
+    "includeReposts": {
+      "title": "Include reposts",
+      "type": "boolean",
+      "description": "contentBenchmark: include reposted items in the post list and statistics.",
+      "default": false,
+      "prefill": false
+    },
+    "minReactions": {
+      "title": "Minimum reactions",
+      "type": "integer",
+      "description": "contentBenchmark: drop posts whose public reaction count is below this number. Posts without a visible reaction count are dropped when this is set.",
+      "minimum": 0,
+      "maximum": 10000000,
+      "default": 0,
+      "prefill": 0
+    },
+    "maxPosts": {
+      "title": "Max posts in a brief",
+      "type": "integer",
+      "description": "accountBrief: maximum recent public posts to include in the content signals.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10,
+      "prefill": 3,
+      "sectionCaption": "Account brief filters"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "accountBrief: only count posts from the last N days.",
+      "minimum": 1,
+      "maximum": 365,
+      "default": 30,
+      "prefill": 30
+    },
+    "jobLocation": {
+      "title": "Job location",
+      "type": "string",
+      "description": "accountBrief: location filter for the open-role counts, for example Worldwide, United States or London.",
+      "default": "Worldwide",
+      "prefill": "Worldwide",
+      "editor": "textfield"
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "hiringPulse: count open roles for each of these locations. talentMap and skillMap use the first location. Leave empty to use the company-wide sample.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Hiring pulse filters"
+    },
+    "functions": {
+      "title": "Job functions",
+      "type": "array",
+      "description": "hiringPulse: count roles for each selected LinkedIn job function. buyingCommittee: prefer and filter for these functions. Empty means sample-based distribution.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "eng",
+          "sale",
+          "mrkt",
+          "it",
+          "fin",
+          "hr",
+          "prdm",
+          "cust",
+          "ops",
+          "biz",
+          "art",
+          "lgl",
+          "res",
+          "edu"
+        ],
+        "enumTitles": [
+          "Engineering",
+          "Sales",
+          "Marketing",
+          "Information Technology",
+          "Finance",
+          "Human Resources",
+          "Product Management",
+          "Customer Success",
+          "Operations",
+          "Business Development",
+          "Art and Design",
+          "Legal",
+          "Research",
+          "Education"
+        ]
+      },
+      "default": [],
+      "prefill": []
+    },
+    "timeWindows": {
+      "title": "Time windows",
+      "type": "array",
+      "description": "hiringPulse: count new roles posted in each window, in addition to the total.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "24h",
+          "7d",
+          "30d"
+        ],
+        "enumTitles": [
+          "Past 24 hours",
+          "Past 7 days",
+          "Past 30 days"
+        ]
+      },
+      "default": [
+        "24h",
+        "7d"
+      ],
+      "prefill": [
+        "24h",
+        "7d"
+      ]
+    },
+    "watchlistName": {
+      "title": "Watchlist name",
+      "type": "string",
+      "description": "peopleChanges: key-value store name that keeps the previous title and company for each profile between scheduled runs.",
+      "default": "linkedin-account-signals",
+      "prefill": "linkedin-account-signals",
+      "sectionCaption": "People change watchlist",
+      "editor": "textfield"
+    },
+    "includeNewEmployerFirmographics": {
+      "title": "Include new-employer firmographics",
+      "type": "boolean",
+      "description": "peopleChanges: when a move is detected, read the new employer's public company page for industry and size.",
+      "default": false,
+      "prefill": false
+    },
+    "emitUnchanged": {
+      "title": "Emit unchanged profiles",
+      "type": "boolean",
+      "description": "peopleChanges: also emit profiles whose title and company have not changed since the previous run.",
+      "default": false,
+      "prefill": false
+    },
+    "connectorProfileUrls": {
+      "title": "Connector profile URLs",
+      "type": "array",
+      "description": "warmPaths: your side of the network, as public LinkedIn profile URLs.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Warm paths"
+    },
+    "targetProfileUrls": {
+      "title": "Target profile URLs",
+      "type": "array",
+      "description": "warmPaths: people you want a path to.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "targetCompanyUrls": {
+      "title": "Target company URLs",
+      "type": "array",
+      "description": "warmPaths: companies you want a path into. Paths use a connector's tenure at that company.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "requireOverlappingTenure": {
+      "title": "Require overlapping tenure",
+      "type": "boolean",
+      "description": "warmPaths: only keep shared-employer or shared-school paths with a positive date overlap.",
+      "default": false,
+      "prefill": false
+    },
+    "maxPathsPerTarget": {
+      "title": "Max paths per target",
+      "type": "integer",
+      "description": "warmPaths: keep the highest-scoring N paths for each target.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5,
+      "prefill": 3
+    },
+    "seniorities": {
+      "title": "Seniorities",
+      "type": "array",
+      "description": "buyingCommittee: x-ray for and keep these seniority levels. Empty means any level.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "internship",
+          "entry",
+          "associate",
+          "mid-senior",
+          "director",
+          "executive",
+          "owner"
+        ],
+        "enumTitles": [
+          "Internship",
+          "Entry level",
+          "Associate",
+          "Mid-senior level",
+          "Director",
+          "Executive",
+          "Owner / founder"
+        ]
+      },
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Buying committee"
+    },
+    "country": {
+      "title": "Google market",
+      "type": "string",
+      "description": "Country code for the Google x-ray market (gl). Used by buyingCommittee, talentMap and skillMap.",
+      "editor": "select",
+      "enum": [
+        "us",
+        "gb",
+        "ca",
+        "au",
+        "in",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "br",
+        "mx",
+        "sg",
+        "ae",
+        "pk",
+        "se",
+        "ch",
+        "ie",
+        "nz",
+        "za",
+        "jp",
+        "kr",
+        "id",
+        "ph",
+        "my",
+        "pl",
+        "pt",
+        "tr",
+        "ng",
+        "ke",
+        "eg",
+        "sa",
+        "ar",
+        "cl",
+        "co",
+        "dk",
+        "no",
+        "fi",
+        "be",
+        "at"
+      ],
+      "enumTitles": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "Australia",
+        "India",
+        "Germany",
+        "France",
+        "Spain",
+        "Italy",
+        "Netherlands",
+        "Brazil",
+        "Mexico",
+        "Singapore",
+        "United Arab Emirates",
+        "Pakistan",
+        "Sweden",
+        "Switzerland",
+        "Ireland",
+        "New Zealand",
+        "South Africa",
+        "Japan",
+        "South Korea",
+        "Indonesia",
+        "Philippines",
+        "Malaysia",
+        "Poland",
+        "Portugal",
+        "Turkey",
+        "Nigeria",
+        "Kenya",
+        "Egypt",
+        "Saudi Arabia",
+        "Argentina",
+        "Chile",
+        "Colombia",
+        "Denmark",
+        "Norway",
+        "Finland",
+        "Belgium",
+        "Austria"
+      ],
+      "default": "us",
+      "prefill": "us"
+    },
+    "maxPeoplePerCompany": {
+      "title": "Max people per company",
+      "type": "integer",
+      "description": "buyingCommittee: maximum people to return for each company.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 25,
+      "prefill": 10
+    },
+    "enrichProfiles": {
+      "title": "Enrich profiles",
+      "type": "boolean",
+      "description": "buyingCommittee and talentMap: open each public profile page to add the headline, location, current title and tenure. Adds one public request per person.",
+      "default": false,
+      "prefill": false
+    },
+    "jobTitles": {
+      "title": "Job titles",
+      "type": "array",
+      "description": "talentMap: titles to x-ray for, for example VP of Engineering or Data Scientist.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Talent map"
+    },
+    "seniority": {
+      "title": "Seniority",
+      "type": "string",
+      "description": "talentMap: keep only people at this inferred seniority level. Empty means any level.",
+      "editor": "select",
+      "enum": [
+        "",
+        "internship",
+        "entry",
+        "associate",
+        "mid-senior",
+        "director",
+        "executive",
+        "owner"
+      ],
+      "enumTitles": [
+        "Any level",
+        "Internship",
+        "Entry level",
+        "Associate",
+        "Mid-senior level",
+        "Director",
+        "Executive",
+        "Owner / founder"
+      ],
+      "default": "",
+      "prefill": ""
+    },
+    "industry": {
+      "title": "Industry",
+      "type": "string",
+      "description": "talentMap and skillMap: add an industry phrase to the x-ray query. Empty means no industry constraint.",
+      "default": "",
+      "prefill": "",
+      "editor": "textfield"
+    },
+    "companySize": {
+      "title": "Company size hint",
+      "type": "string",
+      "description": "talentMap: add a size phrase to the x-ray query. This is a search hint, not a verified filter.",
+      "editor": "select",
+      "enum": [
+        "any",
+        "startup",
+        "small business",
+        "mid-market",
+        "enterprise",
+        "1-10",
+        "11-50",
+        "51-200",
+        "201-500",
+        "501-1000",
+        "1001-5000",
+        "5001-10000",
+        "10000+"
+      ],
+      "enumTitles": [
+        "Any size",
+        "Startup",
+        "Small business",
+        "Mid-market",
+        "Enterprise",
+        "1-10 employees",
+        "11-50 employees",
+        "51-200 employees",
+        "201-500 employees",
+        "501-1,000 employees",
+        "1,001-5,000 employees",
+        "5,001-10,000 employees",
+        "10,000+ employees"
+      ],
+      "default": "any",
+      "prefill": "any"
+    },
+    "maxPeople": {
+      "title": "Max people",
+      "type": "integer",
+      "description": "talentMap: maximum people records to return.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50,
+      "prefill": 10
+    },
+    "skills": {
+      "title": "Skills",
+      "type": "array",
+      "description": "skillMap: skills to x-ray for, for example Kubernetes, Salesforce or Figma.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Skill map"
+    },
+    "sampleSize": {
+      "title": "Sample size",
+      "type": "integer",
+      "description": "skillMap: maximum public profiles to sample per skill. The output sampleSize reports how many profiles were actually resolved and analysed, and shareOfSample uses that value.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100,
+      "prefill": 20
+    },
+    "excludeCompanies": {
+      "title": "Exclude companies",
+      "type": "array",
+      "description": "Do-not-contact companies: skip these sources in content and account modes, and drop people whose current, new or target company matches.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [],
+      "sectionCaption": "Global filters"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum records to write to the dataset across all sources.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 10
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}
